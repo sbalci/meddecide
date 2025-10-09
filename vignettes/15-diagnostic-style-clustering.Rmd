@@ -96,7 +96,7 @@ Let's demonstrate the analysis using synthetic data modeled after the original s
 
 ```{r load_endometrial_data, eval=FALSE}
 # Load the endometrial diagnostic styles dataset
-library(meddecide)
+
 data("endometrial_diagnostic_styles")
 
 # View structure
