@@ -1,6 +1,7 @@
-# Breast pathology diagnostic styles dataset
+# breast_data: example dataset for the meddecide module
 
-Simulated breast pathology data with diagnostic style information.
+Example dataset distributed with the meddecide jamovi module for
+demonstration and testing.
 
 ## Usage
 
@@ -10,8 +11,4 @@ breast_data
 
 ## Format
 
-A list with diagnostic data, pathologist info, and case info.
-
-## Source
-
-Simulated data for package examples.
+An object of class list of length 3.
