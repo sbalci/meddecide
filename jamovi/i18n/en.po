@@ -43520,9 +43520,6 @@ msgstr ""
 #~ msgid "CI Method for Agreement"
 #~ msgstr ""
 
-#~ msgid "Class Variable (Gold Standard)"
-#~ msgstr ""
-
 #~ msgid "Clinical Decision Rule (binary)"
 #~ msgstr ""
 
@@ -43673,9 +43670,6 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Test 3 Positive Level"
-#~ msgstr ""
-
-#~ msgid "Test Variables"
 #~ msgstr ""
 
 #~ msgid "Threshold Step Size"
