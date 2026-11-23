@@ -23430,7 +23430,7 @@ msgstr "Yüksek derecede dengesiz test sonuçları ({pct} pozitif)"
 
 #: package/datasets/HistopathologyDiagnosticandAgreementExamples.name
 msgid "Histopathology Diagnostic and Agreement Examples"
-msgstr "Histopatoloji Tanı ve Uyum Örnekleri"
+msgstr ""
 
 #: R/sequentialtests.b.R
 msgid "HIV Ag/Ab + Differentiation Assay (Illustrative)"
@@ -27696,20 +27696,6 @@ msgid ""
 "research and teaching; they do not replace clinical judgement. Report "
 "problems at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>."
 msgstr ""
-"Klinisyenler ve patologlar için tıbbi karar analizi. Tanısal test doğruluğu: "
-"duyarlılık, özgüllük, seçilen bir prevalansta öngörü değerleri ve kesin "
-"aralıklar ile açık bir sıfır hücre kuralına sahip olabilirlik oranları, "
-"Fagan nomogramları, testlerin karşılaştırılması ve birleştirilmesi, birlikte "
-"test ve sıralı test ile altın standart olmadan analiz (gizil sınıf "
-"modelleri). ROC analizi: optimal kesim noktaları, kısmi AUC, DeLong "
-"karşılaştırmaları, NRI ve IDI, kalibrasyon ve dondurulmuş model doğrulaması. "
-"Karar eğrisi analizi ve LASSO lojistik tahmin modelleri. Değerlendiriciler "
-"arası güvenilirlik: Cohen, Fleiss ve ağırlıklı kappa, Krippendorff alfa, "
-"Gwet AC1/AC2, ICC, özgül uyum ve ilişkili ölçüler. Kappa çalışmaları için "
-"örneklem büyüklüğü ve güç hesaplayıcıları Power menüsündedir. Sonuçlar "
-"araştırma ve eğitimi destekler; klinik yargının yerini tutmaz. Sorunları "
-"<https://github.com/sbalci/ClinicoPathJamoviModule/issues/> adresinden "
-"bildirin."
 
 #: package/analyses/decisioncalculator.title
 #: package/analyses/decisioncalculator.menuTitle
@@ -27746,7 +27732,7 @@ msgstr ""
 
 #: package.title
 msgid "Medical Decision, Diagnostic Accuracy and Agreement Analysis"
-msgstr "Tıbbi Karar, Tanısal Doğruluk ve Uyum Analizi"
+msgstr ""
 
 #: R/decision.b.R
 msgid "Medical device evaluation"
@@ -33692,9 +33678,6 @@ msgid ""
 "Pathology dataset with saved Interrater Reliability, Medical Decision, "
 "Medical Decision Calculator, Co-Testing and Sequential Testing analyses."
 msgstr ""
-"Kaydedilmiş Değerlendiriciler Arası Güvenilirlik, Tıbbi Karar, Tıbbi Karar "
-"Hesaplayıcı, Birlikte Test (Co-Testing) ve Sıralı Test analizlerini içeren "
-"patoloji veri seti."
 
 #: R/agreement.b.R
 msgid "Pathology Examples"
@@ -37401,7 +37384,7 @@ msgstr ""
 
 #: decision/results/comparatorCases.columns.title
 msgid "Reference value"
-msgstr ""
+msgstr "Referans değeri"
 
 #: decisioncalculator/options/tn1.description.ui
 msgid "Reference-negative participants testing negative in illustrative scenario 1."
