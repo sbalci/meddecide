@@ -1,3 +1,11 @@
+# meddecide 1.1.6 (development version)
+
+## Fixed
+
+- **`psychopdaROC`: an internal error handler that could hide a restart was removed.** The check for
+  markers with a single observed value no longer sits inside a catch-all handler. That handler could
+  have swallowed a change of options made while the analysis was running. Results are unchanged.
+
 # meddecide 1.1.4 (2026-11-08)
 
 ## Documentation and release review
