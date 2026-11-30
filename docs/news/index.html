@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,19 +34,22 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -64,6 +67,83 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.7" id="meddecide-117-2026-11-29">meddecide 1.1.7 (2026-11-29)<a class="anchor" aria-label="anchor" href="#meddecide-117-2026-11-29"></a></h2>
+<p>Critical pre-release mathematical, statistical, clinical, UI, and documentation reevaluation across all 15 analyses prior to jamovi library submission.</p>
+<div class="section level3">
+<h3 id="mathematical-statistical-and-clinical-fixes-1-1-7">Mathematical, statistical, and clinical fixes<a class="anchor" aria-label="anchor" href="#mathematical-statistical-and-clinical-fixes-1-1-7"></a></h3>
+<ul><li>
+<strong>Interrater Reliability (<code>agreement</code>):</strong>
+<ul><li>Mixing factor/character columns with multi-digit numeric rater codes no longer introduces <code><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix()</a></code> whitespace padding that corrupted percent agreement, Cohen’s kappa, bootstrap intervals, iota, and paired agreement comparisons.</li>
+<li>Finn’s r maps mixed factor+numeric and character rater subsets onto a single shared ordered scale instead of shifting integer encodings.</li>
+<li>Gwet’s AC1/AC2 guards zero-overlap rater pairs against crashes, handles unanimous single-category ratings cleanly without <code>NaN</code> intervals, downgrades weighted AC2 to AC1 on unordered nominal factors (matching headline kappa), and computes unrounded t-intervals directly from the standard error.</li>
+<li>Bhapkar’s marginal homogeneity test returns blank (<code>NA</code>) instead of blowing up to <code>~1e16</code> under 100% one-way discordance.</li>
+<li>Confusion matrix and multi-annotator concordance F1 now guard continuous ratings (preventing hangs on continuous measurements) and return blank instead of overall proportion for zero-sum rows or columns.</li>
+<li>Bootstrap CIs omit unweighted Fleiss’ kappa for 3+ raters when weighted kappa is requested, matching the headline refusal; Euclidean/Manhattan rater and case clustering catch zero-overlap <code>NA</code> distances with a domain notice instead of a Fortran error.</li>
+<li>Paired agreement comparison respects <code>Exact kappa (3+ raters)</code> (<code>exct = TRUE</code>); PABAK aligns its category count <code>q</code> with observed levels; ratio-scale Krippendorff’s alpha explains non-positive domain failures instead of printing bare <code>NaN</code>; Bland-Altman proportional bias guards constant pair averages; pathologist grading updates its latent-ICC label when institution clustering falls back; agreement sample size pools binary 3+-rater cells per Altaye, Donner &amp; Klar (2001).</li>
+<li>Replaced the last HTML layout table in the About panel with theme-safe cards and corrected Fleiss’ kappa’s marginal-probability description.</li>
+</ul></li>
+<li>
+<strong>Advanced ROC Analysis (<code>psychopdaROC</code>):</strong>
+<ul><li>Fixed a bug where <code>oc_cost_ratio</code>, <code>oc_equal_sens_spec</code>, and <code>oc_closest_01</code> passed <code>tol_metric = NULL</code> to <code><a href="https://rdrr.io/pkg/cutpointr/man/maximize_metric.html" class="external-link">cutpointr::maximize_metric</a></code>, triggering a spurious <code>subscript out of bounds</code> warning on every run; applied custom cutpoint optimization consistently across subgroups and aligned fallback footnotes.</li>
+<li>Fixed Sensitivity / Specificity (<code>linear</code> and <code>nearest</code>) now breaks ties on ROC plateaus by maximizing the complementary metric instead of selecting the worst point on the plateau.</li>
+<li>Power and sample-size analysis now uses the Obuchowski &amp; McClish (1997) null (<code>AUC = 0.5</code>) and alternative standard errors, correcting severe sample-size underestimation at high AUC.</li>
+<li>Brier score in classifier comparison is withheld with a note when <code>direction = "&lt;="</code> (preventing inverted Brier scores); <code>usePriorPrev = TRUE</code> guards <code>0/0</code> PPV/NPV denominators and discloses that decision curve net benefit uses observed sample prevalence.</li>
+<li>Non-metric cutpoint methods leave <code>Metric Score</code> blank with a note; <code>sensSpecTable</code> resets visibility and clears stale rows cleanly across subgroup/tie-breaking updates; LOESS SE ribbons and fixed-point labels no longer clip at plot edges; duplicate NRI thresholds are deduplicated and component CIs returned; variable names with <code>&lt;</code> tags are safely escaped across tables; <code>decisionCurvePlot</code> stores a compact curve grid instead of patient-level vectors.</li>
+</ul></li>
+<li>
+<strong>Clinical ROC Analysis (<code>enhancedROC</code>):</strong>
+<ul><li>Calibration binning now preserves discrete/ordinal tiers (binary, 3-level, and IHC 0/1+/2+/3+) instead of collapsing the lowest two categories.</li>
+<li>Centered and scaled predictors inside logistic risk calibration and slope-sign checks so large-offset markers no longer collapse Brier Skill or internal validation AUC to 0.500; switched logit clamping to order-preserving probability bounds (<code>[1e-6, 1 - 1e-6]</code>) and disclosed/blanked calibration-in-the-large under separation.</li>
+<li>Frozen-model validation now accepts jamovi integer-valued Nominal/Ordinal score factors, warns instead of crashing on invalid prevalence scenarios, hides empty non-validation summary panels, and reports cutoff-independent metrics once per <code>(site, model)</code> in a single bootstrap pass.</li>
+<li>Multi-class-only runs (<code>positiveClass = NULL</code>, <code>multiClassROC = TRUE</code>) hide empty binary panels; <code>analysisSummary</code> includes the best predictor’s AUC interval and optimal cutoff.</li>
+</ul></li>
+<li>
+<strong>Decision Curve Analysis (<code>decisioncurve</code>):</strong>
+<ul><li>Matched confidence-interval ribbon fill colors to each strategy’s line color across all jamovi palettes and strategy sort orders; placed <code>"Treat All"</code> reference labels inside the visible y-axis viewport.</li>
+<li>Cleared stale <code>benefitRangeTable</code> and <code>comparisonTable</code> notes on data-only re-runs; formatted low-threshold x-axis ticks adaptively across all four threshold plots; normalized explicit <code><a href="https://rdrr.io/r/base/factor.html" class="external-link">addNA()</a></code> factor levels; retained the rightmost threshold when thinning &gt;10 strategies; included active clinical decision rules in procedure/completion notices.</li>
+</ul></li>
+<li>
+<strong>LASSO Logistic (<code>lassologistic</code>):</strong>
+<ul><li>Ridge point scoring no longer promotes machine-zero floating-point noise (<code>~1e-18</code>, <code>OR = 1.000</code>) to <code>+/-1</code> points across scoring methods, and labels negligible/zero-point terms <code>"None (0)"</code>.</li>
+<li>Cleared all conditional table notes across data-only re-runs; suppressed per-resample <code>glmnet</code> C++ convergence warning spam during small-sample bootstrap validation; handled manual cutpoints on 2-valued numeric predictors accurately.</li>
+</ul></li>
+<li>
+<strong>Analysis Without Gold Standard (<code>nogoldstandard</code>):</strong>
+<ul><li>Detected and aligned per-replicate bootstrap class-label switching against the full-sample response profile in both <code>latent_class</code> and <code>bayesian</code> modes, emitting explicit flip-rate warnings instead of reporting bimodal label-switched CIs.</li>
+<li>Flagged constant (<code>0/N</code> or <code>N/N</code>) tests as non-estimable in <code>bayesian</code> mode across all <code>K &gt;= 3</code> (preventing ultra-narrow prior-driven CIs); included PPV/NPV in the <code>&lt; 20</code> finite bootstrap resample guard; used multi-start unpenalized refinement for <code>bayesian</code> BVR diagnostics.</li>
+</ul></li>
+<li>
+<strong>Diagnostic Tests &amp; Calculators (<code>decision</code>, <code>decisioncalculator</code>, <code>decisioncombine</code>, <code>decisioncompare</code>, <code>sequentialtests</code>, <code>utils-nomogrammer</code>):</strong>
+<ul><li>Cast 2 x 2 counts to <code>double</code> before calling <code><a href="https://rdrr.io/pkg/epiR/man/epi.tests.html" class="external-link">epiR::epi.tests()</a></code> in <code>decision</code>, <code>decisioncalculator</code>, and <code>decisioncompare</code>, preventing 32-bit integer overflow on large cohorts (<code>TP * TN &gt; 2^31 - 1</code>).</li>
+<li>Fixed <code>decision</code> missing-data <code>{analyzed}</code> placeholder typo, allowed zero-margin candidate tests in comparator mode (matching <code>decisioncompare</code>), and qualified positive Youden interpretation text when the 95% CI includes 0.</li>
+<li>Fixed <code>decisioncombine</code> McNemar mid-p on tied discordant pairs (<code>gained == lost &gt; 0</code>, matching Fagerland et al. 2013 eq. 6 and <code>decisioncompare</code>), clamped exact <code>0/n</code> and <code>n/n</code> Wilson endpoints, colored exact-zero ratio tiles distinctly from <code>NA</code> in heatmaps, and distinguished exact-zero vs unestimable rows in forest-plot notices.</li>
+<li>Fixed <code>decisioncompare</code> 3-test disjoint summary/report guard (<code>length(rowKeys) == 0</code> dead code), ported IEEE 754 half-up rounding tolerance across prose/p-values and <code>utils-diagnostic-comparator.R</code>, and synced <code>utils-reader-resampling.R</code> boundary counting.</li>
+<li>Conditioned <code>decisioncalculator</code>’s Haldane-Anscombe assumption wording on <code>.diagRatioRules()</code>, noted sample-prevalence accuracy when <code>pp = TRUE</code>, extended <code>sequentialtests</code> sensitivity-analysis plot range to <code>[0.001, 0.999]</code>, and hardened <code><a href="../reference/nomogrammer.html">nomogrammer()</a></code> for explicit <code>NULL</code> inputs and extreme log-odds.</li>
+</ul></li>
+<li>
+<strong>Kappa Sample Size (<code>kappaSizeFixedN</code>, <code>kappaSizeCI</code>):</strong>
+<ul><li>Passed normalized, sorted binary proportions to <code>kappaSize</code> in <code>kappaSizeFixedN</code> (<code>showSummary = TRUE</code>) to eliminate catastrophic cancellation and inaccurate <code>"slightly lower"</code> notes; standardized American spelling (<code>enroll</code>, <code>analyzed</code>, <code>judgment</code>) across the module.</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="ui-documentation-and-packaging-1-1-7">UI, documentation, and packaging<a class="anchor" aria-label="anchor" href="#ui-documentation-and-packaging-1-1-7"></a></h3>
+<ul><li>Updated UI enable/clearWith bindings in <code>agreement</code>, <code>psychopdaROC</code>, <code>enhancedROC</code>, and <code>nogoldstandard</code>, plus a defensive null-guard in <code>agreement.events.js</code>.</li>
+<li>Added three new executable vignettes covering <code><a href="../reference/decisioncompare.html">decisioncompare()</a></code>, <code><a href="../reference/decisioncombine.html">decisioncombine()</a></code>, <code><a href="../reference/decisioncurve.html">decisioncurve()</a></code>, and <code><a href="../reference/lassologistic.html">lassologistic()</a></code> (<code>14-decision-compare-combine</code>, <code>18-decision-curve-analysis</code>, <code>19-lasso-logistic</code>), expanded <code>13-diagnostic-tests</code>, added a frozen-model validation section to <code>meddecide-enhancedroc-comprehensive</code>, and corrected mathematical, factual, and self-contradiction errors across <code>34-cotest-analysis</code>, <code>36-sequential-testing-comprehensive</code>, <code>07-kappasizeci-comprehensive</code>, <code>09-kappasizepower-comprehensive</code>, <code>meddecide-agreement-comprehensive</code>, <code>meddecide-psychopdaroc-comprehensive</code>, and <code>meddecide-09-digital-pathology-validation</code>.</li>
+<li>Rewrote <code>R/meddecide-package.R</code>, refreshed <code>README.Rmd</code>/<code>README.md</code> and <code>CITATION.cff</code>, purged copyrighted third-party literature PDFs from git history and <code>.gitignore</code>, cleaned <code>.Rbuildignore</code> and 188 orphaned <code>docs/</code> pkgdown pages, refreshed all 8 bundled <code>.omv</code> Data Library examples cleanly under the 1.1.7 schema, and added 599 new regression assertions across four 1.1.7 release test files.</li>
+<li>
+<code>epiR</code> remains in <code>Imports</code> by maintainer choice; the transitive <code>pander</code> (<code>AGPL-3 | file LICENSE</code> [OSL-3.0]) license note remains documented in the release review for jamovi library confirmation.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.6" id="meddecide-116-2026-11-28">meddecide 1.1.6 (2026-11-28)<a class="anchor" aria-label="anchor" href="#meddecide-116-2026-11-28"></a></h2>
+<p><em>(Version 1.1.5 was skipped to align version numbering across the ClinicoPath submodules.)</em></p>
+<div class="section level3">
+<h3 id="fixed-1-1-6">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-1-6"></a></h3>
+<ul><li>
+<strong><code>psychopdaROC</code>: an internal error handler that could hide a restart was removed.</strong> The check for markers with a single observed value no longer sits inside a catch-all handler. That handler could have swallowed a change of options made while the analysis was running. Results are unchanged.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.4" id="meddecide-114-2026-11-08">meddecide 1.1.4 (2026-11-08)<a class="anchor" aria-label="anchor" href="#meddecide-114-2026-11-08"></a></h2>
 <div class="section level3">

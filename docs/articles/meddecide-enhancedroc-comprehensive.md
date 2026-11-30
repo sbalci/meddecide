@@ -694,6 +694,40 @@ needed.
 
 ------------------------------------------------------------------------
 
+### 13. Frozen-Model Validation Report
+
+When evaluating a **locked** risk model (with pre-specified cutoffs) on
+an independent cohort, enable `validationPanel = TRUE` and specify both
+`positiveClass` and `validationNegative`. You can also supply `siteID`
+for multi-site summaries, `impactCutoffs` for pre-locked thresholds,
+`prevalenceScenarios` for rare-disease workload projections, and
+`validationBootstrap = TRUE` for patient-level bootstrap confidence
+intervals.
+
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"dca_test_data"``, package ``=`` ``"meddecide"``)`\
+`val_df`` ``<-`` ``dca_test_data`\
+`val_df``$``cardiac_event`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``val_df``$``cardiac_event``)`\
+`val_df``$``hospital`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``val_df``$``hospital``)`\
+\
+[`enhancedROC`](https://www.serdarbalci.com/meddecide/reference/enhancedROC.md)`(`\
+`  data ``=`` ``val_df``,`\
+`  outcome ``=`` ``"cardiac_event"``,`\
+`  positiveClass ``=`` ``"Yes"``,`\
+`  validationNegative ``=`` ``"No"``,`\
+`  predictors ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"basic_model"``, ``"biomarker_model"``)``,`\
+`  validationPanel ``=`` ``TRUE``,`\
+`  siteID ``=`` ``"hospital"``,`\
+`  impactCutoffs ``=`` ``"0.10, 0.20"``,`\
+`  prevalenceScenarios ``=`` ``"0.001, 0.01, 0.05"``,`\
+`  validationBootstrap ``=`` ``TRUE``,`\
+`  validationDraws ``=`` ``200``,`\
+`  seed ``=`` ``42``,`\
+`  customCutoffs ``=`` ``NULL`\
+`)`
+
+------------------------------------------------------------------------
+
 ### References
 
 - DeLong ER, DeLong DM, Clarke-Pearson DL (1988). Comparing the areas

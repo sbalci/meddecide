@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,19 +49,22 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -87,9 +90,9 @@
       <h1>Sample Size Calculations for Interobserver Agreement Studies</h1>
             <h3 data-toc-skip class="subtitle">Expected goodness-of-fit
 confidence limits under the common-correlation model</h3>
-                        <h4 data-toc-skip class="author">ClinicoPath</h4>
+                        <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">last-modified</h4>
+            <h4 data-toc-skip class="date">2026-11-29</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/07-kappasizeci-comprehensive.Rmd" class="external-link"><code>vignettes/07-kappasizeci-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>07-kappasizeci-comprehensive.Rmd</code></div>
@@ -125,11 +128,11 @@ quantities: a realized interval is random and is not guaranteed to fall
 inside the requested limits. A Wald or bootstrap interval from another
 analysis can have different precision from the goodness-of-fit interval
 planned here.</p>
-<p><strong>Descriptive kappa labels:</strong> - κ &lt; 0.00: Poor
-agreement (worse than chance) - κ = 0.00-0.20: Slight agreement<br>
-- κ = 0.21-0.40: Fair agreement - κ = 0.41-0.60: Moderate agreement - κ
-= 0.61-0.80: Substantial agreement - κ = 0.81-1.00: Almost perfect
-agreement</p>
+<p><strong>Descriptive kappa labels (Landis &amp; Koch, 1977):</strong>
+- κ &lt; 0.00: Poor agreement (worse than chance) - 0.00 to &lt; 0.20:
+Slight agreement - 0.20 to &lt; 0.40: Fair agreement - 0.40 to &lt;
+0.60: Moderate agreement - 0.60 to &lt; 0.80: Substantial agreement -
+0.80 to 1.00: Almost perfect agreement</p>
 </div>
 <div class="section level3">
 <h3 id="why-sample-size-calculation-for-kappa">Why Sample Size Calculation for Kappa?<a class="anchor" aria-label="anchor" href="#why-sample-size-calculation-for-kappa"></a>
@@ -154,7 +157,7 @@ for reliability studies</li>
 </ol>
 </div>
 <div class="section level3">
-<h3 id="key-features-of-kappasizeci">Key Features of kappasizeci<a class="anchor" aria-label="anchor" href="#key-features-of-kappasizeci"></a>
+<h3 id="key-features-of-kappasizeci">Key Features of <code>kappaSizeCI</code><a class="anchor" aria-label="anchor" href="#key-features-of-kappasizeci"></a>
 </h3>
 <ul>
 <li>
@@ -164,14 +167,15 @@ categories</li>
 <strong>Flexible Rater Numbers</strong>: Accommodates 2-6
 raters</li>
 <li>
-<strong>Confidence Interval Approach</strong>: Focuses on precision
-rather than hypothesis testing</li>
+<strong>Confidence Interval Approach</strong>: Focuses on expected
+goodness-of-fit interval precision rather than hypothesis testing</li>
 <li>
-<strong>Real-world Applications</strong>: Covers medical,
-psychological, and quality control scenarios</li>
+<strong>Restricted-ML Variance Adjustment</strong>: Accounts for
+re-estimating category proportions with 3+ raters or 3-5 categories</li>
 <li>
-<strong>Performance Optimized</strong>: Intelligent caching for
-repeated calculations</li>
+<strong>Exact Minimum Sample Size</strong>: Computes the exact
+integer N under the stated model, with arithmetic shown in the
+explanation panel</li>
 </ul>
 </div>
 <div class="section level3">
@@ -222,7 +226,7 @@ repeated calculations</li>
 <ul>
 <li>
 <strong>kappa0</strong>: the kappa you <em>anticipate observing</em>
-— the preliminary value the interval will be centred on. It is
+— the preliminary value the interval will be centered on. It is
 <strong>not</strong> a null hypothesis value. (The
 <code>kappaSizePower</code> analysis also takes an argument called
 <code>kappa0</code>, but there it <em>is</em> the null being tested. The
@@ -338,27 +342,28 @@ Disease):</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Prevalence: 15% suspicious findings\n"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Raters: 2 radiologists\n\n"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># In practice, you would call:</span></span>
-<span><span class="co"># result &lt;- kappaSizeCI(</span></span>
-<span><span class="co">#   outcome = binary_study$outcome,</span></span>
-<span><span class="co">#   kappa0 = binary_study$kappa0, </span></span>
-<span><span class="co">#   kappaL = binary_study$kappaL,</span></span>
-<span><span class="co">#   kappaU = binary_study$kappaU,</span></span>
-<span><span class="co">#   props = binary_study$props,</span></span>
-<span><span class="co">#   raters = binary_study$raters,</span></span>
-<span><span class="co">#   alpha = binary_study$alpha</span></span>
-<span><span class="co"># )</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Sample size calculation would be performed using kappaSize package\n"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># Worked call using meddecide::kappaSizeCI():</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">meddecide</span><span class="fu">::</span><span class="fu"><a href="../reference/kappaSizeCI.html">kappaSizeCI</a></span><span class="op">(</span></span>
+<span>  outcome <span class="op">=</span> <span class="va">binary_study</span><span class="op">$</span><span class="va">outcome</span>,</span>
+<span>  kappa0 <span class="op">=</span> <span class="va">binary_study</span><span class="op">$</span><span class="va">kappa0</span>,</span>
+<span>  kappaL <span class="op">=</span> <span class="va">binary_study</span><span class="op">$</span><span class="va">kappaL</span>,</span>
+<span>  kappaU <span class="op">=</span> <span class="va">binary_study</span><span class="op">$</span><span class="va">kappaU</span>,</span>
+<span>  props <span class="op">=</span> <span class="va">binary_study</span><span class="op">$</span><span class="va">props</span>,</span>
+<span>  raters <span class="op">=</span> <span class="va">binary_study</span><span class="op">$</span><span class="va">raters</span>,</span>
+<span>  alpha <span class="op">=</span> <span class="va">binary_study</span><span class="op">$</span><span class="va">alpha</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">$</span><span class="va">text1</span></span></code></pre></div>
 <div class="section level4">
 <h4 id="understanding-binary-study-results">Understanding Binary Study Results<a class="anchor" aria-label="anchor" href="#understanding-binary-study-results"></a>
 </h4>
 <p>Key considerations for binary outcomes: - <strong>Prevalence
 Effects</strong>: Rare conditions (low prevalence) typically require
-larger sample sizes - <strong>Agreement Expectations</strong>: Higher
-expected kappa values may require larger samples for narrow confidence
-intervals - <strong>Clinical Context</strong>: Diagnostic studies often
-require κ &gt; 0.70 for clinical acceptability</p>
+larger sample sizes - <strong>Agreement Expectations</strong>: The
+required N depends asymmetrically on the governing limit
+(<code>kappaL</code> or <code>kappaU</code>) - <strong>Clinical
+Context</strong>: Acceptable precision and reliability must be justified
+from the clinical consequences of misclassification rather than a
+universal kappa cutoff</p>
 </div>
 </div>
 <div class="section level3">
@@ -902,14 +907,14 @@ Likert scales:</p>
 <span>    <span class="st">"±0.20 to ±0.30"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  </span>
-<span>  Minimum_Kappa <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"&gt;=0.80"</span>,</span>
-<span>    <span class="st">"&gt;=0.70"</span>,</span>
-<span>    <span class="st">"&gt;=0.60"</span>, </span>
-<span>    <span class="st">"&gt;=0.50"</span>,</span>
-<span>    <span class="st">"&gt;=0.60"</span>,</span>
-<span>    <span class="st">"&gt;=0.60"</span>,</span>
-<span>    <span class="st">"&gt;=0.40"</span></span>
+<span>  Illustrative_Planning_Target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"High precision (protocol-specific)"</span>,</span>
+<span>    <span class="st">"High precision (protocol-specific)"</span>,</span>
+<span>    <span class="st">"Moderate precision (protocol-specific)"</span>,</span>
+<span>    <span class="st">"Moderate precision (protocol-specific)"</span>,</span>
+<span>    <span class="st">"Moderate precision (protocol-specific)"</span>,</span>
+<span>    <span class="st">"Moderate precision (protocol-specific)"</span>,</span>
+<span>    <span class="st">"Exploratory pilot precision"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  </span>
 <span>  Typical_Sample_Size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -1208,13 +1213,13 @@ Likert scales:</p>
 <span>    <span class="st">"Educational assessment"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  </span>
-<span>  Minimum_Acceptable_Kappa <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"&gt;=0.80"</span>,</span>
-<span>    <span class="st">"&gt;=0.70"</span>,</span>
-<span>    <span class="st">"&gt;=0.60"</span>,</span>
-<span>    <span class="st">"&gt;=0.60"</span>, </span>
-<span>    <span class="st">"&gt;=0.50"</span>,</span>
-<span>    <span class="st">"&gt;=0.60"</span></span>
+<span>  Illustrative_Precision_Focus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Tight lower bound defined in validation protocol"</span>,</span>
+<span>    <span class="st">"Protocol-specific lower bound tied to treatment harm"</span>,</span>
+<span>    <span class="st">"Balance diagnostic yield against workload"</span>,</span>
+<span>    <span class="st">"Track rater drift and category-specific disagreement"</span>,</span>
+<span>    <span class="st">"Align precision with study feasibility"</span>,</span>
+<span>    <span class="st">"Focus on rubric clarity and rater calibration"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  </span>
 <span>  Interpretation_Considerations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -1324,19 +1329,19 @@ Likert scales:</p>
 <span>    <span class="st">"kappaL = 0.80, kappaU = 0.70"</span>,</span>
 <span>    <span class="st">"outcome='3' but props='0.5, 0.5'"</span>,</span>
 <span>    <span class="st">"props = '0.30, 0.80' (sums to 1.10)"</span>,</span>
-<span>    <span class="st">"raters = '6' or raters = '1'"</span>,</span>
+<span>    <span class="st">"raters = '7' or raters = '1'"</span>,</span>
 <span>    <span class="st">"outcome = '6' or outcome = '1'"</span>,</span>
-<span>    <span class="st">"alpha = 1.5 or alpha = -0.05"</span></span>
+<span>    <span class="st">"alpha = 0.50 or alpha = -0.05"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  </span>
 <span>  Solution <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"Use values between 0.01 and 0.99"</span>,</span>
-<span>    <span class="st">"Ensure kappaL &lt; kappaU, both in (0,1)"</span>,</span>
-<span>    <span class="st">"Provide exactly n proportions for n categories"</span>,</span>
-<span>    <span class="st">"Ensure proportions sum to 1.0 (±0.01)"</span>,</span>
-<span>    <span class="st">"Use 2, 3, 4, or 5 raters only"</span>, </span>
+<span>    <span class="st">"Ensure kappaL &lt; kappa0 &lt; kappaU, all in (0, 1)"</span>,</span>
+<span>    <span class="st">"Provide exactly n proportions for n categories (or 1 proportion for binary)"</span>,</span>
+<span>    <span class="st">"Ensure proportions sum to 1.0"</span>,</span>
+<span>    <span class="st">"Use 2, 3, 4, 5, or 6 raters only"</span>,</span>
 <span>    <span class="st">"Use 2, 3, 4, or 5 outcome categories only"</span>,</span>
-<span>    <span class="st">"Use values between 0.01 and 0.99"</span></span>
+<span>    <span class="st">"Use values between 0.001 and 0.20"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  </span>
 <span>  Prevention <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -1570,11 +1575,16 @@ research or implementation</li>
 <h3 id="next-steps">Next Steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
 </h3>
 <ul>
-<li>Explore the function with your specific research scenarios</li>
-<li>Conduct pilot studies to validate parameter assumptions</li>
-<li>Consider the comprehensive test datasets for method validation</li>
-<li>Review the performance optimization features for large-scale
-studies</li>
+<li>Explore <code><a href="../reference/kappaSizeCI.html">kappaSizeCI()</a></code> with sensitivity analyses over
+plausible <code>kappa0</code> and <code>props</code> values</li>
+<li>Conduct pilot studies to validate category proportions and
+rater-margin assumptions</li>
+<li>Use simulation to verify coverage if rater margins are unequal,
+weights are planned, or cases are clustered</li>
+<li>See <a href="17-methods-and-interpretation.html">Choosing and
+interpreting an analysis</a> for how <code><a href="../reference/kappaSizeCI.html">kappaSizeCI()</a></code>,
+<code><a href="../reference/kappaSizePower.html">kappaSizePower()</a></code>, and <code><a href="../reference/kappaSizeFixedN.html">kappaSizeFixedN()</a></code>
+differ</li>
 </ul>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>

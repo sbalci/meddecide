@@ -195,7 +195,7 @@ example:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # Illustrative example only; this is not a clinical guide.
 data(histopathology)
 result <- decisioncombine(
@@ -211,5 +211,5 @@ result <- decisioncombine(
     showIndividual = TRUE,
     showRecommendation = TRUE
 )
-} # }
+# }
 ```

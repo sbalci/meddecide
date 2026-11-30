@@ -325,14 +325,14 @@ classifying the same subjects.
 `  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"pathologist1"``, ``"pathologist2"``)`\
 `)`
 
-### Interpretation:
+### Interpretation (Landis & Koch descriptive convention, not clinical acceptance cutoffs):
 
 - κ \< 0.00: Poor agreement
-- κ = 0.00-0.20: Slight agreement
-- κ = 0.21-0.40: Fair agreement
-- κ = 0.41-0.60: Moderate agreement
-- κ = 0.61-0.80: Substantial agreement
-- κ = 0.81-1.00: Almost perfect agreement
+- 0.00 to \< 0.20: Slight agreement
+- 0.20 to \< 0.40: Fair agreement
+- 0.40 to \< 0.60: Moderate agreement
+- 0.60 to \< 0.80: Substantial agreement
+- 0.80 to 1.00: Almost perfect agreement
 
 ### Weighted Kappa for Ordinal Data
 

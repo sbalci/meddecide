@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,19 +49,22 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -93,14 +96,13 @@
 
     
     
-<p>Validating whole-slide imaging means showing that pathologists reach
-the same scores on digital images as on glass slides. This article shows
-how to analyse such a study with the <strong>Interrater
-Reliability</strong> analysis (<code><a href="../reference/agreement.html">agreement()</a></code>,
-<strong>meddecide &gt; Agreement &gt; Interrater Reliability</strong>),
-using HER2 immunohistochemistry scored on a five-level ordinal scale
-(Null, Ultralow, 1+, 2+, 3+), the setting studied by Xiao et
-al. (2025).</p>
+<p>Validates whole-slide imaging by comparing pathologist scores on
+digital images and glass slides. This article shows how to analyze such
+a study with the <strong>Interrater Reliability</strong> analysis
+(<code><a href="../reference/agreement.html">agreement()</a></code>, <strong>meddecide &gt; Agreement &gt;
+Interrater Reliability</strong>), using HER2 immunohistochemistry scored
+on a five-level ordinal scale (Null, Ultralow, 1+, 2+, 3+), the setting
+studied by Xiao et al. (2025).</p>
 <p>The example file <code>her2_agreement_data.csv</code> (100 cases;
 columns <code>pathologist_a</code>, <code>pathologist_b</code>,
 <code>pathologist_c</code>, <code>glass_slides</code>,
@@ -180,8 +182,10 @@ two conditions using a bootstrap over cases. Put the condition-A rater
 columns in <code>vars</code> and the condition-B columns, in the same
 rater order, in <code>conditionBVars</code>.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">study</span>,                                     <span class="co"># one row per case</span></span>
+<code class="sourceCode R"><span><span class="co"># Suppose `paired_study` is a data frame with one row per case and columns</span></span>
+<span><span class="co"># glass_rater1..3 (Condition A) and digital_rater1..3 (Condition B):</span></span>
+<span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">paired_study</span>,</span>
 <span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"glass_rater1"</span>, <span class="st">"glass_rater2"</span>, <span class="st">"glass_rater3"</span><span class="op">)</span>,</span>
 <span>  conditionBVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"digital_rater1"</span>, <span class="st">"digital_rater2"</span>, <span class="st">"digital_rater3"</span><span class="op">)</span>,</span>
 <span>  pairedAgreementTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -211,27 +215,27 @@ validated clinical threshold:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>&lt; 0</td>
+<td>&lt; 0.00</td>
 <td>Poor</td>
 </tr>
 <tr class="even">
-<td>0.00 - 0.20</td>
+<td>0.00 to &lt; 0.20</td>
 <td>Slight</td>
 </tr>
 <tr class="odd">
-<td>0.21 - 0.40</td>
+<td>0.20 to &lt; 0.40</td>
 <td>Fair</td>
 </tr>
 <tr class="even">
-<td>0.41 - 0.60</td>
+<td>0.40 to &lt; 0.60</td>
 <td>Moderate</td>
 </tr>
 <tr class="odd">
-<td>0.61 - 0.80</td>
+<td>0.60 to &lt; 0.80</td>
 <td>Substantial</td>
 </tr>
 <tr class="even">
-<td>0.81 - 1.00</td>
+<td>0.80 to 1.00</td>
 <td>Almost perfect</td>
 </tr>
 </tbody>

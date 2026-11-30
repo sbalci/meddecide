@@ -1,9 +1,207 @@
 # Changelog
 
+## meddecide 1.1.7 (2026-11-29)
+
+Critical pre-release mathematical, statistical, clinical, UI, and
+documentation reevaluation across all 15 analyses prior to jamovi
+library submission.
+
+### Mathematical, statistical, and clinical fixes
+
+- **Interrater Reliability (`agreement`):**
+  - Mixing factor/character columns with multi-digit numeric rater codes
+    no longer introduces
+    [`as.matrix()`](https://rdrr.io/r/base/matrix.html) whitespace
+    padding that corrupted percent agreement, Cohen’s kappa, bootstrap
+    intervals, iota, and paired agreement comparisons.
+  - Finn’s r maps mixed factor+numeric and character rater subsets onto
+    a single shared ordered scale instead of shifting integer encodings.
+  - Gwet’s AC1/AC2 guards zero-overlap rater pairs against crashes,
+    handles unanimous single-category ratings cleanly without `NaN`
+    intervals, downgrades weighted AC2 to AC1 on unordered nominal
+    factors (matching headline kappa), and computes unrounded
+    t-intervals directly from the standard error.
+  - Bhapkar’s marginal homogeneity test returns blank (`NA`) instead of
+    blowing up to `~1e16` under 100% one-way discordance.
+  - Confusion matrix and multi-annotator concordance F1 now guard
+    continuous ratings (preventing hangs on continuous measurements) and
+    return blank instead of overall proportion for zero-sum rows or
+    columns.
+  - Bootstrap CIs omit unweighted Fleiss’ kappa for 3+ raters when
+    weighted kappa is requested, matching the headline refusal;
+    Euclidean/Manhattan rater and case clustering catch zero-overlap
+    `NA` distances with a domain notice instead of a Fortran error.
+  - Paired agreement comparison respects `Exact kappa (3+ raters)`
+    (`exct = TRUE`); PABAK aligns its category count `q` with observed
+    levels; ratio-scale Krippendorff’s alpha explains non-positive
+    domain failures instead of printing bare `NaN`; Bland-Altman
+    proportional bias guards constant pair averages; pathologist grading
+    updates its latent-ICC label when institution clustering falls back;
+    agreement sample size pools binary 3+-rater cells per Altaye, Donner
+    & Klar (2001).
+  - Replaced the last HTML layout table in the About panel with
+    theme-safe cards and corrected Fleiss’ kappa’s marginal-probability
+    description.
+- **Advanced ROC Analysis (`psychopdaROC`):**
+  - Fixed a bug where `oc_cost_ratio`, `oc_equal_sens_spec`, and
+    `oc_closest_01` passed `tol_metric = NULL` to
+    [`cutpointr::maximize_metric`](https://rdrr.io/pkg/cutpointr/man/maximize_metric.html),
+    triggering a spurious `subscript out of bounds` warning on every
+    run; applied custom cutpoint optimization consistently across
+    subgroups and aligned fallback footnotes.
+  - Fixed Sensitivity / Specificity (`linear` and `nearest`) now breaks
+    ties on ROC plateaus by maximizing the complementary metric instead
+    of selecting the worst point on the plateau.
+  - Power and sample-size analysis now uses the Obuchowski &
+    McClish (1997) null (`AUC = 0.5`) and alternative standard errors,
+    correcting severe sample-size underestimation at high AUC.
+  - Brier score in classifier comparison is withheld with a note when
+    `direction = "<="` (preventing inverted Brier scores);
+    `usePriorPrev = TRUE` guards `0/0` PPV/NPV denominators and
+    discloses that decision curve net benefit uses observed sample
+    prevalence.
+  - Non-metric cutpoint methods leave `Metric Score` blank with a note;
+    `sensSpecTable` resets visibility and clears stale rows cleanly
+    across subgroup/tie-breaking updates; LOESS SE ribbons and
+    fixed-point labels no longer clip at plot edges; duplicate NRI
+    thresholds are deduplicated and component CIs returned; variable
+    names with `<` tags are safely escaped across tables;
+    `decisionCurvePlot` stores a compact curve grid instead of
+    patient-level vectors.
+- **Clinical ROC Analysis (`enhancedROC`):**
+  - Calibration binning now preserves discrete/ordinal tiers (binary,
+    3-level, and IHC 0/1+/2+/3+) instead of collapsing the lowest two
+    categories.
+  - Centered and scaled predictors inside logistic risk calibration and
+    slope-sign checks so large-offset markers no longer collapse Brier
+    Skill or internal validation AUC to 0.500; switched logit clamping
+    to order-preserving probability bounds (`[1e-6, 1 - 1e-6]`) and
+    disclosed/blanked calibration-in-the-large under separation.
+  - Frozen-model validation now accepts jamovi integer-valued
+    Nominal/Ordinal score factors, warns instead of crashing on invalid
+    prevalence scenarios, hides empty non-validation summary panels, and
+    reports cutoff-independent metrics once per `(site, model)` in a
+    single bootstrap pass.
+  - Multi-class-only runs (`positiveClass = NULL`,
+    `multiClassROC = TRUE`) hide empty binary panels; `analysisSummary`
+    includes the best predictor’s AUC interval and optimal cutoff.
+- **Decision Curve Analysis (`decisioncurve`):**
+  - Matched confidence-interval ribbon fill colors to each strategy’s
+    line color across all jamovi palettes and strategy sort orders;
+    placed `"Treat All"` reference labels inside the visible y-axis
+    viewport.
+  - Cleared stale `benefitRangeTable` and `comparisonTable` notes on
+    data-only re-runs; formatted low-threshold x-axis ticks adaptively
+    across all four threshold plots; normalized explicit
+    [`addNA()`](https://rdrr.io/r/base/factor.html) factor levels;
+    retained the rightmost threshold when thinning \>10 strategies;
+    included active clinical decision rules in procedure/completion
+    notices.
+- **LASSO Logistic (`lassologistic`):**
+  - Ridge point scoring no longer promotes machine-zero floating-point
+    noise (`~1e-18`, `OR = 1.000`) to `+/-1` points across scoring
+    methods, and labels negligible/zero-point terms `"None (0)"`.
+  - Cleared all conditional table notes across data-only re-runs;
+    suppressed per-resample `glmnet` C++ convergence warning spam during
+    small-sample bootstrap validation; handled manual cutpoints on
+    2-valued numeric predictors accurately.
+- **Analysis Without Gold Standard (`nogoldstandard`):**
+  - Detected and aligned per-replicate bootstrap class-label switching
+    against the full-sample response profile in both `latent_class` and
+    `bayesian` modes, emitting explicit flip-rate warnings instead of
+    reporting bimodal label-switched CIs.
+  - Flagged constant (`0/N` or `N/N`) tests as non-estimable in
+    `bayesian` mode across all `K >= 3` (preventing ultra-narrow
+    prior-driven CIs); included PPV/NPV in the `< 20` finite bootstrap
+    resample guard; used multi-start unpenalized refinement for
+    `bayesian` BVR diagnostics.
+- **Diagnostic Tests & Calculators (`decision`, `decisioncalculator`,
+  `decisioncombine`, `decisioncompare`, `sequentialtests`,
+  `utils-nomogrammer`):**
+  - Cast 2 x 2 counts to `double` before calling
+    [`epiR::epi.tests()`](https://rdrr.io/pkg/epiR/man/epi.tests.html)
+    in `decision`, `decisioncalculator`, and `decisioncompare`,
+    preventing 32-bit integer overflow on large cohorts
+    (`TP * TN > 2^31 - 1`).
+  - Fixed `decision` missing-data `{analyzed}` placeholder typo, allowed
+    zero-margin candidate tests in comparator mode (matching
+    `decisioncompare`), and qualified positive Youden interpretation
+    text when the 95% CI includes 0.
+  - Fixed `decisioncombine` McNemar mid-p on tied discordant pairs
+    (`gained == lost > 0`, matching Fagerland et al. 2013 eq. 6 and
+    `decisioncompare`), clamped exact `0/n` and `n/n` Wilson endpoints,
+    colored exact-zero ratio tiles distinctly from `NA` in heatmaps, and
+    distinguished exact-zero vs unestimable rows in forest-plot notices.
+  - Fixed `decisioncompare` 3-test disjoint summary/report guard
+    (`length(rowKeys) == 0` dead code), ported IEEE 754 half-up rounding
+    tolerance across prose/p-values and `utils-diagnostic-comparator.R`,
+    and synced `utils-reader-resampling.R` boundary counting.
+  - Conditioned `decisioncalculator`’s Haldane-Anscombe assumption
+    wording on `.diagRatioRules()`, noted sample-prevalence accuracy
+    when `pp = TRUE`, extended `sequentialtests` sensitivity-analysis
+    plot range to `[0.001, 0.999]`, and hardened
+    [`nomogrammer()`](https://www.serdarbalci.com/meddecide/reference/nomogrammer.md)
+    for explicit `NULL` inputs and extreme log-odds.
+- **Kappa Sample Size (`kappaSizeFixedN`, `kappaSizeCI`):**
+  - Passed normalized, sorted binary proportions to `kappaSize` in
+    `kappaSizeFixedN` (`showSummary = TRUE`) to eliminate catastrophic
+    cancellation and inaccurate `"slightly lower"` notes; standardized
+    American spelling (`enroll`, `analyzed`, `judgment`) across the
+    module.
+
+### UI, documentation, and packaging
+
+- Updated UI enable/clearWith bindings in `agreement`, `psychopdaROC`,
+  `enhancedROC`, and `nogoldstandard`, plus a defensive null-guard in
+  `agreement.events.js`.
+- Added three new executable vignettes covering
+  [`decisioncompare()`](https://www.serdarbalci.com/meddecide/reference/decisioncompare.md),
+  [`decisioncombine()`](https://www.serdarbalci.com/meddecide/reference/decisioncombine.md),
+  [`decisioncurve()`](https://www.serdarbalci.com/meddecide/reference/decisioncurve.md),
+  and
+  [`lassologistic()`](https://www.serdarbalci.com/meddecide/reference/lassologistic.md)
+  (`14-decision-compare-combine`, `18-decision-curve-analysis`,
+  `19-lasso-logistic`), expanded `13-diagnostic-tests`, added a
+  frozen-model validation section to
+  `meddecide-enhancedroc-comprehensive`, and corrected mathematical,
+  factual, and self-contradiction errors across `34-cotest-analysis`,
+  `36-sequential-testing-comprehensive`, `07-kappasizeci-comprehensive`,
+  `09-kappasizepower-comprehensive`,
+  `meddecide-agreement-comprehensive`,
+  `meddecide-psychopdaroc-comprehensive`, and
+  `meddecide-09-digital-pathology-validation`.
+- Rewrote `R/meddecide-package.R`, refreshed `README.Rmd`/`README.md`
+  and `CITATION.cff`, purged copyrighted third-party literature PDFs
+  from git history and `.gitignore`, cleaned `.Rbuildignore` and 188
+  orphaned `docs/` pkgdown pages, refreshed all 8 bundled `.omv` Data
+  Library examples cleanly under the 1.1.7 schema, and added 599 new
+  regression assertions across four 1.1.7 release test files.
+- `epiR` remains in `Imports` by maintainer choice; the transitive
+  `pander` (`AGPL-3 | file LICENSE` \[OSL-3.0\]) license note remains
+  documented in the release review for jamovi library confirmation.
+
+## meddecide 1.1.6 (2026-11-28)
+
+*(Version 1.1.5 was skipped to align version numbering across the
+ClinicoPath submodules.)*
+
+### Fixed
+
+- **`psychopdaROC`: an internal error handler that could hide a restart
+  was removed.** The check for markers with a single observed value no
+  longer sits inside a catch-all handler. That handler could have
+  swallowed a change of options made while the analysis was running.
+  Results are unchanged.
+
 ## meddecide 1.1.4 (2026-11-08)
 
 ### Documentation and release review
 
+- **Interrater Reliability UI:** an available-category hint beside the
+  positive-category box combines the categories from all selected raters
+  and refreshes after selection or level changes. The welcome panel now
+  stacks Quick Start and Available Methods as headings and lists.
+  Entered categories and statistical calculations are unchanged.
 - Corrected the fixed-N kappa guide: the result is an expected one-sided
   lower confidence bound, not achieved power, a minimum detectable
   kappa, or a guarantee about a future study’s interval.

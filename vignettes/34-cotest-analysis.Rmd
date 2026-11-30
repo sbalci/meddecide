@@ -1,14 +1,8 @@
 ---
 title: "Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making"
-author: "ClinicoPath"
+author: "meddecide"
 date: "`r Sys.Date()`"
-output: 
-  html_document:
-    toc: true
-    toc_depth: 3
-    toc_float: true
-    number_sections: true
-    code_folding: show
+output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making}
   %\VignetteEngine{knitr::rmarkdown}
@@ -23,11 +17,11 @@ knitr::opts_chunk$set(
   fig.height = 6,
   dpi = 150,
   out.width = "100%",
-    echo = TRUE,
-  eval = FALSE
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
 )
-
-
+library(meddecide)
 ```
 
 # Introduction to Co-Testing Analysis
@@ -38,7 +32,7 @@ evidence from the intended population and a justified reference standard. Sharin
 a specimen or mechanism suggests checking dependence; it does not quantify it.
 See [Choosing and interpreting an analysis](17-methods-and-interpretation.html).
 
-In clinical practice, physicians often use multiple diagnostic tests to improve diagnostic accuracy. The **co-testing analysis** function in ClinicoPath helps clinicians understand how combining two diagnostic tests affects post-test probabilities and clinical decision-making.
+In clinical practice, physicians often use multiple diagnostic tests to improve diagnostic accuracy. The **Co-Testing Analysis** (`cotest()`) function in `meddecide` helps clinicians evaluate how combining two binary diagnostic tests affects post-test probabilities and clinical decision-making.
 
 ## What is Co-Testing?
 
@@ -104,9 +98,9 @@ print(covid_independent)
 
 ### Interpretation
 - **Pre-test probability**: 5% (community prevalence)
-- **Both tests positive**: Dramatically increases disease probability
-- **Both tests negative**: Substantially decreases disease probability
-- **Mixed results**: Individual test probabilities apply
+- **Both tests positive**: Dramatically increases disease probability (`LR(+,+) = PLR1 * PLR2` under conditional independence)
+- **Both tests negative**: Substantially decreases disease probability (`LR(-,-) = NLR1 * NLR2`)
+- **Discordant results (`T1+ / T2-` or `T1- / T2+`)**: Both results update the odds together — the positive test raises disease odds while the negative test lowers them (`LR(+,-) = PLR1 * NLR2` and `LR(-,+) = NLR1 * PLR2` under conditional independence), so the post-test probability differs from either single test alone.
 
 ## Example 2: COVID-19 Screening with Dependent Tests
 
@@ -251,48 +245,30 @@ sensitivity_results <- lapply(names(scenarios), function(scenario_name) {
 
 ## Impact of Ignoring Dependence
 
-Ignoring conditional dependence when it exists typically leads to:
+Ignoring conditional dependence when it exists can lead to:
 
-- **Overestimating** the benefit of combined testing
-- **Exaggerating** post-test probabilities
-- **Overly optimistic** assessment of diagnostic accuracy
-- **Unrealistic** confidence intervals
+- **Misstating** the net gain of combining two tests (overstating specificity of an AND rule or sensitivity of an OR rule when dependence is positive in both groups)
+- **Distorting** post-test probabilities for concordant and discordant result patterns
+- **Overstating** how much independent information the second test adds (`cotest()` is a deterministic Bayes calculator and does not compute sampling confidence intervals; paired empirical data are required for uncertainty intervals — see `decisioncombine()`)
 
 # Advanced Applications
 
 ## Sequential vs. Simultaneous Testing
 
-While this function models simultaneous testing, it can inform sequential testing strategies:
+`cotest()` models simultaneous co-testing (all four result patterns plus Either Positive and Both Positive). When Test 2 is performed **only after** a specific Test 1 outcome (e.g., confirmatory testing of screen-positives, where Test 2 volume and stage-by-stage workload matter), use [Sequential Testing Analysis](36-sequential-testing-comprehensive.html) (`sequentialtests()`):
 
 ```{r sequential_strategy}
-# First test: High sensitivity screening test
-first_test <- cotest(
-  test1_sens = 0.95,    # High sensitivity screening
-  test1_spec = 0.80,    # Lower specificity acceptable
-  test2_sens = 0.95,    # Dummy second test (same values)
-  test2_spec = 0.80,
-  prevalence = 0.05,
-  indep = TRUE
-)
-
-# If first test positive, use confirmatory test
-confirmatory_test <- cotest(
-  test1_sens = 0.95,    # Original screening test
+seq_res <- sequentialtests(
+  test1_name = "Screening Test",
+  test1_sens = 0.95,
   test1_spec = 0.80,
-  test2_sens = 0.85,    # Confirmatory test (different characteristics)
-  test2_spec = 0.98,    # Higher specificity
-  prevalence = 0.25,    # Higher prevalence after positive screen
-  indep = FALSE,
-  cond_dep_pos = 0.20,
-  cond_dep_neg = 0.10
+  test2_name = "Confirmatory Test",
+  test2_sens = 0.85,
+  test2_spec = 0.98,
+  prevalence = 0.05,
+  strategy = "serial_positive"
 )
-
-cat("Sequential Testing Strategy:\n")
-cat("Step 1 - Screening Test Results:\n")
-print(first_test)
-
-cat("\nStep 2 - Confirmatory Testing (if screen positive):\n")
-print(confirmatory_test)
+seq_res$summary_table$asDF
 ```
 
 ## Cost-Effectiveness Considerations
@@ -405,8 +381,8 @@ for (i in 1:nrow(scenarios)) {
 
 Co-testing analysis provides a quantitative framework for understanding how multiple diagnostic tests interact to influence clinical decision-making. By properly accounting for test dependence and clinical context, this analysis can guide more informed use of diagnostic testing in clinical practice.
 
-The `cotest` function in ClinicoPath makes these complex calculations accessible to clinicians, providing both numerical results and visual tools (Fagan nomograms) to support evidence-based medical decision-making.
+The `cotest()` function in `meddecide` makes these calculations accessible to clinicians and pathologists, providing deterministic post-test probability tables and Fagan nomograms to explore how test dependence and prevalence shape diagnostic decisions.
 
 ---
 
-*This vignette demonstrates the use of the `cotest` function for analyzing combined diagnostic tests. For more information about ClinicoPath, visit our documentation or contact the development team.*
+*This vignette demonstrates `cotest()` in the `meddecide` package. For empirical paired two- or three-test data, see [Comparing and Combining Diagnostic Tests](14-decision-compare-combine.html).*

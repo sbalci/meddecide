@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,19 +49,22 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -85,10 +88,9 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>meddecide: Medical Decision Making in R</h1>
-                        <h4 data-toc-skip class="author">ClinicoPath
-Development Team</h4>
+                        <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-11-08</h4>
+            <h4 data-toc-skip class="date">2026-11-29</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/02-comprehensive-guide.Rmd" class="external-link"><code>vignettes/02-comprehensive-guide.Rmd</code></a></small>
       <div class="d-none name"><code>02-comprehensive-guide.Rmd</code></div>
@@ -455,15 +457,16 @@ agree when classifying the same subjects.</p>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="interpretation">Interpretation:<a class="anchor" aria-label="anchor" href="#interpretation"></a>
+<h3 id="interpretation-landis-koch-descriptive-convention-not-clinical-acceptance-cutoffs">Interpretation (Landis &amp; Koch descriptive convention, not
+clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interpretation-landis-koch-descriptive-convention-not-clinical-acceptance-cutoffs"></a>
 </h3>
 <ul>
 <li>κ &lt; 0.00: Poor agreement</li>
-<li>κ = 0.00-0.20: Slight agreement</li>
-<li>κ = 0.21-0.40: Fair agreement</li>
-<li>κ = 0.41-0.60: Moderate agreement</li>
-<li>κ = 0.61-0.80: Substantial agreement</li>
-<li>κ = 0.81-1.00: Almost perfect agreement</li>
+<li>0.00 to &lt; 0.20: Slight agreement</li>
+<li>0.20 to &lt; 0.40: Fair agreement</li>
+<li>0.40 to &lt; 0.60: Moderate agreement</li>
+<li>0.60 to &lt; 0.80: Substantial agreement</li>
+<li>0.80 to 1.00: Almost perfect agreement</li>
 </ul>
 </div>
 <div class="section level3">

@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,19 +49,22 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -193,10 +196,10 @@ columns.</p>
 <span><span class="co">#&gt;                                interpretation</span></span>
 <span><span class="co">#&gt; "1" Insufficient agreement - discard variable</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">gwetGroup</span><span class="op">$</span><span class="va">gwetTable</span><span class="op">$</span><span class="va">asDF</span>               <span class="co"># Gwet's AC1</span></span>
-<span><span class="co">#&gt;                      method subjects raters coefficient      se ci_lower</span></span>
-<span><span class="co">#&gt; "1" Gwet's AC1 (unweighted)      250      3     0.69976 0.03545     0.63</span></span>
-<span><span class="co">#&gt;     ci_upper           p</span></span>
-<span><span class="co">#&gt; "1"     0.77 7.61843e-53</span></span>
+<span><span class="co">#&gt;                      method subjects raters coefficient      se  ci_lower</span></span>
+<span><span class="co">#&gt; "1" Gwet's AC1 (unweighted)      250      3     0.69976 0.03545 0.6299399</span></span>
+<span><span class="co">#&gt;      ci_upper           p</span></span>
+<span><span class="co">#&gt; "1" 0.7695801 7.61843e-53</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">allPairsKappaTable</span><span class="op">$</span><span class="va">asDF</span>                <span class="co"># Cohen's kappa for every pair</span></span>
 <span><span class="co">#&gt;       rater_a rater_b   n  peragree     kappa         se  ci_lower  ci_upper</span></span>
 <span><span class="co">#&gt; "1_2" Rater 1 Rater 2 249 0.9196787 0.8205535 0.03832152 0.7454447 0.8956623</span></span>
@@ -314,27 +317,27 @@ confidence interval.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>&lt; 0</td>
+<td>&lt; 0.00</td>
 <td>Poor</td>
 </tr>
 <tr class="even">
-<td>0.00 - 0.20</td>
+<td>0.00 to &lt; 0.20</td>
 <td>Slight</td>
 </tr>
 <tr class="odd">
-<td>0.21 - 0.40</td>
+<td>0.20 to &lt; 0.40</td>
 <td>Fair</td>
 </tr>
 <tr class="even">
-<td>0.41 - 0.60</td>
+<td>0.40 to &lt; 0.60</td>
 <td>Moderate</td>
 </tr>
 <tr class="odd">
-<td>0.61 - 0.80</td>
+<td>0.60 to &lt; 0.80</td>
 <td>Substantial</td>
 </tr>
 <tr class="even">
-<td>0.81 - 1.00</td>
+<td>0.80 to 1.00</td>
 <td>Almost perfect</td>
 </tr>
 </tbody>

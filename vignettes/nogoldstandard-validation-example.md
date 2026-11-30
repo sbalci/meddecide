@@ -108,8 +108,7 @@ result <- meddecide::nogoldstandard(
 
 ## File checks
 
-The document was saved in jamovi 28.13.0 with the installed `meddecide` analysis. Its ZIP
-integrity, 190-row dataset, retained teaching annotation and stored analysis settings
-were checked. Save/reopen verification and the final file hash are recorded with the
-[example preparation report](../quality-reports/NOGOLDSTANDARD_VALIDATION_EXAMPLE_2026-10-23.md). These checks establish the example artifact's integrity;
+The document was saved in jamovi with the installed `meddecide` analysis. Its ZIP
+integrity, 190-row dataset, retained teaching annotation, and stored analysis settings
+were verified. These checks establish the example artifact's integrity;
 they do not establish statistical coverage or clinical validity.

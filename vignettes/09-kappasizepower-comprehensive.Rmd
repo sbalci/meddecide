@@ -1,8 +1,12 @@
 ---
-title: "Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies"
-author: "ClinicoPath Development Team"
+title: "Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies"
+author: "meddecide"
 date: "`r Sys.Date()`"
-output: html_document
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 # Introduction
@@ -17,15 +21,14 @@ The published formula treats the category proportions as known; actual power can
 they are estimated. For binary outcomes the module adds simulation-based checks; for more
 categories and raters follow the displayed advice to simulate the intended analysis.
 
-## When to Use kappasizepower
+## When to Use `kappaSizePower`
 
-This function is essential for research scenarios where:
+This function is used for prospective study planning when testing a single population kappa against a prespecified null value (`H0: kappa = kappa0` vs `H1: kappa = kappa1`):
 
-- **Designing new agreement studies** with specific power requirements
-- **Validating training programs** that aim to improve inter-rater agreement
-- **Standardizing clinical protocols** requiring demonstrated agreement improvements
-- **Grant applications** requiring rigorous power analysis justification
-- **Multi-center studies** establishing minimum recruitment targets
+- **Designing new agreement studies** with a target two-sided goodness-of-fit power against a null kappa
+- **Benchmarking a rater panel** against a prespecified minimum acceptable null kappa (note: this tests a single panel's agreement against a fixed null, not pre/post-training change or a two-panel comparison)
+- **Grant applications** requiring documented sample-size assumptions under the common-correlation model
+- **Multi-center planning** as a starting approximation before design-specific simulation
 
 ## Key Concepts
 
@@ -62,11 +65,11 @@ Where:
 | Kappa | Landis & Koch (1977) label |
 |------------|----------------|
 | < 0.00 | Poor |
-| 0.00-0.20 | Slight |
-| 0.21-0.40 | Fair |
-| 0.41-0.60 | Moderate |
-| 0.61-0.80 | Substantial |
-| 0.81-1.00 | Almost perfect |
+| 0.00 to < 0.20 | Slight |
+| 0.20 to < 0.40 | Fair |
+| 0.40 to < 0.60 | Moderate |
+| 0.60 to < 0.80 | Substantial |
+| 0.80 to 1.00 | Almost perfect |
 
 These bands are a descriptive convention proposed by Landis and Koch; they are
 not validated clinical thresholds. Which kappa is good enough depends on the
@@ -133,10 +136,10 @@ kappaSizePower(
 - **Sources**: Literature review, pilot data, current practice assessment
 
 ### `kappa1`: Alternative Hypothesis Kappa
-- **Range**: 0.01 to 0.99 (exclusive)
-- **Critical Requirement**: **Must be greater than kappa0**
-- **Purpose**: Target agreement level after intervention/training
-- **Effect Size**: κ₁ - κ₀ represents the improvement you want to detect
+- **Range**: 0.01 to 0.99 (exclusive), must differ from `kappa0`
+- **Direction**: Usually `kappa1 > kappa0` (testing whether agreement exceeds the null benchmark). If `kappa1 < kappa0`, the two-sided implementation still runs and emits a warning that it is sizing a study to detect agreement *lower* than `kappa0`.
+- **Purpose**: Anticipated true population kappa under `H1` for the single-panel study being planned
+- **Effect Size**: `|kappa1 - kappa0|` represents the departure from the null benchmark to detect
 
 ### `props`: Category Proportions
 - **Format**: Comma-separated proportions that sum to 1.0
@@ -167,14 +170,14 @@ kappaSizePower(
 
 ### Example 1: Emergency Department Pneumonia Detection
 
-**Scenario**: Emergency physicians want to validate that training improves chest X-ray agreement for pneumonia detection.
+**Scenario**: Emergency physicians plan a single-panel reliability study to test whether chest X-ray agreement for pneumonia detection exceeds a null benchmark of 0.50 when true agreement is anticipated to be 0.75.
 
 ```r
-# Emergency department pneumonia training validation
+# Emergency department pneumonia reliability study
 result <- kappaSizePower(
   outcome = "2",
-  kappa0 = 0.50,          # Current moderate agreement
-  kappa1 = 0.75,          # Target substantial agreement post-training
+  kappa0 = 0.50,          # Null benchmark kappa
+  kappa1 = 0.75,          # Anticipated true kappa under H1
   props = "0.25, 0.75",   # 25% pneumonia prevalence
   raters = "2",           # Two emergency physicians
   alpha = 0.05,
@@ -182,10 +185,9 @@ result <- kappaSizePower(
 )
 ```
 
-**Clinical Context**: 
-- Training programs require validation of effectiveness
-- Patient safety depends on reliable pneumonia detection
-- Effect size of 0.25 (0.75 - 0.50) represents meaningful improvement
+**Clinical Context**:
+- Tests a single panel's kappa against a fixed benchmark (`kappa0 = 0.50`) rather than measuring paired pre/post-training change
+- Effect size `0.75 - 0.50 = 0.25` determines the sample size under the common-margin model
 
 ### Example 2: Mammography Screening Enhancement
 
@@ -368,16 +370,16 @@ result <- kappaSizePower(
 )
 ```
 
-### Large Effect Sizes (κ₁ - κ₀ > 0.30)
+### Large Effect Sizes (|κ₁ - κ₀| > 0.30)
 
 Require smaller sample sizes, easier to detect:
 
 ```r
-# Large improvement from training
+# Large separation between null benchmark and anticipated kappa
 result <- kappaSizePower(
   outcome = "2",
-  kappa0 = 0.30,          # Fair baseline agreement
-  kappa1 = 0.70,          # substantial post-training agreement
+  kappa0 = 0.30,          # Null benchmark kappa
+  kappa1 = 0.70,          # Anticipated true kappa
   props = "0.25, 0.75",
   raters = "2",
   alpha = 0.05,
@@ -571,7 +573,7 @@ Use results to:
 
 ### In Grant Applications
 
-"Power analysis using kappasizepower indicated that N subjects are required to reject the null kappa κ₀=X when the true kappa is κ₁=Y in a two-sided goodness-of-fit test with 80% power at the 5% significance level."
+"Power analysis using `kappaSizePower()` in `meddecide` indicated that N subjects are required to reject the null kappa κ₀=X when the true kappa is κ₁=Y in a two-sided goodness-of-fit test with 80% power at the 5% significance level under a common-margin model."
 
 ### In Study Protocols
 
@@ -709,4 +711,4 @@ This plans a test of one population kappa against a specified null; it is not a 
 
 ---
 
-*This vignette was generated using the ClinicoPath R package. For more information, visit the [ClinicoPath GitHub repository](https://github.com/sbalci/ClinicoPathJamoviModule).*
+*This vignette was generated using the `meddecide` R package. For more information, visit the [meddecide documentation](https://www.serdarbalci.com/meddecide/).*

@@ -21,7 +21,7 @@ hypothesis test and kappaSizeCI to size it for target confidence limits."></head
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,19 +48,22 @@ hypothesis test and kappaSizeCI to size it for target confidence limits."></head
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -157,7 +160,7 @@ output.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># kappaSize::FixedNBinary example: anticipated kappa 0.7, 100 subjects,</span></span></span>
 <span class="r-in"><span><span class="co"># 4 raters, trait prevalence 0.50</span></span></span>
 <span class="r-in"><span><span class="fu">kappaSizeFixedN</span><span class="op">(</span></span></span>
@@ -167,7 +170,29 @@ output.</p></dd>
 <span class="r-in"><span>    raters <span class="op">=</span> <span class="st">"4"</span>,</span></span>
 <span class="r-in"><span>    alpha <span class="op">=</span> <span class="fl">0.05</span>,</span></span>
 <span class="r-in"><span>    n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  LOWEST EXPECTED KAPPA FOR A FIXED SAMPLE SIZE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> character(0)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.610.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin:6px 0; padding:8px 10px; border-left:3px solid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  inherit;'&gt;Note: This is a planning expectation, not a guarantee. This</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  is the bound the study reaches if the agreement it observes lands</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  exactly on the anticipated kappa and its category proportions match</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  the anticipated ones. Roughly half of such studies will observe less</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  agreement than anticipated and end with a lower bound below the figure</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  shown, so read it as a planning expectation rather than a guarantee.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  This bound is for the model-based goodness-of-fit interval; the Wald,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Fisher-z or bootstrap intervals that agreement software usually</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  reports for Cohen's or Fleiss' kappa can give a different lower limit</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  for the same data. Report the goodness-of-fit interval, or plan for</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  the interval that will be reported. For any pair of raters this kappa</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  equals Cohen's kappa when the raters share the same category</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  frequencies (no rater bias); when their frequencies differ, it does</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  not. Note that the anticipated kappa here is the agreement you expect</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  to observe, not a null hypothesis value as it is in kappaSizePower.</span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

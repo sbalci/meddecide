@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,19 +49,22 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -278,7 +281,7 @@ kappa (3+ raters) with percent agreement.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span></span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -288,7 +291,7 @@ kappa (3+ raters) with percent agreement.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    sft <span class="op">=</span> <span class="cn">TRUE</span>,                     <span class="co"># Show contingency (frequency) table</span></span>
 <span>    pabak <span class="op">=</span> <span class="cn">TRUE</span>,                   <span class="co"># Prevalence-Adjusted Bias-Adjusted Kappa</span></span>
 <span>    gwet <span class="op">=</span> <span class="cn">TRUE</span>,                    <span class="co"># Gwet's AC1/AC2 (stable with prevalence imbalance)</span></span>
@@ -313,7 +316,7 @@ kappa (3+ raters) with percent agreement.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    agreementBySubgroup <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    subgroupVariable <span class="op">=</span> <span class="va">specimen_type</span>,   <span class="co"># Compare kappa across specimen types</span></span>
 <span>    subgroupForestPlot <span class="op">=</span> <span class="cn">TRUE</span>,          <span class="co"># Forest plot of subgroup kappas</span></span>
@@ -334,7 +337,7 @@ kappa (3+ raters) with percent agreement.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_binary</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">PathologistX</span>, <span class="va">PathologistY</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">PathologistX</span>, <span class="va">PathologistY</span><span class="op">)</span>,</span>
 <span>    specificAgreement <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    specificPositiveCategory <span class="op">=</span> <span class="st">"Positive"</span>,  <span class="co"># Category for PSA/NSA</span></span>
 <span>    specificConfidenceIntervals <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -352,7 +355,7 @@ the magnitude of disagreement. A Grade 1 vs Grade 3 mismatch is
 penalized more heavily than Grade 1 vs Grade 2.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Dataset: agreement_ordinal</span></span>
-<span><span class="co"># Raters: PathologistA, PathologistB (Grade 1/2/3)</span></span>
+<span><span class="co"># Raters: PathologistA, PathologistB (Grade 1/2/3/4)</span></span>
 <span></span>
 <span><span class="va">agreement_ordinal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"agreement_ordinal.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -367,7 +370,7 @@ penalized more heavily than Grade 1 vs Grade 2.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_ordinal</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
 <span>    wght <span class="op">=</span> <span class="st">"equal"</span>,              <span class="co"># Linear weights</span></span>
 <span>    showLevelInfo <span class="op">=</span> <span class="cn">TRUE</span>,        <span class="co"># Show category-level details</span></span>
 <span>    kendallW <span class="op">=</span> <span class="cn">TRUE</span>,             <span class="co"># Kendall's W (coefficient of concordance)</span></span>
@@ -379,7 +382,7 @@ penalized more heavily than Grade 1 vs Grade 2.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_ordinal</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
 <span>    wght <span class="op">=</span> <span class="st">"squared"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -398,7 +401,7 @@ kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_threeRater</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
 <span>    exct <span class="op">=</span> <span class="cn">TRUE</span>,                        <span class="co"># Exact kappa (small samples)</span></span>
 <span>    lightKappa <span class="op">=</span> <span class="cn">TRUE</span>,                  <span class="co"># Light's Kappa (mean pairwise)</span></span>
 <span>    finn <span class="op">=</span> <span class="cn">TRUE</span>,                        <span class="co"># Finn coefficient</span></span>
@@ -421,13 +424,12 @@ kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_multiRater</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">SeniorPath1</span>, <span class="va">SeniorPath2</span>, <span class="va">MidLevelPath</span>, <span class="va">JuniorPath1</span>, <span class="va">JuniorPath2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">SeniorPath1</span>, <span class="va">SeniorPath2</span>, <span class="va">MidLevelPath</span>, <span class="va">JuniorPath1</span>, <span class="va">JuniorPath2</span><span class="op">)</span>,</span>
 <span>    lightKappa <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>    <span class="co"># Rater clustering</span></span>
+<span>    <span class="co"># Rater clustering (note: clusterDistance applies to continuous ratings; categorical data uses agreement distance)</span></span>
 <span>    raterClustering <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    clusterMethod <span class="op">=</span> <span class="st">"hierarchical"</span>,     <span class="co"># or "kmeans"</span></span>
-<span>    clusterDistance <span class="op">=</span> <span class="st">"correlation"</span>,     <span class="co"># or "euclidean", "manhattan"</span></span>
-<span>    clusterLinkage <span class="op">=</span> <span class="st">"average"</span>,         <span class="co"># or "complete", "ward.D2"</span></span>
+<span>    clusterLinkage <span class="op">=</span> <span class="st">"average"</span>,         <span class="co"># or "complete", "ward"</span></span>
 <span>    nClusters <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>    showDendrogram <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    showClusterHeatmap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -470,7 +472,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    <span class="co"># Intraclass Correlation Coefficient</span></span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    iccType <span class="op">=</span> <span class="st">"icc21"</span>,          <span class="co"># ICC(2,1) two-way random, single measures</span></span>
@@ -489,8 +491,7 @@ and CCC.</p>
 <span>    meanSpearman <span class="op">=</span> <span class="cn">TRUE</span>,        <span class="co"># Mean Spearman correlation</span></span>
 <span>    robinsonA <span class="op">=</span> <span class="cn">TRUE</span>,           <span class="co"># Robinson's A</span></span>
 <span>    maxwellRE <span class="op">=</span> <span class="cn">TRUE</span>,           <span class="co"># Maxwell's Random Effect model</span></span>
-<span>    iota <span class="op">=</span> <span class="cn">TRUE</span>,                <span class="co"># Iota index</span></span>
-<span>    iotaStandardize <span class="op">=</span> <span class="cn">TRUE</span>,     <span class="co"># Standardize before computing</span></span>
+<span>    iota <span class="op">=</span> <span class="cn">TRUE</span>,                <span class="co"># Single-variable iota index</span></span>
 <span>    <span class="co"># Subgroup</span></span>
 <span>    agreementBySubgroup <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    subgroupVariable <span class="op">=</span> <span class="va">tumor_type</span></span>
@@ -504,7 +505,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>, iccType <span class="op">=</span> <span class="st">"icc11"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -512,7 +513,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>, iccType <span class="op">=</span> <span class="st">"icc21"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -520,7 +521,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>, iccType <span class="op">=</span> <span class="st">"icc31"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -528,7 +529,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>, iccType <span class="op">=</span> <span class="st">"icc1k"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -536,7 +537,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>, iccType <span class="op">=</span> <span class="st">"icc2k"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -544,7 +545,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>, iccType <span class="op">=</span> <span class="st">"icc3k"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -560,7 +561,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">pathology_multi</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Ki67_HALO</span>, <span class="va">Ki67_Aiforia</span>, <span class="va">Ki67_ImageJ</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Ki67_HALO</span>, <span class="va">Ki67_Aiforia</span>, <span class="va">Ki67_ImageJ</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    meanPearson <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    raterProfiles <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -580,7 +581,7 @@ and CCC.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">pathology_multi</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Ki67_HALO</span>, <span class="va">Ki67_Aiforia</span>, <span class="va">Ki67_ImageJ</span>, <span class="va">Ki67_Manual</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Ki67_HALO</span>, <span class="va">Ki67_Aiforia</span>, <span class="va">Ki67_ImageJ</span>, <span class="va">Ki67_Manual</span><span class="op">)</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    raterClustering <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    caseClustering <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -608,7 +609,7 @@ statistic.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_missing</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
 <span>    kripp <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    krippMethod <span class="op">=</span> <span class="st">"nominal"</span>,    <span class="co"># "nominal", "ordinal", "interval", "ratio"</span></span>
 <span>    bootstrap <span class="op">=</span> <span class="cn">TRUE</span>,           <span class="co"># Bootstrap CI for Krippendorff's alpha</span></span>
@@ -628,7 +629,7 @@ statistic.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">pathology_missing</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">HALO_Score</span>, <span class="va">Aiforia_Score</span>, <span class="va">ImageJ_Score</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">HALO_Score</span>, <span class="va">Aiforia_Score</span>, <span class="va">ImageJ_Score</span><span class="op">)</span>,</span>
 <span>    kripp <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    krippMethod <span class="op">=</span> <span class="st">"interval"</span>,   <span class="co"># Continuous measurement level</span></span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>                  <span class="co"># Compare with ICC</span></span>
@@ -649,7 +650,7 @@ PABAK adjusts for both prevalence and bias.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_poor</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
 <span>    gwet <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    gwetWeights <span class="op">=</span> <span class="st">"unweighted"</span>,     <span class="co"># "unweighted", "linear", "quadratic"</span></span>
 <span>    pabak <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -681,7 +682,7 @@ standard kappa or cluster-specific kappa analyses.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">digital_path_hier</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Ki67_Manual</span>, <span class="va">Ki67_AI_Assisted</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Ki67_Manual</span>, <span class="va">Ki67_AI_Assisted</span><span class="op">)</span>,</span>
 <span>    hierarchicalKappa <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    clusterVariable <span class="op">=</span> <span class="va">Institution</span>,           <span class="co"># Nesting variable</span></span>
 <span>    clusterSpecificKappa <span class="op">=</span> <span class="cn">TRUE</span>,             <span class="co"># Kappa per center</span></span>
@@ -704,7 +705,7 @@ standard kappa or cluster-specific kappa analyses.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_hierarchical</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span></span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span></span>
 <span>        <span class="va">HospitalA_Rater1</span>, <span class="va">HospitalA_Rater2</span>,</span>
 <span>        <span class="va">HospitalB_Rater1</span>, <span class="va">HospitalB_Rater2</span>,</span>
 <span>        <span class="va">HospitalC_Rater1</span>, <span class="va">HospitalC_Rater2</span></span>
@@ -726,7 +727,7 @@ standard kappa or cluster-specific kappa analyses.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">comprehensive</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater_1</span>, <span class="va">Rater_2</span>, <span class="va">Rater_3</span>, <span class="va">Rater_4</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater_1</span>, <span class="va">Rater_2</span>, <span class="va">Rater_3</span>, <span class="va">Rater_4</span><span class="op">)</span>,</span>
 <span>    pairwiseKappa <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    referenceRater <span class="op">=</span> <span class="va">Rater_1</span>,       <span class="co"># Compare all raters against this one</span></span>
 <span>    rankRaters <span class="op">=</span> <span class="cn">TRUE</span>,              <span class="co"># Rank raters by agreement with reference</span></span>
@@ -751,7 +752,7 @@ suffixes in variable names (e.g., <code>Rater1_T1</code>,
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_testRetest</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1_T1</span>, <span class="va">Rater1_T2</span>, <span class="va">Rater2_T1</span>, <span class="va">Rater2_T2</span>, <span class="va">Rater3_T1</span>, <span class="va">Rater3_T2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1_T1</span>, <span class="va">Rater1_T2</span>, <span class="va">Rater2_T1</span>, <span class="va">Rater2_T2</span>, <span class="va">Rater3_T1</span>, <span class="va">Rater3_T2</span><span class="op">)</span>,</span>
 <span>    interIntraRater <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    interIntraSeparator <span class="op">=</span> <span class="st">"_"</span>,      <span class="co"># Character separating rater from timepoint</span></span>
 <span>    finn <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -773,8 +774,8 @@ using a bootstrap test of kappa difference.</p>
 <span></span>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_paired</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Manual_Rater1</span>, <span class="va">Manual_Rater2</span><span class="op">)</span>,</span>
-<span>    conditionBVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">AI_Rater1</span>, <span class="va">AI_Rater2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Manual_Rater1</span>, <span class="va">Manual_Rater2</span><span class="op">)</span>,</span>
+<span>    conditionBVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">AI_Rater1</span>, <span class="va">AI_Rater2</span><span class="op">)</span>,</span>
 <span>    pairedAgreementTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    pairedBootN <span class="op">=</span> <span class="fl">500</span>,              <span class="co"># Number of bootstrap replicates (minimum accepted is 500)</span></span>
 <span>    agreementBySubgroup <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -798,7 +799,7 @@ dataset.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_mixed</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span><span class="op">)</span>,</span>
 <span>    mixedEffectsComparison <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    conditionVariable <span class="op">=</span> <span class="va">condition</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -817,7 +818,7 @@ dataset.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">digital_path</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Ki67_Manual</span>, <span class="va">Ki67_AI_Assisted</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Ki67_Manual</span>, <span class="va">Ki67_AI_Assisted</span><span class="op">)</span>,</span>
 <span>    mixedEffectsComparison <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    conditionVariable <span class="op">=</span> <span class="va">Pathologist_Experience</span>,</span>
 <span>    blandAltmanPlot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -840,7 +841,7 @@ dataset.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">pathology_ai</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Ki67_AI</span>, <span class="va">Ki67_Pathologist</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Ki67_AI</span>, <span class="va">Ki67_Pathologist</span><span class="op">)</span>,</span>
 <span>    blandAltmanPlot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    linCCC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -871,7 +872,7 @@ dataset.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_heatmap</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Scorer_A</span>, <span class="va">Scorer_B</span>, <span class="va">Scorer_C</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Scorer_A</span>, <span class="va">Scorer_B</span>, <span class="va">Scorer_C</span><span class="op">)</span>,</span>
 <span>    wght <span class="op">=</span> <span class="st">"equal"</span>,                     <span class="co"># Linear weights for ordinal HER2</span></span>
 <span>    sft <span class="op">=</span> <span class="cn">TRUE</span>,                         <span class="co"># Contingency table</span></span>
 <span>    agreementHeatmap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -891,7 +892,7 @@ dataset.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    confusionMatrix <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    confusionNormalize <span class="op">=</span> <span class="st">"none"</span>     <span class="co"># "none", "row", "column"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -900,7 +901,7 @@ dataset.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    confusionMatrix <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    confusionNormalize <span class="op">=</span> <span class="st">"row"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -919,7 +920,7 @@ all agreement statistics.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_small</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span><span class="op">)</span>,</span>
 <span>    bootstrapCI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    nBoot <span class="op">=</span> <span class="fl">100</span>,                    <span class="co"># Number of bootstrap replicates (100-5000)</span></span>
 <span>    confLevel <span class="op">=</span> <span class="fl">0.95</span>                <span class="co"># Confidence level</span></span>
@@ -937,7 +938,7 @@ consensus of the other annotators.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_threeRater</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
 <span>    multiAnnotatorConcordance <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    predictionRater <span class="op">=</span> <span class="st">"Rater1"</span>      <span class="co"># Which rater column is the "prediction"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -961,7 +962,7 @@ category you entered.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_binary</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">PathologistX</span>, <span class="va">PathologistY</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">PathologistX</span>, <span class="va">PathologistY</span><span class="op">)</span>,</span>
 <span>    specificAgreement <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    specificPositiveCategory <span class="op">=</span> <span class="st">"Positive"</span>,  <span class="co"># Target category for PSA/NSA</span></span>
 <span>    specificAllCategories <span class="op">=</span> <span class="cn">TRUE</span>,           <span class="co"># Show all categories</span></span>
@@ -982,7 +983,7 @@ category you entered.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_threeRater</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
 <span>    consensusName <span class="op">=</span> <span class="st">"consensus_rating"</span>,</span>
 <span>    consensusRule <span class="op">=</span> <span class="st">"majority"</span>,     <span class="co"># "majority", "supermajority", "unanimous"</span></span>
 <span>    tieBreaker <span class="op">=</span> <span class="st">"exclude"</span>          <span class="co"># "exclude", "first", "lowest", "highest"</span></span>
@@ -997,7 +998,7 @@ category you entered.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    loaVariable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    detailLevel <span class="op">=</span> <span class="st">"detailed"</span>,       <span class="co"># "simple" or "detailed"</span></span>
 <span>    loaThresholds <span class="op">=</span> <span class="st">"custom"</span>,       <span class="co"># "custom", "quartiles", "tertiles"</span></span>
@@ -1021,7 +1022,7 @@ category you entered.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_perfect</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">RaterA</span>, <span class="va">RaterB</span><span class="op">)</span></span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">RaterA</span>, <span class="va">RaterB</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co"># Expect: kappa = 1.0, 100% agreement</span></span></code></pre></div>
 </div>
@@ -1032,7 +1033,7 @@ category you entered.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_poor</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">PathologistA</span>, <span class="va">PathologistB</span><span class="op">)</span>,</span>
 <span>    gwet <span class="op">=</span> <span class="cn">TRUE</span>      <span class="co"># Gwet's AC is stable even when kappa is paradoxically low</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -1043,7 +1044,7 @@ category you entered.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_small</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span><span class="op">)</span>,</span>
 <span>    bootstrapCI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    nBoot <span class="op">=</span> <span class="fl">100</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1060,7 +1061,7 @@ requires the analysis options to be set.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,         <span class="co"># Any dataset (not used for calculation)</span></span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    agreementSampleSize <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    ssMetric <span class="op">=</span> <span class="st">"kappa"</span>,                 <span class="co"># "kappa", "fleiss", "icc"</span></span>
 <span>    ssKappaNull <span class="op">=</span> <span class="fl">0.4</span>,                  <span class="co"># Null hypothesis kappa</span></span>
@@ -1075,7 +1076,7 @@ requires the analysis options to be set.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    agreementSampleSize <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    ssMetric <span class="op">=</span> <span class="st">"icc"</span>,</span>
 <span>    ssKappaNull <span class="op">=</span> <span class="fl">0.5</span>,</span>
@@ -1097,7 +1098,7 @@ requires the analysis options to be set.</p>
 <span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    confLevel <span class="op">=</span> <span class="fl">0.90</span>       <span class="co"># Applies to all CI calculations</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -1110,7 +1111,7 @@ requires the analysis options to be set.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_pathology</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Pathologist1</span>, <span class="va">Pathologist2</span><span class="op">)</span>,</span>
 <span>    <span class="co"># Display</span></span>
 <span>    sft <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span></span>
@@ -1170,13 +1171,13 @@ requires the analysis options to be set.</p>
 <hr>
 </div>
 <div class="section level3">
-<h3 id="complete-example-all-continuous-options">24. Complete Example: All Continuous Options<a class="anchor" aria-label="anchor" href="#complete-example-all-continuous-options"></a>
+<h3 id="complete-example-all-continuous-options">23. Complete Example: All Continuous Options<a class="anchor" aria-label="anchor" href="#complete-example-all-continuous-options"></a>
 </h3>
 <div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">agreement_continuous</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
+<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">MeasurementA</span>, <span class="va">MeasurementB</span><span class="op">)</span>,</span>
 <span>    confLevel <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>    <span class="co"># ICC</span></span>
 <span>    icc <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -1195,7 +1196,6 @@ requires the analysis options to be set.</p>
 <span>    meanPearson <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    maxwellRE <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    iota <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>    iotaStandardize <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    kripp <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    krippMethod <span class="op">=</span> <span class="st">"interval"</span>,</span>
 <span>    <span class="co"># Bootstrap</span></span>
@@ -1247,35 +1247,42 @@ requires the analysis options to be set.</p>
 </tr>
 <tr class="odd">
 <td>Ordinal</td>
-<td>2+</td>
-<td>Weighted kappa (linear/quadratic), Kendall’s W</td>
+<td>2</td>
+<td>Weighted Cohen’s kappa (linear/quadratic), ordinal Krippendorff’s
+alpha, Kendall’s W</td>
 </tr>
 <tr class="even">
+<td>Ordinal</td>
+<td>3+</td>
+<td>All-pairs weighted Cohen’s kappa, ordinal Krippendorff’s alpha,
+Gwet’s AC2, Kendall’s W (overall Fleiss’ kappa is unweighted)</td>
+</tr>
+<tr class="odd">
 <td>Continuous</td>
 <td>2</td>
 <td>ICC, Bland-Altman, Lin’s CCC, TDI</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Continuous</td>
 <td>3+</td>
 <td>ICC, mean Pearson/Spearman, rater clustering</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Any with NAs</td>
 <td>Any</td>
 <td>Krippendorff’s alpha</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Multi-center</td>
 <td>Any</td>
 <td>Hierarchical kappa, variance decomposition</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Before/After</td>
 <td>Any</td>
 <td>Paired agreement test, mixed-effects comparison</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Test-retest</td>
 <td>Any</td>
 <td>Inter/intra-rater analysis</td>

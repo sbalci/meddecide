@@ -17,7 +17,7 @@ The **meddecide** menu in jamovi has six groups:
 | Decision Calculators | Medical Decision Calculator; Co-Testing Analysis; Sequential Testing Analysis |
 | Decision Curve Analysis | Decision Curve Analysis |
 | ROC | Clinical ROC Analysis; Advanced ROC Analysis |
-| Prediction Models | LASSO Logistic Regression |
+| Prediction Models | LASSO Logistic |
 
 Three sample-size tools for agreement studies appear under jamovi’s
 **Power** menu, in **Power Analysis by meddecide**: Confidence Interval
@@ -50,14 +50,21 @@ all 15 analyses with their R function names and links to the articles.
   Clustering](https://www.serdarbalci.com/meddecide/articles/15-diagnostic-style-clustering.md).
 - Accuracy of a test against a reference standard: [Diagnostic Test
   Evaluation](https://www.serdarbalci.com/meddecide/articles/13-diagnostic-tests.md).
-- Two tests together:
+- Comparing or combining two or three tests on the same patients:
+  [Comparing and Combining Diagnostic
+  Tests](https://www.serdarbalci.com/meddecide/articles/14-decision-compare-combine.md).
+- Two tests together (calculator):
   [Co-Testing](https://www.serdarbalci.com/meddecide/articles/34-cotest-analysis.md)
   and [Sequential
   Testing](https://www.serdarbalci.com/meddecide/articles/36-sequential-testing-comprehensive.md).
 - No reference standard: [Analysis Without a Gold
   Standard](https://www.serdarbalci.com/meddecide/articles/12-nogoldstandard.md).
+- Clinical utility of risk models: [Decision Curve
+  Analysis](https://www.serdarbalci.com/meddecide/articles/18-decision-curve-analysis.md).
 - Cut-offs and AUC: [ROC Curve
   Analysis](https://www.serdarbalci.com/meddecide/articles/03-roc-analysis.md).
+- Regularized clinical prediction models: [LASSO Logistic
+  Regression](https://www.serdarbalci.com/meddecide/articles/19-lasso-logistic.md).
 - Planning an agreement study: the three kappa sample-size articles.
 
 ## A note on interpretation

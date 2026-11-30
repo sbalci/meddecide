@@ -136,7 +136,7 @@ more heavily than Grade 1 vs Grade 2.
 
 \
 `# Dataset: agreement_ordinal`\
-`# Raters: PathologistA, PathologistB (Grade 1/2/3)`\
+`# Raters: PathologistA, PathologistB (Grade 1/2/3/4)`\
 \
 `agreement_ordinal`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`paste0`](https://rdrr.io/r/base/paste.html)`(``data_path``, ``"agreement_ordinal.csv"``)``)`\
 \
@@ -209,11 +209,10 @@ kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.
 `    conditionBVars ``=`` ``NULL``,`\
 `    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``SeniorPath1``, ``SeniorPath2``, ``MidLevelPath``, ``JuniorPath1``, ``JuniorPath2``)``,`\
 `    lightKappa ``=`` ``TRUE``,`\
-`    ``# Rater clustering`\
+`    ``# Rater clustering (note: clusterDistance applies to continuous ratings; categorical data uses agreement distance)`\
 `    raterClustering ``=`` ``TRUE``,`\
 `    clusterMethod ``=`` ``"hierarchical"``,     ``# or "kmeans"`\
-`    clusterDistance ``=`` ``"correlation"``,     ``# or "euclidean", "manhattan"`\
-`    clusterLinkage ``=`` ``"average"``,         ``# or "complete", "ward.D2"`\
+`    clusterLinkage ``=`` ``"average"``,         ``# or "complete", "ward"`\
 `    nClusters ``=`` ``2``,`\
 `    showDendrogram ``=`` ``TRUE``,`\
 `    showClusterHeatmap ``=`` ``TRUE``,`\
@@ -274,8 +273,7 @@ and CCC.
 `    meanSpearman ``=`` ``TRUE``,        ``# Mean Spearman correlation`\
 `    robinsonA ``=`` ``TRUE``,           ``# Robinson's A`\
 `    maxwellRE ``=`` ``TRUE``,           ``# Maxwell's Random Effect model`\
-`    iota ``=`` ``TRUE``,                ``# Iota index`\
-`    iotaStandardize ``=`` ``TRUE``,     ``# Standardize before computing`\
+`    iota ``=`` ``TRUE``,                ``# Single-variable iota index`\
 `    ``# Subgroup`\
 `    agreementBySubgroup ``=`` ``TRUE``,`\
 `    subgroupVariable ``=`` ``tumor_type`\
@@ -732,6 +730,13 @@ of the other annotators.
 Category-specific agreement rates, important when overall kappa is
 misleading due to prevalence effects.
 
+In jamovi, enabling **Specific agreement indices** displays an
+**Available categories** hint below **Positive category**. It combines
+categories across the selected raters; enter the intended label in the
+box. Lists longer than 30 categories show the first 30 and the total
+count. The hint updates when raters or their category labels change and
+never changes the category you entered.
+
 \
 `# Dataset: agreement_binary`\
 \
@@ -941,7 +946,7 @@ requires the analysis options to be set.
 
 ------------------------------------------------------------------------
 
-### 24. Complete Example: All Continuous Options
+### 23. Complete Example: All Continuous Options
 
 \
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
@@ -966,7 +971,6 @@ requires the analysis options to be set.
 `    meanPearson ``=`` ``TRUE``,`\
 `    maxwellRE ``=`` ``TRUE``,`\
 `    iota ``=`` ``TRUE``,`\
-`    iotaStandardize ``=`` ``TRUE``,`\
 `    kripp ``=`` ``TRUE``,`\
 `    krippMethod ``=`` ``"interval"``,`\
 `    ``# Bootstrap`\
@@ -994,17 +998,18 @@ requires the analysis options to be set.
 
 ### Quick Reference: Choosing the Right Method
 
-| Data Type      | Raters | Recommended Methods                                  |
-|----------------|--------|------------------------------------------------------|
-| Binary/Nominal | 2      | Cohen’s kappa, Gwet’s AC1, PABAK, specific agreement |
-| Binary/Nominal | 3+     | Fleiss’ kappa, Light’s kappa, Krippendorff’s alpha   |
-| Ordinal        | 2+     | Weighted kappa (linear/quadratic), Kendall’s W       |
-| Continuous     | 2      | ICC, Bland-Altman, Lin’s CCC, TDI                    |
-| Continuous     | 3+     | ICC, mean Pearson/Spearman, rater clustering         |
-| Any with NAs   | Any    | Krippendorff’s alpha                                 |
-| Multi-center   | Any    | Hierarchical kappa, variance decomposition           |
-| Before/After   | Any    | Paired agreement test, mixed-effects comparison      |
-| Test-retest    | Any    | Inter/intra-rater analysis                           |
+| Data Type | Raters | Recommended Methods |
+|----|----|----|
+| Binary/Nominal | 2 | Cohen’s kappa, Gwet’s AC1, PABAK, specific agreement |
+| Binary/Nominal | 3+ | Fleiss’ kappa, Light’s kappa, Krippendorff’s alpha |
+| Ordinal | 2 | Weighted Cohen’s kappa (linear/quadratic), ordinal Krippendorff’s alpha, Kendall’s W |
+| Ordinal | 3+ | All-pairs weighted Cohen’s kappa, ordinal Krippendorff’s alpha, Gwet’s AC2, Kendall’s W (overall Fleiss’ kappa is unweighted) |
+| Continuous | 2 | ICC, Bland-Altman, Lin’s CCC, TDI |
+| Continuous | 3+ | ICC, mean Pearson/Spearman, rater clustering |
+| Any with NAs | Any | Krippendorff’s alpha |
+| Multi-center | Any | Hierarchical kappa, variance decomposition |
+| Before/After | Any | Paired agreement test, mixed-effects comparison |
+| Test-retest | Any | Inter/intra-rater analysis |
 
 ------------------------------------------------------------------------
 

@@ -1,0 +1,162 @@
+---
+title: "Comparing and Combining Diagnostic Tests"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Comparing and Combining Diagnostic Tests}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 7,
+  fig.height = 5
+)
+library(meddecide)
+```
+
+When two or three binary diagnostic tests are evaluated on the **same patients**,
+paired analyses keep within-patient correlation intact:
+
+- **Compare Medical Decision Tests** (`decisioncompare()`,
+  **meddecide > Decision > Compare Medical Decision Tests**) compares paired
+  sensitivity, specificity, predictive values, likelihood ratios, McNemar mid-p
+  tests, Newcombe Method 10 paired differences, and (for three tests) Cochran's Q.
+- **Combine Medical Decision Tests** (`decisioncombine()`,
+  **meddecide > Decision > Combine Medical Decision Tests**) evaluates every
+  single test, Boolean combination (Parallel OR, Serial AND, majority), and
+  exact multi-test result pattern empirically — without assuming conditional
+  independence.
+
+See [Choosing and interpreting an analysis](17-methods-and-interpretation.html)
+for reference-standard requirements, denominator alignment, and verification bias.
+
+## Bundled dataset
+
+`breast_cancer_data` contains 2,000 simulated screening records with a binary
+outcome (`cancer_status`) and three complete binary modalities (`mammography`,
+`ultrasound`, `clinical_exam`), plus `mri` performed on a subset of cases.
+
+```{r data}
+data("breast_cancer_data", package = "meddecide")
+bc <- breast_cancer_data
+for (v in c("cancer_status", "mammography", "ultrasound", "clinical_exam")) {
+  bc[[v]] <- factor(bc[[v]])
+}
+table(bc$cancer_status)
+```
+
+## Comparing three paired tests: `decisioncompare()`
+
+Both the positive **and** negative levels must be specified explicitly for the
+reference standard and every test. Any unselected level (such as an equivocal
+category) stops the analysis unless `excludeIndeterminate = TRUE` is enabled.
+
+```{r compare-disease}
+cmp <- decisioncompare(
+  data = bc,
+  gold = "cancer_status",
+  goldPositive = "Cancer",
+  goldNegative = "No Cancer",
+  test1 = "mammography",
+  test1Positive = "BIRADS 3-5",
+  test1Negative = "BIRADS 1-2",
+  test2 = "ultrasound",
+  test2Positive = "Suspicious",
+  test2Negative = "Normal",
+  test3 = "clinical_exam",
+  test3Positive = "Abnormal",
+  test3Negative = "Normal",
+  ci = TRUE,
+  statComp = TRUE
+)
+
+cmp$comparisonTable$asDF
+cmp$mcnemarTable$asDF
+cmp$diffTable$asDF
+```
+
+- `comparisonTable` summarizes each test against the reference standard.
+- `mcnemarTable` reports Cochran's Q across all three tests (on cases complete
+  for all three) and pairwise McNemar mid-p tests (Fagerland et al., 2013).
+- `diffTable` reports Newcombe Method 10 score confidence intervals for the
+  paired differences in sensitivity and specificity.
+
+### Comparator (imperfect reference) mode
+
+When the benchmark is a **comparative method** or **expert consensus** rather
+than an established clinical disease reference, set `referenceType = "method"`
+(or `"consensus"`). The output switches from sensitivity/specificity/PPV to
+Positive Percent Agreement (PPA), Negative Percent Agreement (NPA), and Overall
+Percent Agreement (OPA), withholding disease-risk claims:
+
+```{r compare-comparator}
+cmp_method <- decisioncompare(
+  data = bc,
+  referenceType = "method",
+  referenceDescription = "Existing reference assay",
+  gold = "cancer_status",
+  goldPositive = "Cancer",
+  goldNegative = "No Cancer",
+  test1 = "mammography",
+  test1Positive = "BIRADS 3-5",
+  test1Negative = "BIRADS 1-2",
+  test2 = "ultrasound",
+  test2Positive = "Suspicious",
+  test2Negative = "Normal",
+  test3 = NULL,
+  test3Positive = NULL,
+  test3Negative = NULL,
+  ci = TRUE
+)
+cmp_method$comparatorMetrics$asDF
+```
+
+## Combining tests empirically: `decisioncombine()`
+
+Unlike the calculator tools (`cotest()` and `sequentialtests()`),
+`decisioncombine()` reads patient-level paired results directly and therefore
+captures whatever conditional dependence exists in the cohort.
+
+```{r combine}
+cmb <- decisioncombine(
+  data = bc,
+  gold = "cancer_status",
+  goldPositive = "Cancer",
+  test1 = "mammography",
+  test1Positive = "BIRADS 3-5",
+  test2 = "ultrasound",
+  test2Positive = "Suspicious",
+  test3 = NULL,
+  test3Positive = NULL,
+  showPairedComparison = TRUE,
+  showRecommendation = TRUE
+)
+
+cmb$combinationTable$asDF
+cmb$pairedComparisonTable$asDF
+```
+
+### Key cautions when combining tests
+
+1. **Single tests remain candidates:** Every individual test is included in
+   `combinationTable` and rule rankings alongside Parallel (OR) and Serial (AND)
+   combinations. A weak second test can perform worse in combination than the
+   stronger test alone.
+2. **Paired incremental trade-offs:** `pairedComparisonTable` shows how many
+   diseased and non-diseased cases each combination gains or loses relative to
+   each constituent test, with Newcombe paired intervals and McNemar mid-p values.
+3. **Partial verification and reflex testing:** If a second test (such as `mri`
+   in `breast_cancer_data`) or the reference standard was obtained selectively
+   after a positive screen, complete-case sensitivity, specificity, and single-test
+   or combined-rule predictive values can be severely biased. Always inspect
+   missingness notices before interpreting combined-rule accuracy.
+4. **Selection optimism:** Choosing the highest-ranking rule on the same data
+   yields optimistic apparent performance; enable `optimismCorrection = TRUE`
+   to assess internal optimism and validate the locked rule on independent patients.

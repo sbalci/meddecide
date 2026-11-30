@@ -15,7 +15,7 @@ test evaluation, and clinical decision support in medical research."></head><bod
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,19 +42,22 @@ test evaluation, and clinical decision support in medical research."></head><bod
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="../articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="../articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="../articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="../articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="../articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -751,7 +754,7 @@ other panels.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># pROC::aSAH ships with pROC, an Import, so the example runs in every module that</span></span></span>
 <span class="r-in"><span><span class="co"># carries this analysis. positiveClass and validationNegative are Level options: always</span></span></span>
 <span class="r-in"><span><span class="co"># required arguments (validationNegative = NULL unless the frozen-model report is used).</span></span></span>
@@ -761,7 +764,80 @@ other panels.</p></dd>
 <span class="r-in"><span>    positiveClass <span class="op">=</span> <span class="st">"Poor"</span>,</span></span>
 <span class="r-in"><span>    validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>    predictors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"s100b"</span>, <span class="st">"ndka"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  CLINICAL ROC ANALYSIS RESULTS</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ANALYSIS RESULTS</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin: 10px 0;'&gt;&lt;div style='background-color: rgba(234,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  88, 12, 0.10); border-left: 4px solid #fdba74; padding: 12px; margin:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8px 0; border-radius: 4px;'&gt;Important: Limited Diagnostic Performance:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ndka</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;Limited diagnostic performance for ndka:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  AUC=0.612. • AUC below 0.7 indicates limited discriminative ability. •</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Check data quality and the coding of the outcome and the marker. •</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  These bands are a rough teaching scale, not a clinical standard; other</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  authors label the same ranges differently (Hosmer, Lemeshow &amp;amp;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Sturdivant 2013 call 0.7-0.8 acceptable, 0.8-0.9 excellent and 0.9 or</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  more outstanding).&lt;div style='background-color: rgba(37, 99, 235,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.08); border-left: 4px solid #93c5fd; padding: 12px; margin: 8px 0;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  border-radius: 4px;'&gt;Note: Analysis Finished with Warnings</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;ROC analysis finished with at least one</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  important warning above. • Analyzed 2 predictors (best: s100b,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  AUC=0.731) with n=113 observations. • Read the warnings above before</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  using the AUC values, confidence intervals and cutoffs in the tables</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  below.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Outcome Coding: Which Level Is Positive                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Outcome level    N     Role in this analysis          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Good             72    Negative                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Poor             41    Positive (condition present)   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Area Under the Curve (AUC) Summary                                                                                                                                                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Predictor    AUC          AUC Lower CI    AUC Upper CI    Standard Error    AUC Interpretation    AUC in Context                                                                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    s100b        0.7313686       0.6301182       0.8326189         0.0516593    Fair                  A random case has a higher value than a random non-case 73% of the time (ties count one half)   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    ndka         0.6119580       0.5012450       0.7226710         0.0564873    Poor                  A random case has a higher value than a random non-case 61% of the time (ties count one half)   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. s100b: 95% confidence intervals for the AUC use DeLong's method (DeLong et al., 1988). They are Wald intervals on the AUC scale: the AUC plus or minus z times DeLong's standard error,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    truncated to 0-1.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    ndka: 95% confidence intervals for the AUC use DeLong's method (DeLong et al., 1988). They are Wald intervals on the AUC scale: the AUC plus or minus z times DeLong's standard error,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    truncated to 0-1.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Optimal Cutoff Analysis                                                                                                                                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Predictor    Optimal Cutoff    Youden's J    Sensitivity    Specificity    Accuracy     Performance Summary                                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    s100b             0.2050000     0.4397019      0.6341463      0.8055556    0.7433628    Youden index 0.44 at this cutoff (sensitivity 0.63, specificity 0.81).   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    ndka             11.0800000     0.2212060      0.7073171      0.5138889    0.5840708    Youden index 0.22 at this cutoff (sensitivity 0.71, specificity 0.51).   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Sensitivity, specificity and accuracy are reported at a cutoff that was searched for on these same data, so they are optimistic; they are not</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    cross-validated or externally validated estimates. The Clopper-Pearson intervals for sensitivity and specificity in the Diagnostic Performance table treat</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    this cutoff as fixed in advance, so they are centered on these optimistic values and understate the uncertainty.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. A patient is test-positive when the marker is at or above the cutoff. Cutoffs lie midway between adjacent observed values, so a reported cutoff need</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    not occur in the data.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Diagnostic Performance Metrics                                                                                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Predictor    Cutoff        Sensitivity    Sensitivity 95% CI    Specificity    Specificity 95% CI    Accuracy     Balanced Accuracy   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    s100b         0.2050000      0.6341463    (0.469, 0.779)          0.8055556    (0.695, 0.889)        0.7433628            0.7198509   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    ndka         11.0800000      0.7073171    (0.545, 0.839)          0.5138889    (0.393, 0.633)        0.5840708            0.6106030   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Sensitivity and specificity intervals are 95% Clopper-Pearson exact binomial intervals (Clopper &amp; Pearson 1934). They treat</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    the cutoff as fixed in advance, although it was chosen on these data, so they understate the uncertainty.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-plt img"><img src="enhancedROC-1.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="enhancedROC-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

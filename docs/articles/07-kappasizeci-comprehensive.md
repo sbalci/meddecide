@@ -32,10 +32,10 @@ inside the requested limits. A Wald or bootstrap interval from another
 analysis can have different precision from the goodness-of-fit interval
 planned here.
 
-**Descriptive kappa labels:** - κ \< 0.00: Poor agreement (worse than
-chance) - κ = 0.00-0.20: Slight agreement\
-\- κ = 0.21-0.40: Fair agreement - κ = 0.41-0.60: Moderate agreement - κ
-= 0.61-0.80: Substantial agreement - κ = 0.81-1.00: Almost perfect
+**Descriptive kappa labels (Landis & Koch, 1977):** - κ \< 0.00: Poor
+agreement (worse than chance) - 0.00 to \< 0.20: Slight agreement - 0.20
+to \< 0.40: Fair agreement - 0.40 to \< 0.60: Moderate agreement - 0.60
+to \< 0.80: Substantial agreement - 0.80 to 1.00: Almost perfect
 agreement
 
 ### Why Sample Size Calculation for Kappa?
@@ -52,16 +52,16 @@ Interobserver agreement studies require adequate sample sizes to:
 5.  **Publication Standards**: Satisfy journal requirements for
     reliability studies
 
-### Key Features of kappasizeci
+### Key Features of `kappaSizeCI`
 
 - **Multiple Categories**: Supports 2-5 outcome categories
 - **Flexible Rater Numbers**: Accommodates 2-6 raters
-- **Confidence Interval Approach**: Focuses on precision rather than
-  hypothesis testing
-- **Real-world Applications**: Covers medical, psychological, and
-  quality control scenarios
-- **Performance Optimized**: Intelligent caching for repeated
-  calculations
+- **Confidence Interval Approach**: Focuses on expected goodness-of-fit
+  interval precision rather than hypothesis testing
+- **Restricted-ML Variance Adjustment**: Accounts for re-estimating
+  category proportions with 3+ raters or 3-5 categories
+- **Exact Minimum Sample Size**: Computes the exact integer N under the
+  stated model, with arithmetic shown in the explanation panel
 
 ### Installation and Setup
 
@@ -108,11 +108,11 @@ Interobserver agreement studies require adequate sample sizes to:
 #### Kappa Parameters
 
 - **kappa0**: the kappa you *anticipate observing* — the preliminary
-  value the interval will be centred on. It is **not** a null hypothesis
-  value. (The `kappaSizePower` analysis also takes an argument called
-  `kappa0`, but there it *is* the null being tested. The two analyses
-  answer different questions, so the same number means different things
-  in each.)
+  value the interval will be centered on. It is **not** a null
+  hypothesis value. (The `kappaSizePower` analysis also takes an
+  argument called `kappa0`, but there it *is* the null being tested. The
+  two analyses answer different questions, so the same number means
+  different things in each.)
 - **kappaL**: Lower bound of desired confidence interval
 - **kappaU**: Upper bound of desired confidence interval
 
@@ -206,26 +206,26 @@ Disease):
 [`cat`](https://rdrr.io/r/base/cat.html)`(``"Prevalence: 15% suspicious findings\n"``)`\
 [`cat`](https://rdrr.io/r/base/cat.html)`(``"Raters: 2 radiologists\n\n"``)`\
 \
-`# In practice, you would call:`\
-`# result <- kappaSizeCI(`\
-`#   outcome = binary_study$outcome,`\
-`#   kappa0 = binary_study$kappa0, `\
-`#   kappaL = binary_study$kappaL,`\
-`#   kappaU = binary_study$kappaU,`\
-`#   props = binary_study$props,`\
-`#   raters = binary_study$raters,`\
-`#   alpha = binary_study$alpha`\
-`# )`\
-\
-[`cat`](https://rdrr.io/r/base/cat.html)`(``"Sample size calculation would be performed using kappaSize package\n"``)`
+`# Worked call using meddecide::kappaSizeCI():`\
+`result`` ``<-`` ``meddecide``::`[`kappaSizeCI`](https://www.serdarbalci.com/meddecide/reference/kappaSizeCI.md)`(`\
+`  outcome ``=`` ``binary_study``$``outcome``,`\
+`  kappa0 ``=`` ``binary_study``$``kappa0``,`\
+`  kappaL ``=`` ``binary_study``$``kappaL``,`\
+`  kappaU ``=`` ``binary_study``$``kappaU``,`\
+`  props ``=`` ``binary_study``$``props``,`\
+`  raters ``=`` ``binary_study``$``raters``,`\
+`  alpha ``=`` ``binary_study``$``alpha`\
+`)`\
+`result``$``text1`
 
 #### Understanding Binary Study Results
 
 Key considerations for binary outcomes: - **Prevalence Effects**: Rare
 conditions (low prevalence) typically require larger sample sizes -
-**Agreement Expectations**: Higher expected kappa values may require
-larger samples for narrow confidence intervals - **Clinical Context**:
-Diagnostic studies often require κ \> 0.70 for clinical acceptability
+**Agreement Expectations**: The required N depends asymmetrically on the
+governing limit (`kappaL` or `kappaU`) - **Clinical Context**:
+Acceptable precision and reliability must be justified from the clinical
+consequences of misclassification rather than a universal kappa cutoff
 
 ### Three-Category Outcomes
 
@@ -742,14 +742,14 @@ Likert scales:
 `    ``"±0.20 to ±0.30"`\
 `  ``)``,`\
 `  `\
-`  Minimum_Kappa ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
-`    ``">=0.80"``,`\
-`    ``">=0.70"``,`\
-`    ``">=0.60"``, `\
-`    ``">=0.50"``,`\
-`    ``">=0.60"``,`\
-`    ``">=0.60"``,`\
-`    ``">=0.40"`\
+`  Illustrative_Planning_Target ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
+`    ``"High precision (protocol-specific)"``,`\
+`    ``"High precision (protocol-specific)"``,`\
+`    ``"Moderate precision (protocol-specific)"``,`\
+`    ``"Moderate precision (protocol-specific)"``,`\
+`    ``"Moderate precision (protocol-specific)"``,`\
+`    ``"Moderate precision (protocol-specific)"``,`\
+`    ``"Exploratory pilot precision"`\
 `  ``)``,`\
 `  `\
 `  Typical_Sample_Size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
@@ -1034,13 +1034,13 @@ Likert scales:
 `    ``"Educational assessment"`\
 `  ``)``,`\
 `  `\
-`  Minimum_Acceptable_Kappa ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
-`    ``">=0.80"``,`\
-`    ``">=0.70"``,`\
-`    ``">=0.60"``,`\
-`    ``">=0.60"``, `\
-`    ``">=0.50"``,`\
-`    ``">=0.60"`\
+`  Illustrative_Precision_Focus ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
+`    ``"Tight lower bound defined in validation protocol"``,`\
+`    ``"Protocol-specific lower bound tied to treatment harm"``,`\
+`    ``"Balance diagnostic yield against workload"``,`\
+`    ``"Track rater drift and category-specific disagreement"``,`\
+`    ``"Align precision with study feasibility"``,`\
+`    ``"Focus on rubric clarity and rater calibration"`\
 `  ``)``,`\
 `  `\
 `  Interpretation_Considerations ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
@@ -1144,19 +1144,19 @@ Likert scales:
 `    ``"kappaL = 0.80, kappaU = 0.70"``,`\
 `    ``"outcome='3' but props='0.5, 0.5'"``,`\
 `    ``"props = '0.30, 0.80' (sums to 1.10)"``,`\
-`    ``"raters = '6' or raters = '1'"``,`\
+`    ``"raters = '7' or raters = '1'"``,`\
 `    ``"outcome = '6' or outcome = '1'"``,`\
-`    ``"alpha = 1.5 or alpha = -0.05"`\
+`    ``"alpha = 0.50 or alpha = -0.05"`\
 `  ``)``,`\
 `  `\
 `  Solution ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
 `    ``"Use values between 0.01 and 0.99"``,`\
-`    ``"Ensure kappaL < kappaU, both in (0,1)"``,`\
-`    ``"Provide exactly n proportions for n categories"``,`\
-`    ``"Ensure proportions sum to 1.0 (±0.01)"``,`\
-`    ``"Use 2, 3, 4, or 5 raters only"``, `\
+`    ``"Ensure kappaL < kappa0 < kappaU, all in (0, 1)"``,`\
+`    ``"Provide exactly n proportions for n categories (or 1 proportion for binary)"``,`\
+`    ``"Ensure proportions sum to 1.0"``,`\
+`    ``"Use 2, 3, 4, 5, or 6 raters only"``,`\
 `    ``"Use 2, 3, 4, or 5 outcome categories only"``,`\
-`    ``"Use values between 0.01 and 0.99"`\
+`    ``"Use values between 0.001 and 0.20"`\
 `  ``)``,`\
 `  `\
 `  Prevention ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
@@ -1334,10 +1334,21 @@ interobserver agreement studies. Key benefits include:
 
 ### Next Steps
 
-- Explore the function with your specific research scenarios
-- Conduct pilot studies to validate parameter assumptions
-- Consider the comprehensive test datasets for method validation
-- Review the performance optimization features for large-scale studies
+- Explore
+  [`kappaSizeCI()`](https://www.serdarbalci.com/meddecide/reference/kappaSizeCI.md)
+  with sensitivity analyses over plausible `kappa0` and `props` values
+- Conduct pilot studies to validate category proportions and
+  rater-margin assumptions
+- Use simulation to verify coverage if rater margins are unequal,
+  weights are planned, or cases are clustered
+- See [Choosing and interpreting an
+  analysis](https://www.serdarbalci.com/meddecide/articles/17-methods-and-interpretation.md)
+  for how
+  [`kappaSizeCI()`](https://www.serdarbalci.com/meddecide/reference/kappaSizeCI.md),
+  [`kappaSizePower()`](https://www.serdarbalci.com/meddecide/reference/kappaSizePower.md),
+  and
+  [`kappaSizeFixedN()`](https://www.serdarbalci.com/meddecide/reference/kappaSizeFixedN.md)
+  differ
 
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`

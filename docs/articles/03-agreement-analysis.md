@@ -51,10 +51,10 @@ The bundled `histopathology` data has three binary rater columns.
 `#>                                interpretation`\
 `#> "1" Insufficient agreement - discard variable`\
 `res``$``gwetGroup``$``gwetTable``$``asDF``               ``# Gwet's AC1`\
-`#>                      method subjects raters coefficient      se ci_lower`\
-`#> "1" Gwet's AC1 (unweighted)      250      3     0.69976 0.03545     0.63`\
-`#>     ci_upper           p`\
-`#> "1"     0.77 7.61843e-53`\
+`#>                      method subjects raters coefficient      se  ci_lower`\
+`#> "1" Gwet's AC1 (unweighted)      250      3     0.69976 0.03545 0.6299399`\
+`#>      ci_upper           p`\
+`#> "1" 0.7695801 7.61843e-53`\
 `res``$``allPairsKappaTable``$``asDF``                ``# Cohen's kappa for every pair`\
 `#>       rater_a rater_b   n  peragree     kappa         se  ci_lower  ci_upper`\
 `#> "1_2" Rater 1 Rater 2 249 0.9196787 0.8205535 0.03832152 0.7454447 0.8956623`\
@@ -133,14 +133,14 @@ Landis and Koch (1977) proposed these descriptive bands. They are a
 convention, not a validated clinical threshold; always report the
 confidence interval.
 
-| Kappa       | Landis & Koch label |
-|-------------|---------------------|
-| \< 0        | Poor                |
-| 0.00 - 0.20 | Slight              |
-| 0.21 - 0.40 | Fair                |
-| 0.41 - 0.60 | Moderate            |
-| 0.61 - 0.80 | Substantial         |
-| 0.81 - 1.00 | Almost perfect      |
+| Kappa           | Landis & Koch label |
+|-----------------|---------------------|
+| \< 0.00         | Poor                |
+| 0.00 to \< 0.20 | Slight              |
+| 0.20 to \< 0.40 | Fair                |
+| 0.40 to \< 0.60 | Moderate            |
+| 0.60 to \< 0.80 | Substantial         |
+| 0.80 to 1.00    | Almost perfect      |
 
 For the ICC, Koo and Li (2016) suggest \< 0.50 poor, 0.50 - 0.75
 moderate, 0.75 - 0.90 good and \> 0.90 excellent, judged on the 95%
