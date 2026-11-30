@@ -28,6 +28,9 @@
             "\"{statistic}\" is blank for every row selected by the pattern filter \"{filter}\" (for example a sample with only one gold-standard outcome, or patterns that no patient shows), so the selected plots have nothing to show for it. The other notices and the combination-table notes give the reason.": [
                 ""
             ],
+            "\"{statistic}\" is exactly 0 (with a valid 0-to-upper confidence interval in the table) for every row selected by the pattern filter \"{filter}\", and exact 0 cannot be placed on a logarithmic axis, so the forest plot is blank. The tables show these cells, with the reason in their notes.": [
+                ""
+            ],
             "\"Clinical decision rule\" is enabled but its positive level has not been chosen: select the level that means the rule recommends intervention.": [
                 ""
             ],
@@ -139,6 +142,12 @@
             "{first} vs {second}": [
                 ""
             ],
+            "{flipped} of {completed} converged bootstrap resamples ({pct}%) converged to the opposite class labeling relative to the full-sample profile and were aligned before computing intervals. Because the fixed Beta(2, 1) priors are asymmetric across class labels, label switching indicates competing modes and fragile class identification; interpret these estimates and intervals cautiously and check whether any test's positive level is reversed.": [
+                ""
+            ],
+            "{flipped} of {completed} converged bootstrap resamples ({pct}%) switched class labels under the average-positive ordering rule and were aligned to the full-sample class profile by minimum profile distance before computing percentile intervals. Near-ambiguous class ordering indicates that the average-positive convention is fragile on these tests; check whether any test's positive level is reversed.": [
+                ""
+            ],
             "{fn} of {n} diseased cases missed here": [
                 ""
             ],
@@ -152,6 +161,9 @@
                 ""
             ],
             "{kept} complete cases; {excluded} of {total} rows excluded for missing required values": [
+                ""
+            ],
+            "{label} ({var} = {level})": [
                 ""
             ],
             "{level} (inferred: the only other level)": [
@@ -211,7 +223,7 @@
             "{models} never exceeds both reference strategies anywhere in the threshold range examined, so no range is shown.": [
                 ""
             ],
-            "{models} reaches the boundary of the analysed threshold window, so the full range of benefit may extend beyond the thresholds examined.": [
+            "{models} reaches the boundary of the analyzed threshold window, so the full range of benefit may extend beyond the thresholds examined.": [
                 ""
             ],
             "{n} case(s) ({pct}) removed because their level was neither the positive nor the negative level you selected (these are NOT missing values)": [
@@ -235,7 +247,7 @@
             "{n} of {total} bootstrap resamples had no alpha, most often because they held a single category, and were left out of the interval. When a category is rare enough for that to happen, the interval rests on a handful of cases and is unreliable.": [
                 ""
             ],
-            "{n} of the predicted risks for {pred} are exactly 0 or exactly 1, whose log-odds are infinite. They were set to log-odds of -10 and +10 so the calibration regression could run. Those are arbitrary values sitting far from the rest of the data, so they pull the calibration slope and intercept - and the Interpretation cell beside them - towards themselves. Check whether these values are genuine certainties or rounded-off probabilities.": [
+            "{n} of the predicted risks for {pred} are below 1e-6 or above 1 - 1e-6 (including exact 0 or 1, whose log-odds are infinite). They were clamped to 1e-6 and 1 - 1e-6 on the probability scale before taking log-odds so the calibration regression could run while preserving rank order. Those extreme log-odds are high-leverage points that pull the calibration slope, intercept and calibration-in-the-large towards themselves. Check whether these values are genuine certainties or rounded-off probabilities.": [
                 ""
             ],
             "{n} predictors": [
@@ -283,7 +295,10 @@
             "{rows} row(s) have no value for {variable}. They remain in overall per-test results but are omitted from subgroup rows.": [
                 ""
             ],
-            "{statistics}: no selected row has both an estimate and a confidence interval (for example a pattern that no patient shows, where PPV, LR+ and the diagnostic odds ratio are undefined and LR- is exactly 1 with no interval, or a sample with only one gold-standard outcome), so the forest plot omits them. The tables show these cells, with the reason in their notes.": [
+            "{statistics}: every selected row has a ratio estimate of exactly 0 (with a valid 0-to-upper confidence interval in the table), which cannot be placed on a logarithmic axis, so the forest plot omits them.": [
+                ""
+            ],
+            "{statistics}: no selected row has both an estimate and a confidence interval (for example a pattern that no patient shows, where PPV, LR+ and the diagnostic odds ratio are undefined and LR- is exactly 1 with no interval, or a sample with only one gold-standard outcome), so the forest plot omits them.": [
                 ""
             ],
             "{tag1} {tag2} 0.30": [
@@ -1210,7 +1225,7 @@
             "{tag1}For 2 raters. Supports weighted analysis for ordinal data.{tag2}": [
                 ""
             ],
-            "{tag1}For 3+ raters. Fixed marginal probabilities.{tag2}": [
+            "{tag1}For 3+ raters. Common (pooled) marginal probabilities across raters; handles incomplete ratings.{tag2}": [
                 ""
             ],
             "{tag1}For Binary Data (Category = \"Positive\"):{tag2}": [
@@ -2950,6 +2965,9 @@
             "%1$s. The accompanying F-test (%2$s) only asks whether agreement exceeds chance, which is rarely the question of interest; judge adequacy from the coefficient itself and its precision, not from the p-value. The variance-based approach is especially useful when rater variance is low.": [
                 ""
             ],
+            "%1$s%% CI: %2$.3f to %3$.3f": [
+                ""
+            ],
             "%1$s%% confidence intervals for the AUC are bootstrap intervals (%2$s) from %3$s usable resamples of %4$s attempted, drawn from all rows (boot package; Davison & Hinkley, 1997), random seed %5$s.": [
                 ""
             ],
@@ -4063,6 +4081,9 @@
             "A gold standard variable is required. Select a reference test.": [
                 ""
             ],
+            "A Haldane-Anscombe continuity correction (+0.5) was applied only to ratios whose denominator cell is zero while their numerator is not.": [
+                ""
+            ],
             "A headline kappa says how well the panel agrees as a whole. This section asks the questions a pathology department asks next: how the study was read, whether any pathologist grades systematically higher or lower than colleagues, at which grade boundary the difference lies, and how much of the variation between readings comes from the cases rather than from the pathologists.": [
                 ""
             ],
@@ -4126,7 +4147,7 @@
             "A patient has conflicting or partly missing subgroup values. Use one subgroup per patient.": [
                 ""
             ],
-            "A patient has conflicting outcome levels. Patient summaries require one outcome per patient.": [
+            "A patient has conflicting outcome levels. Each patient must have one consistent outcome.": [
                 ""
             ],
             "A patient is test-positive when the marker is at or above the cutoff for a marker read with higher values positive, and at or below it for one read with lower values positive.": [
@@ -4243,7 +4264,7 @@
             "A zero cell required a continuity correction in {n} row(s) ({patterns}). LR+ is corrected only when FP is zero and TP is not, LR- only when TN is zero and FN is not, and the diagnostic odds ratio only when FP or FN is zero and neither TP nor TN is: 0.5 is then added to all four cells for that ratio and its confidence interval (for the odds ratio, the Haldane-Anscombe correction). A ratio whose numerator cell is zero is reported as exactly 0 instead. A corrected ratio stands in for an infinite one, so when the correction would bring it to 1 or below it is left blank as not estimable. The corrected diagnostic odds ratio need not equal the ratio of the displayed likelihood ratios. Sensitivity, specificity, PPV and NPV use observed counts.": [
                 ""
             ],
-            "A zero cell was detected. Estimates pinned at 0% or 100% may reflect limited validation data, and a Haldane-Anscombe correction was applied to the likelihood ratios and diagnostic odds ratio.": [
+            "A zero cell was detected. Estimates pinned at 0% or 100% may reflect limited validation data.": [
                 ""
             ],
             "A zero cell was present. A likelihood ratio or the diagnostic odds ratio is corrected only when its denominator cell is empty and its numerator is not (FP for LR+, TN for LR-, FP or FN for the diagnostic odds ratio): 0.5 is then added to all four cells for that ratio and its confidence interval (Haldane-Anscombe correction). When its numerator cell is empty (TP for LR+, FN for LR-, TP or TN for the diagnostic odds ratio) the ratio is exactly 0, and its confidence interval runs from 0 to the upper limit of the same log-scale interval computed with 0.5 added to every cell; when both are empty it is not estimable. Sensitivity, specificity, predictive values and their intervals use the observed counts. The corrected diagnostic odds ratio need not equal the ratio of the displayed likelihood ratios.": [
@@ -4501,10 +4522,16 @@
             "Additional Prevalences Not Read": [
                 ""
             ],
+            "Additional Prevalences Truncated": [
+                ""
+            ],
             "Additional static ROC plot": [
                 ""
             ],
             "Additional Static ROC Plot": [
+                ""
+            ],
+            "Additional target prevalences ('%s') contained entries that are not proportions between 0 and 1 (separated by commas, for example 0.05, 0.2). Unreadable entries were ignored.": [
                 ""
             ],
             "Additional target prevalences ('%s') must be proportions between 0 and 1, separated by commas, for example 0.05, 0.2. They were ignored; the workload table shows the main prevalence only.": [
@@ -4595,6 +4622,9 @@
                 ""
             ],
             "After First Test": [
+                ""
+            ],
+            "After missing values and unselected levels are removed, no case has both a determinate reference result and a determinate test result. Check the data, any exclusions reported in the warnings, and the level selection.": [
                 ""
             ],
             "After missing values and unselected levels are removed, the test or the gold standard has no cases at its positive or its negative level, so a 2x2 table cannot be formed. Check the data, any exclusions reported in the warnings, and the level selection.": [
@@ -4889,6 +4919,9 @@
                 ""
             ],
             "Although the global test was not significant, this pairwise comparison reached p < 0.05 after Holm-Bonferroni adjustment; treat it as exploratory.": [
+                ""
+            ],
+            "Although the point estimate of Youden's index is positive, its 95% confidence interval includes 0, so this sample cannot rule out chance-level performance. Do not interpret the point-estimate discrimination band as established; report the confidence interval alongside the estimate.": [
                 ""
             ],
             "Among cases with a reference result, {missing} was recorded for {o0} of {n0} where {first} and {second} agreed ({p0}%) and {o1} of {n1} where they disagreed ({p1}%).": [
@@ -5305,6 +5338,9 @@
             "At least two tests with positive levels must be specified": [
                 ""
             ],
+            "At most 100 additional target prevalences are allowed; only the first 100 valid entries were used.": [
+                ""
+            ],
             "At most 100 scenario values or cutoffs are allowed.": [
                 ""
             ],
@@ -5333,9 +5369,6 @@
                 ""
             ],
             "At the disease prevalence observed in this sample, %1$s positive predictive value, %2$s negative predictive value, and %3$s overall accuracy were observed; predictive values and accuracy change with prevalence and would need to be recomputed for a population with a different disease rate.": [
-                ""
-            ],
-            "At the required sample size the agreement-pattern cells (for example, exactly k of the raters calling the finding present, or all raters agreeing on one category) are too sparse: the smallest expected count is {min} and {below} of {total} cells are below 5. The calculation rests on a large-sample chi-square approximation, so the sample size shown is less dependable here.": [
                 ""
             ],
             "At the required sample size the goodness-of-fit cells (all raters agreeing on one category, or the single pooled cell for any disagreement) are too sparse: the smallest expected count is {min} and {below} of {total} cells are below 5. The calculation rests on a large-sample chi-square approximation, so the sample size shown is less dependable here.": [
@@ -5881,6 +5914,12 @@
             "Bootstrap CIs are computed by resampling cases with replacement and recomputing\n                each agreement metric. The BCa (Bias-Corrected and Accelerated) method adjusts for\n                both bias and skewness in the bootstrap distribution.": [
                 ""
             ],
+            "Bootstrap class labels aligned to full-sample profile": [
+                ""
+            ],
+            "Bootstrap class-label switching detected": [
+                ""
+            ],
             "Bootstrap confidence interval calculation failed: {error}.": [
                 ""
             ],
@@ -6010,6 +6049,9 @@
             "Both kappa values must lie strictly between 0 and 1. A kappa of 0 (chance agreement) or 1 (perfect agreement) cannot serve as a hypothesis value for this method; enter for example 0.40 under H0 and 0.70 under H1.": [
                 ""
             ],
+            "Both likelihood ratios equal 1 (sensitivity + specificity = 1), so both test pathways coincide with the dashed null line and leave the pre-test probability unchanged.": [
+                ""
+            ],
             "Both markers separate the groups perfectly in these data (AUC = 1), so their AUC difference and its standard error are both 0 and no test statistic exists.": [
                 ""
             ],
@@ -6065,6 +6107,9 @@
                 ""
             ],
             "Brier score": [
+                ""
+            ],
+            "Brier score is withheld when Classification Direction is \"<=\": Brier score requires positive-class probabilities where higher values indicate higher risk of the positive class.": [
                 ""
             ],
             "by the usual rule of thumb, a large shift away from disease": [
@@ -6247,7 +6292,7 @@
             "Case agreement categorization": [
                 ""
             ],
-            "Case Agreement Categorization (Any Data Type)": [
+            "Case Agreement Categorization (Categorical)": [
                 ""
             ],
             "Case agreement categorization column": [
@@ -6508,7 +6553,7 @@
             "Choose a method according to the estimand and assumptions in the study-specific analysis plan.": [
                 ""
             ],
-            "Choose a step size that divides the threshold range to analyse all of it.": [
+            "Choose a step size that divides the threshold range to analyze all of it.": [
                 ""
             ],
             "Choose a unique rule label.": [
@@ -7453,6 +7498,9 @@
             "Compute PPV, NPV and the clinical impact metrics at the prevalence observed in these data (the default). Untick it to assume a different prevalence instead - appropriate when the sample is enriched for cases and does not reflect the population the test will be used in. The prevalence actually used is printed in the results.": [
                 ""
             ],
+            "Computed after clamping predicted risks below 1e-6 or above 1 - 1e-6 on the probability scale; the estimate depends on that clamping boundary.": [
+                ""
+            ],
             "Computed on the full sample: the subgroup variable is not applied to this table.": [
                 ""
             ],
@@ -7702,6 +7750,9 @@
             "Confusion Matrix for ($key)": [
                 ""
             ],
+            "Confusion matrix requires categorical data. At least one selected variable is a continuous measurement, so there are no discrete classes to cross-tabulate. Use ICC, Lin's CCC, or Bland-Altman limits of agreement instead. If these numbers are category codes rather than measurements, set the variables to Nominal or Ordinal - or wrap them in factor() when calling from R - and the confusion matrix will be computed.": [
+                ""
+            ],
             "Confusion matrix requires exactly 2 raters. Only the first 2 selected variables are used.": [
                 ""
             ],
@@ -7792,6 +7843,9 @@
             "Constant predictors removed": [
                 ""
             ],
+            "Constant test in latent model": [
+                ""
+            ],
             "Constraints Not Met: %s": [
                 ""
             ],
@@ -7859,6 +7913,9 @@
                 ""
             ],
             "Convex hull: operating points reachable by randomly mixing two cutoffs (Provost & Fawcett 2001); in-sample, so optimistic": [
+                ""
+            ],
+            "Coordinate descent did not fully converge at one or more lambda values along the cross-validation path (typically due to collinearity, near-separation, or very small penalties). Inspect the coefficients and cross-validation curve carefully, or enable predictor standardization.": [
                 ""
             ],
             "Copy and adapt to your manuscript. Verify all statistical values and add clinical context.": [
@@ -7993,7 +8050,7 @@
             "Coverage is approximate and falls below nominal where few patients are classified positive.": [
                 ""
             ],
-            "Create Consensus Variable (Any Data Type)": [
+            "Create Consensus Variable (Categorical)": [
                 ""
             ],
             "Criterion": [
@@ -8209,6 +8266,9 @@
             "cutpointr could not analyze %1$s (%2$s). A built-in Youden-index search was used instead, so the selected cutpoint method, metric and tolerance were not applied to that marker.": [
                 ""
             ],
+            "cutpointr could not run for this marker, so the cutpoint was chosen by a built-in Youden-index search on these same data instead of the selected cutpoint method. The sensitivity, specificity and other metrics reported at that cutpoint are therefore optimistically biased and will typically be lower in a new sample; the bias grows as the sample gets smaller and as more candidate cutpoints are searched. Use bootstrap or split-sample validation before quoting these figures.": [
+                ""
+            ],
             "Cutpoints selected on these data require external validation before clinical use.": [
                 ""
             ],
@@ -8299,6 +8359,9 @@
             "Decision Curve Analysis - interventions avoided": [
                 ""
             ],
+            "Decision curve analysis completed: {models} model(s) and clinical decision rule \"{rule}\" evaluated using {n} complete cases.": [
+                ""
+            ],
             "Decision curve analysis completed: {models} model(s) evaluated using {n} complete cases.": [
                 ""
             ],
@@ -8324,6 +8387,9 @@
                 ""
             ],
             "Decision Curve Analysis Summary": [
+                ""
+            ],
+            "Decision curve net benefit and the Treat All benchmark use the observed sample prevalence of complete cases, not the Prior prevalence setting (which applies only to predictive values and cost-ratio optimization).": [
                 ""
             ],
             "Decision curve plot": [
@@ -8635,6 +8701,9 @@
             "Diagnostic accuracy": [
                 ""
             ],
+            "Diagnostic accuracy and its 95% interval are computed at the prevalence observed in this sample ({observed}), not at the supplied population prevalence ({prior}), and change with case mix.": [
+                ""
+            ],
             "Diagnostic accuracy estimates are shaped by how the study was designed, not only by how the tests perform. The three biases below dominate real pathology accuracy studies. Spectrum and incorporation bias cannot be detected from the data in front of this analysis; partial verification can leave a trace, reference results missing according to test results, which this analysis checks for and reports.": [
                 ""
             ],
@@ -8819,6 +8888,9 @@
                 ""
             ],
             "Discrimination improvement (IDI)": [
+                ""
+            ],
+            "Discrimination is not established in this sample (Youden's index {j}, 95% CI {lower} to {upper})": [
                 ""
             ],
             "Discrimination May Be Poor": [
@@ -9064,7 +9136,7 @@
             "Each interval is a t interval for that row alone, not a simultaneous interval over the table; with many rows, some will exclude 0 by chance.": [
                 ""
             ],
-            "Each interval requires at least 20 finite parameter estimates. Across the class or rule proportion and test response probabilities, successful counts range from {minimum} to {maximum} of {requested}. Intervals with fewer than 20 are left blank; increase the sample information or resolve fitting failures before reporting uncertainty.": [
+            "Each interval requires at least 20 finite parameter estimates. Across the class or rule proportion, test response probabilities and predictive values, successful counts range from {minimum} to {maximum} of {requested}. Intervals with fewer than 20 are left blank; increase the sample information or resolve fitting failures before reporting uncertainty.": [
                 ""
             ],
             "Each interval, and each sensitivity or specificity p-value, is for a single comparison and is not adjusted for multiplicity, whereas the pairwise p-values in the McNemar table are Holm-Bonferroni adjusted.": [
@@ -9250,7 +9322,7 @@
             "Enriched": [
                 ""
             ],
-            "Enrol more subjects, add raters, or relax the significance level.": [
+            "Enroll more subjects, add raters, or relax the significance level.": [
                 ""
             ],
             "Enter at least one fixed score cutoff.": [
@@ -9508,6 +9580,9 @@
             "Every predictor produced a single distinct predicted probability, so there is nothing to group into calibration bins. That happens only when a predictor is constant within the analyzed rows: with Prediction scale Score its logistic slope is then not estimable, and every patient receives the sample prevalence as risk.": [
                 ""
             ],
+            "Every rating uses the same single category (and no other scale category is declared), so the standard error is 0 or undefined and no confidence interval or p-value can be estimated from this sample.": [
+                ""
+            ],
             "Every recorded result of {test} ({variable}) is \"{level}\", the level chosen as positive, so {test} cannot separate disease-present from disease-absent cases in these data: on its own it reads sensitivity 100% and specificity 0% by construction.": [
                 ""
             ],
@@ -9520,7 +9595,7 @@
             "Every selected column is read as another rater of ONE variable, so this is the single-variable iota over your rater columns. For nominal (categorical) ratings it is numerically identical to Conger's exact kappa, which the Exact kappa (3+ raters) option also reports. The multivariate form of iota - several variables scored by the same raters - is not computed by this analysis.": [
                 ""
             ],
-            "Every selected column is read as another rater of ONE variable, so this is the single-variable iota over your rater columns. For nominal (categorical) ratings with two raters it is numerically identical to Cohen's kappa, which the main agreement table already reports; the Exact kappa (3+ raters) option needs three or more raters and will stop the analysis here. The multivariate form of iota - several variables scored by the same raters - is not computed by this analysis.": [
+            "Every selected column is read as another rater of ONE variable, so this is the single-variable iota over your rater columns. For nominal (categorical) ratings with two raters it is numerically identical to Cohen's kappa, which the main agreement table already reports; the Exact kappa (3+ raters) option applies to three or more raters and reports Cohen's kappa here. The multivariate form of iota - several variables scored by the same raters - is not computed by this analysis.": [
                 ""
             ],
             "Every threshold in the range counts equally, so the value depends on the range you chose - report the range with it.": [
@@ -10429,7 +10504,7 @@
             "From specificity": [
                 ""
             ],
-            "From the {lo}% threshold upwards, fewer than 10 patients are classified positive by {model} ({k} of the {total} thresholds analysed).": [
+            "From the {lo}% threshold upwards, fewer than 10 patients are classified positive by {model} ({k} of the {total} thresholds analyzed).": [
                 ""
             ],
             "Frozen evaluation requires a model version and an independently selected threshold. Use Development / exploratory for data-selected thresholds.": [
@@ -11287,10 +11362,10 @@
             "In original units, clinically interpretable": [
                 ""
             ],
-            "In the analysed rows the clinical rule recommends intervention for every patient, so its curve is the treat-all line.": [
+            "In the analyzed rows the clinical rule recommends intervention for every patient, so its curve is the treat-all line.": [
                 ""
             ],
-            "In the analysed rows the clinical rule recommends intervention for no patient, so its curve is the treat-none line at zero.": [
+            "In the analyzed rows the clinical rule recommends intervention for no patient, so its curve is the treat-none line at zero.": [
                 ""
             ],
             "In the simulations of Fluss et al. (2005) this empirical estimator, the most commonly used, had the worst overall bias and root mean square error of the four estimators compared (normal, transformed-normal, empirical and kernel); for the cutoff itself their results were more variable.": [
@@ -11525,6 +11600,9 @@
                 ""
             ],
             "Insufficient Predictors": [
+                ""
+            ],
+            "Insufficient shared cases for Gwet's AC calculation: at least one case must be rated by two or more raters.": [
                 ""
             ],
             "Insufficient valid replicates": [
@@ -11821,7 +11899,7 @@
             "It does not apply to weighted kappa for ordered grades; for an ordinal grading study either treat the grades as nominal categories or use a dedicated weighted-kappa method.": [
                 ""
             ],
-            "It is computed correctly at that exact value, but it is not shown on the decision curve, and the surrounding rows come from the analysed range.": [
+            "It is computed correctly at that exact value, but it is not shown on the decision curve, and the surrounding rows come from the analyzed range.": [
                 ""
             ],
             "It is computed over all cutoffs and does not depend on which cutoff was selected.": [
@@ -11989,6 +12067,9 @@
             "kappaSize's own search, above, reports {engine}; the expected lower bound is {bound}. kappaSize moves down in steps of 0.001 and stops only once the chi-square exceeds its critical value by 0.001, so it can report a value slightly lower than the bound.": [
                 ""
             ],
+            "kappaSize's own search, above, reports {engine}; the expected lower bound, solved directly, is {bound}. The two differ because kappaSize uses a 0.001 grid search with expanded polynomial cell formulas rather than solving the equation directly; use the directly solved expected lower bound ({bound}).": [
+                ""
+            ],
             "kappaSize's own search, above, stepped past the lowest agreement the model allows for these proportions, so its figure is not a valid limit. The expected lower bound, solved directly, is {bound}.": [
                 ""
             ],
@@ -12107,6 +12188,9 @@
                 ""
             ],
             "Krippendorff's alpha was not computed: the ratings are continuous measurements and the data type is set to Nominal, which would treat every distinct value as its own category, so two readings one unit apart would count as a complete disagreement. Set the data type to Interval (or Ratio) for measurements.": [
+                ""
+            ],
+            "Krippendorff's ratio alpha is not defined for these data because the ratio metric divides by the sum of paired values, which can be zero when ratings contain negative values or zero-sum pairs. Use the Interval data type instead for scales that include zero or negative values.": [
                 ""
             ],
             "Label for what one count represents, shown in the workload table (for example patient). It does not change any calculation.": [
@@ -12907,7 +12991,7 @@
             "Medical Decision Analysis": [
                 ""
             ],
-            "Medical decision analysis for clinicians and pathologists. Diagnostic test accuracy: sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms, comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). ROC analysis: optimal cut-points, partial AUC, DeLong comparisons, NRI and IDI, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss' and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific agreement and related measures. Sample-size and power calculators for kappa studies are in the Power menu. Results support research and teaching; they do not replace clinical judgement. Report problems at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
+            "Medical decision analysis for clinicians and pathologists. Diagnostic test accuracy: sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms, comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). ROC analysis: optimal cut-points, partial AUC, DeLong comparisons, NRI and IDI, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss' and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific agreement and related measures. Sample-size and power calculators for kappa studies are in the Power menu. Results support research and teaching; they do not replace clinical judgment. Report problems at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
                 ""
             ],
             "Medical Decision Calculator": [
@@ -13013,6 +13097,9 @@
                 ""
             ],
             "Metric Score": [
+                ""
+            ],
+            "Metric Score applies only to metric-optimization cutpoint methods (Maximize/Minimize metric, including LOESS and bootstrapped variants) and is left blank for this method.": [
                 ""
             ],
             "Metric Tolerance": [
@@ -13540,6 +13627,9 @@
             "Multi-Annotator Concordance Metrics": [
                 ""
             ],
+            "Multi-annotator concordance requires categorical data. At least one selected variable is a continuous measurement, so there are no discrete classes to match. Use ICC, Lin's CCC, or Bland-Altman limits of agreement instead. If these numbers are category codes rather than measurements, set the variables to Nominal or Ordinal - or wrap them in factor() when calling from R - and concordance F1 will be computed.": [
+                ""
+            ],
             "Multi-category classifications (3+ categories) where patterns matter": [
                 ""
             ],
@@ -13978,6 +14068,9 @@
             "No analyzed cases at one of the positive or negative levels": [
                 ""
             ],
+            "No analyzed cases remain": [
+                ""
+            ],
             "No AUC confidence interval is reported because the interval is not estimable.": [
                 ""
             ],
@@ -13994,6 +14087,9 @@
                 ""
             ],
             "No bootstrap interval could be formed: resamples lacked variation or both groups, or the requested interval type could not be computed.": [
+                ""
+            ],
+            "No bootstrap interval is reported for Fleiss' kappa: weighted Fleiss' kappa is not defined for three or more raters, matching the main agreement table. Choose Unweighted for Fleiss' kappa, or use ordinal Krippendorff's alpha or weighted Gwet's AC2.": [
                 ""
             ],
             "No bootstrap interval is reported for Krippendorff's alpha here: the selected data type scores each category by its position on one common category order, and the rater variables do not declare one. Declare the same full set of categories, in the same sequence, on every rater variable, or choose the Nominal data type, which only asks whether two ratings are the same and needs no order.": [
@@ -14464,6 +14560,9 @@
             "none": [
                 ""
             ],
+            "None (0)": [
+                ""
+            ],
             "None (counts)": [
                 ""
             ],
@@ -14557,6 +14656,9 @@
             "Not defined: a single category was used": [
                 ""
             ],
+            "Not defined: ratio scale requires positive values": [
+                ""
+            ],
             "Not defined: the McClish correction rescales a partial AUC to 0.5 (chance) to 1 (perfect) only when the curve lies above the chance diagonal over the focus range, and this curve lies below it. The raw partial AUC is shown.": [
                 ""
             ],
@@ -14614,6 +14716,9 @@
             "Not estimable: the recalibration fit did not converge or the predicted risks separate the outcomes, so no finite slope exists.": [
                 ""
             ],
+            "Not estimable: the recalibration fit did not converge or the predicted risks separate the outcomes.": [
+                ""
+            ],
             "Not estimable: the test was never negative, so LR- is 0/0.": [
                 ""
             ],
@@ -14642,6 +14747,9 @@
                 ""
             ],
             "Not interpretable": [
+                ""
+            ],
+            "Not interpretable (only one category present)": [
                 ""
             ],
             "not provided": [
@@ -15040,6 +15148,12 @@
             "One of the two groups has a single patient, so every bootstrap resample repeats that patient and the interval would reflect only the other group's variation; no interval is shown.": [
                 ""
             ],
+            "One or more pairs of cases share no common non-missing raters, so Euclidean/Manhattan distance is undefined. Restrict to complete cases or choose the Correlation distance metric instead.": [
+                ""
+            ],
+            "One or more pairs of raters share no common non-missing observations, so Euclidean/Manhattan distance is undefined. Restrict to complete cases or choose the Concordance (CCC) or Correlation distance metric instead.": [
+                ""
+            ],
             "One or more rater variables is an ordered factor, but the data type for Krippendorff's alpha is set to Nominal, so alpha counts every disagreement equally here - a one-grade disagreement and a three-grade disagreement weigh the same. Set the data type to Ordinal if the distance between categories should count.": [
                 ""
             ],
@@ -15121,10 +15235,10 @@
             "Only {n} cases in the smaller reference-standard group": [
                 ""
             ],
-            "Only {n} events of the outcome are present in the analysed cases.": [
+            "Only {n} events of the outcome are present in the analyzed cases.": [
                 ""
             ],
-            "Only {n} of the analysed cases do not have the outcome.": [
+            "Only {n} of the analyzed cases do not have the outcome.": [
                 ""
             ],
             "Only {positive} reference-positive and {negative} reference-negative observations are available. Estimates will be imprecise; inspect confidence intervals and justify sample size for the intended precision. This warning is not a clinical adequacy threshold.": [
@@ -15163,7 +15277,7 @@
             "Only 1 discordant pair: with one, McNemar's test cannot reach p < 0.05, so its non-significant result says nothing about whether the tests differ; read the accuracy difference and its paired confidence interval.": [
                 ""
             ],
-            "Only 1 event of the outcome is present in the analysed cases.": [
+            "Only 1 event of the outcome is present in the analyzed cases.": [
                 ""
             ],
             "Only 2 categories detected. For 2×2 tables, McNemar's test is more appropriate. Bhapkar test is designed for >2 categories.": [
@@ -15184,6 +15298,9 @@
             "Only each rater's first two time points enter that rater's coefficient": [
                 ""
             ],
+            "Only one category was observed in these data, so prevalence and bias indices are not reported.": [
+                ""
+            ],
             "Only one category was used, so there is nothing to model.": [
                 ""
             ],
@@ -15191,6 +15308,9 @@
                 ""
             ],
             "Only one pairwise comparison was tested by McNemar's test, so neither this interval nor the McNemar p-value is adjusted for multiplicity.": [
+                ""
+            ],
+            "Only one result was observed for: {tests}. A constant test carries no information about latent classes; fixed priors would otherwise produce prior-driven sensitivity or specificity estimates and narrow intervals for a test that never varied. Latent estimates and intervals are left blank; check the selected positive level or remove the constant test.": [
                 ""
             ],
             "Only selected positive/negative reference and test levels; missing and other levels excluded": [
@@ -15583,6 +15703,9 @@
             "PABAK uses q = %1$d, the number of categories defined on the rating scale, of which only %2$d occur in these data. Computing it from the %3$d observed categories instead would give %4$.3f; the scale-based value is the correct one, because PABAK corrects for chance over the categories a rater could have chosen.": [
                 ""
             ],
+            "PABAK uses q = %1$d, the number of distinct categories observed across the two raters (which exceeds the %2$d categories declared on a single variable).": [
+                ""
+            ],
             "PABAK uses q = %d, the number of categories defined on the rating scale.": [
                 ""
             ],
@@ -15967,6 +16090,9 @@
             "Penalized feature selection for binary classification": [
                 ""
             ],
+            "Penalized fit reached iteration limit": [
+                ""
+            ],
             "Penalized logistic regression completed: %1$d/%2$d model terms selected using the %3$s penalty with the %4$s lambda (N=%5$d, %6$d events).": [
                 ""
             ],
@@ -16036,7 +16162,7 @@
             "percentile": [
                 ""
             ],
-            "Percentile intervals resample whole cases or patient clusters, complete across all selected raters. Inference concerns fixed readers and specimen-weighted agreement. Any undefined draw or a constant distribution suppresses the interval; counts and reasons are shown. These intervals are exploratory; simulations found undercoverage even with 60 clusters. Rare categories and few clusters limit inference. Other agreement outputs do not automatically use this cluster correction.": [
+            "Percentile intervals resample whole cases or patient clusters that are pairwise complete for each rater pair. Inference concerns fixed readers and specimen-weighted agreement. Any undefined draw or a constant distribution suppresses the interval; counts and reasons are shown. These intervals are exploratory; simulations found undercoverage even with 60 clusters. Rare categories and few clusters limit inference. Other agreement outputs do not automatically use this cluster correction.": [
                 ""
             ],
             "Percentile intervals resample whole patients when an ID is supplied, jointly across models and within fixed sites. These approximate intervals can under-cover, especially with rare outcomes or unequal cluster sizes. Counts and metrics weight every analyzed row equally (unit of observation: %s). Undefined or degenerate intervals are unavailable. Calibration logits require probabilities strictly between 0 and 1 and a converged nonseparated fit. Positive-only cohorts cannot estimate specificity or discrimination. No model is refitted and no cutoff is optimized.": [
@@ -16166,6 +16292,9 @@
                 ""
             ],
             "Plurality consensus (most frequent reference label), %d cases": [
+                ""
+            ],
+            "Point estimate only: the 95% confidence interval for Youden's index ({lower} to {upper}) includes 0, so discrimination above chance is not established in this sample.": [
                 ""
             ],
             "Points (Selected)": [
@@ -16576,6 +16705,9 @@
             "PPV and NPV use the prevalence observed in these data (%s). That is the prevalence of the target population only if the sample is consecutive or cross-sectional; in a case-control or enriched sample it is set by the design, and these PPV and NPV hold only for a population with that prevalence. Untick Observed prevalence and enter the target population's value under Disease prevalence to obtain its predictive values.": [
                 ""
             ],
+            "PPV and NPV use the supplied population prevalence ({prior}). Overall accuracy is computed at the prevalence observed in each test's analyzed sample, not at the supplied population prevalence, and changes with case mix.": [
+                ""
+            ],
             "PPV and NPV vary with prevalence and should be verified in the target setting.": [
                 ""
             ],
@@ -16639,6 +16771,9 @@
             "Precision (r)": [
                 ""
             ],
+            "Precision Caveat:": [
+                ""
+            ],
             "Precision-based sample-size guidance:": [
                 ""
             ],
@@ -16696,10 +16831,10 @@
             "Prediction Models/Variables": [
                 ""
             ],
-            "Prediction rater (multi-annotator concordance)": [
+            "Prediction Rater (Concordance)": [
                 ""
             ],
-            "Prediction Rater (Multi-Annotator Concordance)": [
+            "Prediction rater (multi-annotator concordance)": [
                 ""
             ],
             "Prediction Requirement": [
@@ -17480,6 +17615,12 @@
                 ""
             ],
             "Ratio threshold for imbalance detection (e.g., 3.0 means 3:1 or 1:3 ratio)": [
+                ""
+            ],
+            "Ratios with a zero numerator cell are reported as exactly 0 without point-estimate correction (their confidence interval upper limit uses the +0.5 table).": [
+                ""
+            ],
+            "Ratios with both cells zero (0/0), or whose +0.5 correction would reverse direction, are left blank as not estimable.": [
                 ""
             ],
             "Raw and Holm-adjusted pairwise p-values are shown. Holm adjustment controls family-wise error across all displayed pairs under the individual tests' assumptions. The 95% confidence intervals are pointwise and unadjusted; the global test evaluates joint equality of the AUCs.": [
@@ -18662,6 +18803,9 @@
                 ""
             ],
             "Selected binary pairs only; missing and unselected levels excluded": [
+                ""
+            ],
+            "selected cutoff %1$.3f (sensitivity %2$.1f%%, specificity %3$.1f%%)": [
                 ""
             ],
             "Selected cutpoint": [
@@ -20404,6 +20548,9 @@
             "The 95% confidence interval beside Youden's J is the Agresti-Caffo interval for a difference of two independent proportions, sensitivity minus the false-positive rate. No row is adjusted for multiple comparisons or for choosing among rules: treat the best-looking row as a hypothesis to confirm in new patients.": [
                 ""
             ],
+            "The 95% confidence interval for Youden's index ({lower} to {upper}) includes 0, so the discrimination label above reflects the point estimate only and does not establish performance above chance in this sample.": [
+                ""
+            ],
             "The 95% confidence interval for Youden's index includes 0, so this sample cannot tell the test apart from chance, whichever side of 0 the estimate falls. Report it as showing no evidence of discrimination, not as poor or as worse than chance. If you expected the test to work, check the levels chosen under Test positive level and Disease present level, and whether the sample gives the precision you need.": [
                 ""
             ],
@@ -20425,9 +20572,6 @@
             "The alternative kappa ({kappa1}) is BELOW the null ({kappa0}). This sizes a study to demonstrate that agreement is WORSE than the null value, not better. If you meant to detect an improvement, swap the two values - the required sample size is not the same either way.": [
                 ""
             ],
-            "The analysed cases contain {events} patients with the outcome and {nonevents} without it, an exact {ratio} ratio of patients with the outcome to patients without it, as a case-control design that samples a fixed number of controls per case (or of cases per control) would produce.": [
-                ""
-            ],
             "The analysis automatically selects appropriate statistics based on data type:": [
                 ""
             ],
@@ -20444,6 +20588,9 @@
                 ""
             ],
             "The analysis will show whether using your prediction model(s) provides more clinical benefit than treating all patients or treating no patients.": [
+                ""
+            ],
+            "The analyzed cases contain {events} patients with the outcome and {nonevents} without it, an exact {ratio} ratio of patients with the outcome to patients without it, as a case-control design that samples a fixed number of controls per case (or of cases per control) would produce.": [
                 ""
             ],
             "The annotators tied on %1$d of %2$d cases (no single most-frequent label). %3$d of those could not be resolved under the selected tie-breaking rule and are excluded from the strict-consensus figures; the remainder were resolved by that rule. Strict agreement is sensitive to this choice when ties are common.": [
@@ -20671,6 +20818,12 @@
             "the cut points you supply (or the sample median when none is supplied)": [
                 ""
             ],
+            "the cut points you supply (where applicable; otherwise the sample median)": [
+                ""
+            ],
+            "the cut points you supply when a predictor has three or more values (all selected predictors here have only two observed values)": [
+                ""
+            ],
             "The cut-off comparison is omitted because these scenarios have invalid frequencies: {scenarios}. Their rows are left blank; the other rows and the rest of the analysis are unaffected.": [
                 ""
             ],
@@ -20773,7 +20926,7 @@
             "The expected lower bound for kappa is {bound}.": [
                 ""
             ],
-            "The expected lower bound is {bound}, at or below zero, so even if the study observes the anticipated kappa it will not be able to rule out agreement no better than chance. Enrol more subjects, add raters, or relax the significance level.": [
+            "The expected lower bound is {bound}, at or below zero, so even if the study observes the anticipated kappa it will not be able to rule out agreement no better than chance. Enroll more subjects, add raters, or relax the significance level.": [
                 ""
             ],
             "The expected lower bound is {bound}, which on the Landis and Koch scale is no better than fair agreement, so these subjects cannot establish moderate or better reliability even if the raters perform exactly as anticipated. The goodness-of-fit cells are too sparse at this sample size (see Sparse categories) for the bound to be relied on, so it does not show that agreement exceeds chance either.": [
@@ -20786,6 +20939,9 @@
                 ""
             ],
             "The exploratory difference-mean slope has no finite p-value because the differences lie exactly on a line through the pair means, leaving no residual variation to test against, so its p-value cell is empty. Inspect the Bland-Altman plot.": [
+                ""
+            ],
+            "The exploratory difference-mean slope was not tested because the paired averages are constant (no variation across cases), so no slope can be fitted and its p-value cell is empty.": [
                 ""
             ],
             "The exploratory difference-mean slope was not tested because the paired differences are constant: every pair differs by the same amount, so there is no magnitude-related pattern to test, and its p-value cell is empty.": [
@@ -21103,6 +21259,9 @@
             "The negative level \"%1$s\" is not available. Available levels: %2$s.": [
                 ""
             ],
+            "The negative likelihood ratio is {lr}, so a negative result raises the probability of a reference-positive outcome rather than lowering it. A nomogram assumes that a negative result lowers it. Check the test coding.": [
+                ""
+            ],
             "The negative likelihood ratio is not estimable for this table; the notices above say why.": [
                 ""
             ],
@@ -21271,7 +21430,7 @@
             "The power curve for '{var}' is unavailable for this degenerate configuration. Use a target AUC strictly between 0.5 and 1 for prospective planning.": [
                 ""
             ],
-            "The predicted risks of %1$s take only %2$s distinct values, too few for Hosmer-Lemeshow grouping, which needs at least 3 distinct quantile break points. This happens when the marker has very few distinct values or is heavily tied.": [
+            "The predicted risks of %1$s take only %2$s distinct values, too few for Hosmer-Lemeshow grouping, which needs at least %3$s risk groups. This happens when the marker has very few distinct values or is heavily tied.": [
                 ""
             ],
             "The prediction rater {name} must also be selected under Raters.": [
@@ -21313,7 +21472,7 @@
             "The ranking": [
                 ""
             ],
-            "The rarest category is expected in {share} of ratings, so each rater is expected to place only about {k} of the {n} subjects in it, fewer than one. The goodness-of-fit approximation behind the expected lower bound of {bound} does not hold with so few, and with a category this rare the model allows little or no agreement below zero, so the bound stays near or above zero however few the subjects are: it cannot support a dependable conclusion. Enrol more subjects, or enrich the case series so that the rare category is more common.": [
+            "The rarest category is expected in {share} of ratings, so each rater is expected to place only about {k} of the {n} subjects in it, fewer than one. The goodness-of-fit approximation behind the expected lower bound of {bound} does not hold with so few, and with a category this rare the model allows little or no agreement below zero, so the bound stays near or above zero however few the subjects are: it cannot support a dependable conclusion. Enroll more subjects, or enrich the case series so that the rare category is more common.": [
                 ""
             ],
             "The rarest category is expected in {share} of ratings, so each rater is expected to place only about {k} of the {n} subjects in it. Kappa depends strongly on prevalence (Byrt, Bishop and Carlin): when a category is this rare, high raw agreement can coexist with a low kappa, the estimate rests on those few subjects, and a kappa measured here cannot be assumed to generalize to a setting where the category is more common. Report the prevalence and the category-specific agreement (the proportion of that category's ratings that another rater matched) beside kappa.": [
@@ -21424,10 +21583,19 @@
             "the sample median": [
                 ""
             ],
+            "the sample median (no manual cut point was supplied for any selected continuous predictor)": [
+                ""
+            ],
+            "the sample median (no usable manual cut point was applied; none was supplied or the supplied cut left all cases on one side)": [
+                ""
+            ],
+            "the sample median (the supplied manual cut point left all cases on one side)": [
+                ""
+            ],
             "The sample size could not be computed: a proportion is too close to 0 for the agreement-pattern probabilities to be evaluated. Check the proportions.": [
                 ""
             ],
-            "The sample size delivers the stated limits only if the study observes the anticipated kappa. Roughly half of such studies observe less and finish with a lower limit short of the target, so plan on a conservative anticipated kappa or enrol above the figure shown.": [
+            "The sample size delivers the stated limits only if the study observes the anticipated kappa. Roughly half of such studies observe less and finish with a lower limit short of the target, so plan on a conservative anticipated kappa or enroll above the figure shown.": [
                 ""
             ],
             "The sample size is for the papers' goodness-of-fit chi-square test on one degree of freedom, computed over the cells in which all raters agree on a category plus one pooled cell for any disagreement; a likelihood-ratio test of kappa is an approximate alternative.": [
@@ -21541,10 +21709,13 @@
             "The supplied prevalence is {prevalence}. At a prevalence this far from 50%, the predictive values depend strongly on the error rates: at low prevalence a small change in specificity moves the PPV considerably, and at high prevalence a small change in sensitivity moves the NPV.": [
                 ""
             ],
-            "The table reports a row at {value}, which falls outside the analysed threshold range of {lo}% to {hi}%.": [
+            "The table reports a row at {value}, which falls outside the analyzed threshold range of {lo}% to {hi}%.": [
                 ""
             ],
-            "The table reports rows at {values}, which fall outside the analysed threshold range of {lo}% to {hi}%.": [
+            "The table reports rows at {values}, which fall outside the analyzed threshold range of {lo}% to {hi}%.": [
+                ""
+            ],
+            "The tables show these cells, with the reason in their notes.": [
                 ""
             ],
             "The target-prevalence list is empty, so no projected rows are added from it. Enter comma-separated proportions, for example 0.001,0.01.": [
@@ -21593,6 +21764,9 @@
                 ""
             ],
             "The two likelihood ratios in the table cannot be drawn together on one nomogram.": [
+                ""
+            ],
+            "The two rater variables declare different category sets, and %1$d distinct categories were observed across them, so PABAK uses q = %2$d. Give both variables the same levels if they are meant to share a scale.": [
                 ""
             ],
             "The two rater variables declare different category sets. q is taken from the larger of the two, not from both combined - combining them would count the same clinical category twice and inflate PABAK. Give both variables the same levels if they are meant to share a scale.": [
@@ -21709,7 +21883,7 @@
             "These look like percentages: enter {values} instead.": [
                 ""
             ],
-            "These manual cut point entries were not used: %s. Each must be 'variable=value' using an explanatory variable's name as written; a name containing a comma, semicolon or '=' cannot be given a manual cut.": [
+            "These manual cut point entries were not used: %s. Each must be 'variable=value' naming a continuous explanatory variable with three or more distinct values (a name containing a comma, semicolon or '=' cannot be given a manual cut; two-valued predictors are scored directly on their observed values).": [
                 ""
             ],
             "These markers take the same value in every case and carry no discrimination information: %s. Their AUC of 0.500 has zero empirical variance; the AUC summary withholds the interval and p-value. No clinically useful cutpoint can distinguish the classes. Remove them from the analysis.": [
@@ -21733,7 +21907,10 @@
             "These rows have a 2-by-2 cell count below 5 (smallest cell {minimum}): {rows}. Their likelihood ratios, diagnostic odds ratios and confidence intervals rest on very few cases and may be unstable even when they look informative. At such counts the log-scale intervals for these ratios are approximate: their actual coverage can be above or below the nominal 95%, and where the 0.5 continuity correction was applied it can fall below it. Sensitivity, specificity and Youden's J on the same rows can still be sound, because those depend on the size of the two reference groups rather than on the smallest cell. Treat the ratio columns as exploratory and validate them in a larger independent sample.": [
                 ""
             ],
-            "These rules have no estimate with a confidence interval for the statistic named, so their row is left empty in that facet: {details}. This happens for a pattern that no patient shows (PPV, LR+ and the diagnostic odds ratio are undefined there, and LR- is exactly 1 with no interval) and for a rule on which every patient, or no patient, tests positive. The tables show these cells, with the reason in their notes.": [
+            "These rules have a ratio estimate of exactly 0 (with a valid 0-to-upper confidence interval in the table), which cannot be placed on a logarithmic axis, so their row is left empty in that facet: {details}.": [
+                ""
+            ],
+            "These rules have no estimate with a confidence interval for the statistic named, so their row is left empty in that facet: {details}. This happens for a pattern that no patient shows (PPV, LR+ and the diagnostic odds ratio are undefined there, and LR- is exactly 1 with no interval) and for a rule on which every patient, or no patient, tests positive.": [
                 ""
             ],
             "These tables show the {tag1}raw frequency distribution{tag2} of ratings across raters.\n                        For 2 raters, a cross-tabulation (contingency table) is displayed. For 3+ raters,\n                        all unique rating combinations and their frequencies are shown.": [
@@ -21745,7 +21922,7 @@
             "These variables are now available in your dataset for further analysis.": [
                 ""
             ],
-            "They are computed correctly at those exact values, but they are not shown on the decision curve, and the surrounding rows come from the analysed range.": [
+            "They are computed correctly at those exact values, but they are not shown on the decision curve, and the surrounding rows come from the analyzed range.": [
                 ""
             ],
             "They are imprecise below about 200 patients with and 200 without the event (Van Calster et al. 2019); this sample has %1$s with and %2$s without. Sampling noise alone inflates them, so a well-calibrated model can look miscalibrated, and a small value is no proof of good calibration either.": [
@@ -21941,6 +22118,9 @@
                 ""
             ],
             "This row pools every rater × time-point column as though it were a separate rater: N Raters counts %1$d reads made by %2$d raters, not %1$d raters. Repeated reads by the same rater are correlated, which violates the independence assumption behind Fleiss' kappa and ICC(2,1) and generally makes inter-rater agreement look better than it is. Treat this as a descriptive summary over all reads; for a defensible inter-rater coefficient, restrict the analysis to one time point per rater.": [
+                ""
+            ],
+            "This row pools every rater × time-point column as though it were a separate rater: N Raters counts %1$d reads made by 1 rater, not %1$d raters. Because all columns come from the same rater, this reflects intra-rater consistency rather than inter-rater agreement; select at least two distinct raters at a single time point for an inter-rater coefficient.": [
                 ""
             ],
             "This sample has {pos} disease-present and {neg} disease-absent complete cases. Sensitivity and PPV are limited by the disease-present count and specificity and NPV by the disease-absent count, so with fewer than 10 in one group the statistics that depend on it are driven by single patients and their confidence intervals span most of the possible range. Every likelihood ratio and diagnostic odds ratio inherits that instability.": [
@@ -22514,6 +22694,9 @@
                 ""
             ],
             "undetermined": [
+                ""
+            ],
+            "Uninformative test on Fagan nomogram": [
                 ""
             ],
             "Uninformative: a negative result does not change the probability of disease": [
@@ -23467,7 +23650,7 @@
             "With %1$s patients in the smaller group DeLong's interval is approximate and tends to be too narrow, so a marker carrying no information at all is flagged here somewhat more often than the confidence level implies.": [
                 ""
             ],
-            "With a step of {step}%, the threshold grid starting at {lo}% stops at {last}%, so thresholds above it, up to the requested maximum of {hi}%, are not analysed.": [
+            "With a step of {step}%, the threshold grid starting at {lo}% stops at {last}%, so thresholds above it, up to the requested maximum of {hi}%, are not analyzed.": [
                 ""
             ],
             "With an anticipated kappa of {kappa0} and these proportions, even 1,000,000 subjects, up to six raters and a significance level of 0.20 (the largest this analysis allows) leave the expected lower bound below 0.40, so changing the sample size, the raters or the significance level cannot support a claim of moderate or better reliability here.": [

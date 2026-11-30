@@ -1,0 +1,131 @@
+---
+title: "LASSO Logistic Regression for Clinical Prediction"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{LASSO Logistic Regression for Clinical Prediction}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 7,
+  fig.height = 5
+)
+library(meddecide)
+```
+
+**LASSO Logistic** (`lassologistic()`,
+**meddecide > Prediction Models > LASSO Logistic**) fits penalized binary
+logistic regression (LASSO, Ridge, or Elastic Net) via `glmnet::cv.glmnet()`,
+with an automated data-suitability check, bootstrap optimism correction, and an
+optional integer clinical point-scoring system.
+
+## Bundled dataset
+
+We illustrate `lassologistic()` on the bundled `dca_test_data` cohort (800
+patients, binary `cardiac_event` outcome, demographic and laboratory predictors).
+For a pathology grading example in jamovi, open **PanNEN Classification**
+(`lassologistic_pannen.omv`) from **File > Open > Data Library > meddecide**.
+
+```{r data}
+data("dca_test_data", package = "meddecide")
+df <- dca_test_data
+for (v in c("cardiac_event", "sex", "diabetes", "hypertension", "smoking")) {
+  df[[v]] <- factor(df[[v]])
+}
+table(df$cardiac_event)
+```
+
+## Fitting a cross-validated LASSO model with internal validation
+
+Always specify `outcomeLevel` explicitly so the positive event class is never
+inferred from factor level order. Standardization (`standardize = TRUE`) is
+performed strictly **inside** every cross-validation fold and bootstrap resample
+to prevent preprocessing leakage.
+
+```{r lasso-fit}
+res <- lassologistic(
+  data = df,
+  outcome = "cardiac_event",
+  outcomeLevel = "Yes",
+  explanatory = c("age", "sex", "diabetes", "hypertension",
+                  "smoking", "cholesterol", "troponin", "creatinine"),
+  penalty = "lasso",
+  lambda = "lambda.1se",
+  nfolds = 10,
+  random_seed = 42,
+  suitabilityCheck = TRUE,
+  bootstrapValidation = TRUE,
+  bootstrapN = 50,
+  cv_plot = TRUE,
+  coef_plot = TRUE,
+  roc_plot = TRUE
+)
+
+res$suitabilityReport$asDF
+res$modelSummary$asDF
+res$coefficients$asDF
+res$performance$asDF
+res$validationTable$asDF
+```
+
+```{r lasso-plots}
+res$cv_plot
+res$coef_plot
+```
+
+## Optional integer clinical scoring system
+
+`scoringSystem = TRUE` converts penalized log-odds coefficients into rounded
+integer points (`scoringMethod = "max_scaled"` by default; `"beta10"`,
+`"schneeweiss"` [smallest-contribution units], or `"compare"` are also available).
+Continuous predictors are binarized at their sample median (or manual cutpoints
+via `scoreCutMethod = "manual"`).
+
+```{r lasso-score}
+res_score <- lassologistic(
+  data = df,
+  outcome = "cardiac_event",
+  outcomeLevel = "Yes",
+  explanatory = c("age", "sex", "diabetes", "hypertension",
+                  "smoking", "cholesterol", "troponin", "creatinine"),
+  penalty = "lasso",
+  lambda = "lambda.1se",
+  random_seed = 42,
+  scoringSystem = TRUE,
+  scoringMethod = "compare"
+)
+
+res_score$scoringTable$asDF
+res_score$methodComparison$asDF
+```
+
+## Key statistical and clinical cautions
+
+1. **Apparent vs. internal vs. external validation:** Cross-validation chooses
+   the penalty $\lambda$; it does **not** make the apparent training AUC in
+   `performance` an external validation estimate. Enable
+   `bootstrapValidation = TRUE` to estimate optimism, note that internal
+   correction can still leave residual optimism when events per variable are
+   limited, and validate the locked model externally before clinical use.
+2. **Scoring-system performance is apparent:** Point conversion and median
+   binarization discard information and are evaluated on the development sample;
+   a point score requires its own external validation and calibration check.
+3. **Collinearity and variable selection:** When predictors are strongly
+   correlated, LASSO may select one predictor arbitrarily over another — making
+   individual variable selection unstable even when overall risk predictions
+   remain stable. Consider Elastic Net (`penalty = "elastic"`, $0 < \alpha < 1$)
+   or Ridge (`penalty = "ridge"`) when correlated predictors should share weight.
+4. **Independent patients only:** Supply `patientID` to guard against accidental
+   duplicate patients; `lassologistic()` enforces one independent row per patient
+   and does not model clustered or repeated-measures data.
+5. **Clinical utility:** After validating discrimination and calibration, assess
+   net clinical utility across decision thresholds with
+   [Decision Curve Analysis](18-decision-curve-analysis.html) (`decisioncurve()`).

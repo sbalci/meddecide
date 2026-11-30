@@ -760,6 +760,40 @@ enhancedROC(
 
 ---
 
+## 13. Frozen-Model Validation Report
+
+When evaluating a **locked** risk model (with pre-specified cutoffs) on an
+independent cohort, enable `validationPanel = TRUE` and specify both
+`positiveClass` and `validationNegative`. You can also supply `siteID` for
+multi-site summaries, `impactCutoffs` for pre-locked thresholds,
+`prevalenceScenarios` for rare-disease workload projections, and
+`validationBootstrap = TRUE` for patient-level bootstrap confidence intervals.
+
+```{r frozen-validation}
+data("dca_test_data", package = "meddecide")
+val_df <- dca_test_data
+val_df$cardiac_event <- factor(val_df$cardiac_event)
+val_df$hospital <- factor(val_df$hospital)
+
+enhancedROC(
+  data = val_df,
+  outcome = "cardiac_event",
+  positiveClass = "Yes",
+  validationNegative = "No",
+  predictors = c("basic_model", "biomarker_model"),
+  validationPanel = TRUE,
+  siteID = "hospital",
+  impactCutoffs = "0.10, 0.20",
+  prevalenceScenarios = "0.001, 0.01, 0.05",
+  validationBootstrap = TRUE,
+  validationDraws = 200,
+  seed = 42,
+  customCutoffs = NULL
+)
+```
+
+---
+
 ## References
 
 - DeLong ER, DeLong DM, Clarke-Pearson DL (1988). Comparing the areas under

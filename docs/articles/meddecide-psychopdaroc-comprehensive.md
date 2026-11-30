@@ -41,7 +41,6 @@ output.
 | `psychopdaROC_missing` | 150 | Negative/Positive | ~30% | 2 tests + covariate, NAs | Missing data handling |
 | `psychopdaROC_constant` | 80 | No Event/Event | ~50% | Constant marker (all=50) | Zero variance edge case |
 | `psychopdaROC_large` | 500 | No Disease/Disease | ~30% | 2 biomarkers, site | Large sample / subgroups |
-| `psychopdaROC_advanced` | 250 | Negative/Positive | ~30% | 5 markers, site | Meta-analysis / advanced |
 
 ------------------------------------------------------------------------
 
@@ -930,8 +929,8 @@ correlated. The legacy `metaAnalysis`, `metaAnalysisMethod`,
 `heterogeneityTest`, `forestPlot`, and `overrideMetaAnalysisWarning`
 options are retained as hidden arguments for backward compatibility with
 saved `.omv` files and R scripts, but no pooled AUC, heterogeneity test,
-or pooled forest plot is emitted. Use `delongTest = TRUE` or
-`compareClassifiers = TRUE` (Section 6) to compare multiple markers on
+or pooled forest plot is emitted. Use `delongTest = TRUE` (Section 4) or
+`compareClassifiers = TRUE` (Section 11) to compare multiple markers on
 the same cohort.
 
 ------------------------------------------------------------------------

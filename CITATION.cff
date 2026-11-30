@@ -12,8 +12,8 @@ authors:
     family-names: Balci
     email: serdarbalci@serdarbalci.com
     orcid: 'https://orcid.org/0000-0002-7852-3851'
-date-released: '2026-11-23'
-version: "1.1.6"
+date-released: '2026-11-29'
+version: "1.1.7"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.3997188
@@ -25,7 +25,7 @@ identifiers:
     value: 'https://github.com/sbalci/ClinicoPathJamoviModule/'
     description: GitHub
   - type: url
-    value: 'https://sbalci.github.io/ClinicoPathJamoviModule/'
+    value: 'https://www.serdarbalci.com/meddecide/'
     description: webpage
   - type: url
     value: >-
@@ -50,8 +50,9 @@ repository-code: 'https://github.com/sbalci/meddecide/'
 url: 'https://www.serdarbalci.com/meddecide/'
 abstract: >-
   Medical decision and reliability analysis for jamovi, including diagnostic
-  test evaluation, ROC analysis, interrater agreement, sample-size estimation,
-  sequential testing, and regularized logistic regression.
+  test evaluation, ROC analysis, decision curve analysis, interrater agreement,
+  kappa sample-size estimation, co-testing and sequential testing, latent-class
+  analysis without a gold standard, and regularized logistic regression.
 keywords:
   - jamovi
   - module
@@ -60,8 +61,10 @@ keywords:
   - pathology
   - research
   - biostatistics
-  - survival
-  - agreement
-  - descriptives
-  - plots
+  - diagnostic-accuracy
+  - roc-analysis
+  - decision-curve-analysis
+  - interrater-reliability
+  - kappa
+  - lasso
 license: GPL-2.0-or-later

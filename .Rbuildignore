@@ -1,20 +1,20 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
-.omv$
-build
-docs
-jamovi
+^\.Rhistory$
+\.omv$
+^build$
+^docs$
+^jamovi$
 .*\.code\-workspace$
-.jmo$
+\.jmo$
 ^\.github$
 ^\.github/workflows/check-release\.yaml$
 ^\.github/workflows/check-standard\.yaml$
 ^\.github/workflows/pkgdown\.yaml$
 ^LICENSE\.md$
 ^_pkgdown\.yml$
-^docs$
 ^pkgdown$
-vignettes/
+^vignettes/
 ^\.claude$
 ^CLAUDE\.md$
 ^CITATION\.cff$
@@ -27,8 +27,12 @@ vignettes/
 ^backups/
 ^data/.*\.csv$
 ^.*\.tar\.gz$
-i18n-plans
+^i18n-plans$
 ^_build_site\.R$
+^quality-reports$
+^scripts$
+^tests/testthat/_problems$
+^tests/testthat/testthat-problems\.rds$
 
 # LLM / agent tooling and developer notes -- never part of the package tarball
 ^\.claude/

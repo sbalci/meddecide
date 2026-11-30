@@ -210,7 +210,7 @@ random-effects latent class models).
 ## Missing data
 
 The analysis is complete-case: a patient with a missing result on any selected test is excluded from every
-estimate, and the number of analysed cases out of the total is reported. If results are not missing completely at random, the
+estimate, and the number of analyzed cases out of the total is reported. If results are not missing completely at random, the
 estimates can be biased.
 
 # Recommendations for Practice

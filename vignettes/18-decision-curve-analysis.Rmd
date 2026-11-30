@@ -1,0 +1,132 @@
+---
+title: "Decision Curve Analysis"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Decision Curve Analysis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 7,
+  fig.height = 5
+)
+library(meddecide)
+```
+
+**Decision Curve Analysis** (`decisioncurve()`,
+**meddecide > Decision Curve Analysis > Decision Curve Analysis**) evaluates the
+clinical utility of predicted probabilities (and optional binary clinical
+decision rules) across a range of decision threshold probabilities $p_t$.
+
+At threshold probability $p_t$, a clinician treats if predicted risk $\ge p_t$,
+implicitly valuing a false positive as $p_t / (1 - p_t)$ times a false negative:
+
+$$\text{NB}(p_t) = \frac{\text{TP}}{N} - \frac{\text{FP}}{N}\left(\frac{p_t}{1 - p_t}\right)$$
+
+A model shows clinical utility at $p_t$ only if its net benefit exceeds **both**
+default strategies: **Treat None** ($\text{NB} = 0$) and **Treat All**
+($\text{NB}_{\text{all}}(p_t) = \pi - (1 - \pi)\frac{p_t}{1 - p_t}$, where $\pi$
+is the observed event proportion).
+
+## Bundled dataset
+
+`dca_test_data` contains 800 simulated patients with a binary outcome
+(`cardiac_event`) and predicted risks from several models (`basic_model`,
+`enhanced_model`, `biomarker_model`, `miscalibrated_model`, `poor_model`).
+
+```{r data}
+data("dca_test_data", package = "meddecide")
+dca <- dca_test_data
+dca$cardiac_event <- factor(dca$cardiac_event)
+table(dca$cardiac_event)
+```
+
+## Comparing risk models with bootstrap bands and pairwise tests
+
+```{r dca-main}
+dca_res <- decisioncurve(
+  data = dca,
+  outcome = "cardiac_event",
+  outcomePositive = "Yes",
+  models = c("basic_model", "enhanced_model", "biomarker_model"),
+  decisionRulePositive = NULL,
+  thresholdRange = "clinical",
+  showTable = TRUE,
+  selectedThresholds = "0.05, 0.10, 0.15, 0.20, 0.30",
+  showPlot = TRUE,
+  showBenefitRange = TRUE,
+  showInterventionAvoided = TRUE,
+  confidenceIntervals = TRUE,
+  bootReps = 200,
+  seed = 42,
+  compareModels = TRUE
+)
+
+dca_res$resultsTable$asDF
+dca_res$benefitRangeTable$asDF
+dca_res$comparisonTable$asDF
+```
+
+```{r dca-plot}
+dca_res$dcaPlot
+```
+
+## Adding a binary clinical decision rule
+
+A binary rule (e.g., high-risk category yes/no) can be plotted and compared
+directly on the exact same complete-case cohort alongside continuous risk models:
+
+```{r dca-rule}
+dca$high_risk_rule <- factor(ifelse(dca$risk_category == "High", "Treat", "Observe"))
+dca_rule <- decisioncurve(
+  data = dca,
+  outcome = "cardiac_event",
+  outcomePositive = "Yes",
+  models = c("basic_model", "biomarker_model"),
+  clinicalDecisionRule = TRUE,
+  decisionRuleVar = "high_risk_rule",
+  decisionRulePositive = "Treat",
+  decisionRuleLabel = "High-Risk Rule",
+  showBenefitRange = TRUE
+)
+dca_rule$benefitRangeTable$asDF
+```
+
+## Interpreting decision curves safely
+
+1. **Calibration matters:** Unlike AUC, net benefit penalizes miscalibrated
+   probabilities. Check model calibration (`enhancedROC(..., calibrationAnalysis = TRUE)`)
+   before relying on a decision curve — comparing `miscalibrated_model` against
+   `biomarker_model` illustrates how poor calibration can push net benefit below
+   Treat None or Treat All.
+2. **Range of benefit, not an "optimal threshold":** Threshold probability $p_t$
+   encodes clinical preferences (relative harm of over-treatment vs. missed
+   disease), not a parameter to optimize from the curve. Report the **Range of
+   Benefit** where the model beats both default strategies, and verify that it
+   covers clinically relevant thresholds.
+3. **Pointwise intervals vs. simultaneous bands:** Pointwise bootstrap intervals
+   (`ciBand = "pointwise"`) quantify uncertainty at a single threshold; use
+   simultaneous bands (`ciBand = "simultaneous"`) for inference across the entire
+   threshold window, and use `compareModels = TRUE` (Holm-adjusted paired
+   bootstrap) to test differences between models.
+4. **No case-control prevalence transport:** Net benefit and Treat All use the
+   observed event proportion in the dataset. Do **not** apply `decisioncurve()`
+   directly to case-control or artificially enriched samples without prior
+   recalibration to the target population prevalence.
+5. **Fixed-horizon binary outcomes only:** Right-censored time-to-event data
+   cannot be analyzed by dropping censored observations; use survival-specific
+   decision curve methods when follow-up is incomplete.
+6. **Apparent vs. external utility:** When predicted risks were fitted on the
+   same dataset, displayed net benefit is apparent and can be optimistic; validate
+   on an independent cohort before clinical deployment.
+
+See [Choosing and interpreting an analysis](17-methods-and-interpretation.html)
+for cross-module guidance.

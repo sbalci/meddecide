@@ -712,7 +712,7 @@ A results object containing:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # pROC::aSAH ships with pROC, an Import, so the example runs in every module that
 # carries this analysis. positiveClass and validationNegative are Level options: always
 # required arguments (validationNegative = NULL unless the frozen-model report is used).
@@ -722,5 +722,78 @@ enhancedROC(
     positiveClass = "Poor",
     validationNegative = NULL,
     predictors = c("s100b", "ndka"))
-} # }
+#> 
+#>  CLINICAL ROC ANALYSIS RESULTS
+#> 
+#>  ANALYSIS RESULTS
+#> 
+#>  <div style='margin: 10px 0;'><div style='background-color: rgba(234,
+#>  88, 12, 0.10); border-left: 4px solid #fdba74; padding: 12px; margin:
+#>  8px 0; border-radius: 4px;'>Important: Limited Diagnostic Performance:
+#>  ndka
+#>  <span style='color: inherit;'>Limited diagnostic performance for ndka:
+#>  AUC=0.612. • AUC below 0.7 indicates limited discriminative ability. •
+#>  Check data quality and the coding of the outcome and the marker. •
+#>  These bands are a rough teaching scale, not a clinical standard; other
+#>  authors label the same ranges differently (Hosmer, Lemeshow &amp;
+#>  Sturdivant 2013 call 0.7-0.8 acceptable, 0.8-0.9 excellent and 0.9 or
+#>  more outstanding).<div style='background-color: rgba(37, 99, 235,
+#>  0.08); border-left: 4px solid #93c5fd; padding: 12px; margin: 8px 0;
+#>  border-radius: 4px;'>Note: Analysis Finished with Warnings
+#>  <span style='color: inherit;'>ROC analysis finished with at least one
+#>  important warning above. • Analyzed 2 predictors (best: s100b,
+#>  AUC=0.731) with n=113 observations. • Read the warnings above before
+#>  using the AUC values, confidence intervals and cutoffs in the tables
+#>  below.
+#> 
+#>  Outcome Coding: Which Level Is Positive                 
+#>  ─────────────────────────────────────────────────────── 
+#>    Outcome level    N     Role in this analysis          
+#>  ─────────────────────────────────────────────────────── 
+#>    Good             72    Negative                       
+#>    Poor             41    Positive (condition present)   
+#>  ─────────────────────────────────────────────────────── 
+#> 
+#> 
+#>  Area Under the Curve (AUC) Summary                                                                                                                                                                  
+#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Predictor    AUC          AUC Lower CI    AUC Upper CI    Standard Error    AUC Interpretation    AUC in Context                                                                                  
+#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    s100b        0.7313686       0.6301182       0.8326189         0.0516593    Fair                  A random case has a higher value than a random non-case 73% of the time (ties count one half)   
+#>    ndka         0.6119580       0.5012450       0.7226710         0.0564873    Poor                  A random case has a higher value than a random non-case 61% of the time (ties count one half)   
+#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. s100b: 95% confidence intervals for the AUC use DeLong's method (DeLong et al., 1988). They are Wald intervals on the AUC scale: the AUC plus or minus z times DeLong's standard error,
+#>    truncated to 0-1.
+#> 
+#>    ndka: 95% confidence intervals for the AUC use DeLong's method (DeLong et al., 1988). They are Wald intervals on the AUC scale: the AUC plus or minus z times DeLong's standard error,
+#>    truncated to 0-1.
+#> 
+#> 
+#>  Optimal Cutoff Analysis                                                                                                                                            
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Predictor    Optimal Cutoff    Youden's J    Sensitivity    Specificity    Accuracy     Performance Summary                                                      
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    s100b             0.2050000     0.4397019      0.6341463      0.8055556    0.7433628    Youden index 0.44 at this cutoff (sensitivity 0.63, specificity 0.81).   
+#>    ndka             11.0800000     0.2212060      0.7073171      0.5138889    0.5840708    Youden index 0.22 at this cutoff (sensitivity 0.71, specificity 0.51).   
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. Sensitivity, specificity and accuracy are reported at a cutoff that was searched for on these same data, so they are optimistic; they are not
+#>    cross-validated or externally validated estimates. The Clopper-Pearson intervals for sensitivity and specificity in the Diagnostic Performance table treat
+#>    this cutoff as fixed in advance, so they are centered on these optimistic values and understate the uncertainty.
+#>    Note. A patient is test-positive when the marker is at or above the cutoff. Cutoffs lie midway between adjacent observed values, so a reported cutoff need
+#>    not occur in the data.
+#> 
+#> 
+#>  Diagnostic Performance Metrics                                                                                                          
+#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Predictor    Cutoff        Sensitivity    Sensitivity 95% CI    Specificity    Specificity 95% CI    Accuracy     Balanced Accuracy   
+#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    s100b         0.2050000      0.6341463    (0.469, 0.779)          0.8055556    (0.695, 0.889)        0.7433628            0.7198509   
+#>    ndka         11.0800000      0.7073171    (0.545, 0.839)          0.5138889    (0.393, 0.633)        0.5840708            0.6106030   
+#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. Sensitivity and specificity intervals are 95% Clopper-Pearson exact binomial intervals (Clopper & Pearson 1934). They treat
+#>    the cutoff as fixed in advance, although it was chosen on these data, so they understate the uncertainty.
+#> 
+
+
+# }
 ```

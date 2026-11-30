@@ -97,7 +97,7 @@ A results object containing:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # kappaSize::CIBinary example: anticipated kappa 0.60 to be reported with a
 # 95 percent CI of [0.40, 0.80], 2 raters, trait prevalence 0.20
 kappaSizeCI(
@@ -109,5 +109,29 @@ kappaSizeCI(
     props = "0.20, 0.80",
     raters = "2",
     alpha = 0.05)
-} # }
+#> 
+#>  CONFIDENCE INTERVAL APPROACH FOR THE NUMBER OF SUBJECTS REQUIRED
+#> 
+#>  <div style='margin:6px 0; padding:8px 10px; border-left:3px solid
+#>  #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:
+#>  inherit;'>Required sample size: 118 subjects, each rated by both
+#>  raters.<div style='margin:6px 0; padding:8px 10px; border-left:3px
+#>  solid #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:
+#>  inherit;'>Note: This is a planning expectation, not a guarantee. The
+#>  sample size delivers the stated limits only if the study observes the
+#>  anticipated kappa. Roughly half of such studies observe less and
+#>  finish with a lower limit short of the target, so plan on a
+#>  conservative anticipated kappa or enroll above the figure shown. This
+#>  sample size is planned for the model-based goodness-of-fit interval;
+#>  it does not establish the requested precision for the Wald, Fisher-z
+#>  or bootstrap intervals that agreement software usually reports for
+#>  Cohen's or Fleiss' κ. Report the goodness-of-fit interval, or size the
+#>  study for the interval that will be reported. For any pair of raters
+#>  this κ equals Cohen's κ when the raters share the same category
+#>  frequencies (no rater bias); when their frequencies differ, it does
+#>  not.
+#> Required sample size: 118
+#> At least 118 subjects rated by 2 raters are needed for the confidence limits to fall within [0.4, 0.8], if the observed kappa comes in at 0.6.
+#> The lower limit (0.4) drives the sample size; the expected upper limit then falls at or inside 0.8.
+# }
 ```

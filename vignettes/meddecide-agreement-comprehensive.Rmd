@@ -169,7 +169,7 @@ Grade 1 vs Grade 2.
 
 ```{r ordinal-linear}
 # Dataset: agreement_ordinal
-# Raters: PathologistA, PathologistB (Grade 1/2/3)
+# Raters: PathologistA, PathologistB (Grade 1/2/3/4)
 
 agreement_ordinal <- read.csv(paste0(data_path, "agreement_ordinal.csv"))
 
@@ -245,11 +245,10 @@ agreement(
     conditionBVars = NULL,
     vars = vars(SeniorPath1, SeniorPath2, MidLevelPath, JuniorPath1, JuniorPath2),
     lightKappa = TRUE,
-    # Rater clustering
+    # Rater clustering (note: clusterDistance applies to continuous ratings; categorical data uses agreement distance)
     raterClustering = TRUE,
     clusterMethod = "hierarchical",     # or "kmeans"
-    clusterDistance = "correlation",     # or "euclidean", "manhattan"
-    clusterLinkage = "average",         # or "complete", "ward.D2"
+    clusterLinkage = "average",         # or "complete", "ward"
     nClusters = 2,
     showDendrogram = TRUE,
     showClusterHeatmap = TRUE,
@@ -310,8 +309,7 @@ agreement(
     meanSpearman = TRUE,        # Mean Spearman correlation
     robinsonA = TRUE,           # Robinson's A
     maxwellRE = TRUE,           # Maxwell's Random Effect model
-    iota = TRUE,                # Iota index
-    iotaStandardize = TRUE,     # Standardize before computing
+    iota = TRUE,                # Single-variable iota index
     # Subgroup
     agreementBySubgroup = TRUE,
     subgroupVariable = tumor_type
@@ -1009,7 +1007,7 @@ agreement(
 
 ---
 
-## 24. Complete Example: All Continuous Options
+## 23. Complete Example: All Continuous Options
 
 ```{r kitchen-sink-continuous}
 agreement(
@@ -1034,7 +1032,6 @@ agreement(
     meanPearson = TRUE,
     maxwellRE = TRUE,
     iota = TRUE,
-    iotaStandardize = TRUE,
     kripp = TRUE,
     krippMethod = "interval",
     # Bootstrap
@@ -1067,7 +1064,8 @@ agreement(
 |-----------|--------|---------------------|
 | Binary/Nominal | 2 | Cohen's kappa, Gwet's AC1, PABAK, specific agreement |
 | Binary/Nominal | 3+ | Fleiss' kappa, Light's kappa, Krippendorff's alpha |
-| Ordinal | 2+ | Weighted kappa (linear/quadratic), Kendall's W |
+| Ordinal | 2 | Weighted Cohen's kappa (linear/quadratic), ordinal Krippendorff's alpha, Kendall's W |
+| Ordinal | 3+ | All-pairs weighted Cohen's kappa, ordinal Krippendorff's alpha, Gwet's AC2, Kendall's W (overall Fleiss' kappa is unweighted) |
 | Continuous | 2 | ICC, Bland-Altman, Lin's CCC, TDI |
 | Continuous | 3+ | ICC, mean Pearson/Spearman, rater clustering |
 | Any with NAs | Any | Krippendorff's alpha |

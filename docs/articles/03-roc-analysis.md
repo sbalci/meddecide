@@ -47,7 +47,7 @@ both are chosen rather than guessing which level means “disease”.
 
 `resultsTable` and `plotROC` hold one element per marker, hence `[[1]]`.
 
-By default the cut-point maximises Youden’s J (sensitivity +
+By default the cut-point maximizes Youden’s J (sensitivity +
 specificity - 1) and the AUC confidence interval uses DeLong’s standard
 error on the logit scale (`aucInference = "logit"`). With 20 cases, as
 here, the interval is wide and the “optimal” cut-point is unstable; a

@@ -1,64 +1,30 @@
-pandoc: '3.10'
+pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   01-introduction: 01-introduction.html
   02-comprehensive-guide: 02-comprehensive-guide.html
-  03-agreement-advanced-features: 03-agreement-advanced-features.html
   03-agreement-analysis: 03-agreement-analysis.html
   03-roc-analysis: 03-roc-analysis.html
-  04-decision-tree-guide: 04-decision-tree-guide.html
-  05-decision-tree-analysis: 05-decision-tree-analysis.html
-  06-decision-tree-vs-markov: 06-decision-tree-vs-markov.html
-  06-jamovi-workflow-examples: 06-jamovi-workflow-examples.html
-  07-bayesian-decision-curve-analysis: 07-bayesian-decision-curve-analysis.html
-  07-decision-trees: 07-decision-trees.html
   07-kappasizeci-comprehensive: 07-kappasizeci-comprehensive.html
-  08-decision-panel-clinical: 08-decision-panel-clinical.html
   08-kappasizefixedn-comprehensive: 08-kappasizefixedn-comprehensive.html
-  09-decision-panel-advanced: 09-decision-panel-advanced.html
   09-kappasizepower-comprehensive: 09-kappasizepower-comprehensive.html
-  10-decision-panel-optimization: 10-decision-panel-optimization.html
-  11-precision-oncology: 11-precision-oncology.html
   12-nogoldstandard: 12-nogoldstandard.html
   13-diagnostic-tests: 13-diagnostic-tests.html
-  14-diagnostic-style-quick-guide: 14-diagnostic-style-quick-guide.html
+  14-decision-compare-combine: 14-decision-compare-combine.html
   15-diagnostic-style-clustering: 15-diagnostic-style-clustering.html
   16-use-in-r: 16-use-in-r.html
-  17-introduction-legacy: 17-introduction-legacy.html
-  18-roc-analysis-legacy: 18-roc-analysis-legacy.html
-  19-decisionpanel-advanced-legacy: 19-decisionpanel-advanced-legacy.html
-  20-decisionpanel-clinical-legacy: 20-decisionpanel-clinical-legacy.html
-  21-decisionpanel-optimization-legacy: 21-decisionpanel-optimization-legacy.html
-  22-diagnostic-style-clustering-legacy: 22-diagnostic-style-clustering-legacy.html
-  23-diagnostic-style-quick-guide-legacy: 23-diagnostic-style-quick-guide-legacy.html
-  24-agreement-analysis-legacy: 24-agreement-analysis-legacy.html
-  25-diagnostic-tests-legacy: 25-diagnostic-tests-legacy.html
-  25-jamovi-workflow-examples-legacy: 25-jamovi-workflow-examples-legacy.html
-  26-medical-decision-tree-guide-legacy: 26-medical-decision-tree-guide-legacy.html
-  27-nogoldstandard-legacy: 27-nogoldstandard-legacy.html
-  28-decision-tree-examples-legacy: 28-decision-tree-examples-legacy.html
-  29-decision-tree-vs-markov-analysis-legacy: 29-decision-tree-vs-markov-analysis-legacy.html
-  30-decisiontree-analysis-vignette-legacy: 30-decisiontree-analysis-vignette-legacy.html
-  31-precision-oncology-biomarkers-legacy: 31-precision-oncology-biomarkers-legacy.html
-  31-treeadvanced-comprehensive: 31-treeadvanced-comprehensive.html
-  32-vignettes-legacy: 32-vignettes-legacy.html
-  33-use-in-r-legacy: 33-use-in-r-legacy.html
+  17-methods-and-interpretation: 17-methods-and-interpretation.html
+  18-decision-curve-analysis: 18-decision-curve-analysis.html
+  19-lasso-logistic: 19-lasso-logistic.html
   34-cotest-analysis: 34-cotest-analysis.html
-  35-screening-calculator-comprehensive: 35-screening-calculator-comprehensive.html
   36-sequential-testing-comprehensive: 36-sequential-testing-comprehensive.html
-  38-modelbuilder-comprehensive: 38-modelbuilder-comprehensive.html
-  clinicopath-descriptives-agreement-comprehensive: clinicopath-descriptives-agreement-comprehensive.html
-  decisionpanel_threshold_calculator: decisionpanel_threshold_calculator.html
-  meddecide-01-oncodatasets-examples: meddecide-01-oncodatasets-examples.html
-  meddecide-05-decisiongraph-comprehensive: meddecide-05-decisiongraph-comprehensive.html
   meddecide-09-digital-pathology-validation: meddecide-09-digital-pathology-validation.html
-  meddecide-15-multiclass-diagnostics-comprehensive: meddecide-15-multiclass-diagnostics-comprehensive.html
-  meddecide-31-latentbiomarker: meddecide-31-latentbiomarker.html
   meddecide-32-ysrb-interobserver: meddecide-32-ysrb-interobserver.html
+  meddecide-agreement-comprehensive: meddecide-agreement-comprehensive.html
   meddecide-enhancedroc-comprehensive: meddecide-enhancedroc-comprehensive.html
   meddecide-psychopdaroc-comprehensive: meddecide-psychopdaroc-comprehensive.html
-last_built: 2026-08-14T17:03Z
+last_built: 2026-11-29T20:18Z
 urls:
   reference: https://www.serdarbalci.com/meddecide/reference
   article: https://www.serdarbalci.com/meddecide/articles

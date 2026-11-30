@@ -78,7 +78,7 @@
   : LASSO Logistic Regression for Binary Classification
 - [`meddecide-package`](https://www.serdarbalci.com/meddecide/reference/meddecide-package.md)
   [`meddecide`](https://www.serdarbalci.com/meddecide/reference/meddecide-package.md)
-  : Functions for Medical Decision Making in ClinicoPath jamovi Module
+  : Medical Decision and Reliability Analysis for 'jamovi'
 - [`nogoldstandard()`](https://www.serdarbalci.com/meddecide/reference/nogoldstandard.md)
   : Analysis Without Gold Standard
 - [`nomogrammer()`](https://www.serdarbalci.com/meddecide/reference/nomogrammer.md)

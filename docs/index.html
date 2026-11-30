@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,19 +51,22 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
+    <li><a class="dropdown-item" href="articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
     <li><a class="dropdown-item" href="articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>ROC</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>ROC &amp; prediction</h6></li>
     <li><a class="dropdown-item" href="articles/03-roc-analysis.html">ROC Curve Analysis</a></li>
     <li><a class="dropdown-item" href="articles/meddecide-enhancedroc-comprehensive.html">Clinical ROC Analysis (enhancedROC) - Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="articles/meddecide-psychopdaroc-comprehensive.html">Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</a></li>
+    <li><a class="dropdown-item" href="articles/18-decision-curve-analysis.html">Decision Curve Analysis</a></li>
+    <li><a class="dropdown-item" href="articles/19-lasso-logistic.html">LASSO Logistic Regression for Clinical Prediction</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Sample size</h6></li>
     <li><a class="dropdown-item" href="articles/07-kappasizeci-comprehensive.html">Sample Size Calculations for Interobserver Agreement Studies</a></li>
     <li><a class="dropdown-item" href="articles/08-kappasizefixedn-comprehensive.html">Expected kappa lower bound with a fixed sample size</a></li>
-    <li><a class="dropdown-item" href="articles/09-kappasizepower-comprehensive.html">Complete Guide to kappasizepower: Power Analysis for Inter-rater Agreement Studies</a></li>
+    <li><a class="dropdown-item" href="articles/09-kappasizepower-comprehensive.html">Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -201,7 +204,7 @@
 </tr>
 </tbody>
 </table>
-<p>Release checks distinguish regression tests, independent numerical comparisons, native jamovi behavior, and clinical validation. A passing comparison supports the methods and cases checked; it does not establish correctness of every option or clinical validity in a new population. See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.4_20261108.md" class="external-link">1.1.4 release review</a>.</p>
+<p>Release checks distinguish regression tests, independent numerical comparisons, native jamovi behavior, and clinical validation. A passing comparison supports the methods and cases checked; it does not establish correctness of every option or clinical validity in a new population. See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.7_20261129.md" class="external-link">1.1.7 release review</a>.</p>
 <hr>
 </div>
 <div class="section level2">
@@ -224,7 +227,7 @@
 <h3 id="in-jamovi-recommended">In jamovi (Recommended)<a class="anchor" aria-label="anchor" href="#in-jamovi-recommended"></a>
 </h3>
 <ol style="list-style-type: decimal">
-<li>Open <strong>jamovi</strong> (2.7 or later; meddecide 1.1.4 needs at least 2.7.27).</li>
+<li>Open <strong>jamovi</strong> (2.7 or later; meddecide 1.1.7 needs at least 2.7.27).</li>
 <li>Click the <strong>Modules</strong> (+) button in the top right corner, then <strong>jamovi library</strong>.</li>
 <li>Search for <strong>meddecide</strong> and click <strong>Install</strong>.</li>
 </ol>
@@ -286,13 +289,13 @@
 </h2>
 <ul>
 <li>
-<strong>Module Website &amp; Vignettes</strong>: <a href="https://www.serdarbalci.com/meddecide/" class="uri">https://www.serdarbalci.com/meddecide/</a>
+<strong>Module Website &amp; Vignettes</strong>: <a href="https://www.serdarbalci.com/meddecide/">https://www.serdarbalci.com/meddecide/</a>
 </li>
 <li>
-<strong>ClinicoPath Umbrella Ecosystem</strong>: <a href="https://www.serdarbalci.com/ClinicoPathJamoviModule/" class="external-link uri">https://www.serdarbalci.com/ClinicoPathJamoviModule/</a>
+<strong>ClinicoPath Umbrella Ecosystem</strong>: <a href="https://www.serdarbalci.com/ClinicoPathJamoviModule/" class="external-link">https://www.serdarbalci.com/ClinicoPathJamoviModule/</a>
 </li>
 <li>
-<strong>GitHub Repository</strong>: <a href="https://github.com/sbalci/meddecide/" class="external-link uri">https://github.com/sbalci/meddecide/</a>
+<strong>GitHub Repository</strong>: <a href="https://github.com/sbalci/meddecide/" class="external-link">https://github.com/sbalci/meddecide/</a>
 </li>
 <li>
 <strong>Issue Tracking &amp; Feedback</strong>: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/issues" class="external-link">GitHub Issues</a>
@@ -304,13 +307,14 @@
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
 <p>If you use meddecide in your research or publications, please cite:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="va">@manual</span>{<span class="ot">balci2026clinicopath</span>,</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">title</span>  = {ClinicoPath: jamovi Module for Clinicopathological Research},</span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="va">@manual</span>{<span class="ot">balci2026meddecide</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">title</span>  = {meddecide: Medical Decision and Reliability Analysis for jamovi},</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="dt">author</span> = {Serdar Balci},</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">url</span>    = {https://www.serdarbalci.com/ClinicoPathJamoviModule/},</span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="dt">doi</span>    = {10.5281/zenodo.3997188}</span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>}</span></code></pre></div>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">note</span>   = {Part of the ClinicoPath ecosystem},</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="dt">url</span>    = {https://www.serdarbalci.com/meddecide/},</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="dt">doi</span>    = {10.5281/zenodo.3997188}</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>

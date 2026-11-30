@@ -538,7 +538,7 @@ comparative ROC analysis. Essential for biomarker validation, diagnostic
 test evaluation, and clinical decision support in medical research.
 }
 \examples{
-\dontrun{
+\donttest{
 # pROC::aSAH ships with pROC, an Import, so the example runs in every module that
 # carries this analysis. positiveClass and validationNegative are Level options: always
 # required arguments (validationNegative = NULL unless the frozen-model report is used).

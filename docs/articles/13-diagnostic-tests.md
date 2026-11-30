@@ -91,23 +91,63 @@ only shows the mechanics.
 `#> "p.tndp"  0.04900469 0.1762226`\
 `#> "p.dntp"  0.11474139 0.2667403`\
 `#> "p.dptn"  0.05458560 0.1948586`\
-`calc``$``plot1``           ``# Fagan nomogram`
+`calc``$``plot1``                 ``# Fagan nomogram`
 
 ![](13-diagnostic-tests_files/figure-html/calculator-1.png)
 
 The Fagan nomogram shows how a positive or negative result moves a
 pre-test probability to a post-test probability through the likelihood
-ratios. By default the pre-test probability is the prevalence in the
-table; set `pp = TRUE` and `pprob` to use a prevalence from your own
-population.
+ratios. By default the pre-test probability is the observed prevalence
+in the table; set `pp = TRUE` and `pprob` to transport PPV and NPV to a
+known population prevalence:
+
+\
+`calc_rare`` ``<-`` `[`decisioncalculator`](https://www.serdarbalci.com/meddecide/reference/decisioncalculator.md)`(`\
+`  TP ``=`` ``90``, FN ``=`` ``10``, TN ``=`` ``80``, FP ``=`` ``20``,`\
+`  pp ``=`` ``TRUE``, pprob ``=`` ``0.02``,`\
+`  showWorkload ``=`` ``TRUE``,`\
+`  prevalenceScenarios ``=`` ``"0.001, 0.01, 0.02"`\
+`)`\
+`calc_rare``$``ratioTable``$``asDF`\
+`#>     tablename Sens Spec AccurT PrevalenceD        PPV       NPV`\
+`#> "1"  Measures  0.9  0.8   0.85        0.02 0.08411215 0.9974555`\
+`#>     PostTestProbDisease PostTestProbNeg LRP   LRN`\
+`#> "1"          0.08411215     0.002544529 4.5 0.125`\
+`calc_rare``$``screeningWorkload``$``asDF`\
+`#>        source    unit prevalence population   tp    fp   fn    tn flags`\
+`#> "1"  Observed patient      0.500        200 90.0  20.0 10.0  80.0 110.0`\
+`#> "2" Projected patient      0.020       1000 18.0 196.0  2.0 784.0 214.0`\
+`#> "3" Projected patient      0.001       1000  0.9 199.8  0.1 799.2 200.7`\
+`#> "4" Projected patient      0.010       1000  9.0 198.0  1.0 792.0 207.0`\
+`#>             ppv       npv flags_per_1000 flags_per_detected tests_per_detected`\
+`#> "1" 0.818181818 0.8888889          550.0           1.222222           2.222222`\
+`#> "2" 0.084112150 0.9974555          214.0          11.888889          55.555556`\
+`#> "3" 0.004484305 0.9998749          200.7         223.000000        1111.111111`\
+`#> "4" 0.043478261 0.9987390          207.0          23.000000         111.111111`
+
+### Zero-cell rule
+
+When a 2 x 2 cell is zero,
+[`decision()`](https://www.serdarbalci.com/meddecide/reference/decision.md)
+and
+[`decisioncalculator()`](https://www.serdarbalci.com/meddecide/reference/decisioncalculator.md)
+apply one explicit rule: a likelihood ratio or DOR with an empty
+denominator cell uses a 0.5 continuity adjustment; an empty numerator
+cell gives an exact 0 with a one-sided `[0, U]` interval; and `0/0` or
+an inverted small-arm ratio is left blank rather than fabricated.
 
 ## See also
 
+- [Comparing and Combining Diagnostic
+  Tests](https://www.serdarbalci.com/meddecide/articles/14-decision-compare-combine.md)
+  for two or three tests on the same patients
+  ([`decisioncompare()`](https://www.serdarbalci.com/meddecide/reference/decisioncompare.md),
+  [`decisioncombine()`](https://www.serdarbalci.com/meddecide/reference/decisioncombine.md)).
 - [Co-Testing
   Analysis](https://www.serdarbalci.com/meddecide/articles/34-cotest-analysis.md)
   and [Sequential
   Testing](https://www.serdarbalci.com/meddecide/articles/36-sequential-testing-comprehensive.md)
-  for two tests.
+  for calculator models of two tests.
 - [Analysis Without Gold
   Standard](https://www.serdarbalci.com/meddecide/articles/12-nogoldstandard.md)
   when there is no reference standard.

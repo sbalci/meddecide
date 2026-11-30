@@ -1,19 +1,15 @@
 #' \code{meddecide}
 #'
-#' @title Functions for Medical Decision Making in ClinicoPath jamovi Module
+#' @title Medical Decision and Reliability Analysis for 'jamovi'
 #'
-#' @description `meddecide` meddecide help researchers to generate natural
-#' language summaries of their dataset, generate cross tables with statistical
-#' tests, and survival analysis with survival tables, survival plots,
-#' and natural language summaries.
+#' @description \code{meddecide} provides medical decision analysis, diagnostic
+#' test evaluation, ROC analysis, decision curve analysis, regularized logistic
+#' prediction modeling, latent-class analysis without a gold standard,
+#' interrater reliability, and kappa sample-size planning as both a 'jamovi'
+#' module and an R package.
 #'
-# @details The main functions are-
-# \itemize{
-#   \item \code{\link[tableone]{tableone}} function to produce Table One.
-#  }
-#'
-#' For more documentation, see the
-#' \href{https://www.serdarbalci.com/ClinicoPathJamoviModule/}{Website}.
+#' For full documentation and worked vignettes, see the
+#' \href{https://www.serdarbalci.com/meddecide/}{meddecide website}.
 #'
 #' @docType package
 #' @aliases meddecide meddecide-package

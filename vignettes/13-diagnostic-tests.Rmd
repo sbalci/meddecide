@@ -59,17 +59,39 @@ the mechanics.
 calc <- decisioncalculator(TP = 90, FN = 10, TN = 80, FP = 20,
                            ci = TRUE, fagan = TRUE)
 calc$epirTable_ratio$asDF  # estimates with 95% confidence intervals
-calc$plot1           # Fagan nomogram
+calc$plot1                 # Fagan nomogram
 ```
 
 The Fagan nomogram shows how a positive or negative result moves a pre-test
 probability to a post-test probability through the likelihood ratios. By default
-the pre-test probability is the prevalence in the table; set `pp = TRUE` and
-`pprob` to use a prevalence from your own population.
+the pre-test probability is the observed prevalence in the table; set `pp = TRUE` and
+`pprob` to transport PPV and NPV to a known population prevalence:
+
+```{r calculator-prior}
+calc_rare <- decisioncalculator(
+  TP = 90, FN = 10, TN = 80, FP = 20,
+  pp = TRUE, pprob = 0.02,
+  showWorkload = TRUE,
+  prevalenceScenarios = "0.001, 0.01, 0.02"
+)
+calc_rare$ratioTable$asDF
+calc_rare$screeningWorkload$asDF
+```
+
+### Zero-cell rule
+
+When a 2 x 2 cell is zero, `decision()` and `decisioncalculator()` apply one
+explicit rule: a likelihood ratio or DOR with an empty denominator cell uses a
+0.5 continuity adjustment; an empty numerator cell gives an exact 0 with a
+one-sided `[0, U]` interval; and `0/0` or an inverted small-arm ratio is left
+blank rather than fabricated.
 
 ## See also
 
+- [Comparing and Combining Diagnostic Tests](14-decision-compare-combine.html) for
+  two or three tests on the same patients (`decisioncompare()`, `decisioncombine()`).
 - [Co-Testing Analysis](34-cotest-analysis.html) and
-  [Sequential Testing](36-sequential-testing-comprehensive.html) for two tests.
+  [Sequential Testing](36-sequential-testing-comprehensive.html) for calculator models
+  of two tests.
 - [Analysis Without Gold Standard](12-nogoldstandard.html) when there is no
   reference standard.

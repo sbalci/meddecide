@@ -41,3 +41,7 @@ i18n-plans/
 tests/testthat/_problems/
 tests/testthat/testthat-problems.rds
 .claude/settings.local.json
+
+# Copyrighted reference literature and PDFs must never be tracked
+vignettes/literature/
+*.pdf

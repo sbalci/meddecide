@@ -1,8 +1,8 @@
 # Digital Pathology Validation: Agreement Between Glass and Digital Reads
 
-Validating whole-slide imaging means showing that pathologists reach the
-same scores on digital images as on glass slides. This article shows how
-to analyse such a study with the **Interrater Reliability** analysis
+Validates whole-slide imaging by comparing pathologist scores on digital
+images and glass slides. This article shows how to analyze such a study
+with the **Interrater Reliability** analysis
 ([`agreement()`](https://www.serdarbalci.com/meddecide/reference/agreement.md),
 **meddecide \> Agreement \> Interrater Reliability**), using HER2
 immunohistochemistry scored on a five-level ordinal scale (Null,
@@ -86,8 +86,10 @@ columns in `vars` and the condition-B columns, in the same rater order,
 in `conditionBVars`.
 
 \
+`` # Suppose `paired_study` is a data frame with one row per case and columns ``\
+`# glass_rater1..3 (Condition A) and digital_rater1..3 (Condition B):`\
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
-`  data ``=`` ``study``,                                     ``# one row per case`\
+`  data ``=`` ``paired_study``,`\
 `  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"glass_rater1"``, ``"glass_rater2"``, ``"glass_rater3"``)``,`\
 `  conditionBVars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"digital_rater1"``, ``"digital_rater2"``, ``"digital_rater3"``)``,`\
 `  pairedAgreementTest ``=`` ``TRUE``,`\
@@ -109,14 +111,14 @@ is called from R.
 Landis and Koch (1977) bands, a descriptive convention rather than a
 validated clinical threshold:
 
-| Kappa       | Label          |
-|-------------|----------------|
-| \< 0        | Poor           |
-| 0.00 - 0.20 | Slight         |
-| 0.21 - 0.40 | Fair           |
-| 0.41 - 0.60 | Moderate       |
-| 0.61 - 0.80 | Substantial    |
-| 0.81 - 1.00 | Almost perfect |
+| Kappa           | Label          |
+|-----------------|----------------|
+| \< 0.00         | Poor           |
+| 0.00 to \< 0.20 | Slight         |
+| 0.20 to \< 0.40 | Fair           |
+| 0.40 to \< 0.60 | Moderate       |
+| 0.60 to \< 0.80 | Substantial    |
+| 0.80 to 1.00    | Almost perfect |
 
 Whether a given level is good enough for clinical use is a decision for
 the validation protocol (for whole-slide imaging, see the CAP guideline,

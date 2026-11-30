@@ -84,7 +84,7 @@ A results object containing:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # kappaSize::FixedNBinary example: anticipated kappa 0.7, 100 subjects,
 # 4 raters, trait prevalence 0.50
 kappaSizeFixedN(
@@ -94,5 +94,27 @@ kappaSizeFixedN(
     raters = "4",
     alpha = 0.05,
     n = 100)
-} # }
+#> 
+#>  LOWEST EXPECTED KAPPA FOR A FIXED SAMPLE SIZE
+#> 
+#> character(0)
+#> A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.610.
+#>  <div style='margin:6px 0; padding:8px 10px; border-left:3px solid
+#>  #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:
+#>  inherit;'>Note: This is a planning expectation, not a guarantee. This
+#>  is the bound the study reaches if the agreement it observes lands
+#>  exactly on the anticipated kappa and its category proportions match
+#>  the anticipated ones. Roughly half of such studies will observe less
+#>  agreement than anticipated and end with a lower bound below the figure
+#>  shown, so read it as a planning expectation rather than a guarantee.
+#>  This bound is for the model-based goodness-of-fit interval; the Wald,
+#>  Fisher-z or bootstrap intervals that agreement software usually
+#>  reports for Cohen's or Fleiss' kappa can give a different lower limit
+#>  for the same data. Report the goodness-of-fit interval, or plan for
+#>  the interval that will be reported. For any pair of raters this kappa
+#>  equals Cohen's kappa when the raters share the same category
+#>  frequencies (no rater bias); when their frequencies differ, it does
+#>  not. Note that the anticipated kappa here is the agreement you expect
+#>  to observe, not a null hypothesis value as it is in kappaSizePower.
+# }
 ```

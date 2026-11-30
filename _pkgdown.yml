@@ -24,16 +24,19 @@ articles:
     navbar: Diagnostic tests & decision
     contents:
       - 13-diagnostic-tests
+      - 14-decision-compare-combine
       - 34-cotest-analysis
       - 36-sequential-testing-comprehensive
       - 12-nogoldstandard
 
-  - title: ROC
-    navbar: ROC
+  - title: ROC, prediction & decision curves
+    navbar: ROC & prediction
     contents:
       - 03-roc-analysis
       - meddecide-enhancedroc-comprehensive
       - meddecide-psychopdaroc-comprehensive
+      - 18-decision-curve-analysis
+      - 19-lasso-logistic
 
   - title: Sample size
     navbar: Sample size

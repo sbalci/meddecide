@@ -347,7 +347,7 @@ example:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # outcomePositive and decisionRulePositive are Level options: jamovi forbids a
 # default on them, so both are REQUIRED arguments. Pass NULL for the rule level
 # when no clinical decision rule is used.
@@ -358,5 +358,70 @@ decisioncurve(
     models = c("basic_model", "enhanced_model"),
     decisionRulePositive = NULL
 )
-} # }
+#> 
+#>  DECISION CURVE ANALYSIS
+#> 
+#>  Decision Curve Analysis Summary
+#> 
+#>  Outcome Variable: cardiac_event (Yes = positive)
+#> 
+#>  Models Analyzed: basic_model, enhanced_model
+#> 
+#>  Sample Size: 800 complete cases; 0 of 800 rows excluded for missing
+#>  required values
+#> 
+#>  Prevalence: 13.6% Net benefit and the treat-all line use this sample
+#>  prevalence, so they are valid only when the analyzed rows have the
+#>  outcome rate of the target population (a cohort or consecutive
+#>  series). In a case-control or otherwise enriched sample the curves do
+#>  not describe the source population.
+#> 
+#>  Unit of Analysis: Each row is treated as an independent patient, so
+#>  the data must have one row per patient; several specimens, blocks or
+#>  lesions from one patient make the bootstrap intervals and p-values too
+#>  narrow.
+#> 
+#>  Threshold Range: 5% to 50%
+#> 
+#>  Prediction Requirement: Inputs must be probabilities for the clinical
+#>  outcome and prediction horizon being evaluated. A value range of 0 to
+#>  1 does not establish calibration; calibration must be assessed
+#>  separately in the target population. This binary analysis does not
+#>  account for censoring.
+#> 
+#>  <div style='margin: 10px 0;'><div style='background-color: rgba(202,
+#>  138, 4, 0.12); border-left: 4px solid #fde047; padding: 12px; margin:
+#>  8px 0; border-radius: 4px;'>Warning: Net Benefit Is Not
+#>  Optimism-Corrected
+#>  <span style='color: inherit;'>This analysis cannot tell whether the
+#>  predicted risks, or a clinical rule, were developed on these same
+#>  rows, and it applies no optimism correction. If they were - including
+#>  a cutpoint, a score, or a regression developed here - the net benefit
+#>  is apparent and optimistically biased, and the model can appear to
+#>  beat treat-all when it does not. Predictions from an external dataset
+#>  or from cross-validation avoid this; report which was used.<div
+#>  style='background-color: rgba(37, 99, 235, 0.08); border-left: 4px
+#>  solid #93c5fd; padding: 12px; margin: 8px 0; border-radius:
+#>  4px;'>Note: Analysis Complete
+#>  <span style='color: inherit;'>Decision curve analysis completed: 2
+#>  model(s) evaluated using 800 complete cases. Outcome prevalence: 13.6%
+#>  (109&#x2F;800). Threshold range: 5.0% to 50.0%. Review the decision
+#>  curves and the range of benefit below.
+#> 
+#>  Net Benefit at Selected Thresholds                                                     
+#>  ────────────────────────────────────────────────────────────────────────────────────── 
+#>    Threshold Probability    Treat All     Treat None    basic_model    enhanced_model   
+#>  ────────────────────────────────────────────────────────────────────────────────────── 
+#>                  5.00000     0.0907895     0.0000000      0.0828289         0.0951316   
+#>                 10.00000     0.0402778     0.0000000      0.0519444         0.0656944   
+#>                 15.00000    -0.0161765     0.0000000      0.0410294         0.0405882   
+#>                 20.00000    -0.0796875     0.0000000      0.0215625         0.0287500   
+#>                 25.00000    -0.1516667     0.0000000      0.0070833         0.0129167   
+#>                 30.00000    -0.2339286     0.0000000      0.0085714         0.0051786   
+#>  ────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. Each row is calculated at the exact displayed threshold; selected
+#>    thresholds do not need to coincide with the plotting grid.
+#> 
+
+# }
 ```

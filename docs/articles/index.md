@@ -28,6 +28,8 @@
 
 - [Diagnostic Test
   Evaluation](https://www.serdarbalci.com/meddecide/articles/13-diagnostic-tests.md):
+- [Comparing and Combining Diagnostic
+  Tests](https://www.serdarbalci.com/meddecide/articles/14-decision-compare-combine.md):
 - [Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical
   Decision
   Making](https://www.serdarbalci.com/meddecide/articles/34-cotest-analysis.md):
@@ -36,7 +38,7 @@
 - [Analyzing Diagnostic Tests without a Gold
   Standard](https://www.serdarbalci.com/meddecide/articles/12-nogoldstandard.md):
 
-### ROC
+### ROC, prediction & decision curves
 
 - [ROC Curve
   Analysis](https://www.serdarbalci.com/meddecide/articles/03-roc-analysis.md):
@@ -44,6 +46,10 @@
   Guide](https://www.serdarbalci.com/meddecide/articles/meddecide-enhancedroc-comprehensive.md):
 - [Advanced ROC Analysis (psychopdaROC) - Comprehensive
   Guide](https://www.serdarbalci.com/meddecide/articles/meddecide-psychopdaroc-comprehensive.md):
+- [Decision Curve
+  Analysis](https://www.serdarbalci.com/meddecide/articles/18-decision-curve-analysis.md):
+- [LASSO Logistic Regression for Clinical
+  Prediction](https://www.serdarbalci.com/meddecide/articles/19-lasso-logistic.md):
 
 ### Sample size
 
@@ -51,6 +57,6 @@
   Studies](https://www.serdarbalci.com/meddecide/articles/07-kappasizeci-comprehensive.md):
 - [Expected kappa lower bound with a fixed sample
   size](https://www.serdarbalci.com/meddecide/articles/08-kappasizefixedn-comprehensive.md):
-- [Complete Guide to kappasizepower: Power Analysis for Inter-rater
+- [Complete Guide to kappaSizePower: Power Analysis for Inter-rater
   Agreement
   Studies](https://www.serdarbalci.com/meddecide/articles/09-kappasizepower-comprehensive.md):

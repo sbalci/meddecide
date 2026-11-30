@@ -1475,11 +1475,80 @@ example:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # Two raters scoring the same 250 cases as 0 or 1
 agreement(
     data = histopathology,
     vars = c("Rater 1", "Rater 2"),
     sft = TRUE)
-} # }
+#> 
+#>  INTERRATER RELIABILITY
+#> 
+#>  Interrater Reliability        
+#>  ───────────────────────────── 
+#>                    Cohen's κ   
+#>  ───────────────────────────── 
+#>    Subjects              249   
+#>    Raters                  2   
+#>    Agreement %      91.96787   
+#>    Kappa           0.8205535   
+#>    95% CI Lower    0.7454447   
+#>    95% CI Upper    0.8956623   
+#>    z                12.98160   
+#>    p-value         < .0000001   
+#>  ───────────────────────────── 
+#>    Note. Note: 1 of 250
+#>    cases excluded due to
+#>    missing values (0.4%).
+#>    Analysis based on 249
+#>    complete cases.
+#>    Note. Read as category
+#>    codes, not
+#>    measurements: Rater 1,
+#>    Rater 2. These columns
+#>    are numeric and every
+#>    value is a whole number
+#>    no greater than 10,
+#>    which is what a rating
+#>    scale looks like, so
+#>    kappa was computed on
+#>    them. If they are
+#>    measurements (a
+#>    percentage, a count, a
+#>    size), kappa is the
+#>    wrong coefficient - use
+#>    ICC, Lin's CCC or the
+#>    Bland-Altman limits
+#>    instead.
+#>    Note. 95% confidence
+#>    interval from the
+#>    non-null asymptotic
+#>    standard error
+#>    (vcd::Kappa), which
+#>    agrees with
+#>    psych::cohen.kappa. The
+#>    z and p-value test H0:
+#>    kappa = 0 and use the
+#>    null standard error, so
+#>    z is not kappa divided
+#>    by the interval's
+#>    standard error.
+#> 
+#> 
+#>  DATA SUMMARY
+#> 
+#>  Contingency Table (2 Raters)      
+#>  ───────────────────────────────── 
+#>    Rater 1    0     1      Total   
+#>  ───────────────────────────────── 
+#>    0          74      6       80   
+#>    1          14    155      169   
+#>    Total      88    161      249   
+#>  ───────────────────────────────── 
+#>    Note. N = 249 cases. Cell
+#>    counts show frequency of
+#>    agreement/disagreement
+#>    patterns.
+#> 
+# }
 ```
