@@ -641,10 +641,11 @@ refs:
 
     boot:
         type: software
-        author: Angelo Canty, Brian Ripley, Alessandra R. Brazzale
+        author: "Canty, A., & Ripley, B."
         year: 2025
-        title: "boot: R package"
+        title: "boot: Bootstrap Functions"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=boot"
+        doi: 10.32614/CRAN.package.boot
         url: "https://CRAN.R-project.org/package=boot"
 
     caret:

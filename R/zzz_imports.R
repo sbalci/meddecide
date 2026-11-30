@@ -9,6 +9,9 @@
 #   `psych` has no tag on purpose: every psych:: in agreement.b.R is a comment or a
 #   user-facing string saying the result agrees with psych::cohen.kappa, not a call.
 #' @importFrom DescTools CCC
+# fANCOVA (1.1.8): psychopdaROC's LOESS cutpoint methods reach it only through cutpointr (which
+#   merely Suggests it) behind requireNamespace(); the tag marks that real runtime use.
+#' @importFrom fANCOVA loess.as
 #' @importFrom glmnet cv.glmnet
 #' @importFrom graphics par
 #' @importFrom grDevices colorRampPalette

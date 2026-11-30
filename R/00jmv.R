@@ -589,10 +589,11 @@
         `url`="https://www.wiley.com/en-us/Categorical+Data+Analysis%2C+3rd+Edition-p-9780470463635"), 
     `boot`=list(
         `type`="software", 
-        `author`="Angelo Canty, Brian Ripley, Alessandra R. Brazzale", 
+        `author`="Canty, A., & Ripley, B.", 
         `year`=2025, 
-        `title`="boot: R package", 
+        `title`="boot: Bootstrap Functions", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=boot", 
+        `doi`="10.32614/CRAN.package.boot", 
         `url`="https://CRAN.R-project.org/package=boot"), 
     `caret`=list(
         `type`="software", 

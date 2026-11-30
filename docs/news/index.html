@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,6 +67,64 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.8" id="meddecide-118-2026-11-30">meddecide 1.1.8 (2026-11-30)<a class="anchor" aria-label="anchor" href="#meddecide-118-2026-11-30"></a></h2>
+<p>Independent re-review of all 15 analyses before jamovi library submission. Every displayed statistic was recomputed with an independent reference (irr, irrCAC, DescTools, vcd, pROC, cutpointr, epiR, dcurves, glmnet, poLCA, kappaSize, closed forms or simulation) across non-default options and ordinary data codings, and every analysis was run the way jamovi runs it (set up with no data rows, then run). One wrong headline p-value and five wrong-in-realistic-cases outputs were found and fixed; the rest are reporting corrections.</p>
+<div class="section level3">
+<h3 id="statistical-corrections-1-1-8">Statistical corrections<a class="anchor" aria-label="anchor" href="#statistical-corrections-1-1-8"></a></h3>
+<ul><li>
+<strong>Interrater Reliability (<code>agreement</code>):</strong> the Stuart-Maxwell and Bhapkar tests of marginal homogeneity now use k - 1 degrees of freedom (fewer when groups of categories are never confused with each other). They often used k, which made p-values too large: in one 3-grade example p = 0.063 (“no significant departure”) where the correct value is 0.026. The test statistics were already correct.</li>
+<li>
+<strong>Interrater Reliability:</strong> with missing ratings, Iota is computed on complete cases only, with a note giving the number dropped. Before, it printed a value that matched neither form of Conger’s kappa.</li>
+<li>
+<strong>Interrater Reliability:</strong> PABAK checks for rater bias before calling a low kappa a “prevalence paradox”, and names both when both apply. A reader who never calls positive is no longer described as a paradox.</li>
+<li>
+<strong>Interrater Reliability:</strong> when a two-rater kappa has no non-null standard error (for example perfect agreement), its confidence interval is left blank with a note instead of being built from the null-hypothesis standard error (“1.00 (0.56 to 1.00)”). This applies to the main, All-Pairs, subgroup, institution and inter/intra-rater tables; z and p still test kappa = 0.</li>
+<li>
+<strong>Advanced ROC Analysis (<code>psychopdaROC</code>):</strong> the LOESS-smoothed cutpoint methods now work. They need the <code>fANCOVA</code> package, which is now installed with the module; before, they always fell back to a plain Youden search and ignored the chosen metric.</li>
+<li>
+<strong>Advanced ROC Analysis:</strong> “Bootstrap iterations” now sets how many bootstrap resamples the bootstrapped cutpoint methods average over (0 = cutpointr’s default of 50). Before, the cutpoint always used 50 resamples and the requested iterations ran an unused validation bootstrap that only cost time.</li>
+<li>
+<strong>Advanced ROC Analysis:</strong> the Chi-squared optimization metric is signed, so it can no longer pick a cutpoint that separates the groups in the wrong direction (for example Youden -0.34 shown as “optimal”).</li>
+<li>
+<strong>Advanced ROC Analysis:</strong> “AUC comparison (DeLong’s test)” now works with a subgroup variable. The markers are compared within each subgroup level, on that level’s patients only, with Holm adjustment within each level; a level left with one outcome class is skipped and named. Before, choosing both refused the whole analysis.</li>
+<li>
+<strong>Advanced ROC Analysis:</strong> notes name a subgroup marker as “marker (level)” instead of the internal key (“marker ::: level”), in the AUC-below-0.5 warnings and the per-marker sample counts, and the DeLong warning reads “have AUCs below 0.5” when it lists several markers.</li>
+<li>
+<strong>Advanced ROC Analysis:</strong> the cost-benefit, equal sensitivity/specificity and closest-to-(0,1) methods follow Tie Breaking Method and disclose tied cutpoints, instead of silently taking the lowest or highest tied cut.</li>
+<li>
+<strong>Co-Testing Analysis (<code>cotest</code>):</strong> at very high prevalence a row with a large likelihood ratio is no longer called “about the same as the prevalence”; the ratio to prevalence is printed with enough digits.</li>
+<li>
+<strong>Confidence Interval Approach for the Number of Subjects Required (<code>kappaSizeCI</code>):</strong> the required sample size is never reported below 11, the smallest design the kappaSize engines evaluate (some many-rater designs showed 4 to 9 while the Notes advised at least 25). The explanation still shows the closed-form value and why it is not used. The Methodology note now gives the simulated coverage of the plug-in interval as about 0.86 to 0.93 (lowest with many raters and a rare category).</li>
+<li>
+<strong>Compare Medical Decision Tests (<code>decisioncompare</code>):</strong> a known population prevalence and 95% confidence intervals can now be used together, as in Medical Decision. PPV/NPV in the comparison table are at the supplied prevalence; the per-test CI tables stay at the sample prevalence, and a note says so.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="reporting-corrections-1-1-8">Reporting corrections<a class="anchor" aria-label="anchor" href="#reporting-corrections-1-1-8"></a></h3>
+<ul><li>
+<strong>Blank instead of “NaN”:</strong> values that cannot be estimated are now blank cells (with the existing or a new footnote) instead of “NaN” in <code>agreement</code> (every table, including latent-model standard errors, rater-cluster similarities and refused coefficients), <code>psychopdaROC</code> (0/0 predictive values, Brier score, normalized partial AUC, power at AUC 0 or 1), <code>decision</code> (number needed to diagnose), <code>decisioncompare</code> (OPA criterion, not-estimable rates and predictive values, epiR rows), <code>nogoldstandard</code> (intervals that are not reported and the columns fixed by the all/any-positive rules), <code>lassologistic</code> (an unestimable calibration slope) and <code>cotest</code>.</li>
+<li>
+<strong>Advanced ROC Analysis:</strong> the Brier column is hidden, with a note, when no marker is a probability; the Detailed Threshold table no longer lists the infinite endpoint as a cut-off; the Metric Tolerance note appears only for methods that use it; the Basic guidance uses the same six AUC bands as the Clinical Interpretation table; the power column is titled “Power at Current N”.</li>
+<li>
+<strong>Clinical ROC Analysis (<code>enhancedROC</code>):</strong> with table notes off (the default), the multi-class and partial-AUC tables still name their interval method, and three caveats stay visible: Score-scale calibration refits a logistic model to the same patients, a non-significant Hosmer-Lemeshow test is not evidence of good calibration, and PPV/NPV at the observed prevalence hold only for a consecutive sample. A round seed prints as typed (“100000”, not “1e+05”); an optimism of “-0.0000” prints as 0; the screening prevalence warning is not shown when a target prevalence is entered; the convex-hull row explains a curve below chance.</li>
+<li>
+<strong>Interrater Reliability:</strong> a kappa or ICC exactly on a band boundary takes the higher band, as the notes state; a negative kappa is described as agreement less often than chance; the TDI verdict prints enough digits to differ from its limit; the institution homogeneity test attributes a difference in mean scores to case mix or site-level scoring, not to the raters; the All-Pairs note says its z and p are a Wald test on the non-null standard error.</li>
+<li>
+<strong>Medical Decision (<code>decision</code>):</strong> when a likelihood ratio comes from the zero-cell corrected table, a notice explains that the Fagan nomogram’s post-test probabilities need not equal the table’s predictive values; the nomogram prints prevalence to one decimal (62.5%, not 62%).</li>
+<li>
+<strong>Medical Decision Calculator (<code>decisioncalculator</code>):</strong> with a supplied prevalence, an always-visible note says F1 uses it while Youden’s index, balanced accuracy, MCC and DOR use the entered table.</li>
+<li>
+<strong>Compare Medical Decision Tests:</strong> advice to “switch off the supplied prevalence and enable the 95% CI” is gone, since both can now be on.</li>
+<li>
+<strong>Decision Curve Analysis (<code>decisioncurve</code>):</strong> each strategy keeps the same colour in all four curve plots; the completion notice mentions the range of benefit only when it is shown; the outcome option is documented as a binary factor with an event level.</li>
+<li>Turkish translations for the 57 new or reworded messages.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="verification-1-1-8">Verification<a class="anchor" aria-label="anchor" href="#verification-1-1-8"></a></h3>
+<ul><li>New regression tests <code>test-meddecide-release-1-1-8-{agreement,roc,enhancedroc,diagnostic,models,calculators}.R</code>; each fails on 1.1.7 and passes on 1.1.8. Full suite: 47 files, 269 tests, 2,057 expectations, 0 failures.</li>
+<li>Record: <code>docs/audit/RELEASE_READINESS_1.1.8_20261130.md</code>.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.7" id="meddecide-117-2026-11-29">meddecide 1.1.7 (2026-11-29)<a class="anchor" aria-label="anchor" href="#meddecide-117-2026-11-29"></a></h2>
 <p>Critical pre-release mathematical, statistical, clinical, UI, and documentation reevaluation across all 15 analyses prior to jamovi library submission.</p>

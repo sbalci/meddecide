@@ -2659,9 +2659,6 @@
             "{test}: sensitivity rests on {positives} reference-positive cases and specificity on {negatives} reference-negative cases. A percentage computed on a denominator this small is far less precise than the overall analyzed N suggests. Enable the 95% CI option and read the interval before quoting either figure.": [
                 "{test}: duyarlılık {positives} referans-pozitif olguya, özgüllük ise {negatives} referans-negatif olguya dayanıyor. Bu kadar küçük bir paydadan hesaplanan bir yüzde, analiz edilen toplam N'nin düşündürdüğünden çok daha az kesindir. Bu değerlerden birini aktarmadan önce %95 GA seçeneğini açın ve aralığı okuyun."
             ],
-            "{test}: sensitivity rests on {positives} reference-positive cases and specificity on {negatives} reference-negative cases. A percentage computed on a denominator this small is far less precise than the overall analyzed N suggests. Switch off the supplied prevalence and enable the 95% CI option to read the interval before quoting either figure.": [
-                "{test}: duyarlılık {positives} referans-pozitif olguya, özgüllük ise {negatives} referans-negatif olguya dayanıyor. Bu kadar küçük bir paydadan hesaplanan bir yüzde, analiz edilen toplam N'nin düşündürdüğünden çok daha az kesindir. Bu değerlerden birini aktarmadan önce aralığı okumak için girilen prevalansı kapatın ve %95 GA seçeneğini açın."
-            ],
             "{test}: the test was never negative in these cases, so LR- is 0/0 and is left blank (its sensitivity is 1 and its specificity 0 here). A continuity correction cannot create rule-out evidence for a test that made no negative call.": [
                 "{test}: test bu olgularda hiç negatif sonuç vermedi; bu nedenle LR- 0/0'dır ve boş bırakıldı (burada duyarlılığı 1, özgüllüğü 0). Süreklilik düzeltmesi, hiç negatif sonuç vermeyen bir test için dışlama kanıtı üretemez."
             ],
@@ -2725,14 +2722,8 @@
             "%.0f%% confidence interval from the non-null asymptotic standard error (vcd::Kappa), which agrees with psych::cohen.kappa. The z and p-value test H0: kappa = 0 and use the null standard error, so z is not kappa divided by the interval's standard error.": [
                 "psych::cohen.kappa ile uyumlu olan sıfır-dışı asimptotik standart hatadan (vcd::Kappa) elde edilen %%%.0f güven aralığı. z ve p değeri H0: kappa = 0 hipotezini test eder ve sıfır standart hatasını kullanır, dolayısıyla z, katsayının aralık standart hatasına bölümü değildir."
             ],
-            "%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built from the null-hypothesis standard error): vcd::Kappa could not return a finite SE for this (near-degenerate) table. This variance is estimated under zero agreement; interval coverage at nonzero kappa is uncertain.": [
-                ""
-            ],
-            "%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built from the null-hypothesis standard error). Install the 'vcd' package to enable the more accurate ASE-based interval. This variance is estimated under zero agreement; interval coverage at nonzero kappa is uncertain.": [
-                ""
-            ],
-            "%.0f%% confidence intervals are not reported for latent-model response probabilities and predictive values without bootstrap refitting. Ordinary binomial intervals omit uncertainty from estimating the latent classes and can be substantially too narrow. Enable Bootstrap CI to obtain intervals.": [
-                "Örtük model yanıt olasılıkları ve öngörü değerleri için bootstrap yeniden uyarlaması olmaksızın %.0f%% güven aralıkları bildirilmez. Sıradan binom aralıkları, örtük sınıfların tahmin edilmesinden kaynaklanan belirsizliği atlar ve önemli ölçüde çok dar olabilir. Aralıkları elde etmek için Bootstrap GA'yı etkinleştirin."
+            "%.0f%% confidence intervals are left blank for latent-model response probabilities and predictive values without bootstrap refitting. Ordinary binomial intervals omit uncertainty from estimating the latent classes and can be substantially too narrow. Enable Bootstrap CI to obtain intervals.": [
+                "%.0f%% güven aralıkları, bootstrap yeniden kestirimi olmadan örtük model yanıt olasılıkları ve öngörü değerleri için boş bırakılır. Olağan binom aralıkları örtük sınıfların kestiriminden gelen belirsizliği içermez ve belirgin biçimde fazla dar olabilir. Aralık elde etmek için Bootstrap GA seçeneğini açın."
             ],
             "%.0f%% intervals are Wilson score intervals for agreement with the observed reference rule.": [
                 "%.0f%% aralıkları, gözlemlenen referans kuralı ile uyum için Wilson puan aralıklarıdır."
@@ -2785,6 +2776,9 @@
             "%1$d of %2$d cases have the outcome and every predictor recorded; %3$d were excluded because a predictor was missing.": [
                 "%2$d olgudan %1$d tanesinde sonlanım ve tüm tahmin ediciler kayıtlı; %3$d olgu bir tahmin edici eksik olduğu için hariç tutuldu."
             ],
+            "%1$d of %2$d cases were dropped because at least one rater was missing: iota uses complete cases only, and the Cases count above refers to the %3$d retained cases.": [
+                "%2$d olgunun %1$d tanesi, en az bir değerlendirici eksik olduğu için çıkarıldı: iota yalnızca eksiksiz olguları kullanır ve yukarıdaki Olgu sayısı tutulan %3$d olguyu gösterir."
+            ],
             "%1$d of %2$d cases were dropped because at least one rater was missing: Kendall's W uses complete cases only, and both the Cases count and the chi-square degrees of freedom above refer to the %3$d retained cases.": [
                 "En az bir değerlendirici eksik olduğu için %1$d olgu (toplam %2$d olgudan) hariç tutuldu: Kendall'ın W katsayısı yalnızca eksiksiz olguları kullanır ve yukarıdaki Olgu sayısı ile ki-kare serbestlik derecesi, analizde tutulan %3$d olguyu ifade eder."
             ],
@@ -2799,6 +2793,9 @@
             ],
             "%1$d of the %2$d raters have no estimable kappa and are not included in this average.": [
                 "%1$d değerlendiricinin (toplam %2$d değerlendiriciden) kestirilebilir kappası yoktur ve bu değerlendiriciler bu ortalamaya dahil edilmemiştir."
+            ],
+            "%1$d positive and %2$d negative case(s)": [
+                "%1$d pozitif ve %2$d negatif olgu"
             ],
             "%1$d rating combinations across %2$d cases, most frequent first.": [
                 "%1$d değerlendirme kombinasyonu (%2$d olgu genelinde), en sık olandan başlayarak sıralanmıştır."
@@ -2817,6 +2814,9 @@
             ],
             "%1$d used of %2$d declared": [
                 "%1$d kullanıldı (tanımlanan: %2$d)"
+            ],
+            "%1$s (%2$d positive, %3$d negative)": [
+                "%1$s (%2$d pozitif, %3$d negatif)"
             ],
             "%1$s (%2$s given, %3$s used — this selects which model is fitted)": [
                 "%1$s (verilen: %2$s, kullanılan: %3$s — bu, hangi modelin uydurulacağını belirler)"
@@ -2920,6 +2920,9 @@
             "%1$s predictors (best: %2$s, AUC=%3$s)": [
                 "%1$s öngörücü (en iyisi: %2$s, AUC=%3$s)"
             ],
+            "%1$s probability (%2$s) - %3$s": [
+                "%1$s olasılık (%2$s) - %3$s"
+            ],
             "%1$s produced no output because Analysis Type is set to \"%2$s\". Set Analysis Type to \"Comparative ROC Analysis\" to compare predictors.": [
                 "Analiz Türü \"%2$s\" olarak ayarlandığı için %1$s çıktı üretmedi. Öngörücüleri karşılaştırmak için Analiz Türü seçeneğini \"Karşılaştırmalı ROC Analizi\" olarak ayarlayın."
             ],
@@ -2937,6 +2940,9 @@
             ],
             "%1$s were tied for the highest observed balanced accuracy; this panel describes %2$s, the first of them.": [
                 "%1$s en yüksek gözlenen dengeli doğrulukta eşitti; bu panel bunların ilki olan %2$s testini açıklar."
+            ],
+            "%1$s: %2$d positive and %3$d negative case(s)": [
+                "%1$s: %2$d pozitif ve %3$d negatif olgu"
             ],
             "%1$s: %2$s": [
                 "%1$s: %2$s"
@@ -3114,6 +3120,9 @@
             ],
             "%sx of prevalence, a decrease": [
                 "prevalansın %sx katı, bir azalma"
+            ],
+            "• {n} lies below the range this large-sample method was validated for, so the figure reported is {floor}, the smallest sample kappaSize sizes; at least 25 subjects are advised": [
+                "• {n}, bu büyük örneklem yönteminin doğrulandığı aralığın altında kalır; bu nedenle bildirilen değer, kappaSize'ın hesapladığı en küçük örneklem olan {floor}'dir; en az 25 olgu önerilir"
             ],
             "• Anticipated kappa (κ₀): {kappa0}": [
                 "• Beklenen kappa (κ₀): {kappa0}"
@@ -3604,8 +3613,8 @@
             "<p><strong>PPV:</strong> Probability of disease when test positive</p>": [
                 "<p><strong>PÖD:</strong> Test pozitif olduğunda hastalık olasılığı</p>"
             ],
-            "<p><strong>Reading the results (a rough guide):</strong></p>\n                <p>Disease prevalence (pre-test probability): <strong>%1$s</strong></p>\n                <p><strong>Either test positive (parallel rule):</strong> %2$s probability (%3$s) - %4$s</p>\n                <p><strong>Both tests positive:</strong> %5$s probability (%6$s) - %7$s</p>\n                <p><strong>Both tests negative:</strong> %8$s probability (%9$s) - %10$s</p>\n                <p><strong>Single positive test:</strong></p>\n                <ul>\n                <li>%11$s positive only: <strong>%12$s</strong> - %13$s</li>\n                <li>%14$s positive only: <strong>%15$s</strong> - %16$s</li>\n                </ul>\n                <p style='font-size: 90%%;'>These descriptions apply a conventional rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help read the table. They are a guide, not a clinical judgement; the numbers are in the table above.</p>\n                <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px; border-radius: 5px; margin-top: 15px; color: inherit;'>\n                <p><strong>Copy-ready summary:</strong></p>\n                <p style='font-family: monospace; font-size: 12px;'>%17$s</p>\n                </div>": [
-                "<p><strong>Sonuçları okuma (kaba bir rehber):</strong></p>\n                <p>Hastalık prevalansı (test öncesi olasılık): <strong>%1$s</strong></p>\n                <p><strong>Herhangi bir test pozitif (paralel kural):</strong> %2$s olasılık (%3$s) - %4$s</p>\n                <p><strong>Her iki test pozitif:</strong> %5$s olasılık (%6$s) - %7$s</p>\n                <p><strong>Her iki test negatif:</strong> %8$s olasılık (%9$s) - %10$s</p>\n                <p><strong>Tek pozitif test:</strong></p>\n                <ul>\n                <li>Yalnızca %11$s pozitif: <strong>%12$s</strong> - %13$s</li>\n                <li>Yalnızca %14$s pozitif: <strong>%15$s</strong> - %16$s</li>\n                </ul>\n                <p style='font-size: 90%%;'>Bu açıklamalar, tabloyu okumaya yardımcı olmak için olabilirlik oranlarına ilişkin geleneksel bir pratik kuralı (Jaeschke ve ark. 1994) uygular. Bunlar klinik bir yargı değil, bir rehberdir; sayılar yukarıdaki tablodadır.</p>\n                <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px; border-radius: 5px; margin-top: 15px; color: inherit;'>\n                <p><strong>Kopyalanmaya hazır özet:</strong></p>\n                <p style='font-family: monospace; font-size: 12px;'>%17$s</p>\n                </div>"
+            "<p><strong>Reading the results (a rough guide):</strong></p>\n                <p>Disease prevalence (pre-test probability): <strong>%1$s</strong></p>\n                <p><strong>Either test positive (parallel rule):</strong> %2$s</p>\n                <p><strong>Both tests positive:</strong> %3$s</p>\n                <p><strong>Both tests negative:</strong> %4$s</p>\n                <p><strong>Single positive test:</strong></p>\n                <ul>\n                <li>%5$s positive only: %6$s</li>\n                <li>%7$s positive only: %8$s</li>\n                </ul>\n                <p style='font-size: 90%%;'>These descriptions apply a conventional rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help read the table. They are a guide, not a clinical judgement; the numbers are in the table above.</p>\n                <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px; border-radius: 5px; margin-top: 15px; color: inherit;'>\n                <p><strong>Copy-ready summary:</strong></p>\n                <p style='font-family: monospace; font-size: 12px;'>%9$s</p>\n                </div>": [
+                "<p><strong>Sonuçların okunması (kaba bir rehber):</strong></p>\n                <p>Hastalık prevalansı (test öncesi olasılık): <strong>%1$s</strong></p>\n                <p><strong>Testlerden biri pozitif (paralel kural):</strong> %2$s</p>\n                <p><strong>Her iki test pozitif:</strong> %3$s</p>\n                <p><strong>Her iki test negatif:</strong> %4$s</p>\n                <p><strong>Tek pozitif test:</strong></p>\n                <ul>\n                <li>Yalnızca %5$s pozitif: %6$s</li>\n                <li>Yalnızca %7$s pozitif: %8$s</li>\n                </ul>\n                <p style='font-size: 90%%;'>Bu açıklamalar, tabloyu okumaya yardımcı olmak için olabilirlik oranlarına ilişkin yerleşik bir pratik kuralı (Jaeschke ve ark. 1994) uygular. Bunlar bir rehberdir, klinik bir yargı değildir; sayılar yukarıdaki tablodadır.</p>\n                <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px; border-radius: 5px; margin-top: 15px; color: inherit;'>\n                <p><strong>Kopyalanmaya hazır özet:</strong></p>\n                <p style='font-family: monospace; font-size: 12px;'>%9$s</p>\n                </div>"
             ],
             "<p><strong>Sensitivity:</strong> Probability test is positive when disease present (rule-out ability)</p>": [
                 "<p><strong>Duyarlılık:</strong> Hastalık varken testin pozitif olma olasılığı (dışlama yeteneği)</p>"
@@ -3730,6 +3739,9 @@
             "<span style='color:inherit;'><b>Significant difference detected.</b></span> %1$s classified significantly more cases correctly than %2$s: of the %3$d cases where exactly one test was correct, %4$d favored %1$s. McNemar's test compares overall correctness only; the two tests may still differ in the sensitivity/specificity balance.</p>": [
                 "<span style='color:inherit;'><b>Anlamlı fark saptandı.</b></span> %1$s, %2$s testinden anlamlı olarak daha fazla olguyu doğru sınıflandırdı: yalnızca bir testin doğru olduğu %3$d olgunun %4$d tanesi %1$s lehineydi. McNemar testi yalnızca genel doğruluğu karşılaştırır; iki test duyarlılık/özgüllük dengesinde yine de farklı olabilir.</p>"
             ],
+            "<strong>%1$s</strong> - %2$s": [
+                "<strong>%1$s</strong> - %2$s"
+            ],
             "<strong>Cases where Test A and Test B have different CORRECTNESS</strong> relative to the reference standard (e.g., Test A correct but Test B wrong, or vice versa). McNemar's test examines whether the imbalance between these discordant types is statistically significant. The p-value comes from the McNemar mid-p test or, if chosen, the asymptotic test without continuity correction, the two versions recommended by Fagerland et al. (2013); precision and power still depend on the number of discordant pairs.": [
                 "<strong>Test A ile Test B'nin referans standarda göre DOĞRULUĞUNUN farklı olduğu olgular</strong> (ör. Test A doğru ama Test B yanlış ya da tersi). McNemar testi, bu uyumsuz türler arasındaki dengesizliğin istatistiksel olarak anlamlı olup olmadığını inceler. p değeri, Fagerland ve ark. (2013) tarafından önerilen iki sürümden biriyle hesaplanır: McNemar mid-p testi ya da, seçilmişse, süreklilik düzeltmesiz asimptotik test. Kesinlik ve güç yine de uyumsuz çift sayısına bağlıdır."
             ],
@@ -3844,8 +3856,8 @@
             "0.80 to below 0.90 = Good": [
                 "0.80 ile 0.90'ın altı = İyi"
             ],
-            "0.9 and above is excellent, 0.8 to 0.9 good, 0.7 to 0.8 fair, and below 0.7 poor.": [
-                "0.9 ve üzeri mükemmel, 0.8 ila 0.9 iyi, 0.7 ila 0.8 orta ve 0.7 altı zayıftır."
+            "0.9 and above is excellent, 0.8 to 0.9 good, 0.7 to 0.8 fair, 0.6 to 0.7 poor, 0.5 to 0.6 minimal, and below 0.5 below chance.": [
+                "0.9 ve üzeri mükemmel, 0.8-0.9 iyi, 0.7-0.8 orta, 0.6-0.7 zayıf, 0.5-0.6 minimal, 0.5'in altı ise şansın altındadır."
             ],
             "0.90 or more = Excellent": [
                 "0.90 veya üzeri = Mükemmel"
@@ -4045,8 +4057,14 @@
             "A blank likelihood ratio is not estimable from these counts: its denominator count is zero, so it would be infinite, and the continuity correction (0.5 added to every cell) would not keep it above 1. Read the sensitivity and specificity with their confidence intervals instead.": [
                 "Boş bir olabilirlik oranı bu sayımlardan tahmin edilemez: payda sayımı sıfır olduğundan sonsuz olurdu ve süreklilik düzeltmesi (her hücreye 0.5 eklenmesi) onu 1'in üzerinde tutmazdı. Bunun yerine duyarlılık ve özgüllüğü güven aralıklarıyla birlikte okuyun."
             ],
+            "A blank rate is not estimable in that subgroup: its denominator is zero (no reference-positive cases for sensitivity, no reference-negative cases for specificity, no positive or no negative results for PPV or NPV).": [
+                "Boş bir oran o alt grupta tahmin edilemez: paydası sıfırdır (duyarlılık için referans-pozitif olgu, özgüllük için referans-negatif olgu, PPV veya NPV için pozitif ya da negatif sonuç yoktur)."
+            ],
             "A blank ratio is not estimable from these counts: its denominator count is zero, so it would be infinite, and the continuity correction (0.5 added to every cell) would not keep it above 1.": [
                 "Boş bir oran bu sayımlardan tahmin edilemez: payda sayımı sıfır olduğundan sonsuz olurdu ve süreklilik düzeltmesi (her hücreye 0.5 eklenmesi) onu 1'in üzerinde tutmazdı."
+            ],
+            "A blank row is not estimable: its denominator is zero (for example, no positive results for the positive predictive value and false discovery rate).": [
+                "Boş bir satır tahmin edilemez: paydası sıfırdır (örneğin pozitif öngörü değeri ve yanlış keşif oranı için hiç pozitif sonuç yoktur)."
             ],
             "A bound at or below zero means this many subjects cannot rule out agreement no better than chance.": [
                 "Sıfır veya altında bir sınır, bu sayıda olgunun şansa bağlı uyumdan daha iyisini dışlayamayacağı anlamına gelir."
@@ -4089,6 +4107,9 @@
             ],
             "A higher prevalence raises the positive predictive value.": [
                 "Daha yüksek prevalans pozitif öngörü değerini artırır."
+            ],
+            "A kappa below 0 means the raters agreed LESS often than chance alone would produce: their disagreements are systematic rather than random. Check whether one rater's categories are coded in reverse or shifted, and look at the off-diagonal cells of the contingency table to see which categories are swapped.": [
+                "0'ın altındaki bir kappa, değerlendiricilerin yalnızca şansın üreteceğinden DAHA SEYREK uyuştuğu anlamına gelir: uyumsuzlukları rastgele değil sistematiktir. Bir değerlendiricinin kategorilerinin ters ya da kaydırılmış kodlanıp kodlanmadığını kontrol edin ve hangi kategorilerin yer değiştirdiğini görmek için çapraz tablonun köşegen dışı hücrelerine bakın."
             ],
             "A kappa below 0.40 means the raters agreed little more often than chance alone would produce, so in these data one rater's category does not reliably predict another's. Before reading that as a rater problem, look at the Data Summary: when nearly all cases fall into one category, kappa can be low even though the raters matched on most cases - compare it with the Agreement % above.": [
                 "0.40'ın altındaki bir kappa, değerlendiricilerin yalnızca şansın üreteceğinden çok az daha sık uyum gösterdiği anlamına gelir; dolayısıyla bu verilerde bir değerlendiricinin kategorisi diğerininkini güvenilir biçimde öngörmez. Bunu bir değerlendirici sorunu olarak yorumlamadan önce Veri Özeti'ne bakın: olguların neredeyse tamamı tek bir kategoriye düştüğünde, değerlendiriciler olguların çoğunda eşleşmiş olsa bile kappa düşük olabilir - bunu yukarıdaki Uyum % ile karşılaştırın."
@@ -5311,17 +5332,17 @@
             "at least one estimate is at 0% or 100%. Perfect agreement between tests does not show that the tests are perfectly accurate; read the boundary warning before reporting these values.": [
                 "en az bir tahmin %0 veya %100 düzeyindedir. Testler arasındaki tam uyum, testlerin tamamen doğru olduğunu göstermez; bu değerleri bildirmeden önce sınır uyarısını okuyun."
             ],
-            "At least one interval in this table was built from the null-hypothesis standard error (kappa divided by its H0 test statistic) because the non-null asymptotic standard error from vcd::Kappa was unavailable for that rater, most often because a rating category is unused at one time point and the agreement table is near-degenerate. Null-SE intervals use a variance under zero agreement; their coverage at nonzero kappa is uncertain.": [
-                ""
-            ],
-            "At least one interval in this table was built from the null-hypothesis standard error (kappa divided by its H0 test statistic) because the non-null asymptotic standard error from vcd::Kappa was unavailable for that subgroup. Null-SE intervals use a variance under zero agreement; their coverage at nonzero kappa is uncertain.": [
-                "Bu tablodaki en az bir aralık, o alt grup için vcd::Kappa'dan sıfır-dışı asimptotik standart hata elde edilemediğinden sıfır hipotezi standart hatasından (kappa bölü H0 test istatistiği) oluşturuldu. Sıfır hipotezi standart hatasıyla kurulan aralıklar sıfır uyum altındaki bir varyansı kullanır; sıfırdan farklı kappa değerlerinde kapsamaları belirsizdir."
-            ],
-            "At least one interval was built from the null-hypothesis standard error, because vcd::Kappa returned no finite asymptotic standard error for that institution (most often a category unused there). These intervals use a variance under zero agreement; their coverage at nonzero kappa is uncertain.": [
-                ""
+            "At least one institution has no confidence interval: vcd::Kappa returned no finite non-null standard error for its table (most often a category unused there), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0, so no interval is built from it.": [
+                "En az bir kurumun güven aralığı yoktur: vcd::Kappa, o kurumun tablosu için sonlu bir sıfır-dışı standart hata döndürmedi (çoğunlukla orada kullanılmayan bir kategori nedeniyle); sıfır hipotezi altındaki standart hata kappanın yayılımını yalnızca kappa = 0 iken tanımladığından, ondan aralık oluşturulmaz."
             ],
             "At least one marker separates the two classes completely in this sample (AUC 1.000). The empirical variance may be zero; the AUC summary withholds the interval and p-value rather than presenting degenerate inference as precision. Complete separation in a sample this size is far more often label leakage, an outcome-derived predictor, or overfitting than a genuinely perfect test. Validate externally before drawing any conclusion.": [
                 "En az bir belirteç bu örneklemde iki sınıfı tamamen ayırmaktadır (AUC 1.000). Ampirik varyans sıfır olabilir; AUC özeti, dejenere çıkarımı kesinlik gibi sunmak yerine aralığı ve p değerini göstermez. Bu büyüklükteki bir örneklemde tam ayrışma, gerçekten kusursuz bir testten çok etiket sızıntısı, sonuçtan türetilmiş bir yordayıcı veya aşırı uyumdan kaynaklanır. Sonuç çıkarmadan önce harici doğrulama yapın."
+            ],
+            "At least one rater has no confidence interval: vcd::Kappa returned no finite non-null standard error for that rater's table (for example perfect agreement, or a category unused at one time point), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0, so no interval is built from it.": [
+                "En az bir değerlendiricinin güven aralığı yoktur: vcd::Kappa, o değerlendiricinin tablosu için sonlu bir sıfır-dışı standart hata döndürmedi (örneğin tam uyum ya da bir zaman noktasında kullanılmayan bir kategori nedeniyle); sıfır hipotezi altındaki standart hata kappanın yayılımını yalnızca kappa = 0 iken tanımladığından, ondan aralık oluşturulmaz."
+            ],
+            "At least one subgroup has no confidence interval: vcd::Kappa returned no finite non-null standard error for its table (for example perfect agreement, or a category one rater never used), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0, so no interval is built from it.": [
+                "En az bir alt grubun güven aralığı yoktur: vcd::Kappa, o alt grubun tablosu için sonlu bir sıfır-dışı standart hata döndürmedi (örneğin tam uyum ya da bir değerlendiricinin hiç kullanmadığı bir kategori nedeniyle); sıfır hipotezi altındaki standart hata kappanın yayılımını yalnızca kappa = 0 iken tanımladığından, ondan aralık oluşturulmaz."
             ],
             "At least one test variable must be specified. Select diagnostic test variables to compare against the gold standard.": [
                 "En az bir test değişkeni belirtilmelidir. Altın standartla karşılaştırılacak tanı testi değişkenlerini seçin."
@@ -6004,6 +6025,9 @@
             "Bootstrap replications": [
                 "Bootstrap tekrarlamaları"
             ],
+            "Bootstrap resamples averaged for the cutpoint": [
+                "Kesme noktası için ortalaması alınan bootstrap yeniden örneklemleri"
+            ],
             "Bootstrap ROC analysis (with optional prior)": [
                 "Bootstrap ROC analizi (isteğe bağlı öncül ile)"
             ],
@@ -6015,9 +6039,6 @@
             ],
             "Bootstrap ROC with Prior Weighting": [
                 "Öncül Ağırlıklandırmalı Bootstrap ROC"
-            ],
-            "Bootstrap Runs": [
-                "Bootstrap Tekrarları"
             ],
             "Bootstrap samples": [
                 "Bootstrap örneklemleri"
@@ -6108,6 +6129,12 @@
             ],
             "Brier score": [
                 "Brier skoru"
+            ],
+            "Brier score is blank for markers whose values are not all between 0 and 1, because those values are not positive-class probabilities.": [
+                "Değerleri 0 ile 1 arasında olmayan belirteçler için Brier skoru boştur, çünkü bu değerler pozitif sınıf olasılıkları değildir."
+            ],
+            "Brier score is not shown: it needs test values that are positive-class probabilities between 0 and 1, and no marker here has only such values.": [
+                "Brier skoru gösterilmiyor: 0 ile 1 arasında pozitif sınıf olasılıkları olan test değerleri gerektirir ve buradaki hiçbir belirteç yalnızca bu tür değerlerden oluşmuyor."
             ],
             "Brier score is withheld when Classification Direction is \"<=\": Brier score requires positive-class probabilities where higher values indicate higher risk of the positive class.": [
                 "Sınıflandırma Yönü \"<=\" olduğunda Brier skoru gösterilmez: Brier skoru, yüksek değerlerin pozitif sınıf için daha yüksek riski gösterdiği pozitif sınıf olasılıklarını gerektirir."
@@ -6554,7 +6581,7 @@
                 "Çalışmaya özgü analiz planındaki tahmin hedefi (estimand) ve varsayımlara göre bir yöntem seçin."
             ],
             "Choose a step size that divides the threshold range to analyze all of it.": [
-                "Aralığın tamamını analiz etmek için eşik aralığını tam bölen bir adım boyutu seçin."
+                ""
             ],
             "Choose a unique rule label.": [
                 "Benzersiz bir kural etiketi seçin."
@@ -6705,12 +6732,6 @@
             ],
             "CI upper": [
                 "GA üst"
-            ],
-            "CI via irr::kappa2 fallback (approximate, null-SE). Install the 'vcd' package to enable the more accurate ASE-based confidence interval.": [
-                "GA, irr::kappa2 yedek yöntemiyle hesaplandı (yaklaşık, sıfır-SH). Daha doğru ASE tabanlı güven aralığını etkinleştirmek için 'vcd' paketini kurun."
-            ],
-            "CI via irr::kappa2 fallback; vcd::Kappa could not return a finite SE for this (near-degenerate) table.": [
-                "GA, irr::kappa2 yedek yöntemiyle hesaplandı; vcd::Kappa bu (neredeyse dejenere) tablo için sonlu bir SH döndüremedi."
             ],
             "CIs at quantiles": [
                 "Kantillerdeki GA'lar"
@@ -7195,8 +7216,8 @@
             "Cohen's Kappa (2 raters)": [
                 "Cohen Kappası (2 değerlendirici)"
             ],
-            "Cohen's kappa intervals use the non-null asymptotic standard error from vcd::Kappa, on the scale set by the kappa CI method option; where that standard error is unavailable the null-hypothesis standard error is used and a note says so. The pooled Fleiss' kappa row carries no interval": [
-                ""
+            "Cohen's kappa intervals use the non-null asymptotic standard error from vcd::Kappa, on the scale set by the kappa CI method option; where that standard error is unavailable no interval is shown and a note says so. The pooled Fleiss' kappa row carries no interval": [
+                "Cohen kappa aralıkları, kappa GA yöntemi seçeneğiyle belirlenen ölçekte vcd::Kappa'nın sıfır-dışı asimptotik standart hatasını kullanır; bu standart hata kullanılamadığında aralık gösterilmez ve bir not bunu belirtir. Havuzlanmış Fleiss kappa satırında aralık yoktur"
             ],
             "Cohen's kappa sample size requires exactly 2 raters. Use Fleiss' kappa for 3+ raters.": [
                 "Cohen kappası örneklem büyüklüğü tam olarak 2 değerlendirici gerektirir. 3+ değerlendirici için Fleiss kappasını kullanın."
@@ -7410,6 +7431,9 @@
             ],
             "Comparison with Overall Metrics": [
                 ""
+            ],
+            "Comparisons are made within each level of %s, on the patients of that level only; markers are never compared across levels. Holm adjustment is applied within each level.": [
+                "Karşılaştırmalar %s değişkeninin her düzeyi içinde, yalnızca o düzeydeki hastalarda yapılır; belirteçler düzeyler arasında asla karşılaştırılmaz. Holm düzeltmesi her düzey içinde uygulanır."
             ],
             "Comparisons without discordant pairs are left out of the Holm-Bonferroni adjustment: their p = 1 is a convention, not a test result.": [
                 "Uyumsuz çifti olmayan karşılaştırmalar Holm-Bonferroni düzeltmesinin dışında bırakılmıştır: bunların p = 1 değeri bir test sonucu değil, geleneksel bir kabuldür."
@@ -7696,8 +7720,8 @@
             "Confidence limits are case-resampling percentile bootstrap intervals obtained by refitting the selected method.": [
                 "Güven sınırları, seçilen yöntemin yeniden uyarlanmasıyla elde edilen olgu yeniden örneklemeli yüzdelik bootstrap aralıklarıdır."
             ],
-            "Confidence limits are not reported for latent-model parameters without bootstrap refitting because ordinary binomial intervals do not include latent-variable estimation uncertainty. Enable Bootstrap CI to obtain intervals.": [
-                "Örtük model parametreleri için bootstrap yeniden uyarlaması olmaksızın güven sınırları bildirilmez çünkü sıradan binom aralıkları örtük değişken tahmin belirsizliğini içermez. Aralıkları elde etmek için Bootstrap GA'yı etkinleştirin."
+            "Confidence limits are left blank for latent-model parameters without bootstrap refitting because ordinary binomial intervals do not include latent-variable estimation uncertainty. Enable Bootstrap CI to obtain intervals.": [
+                "Bootstrap yeniden kestirimi olmadan örtük model parametreleri için güven sınırları boş bırakılır, çünkü olağan binom aralıkları örtük değişken kestirimindeki belirsizliği içermez. Aralık elde etmek için Bootstrap GA seçeneğini açın."
             ],
             "Confidence limits are Wilson score intervals for the observed proportion meeting the reference rule.": [
                 "Güven sınırları, referans kuralını karşılayan gözlemlenen oran için Wilson puan aralıklarıdır."
@@ -7728,9 +7752,6 @@
             ],
             "Confirmatory Tests (Rule-In):": [
                 "Doğrulayıcı Testler (Tanıyı Doğrulama):"
-            ],
-            "Conflicting Options": [
-                "Çakışan Seçenekler"
             ],
             "Confusion Matrices": [
                 "Karışıklık Matrisleri"
@@ -8508,9 +8529,6 @@
             ],
             "DeLong's standard error is 0 or undefined here, so its interval would have zero width; the interval and the standard error are left blank.": [
                 "DeLong standart hatası burada 0 veya tanımsızdır, dolayısıyla aralığının genişliği sıfır olurdu; aralık ve standart hata boş bırakıldı."
-            ],
-            "DeLong's test does not currently support the group variable. Please remove grouping or disable DeLong test.": [
-                "DeLong testi şu anda grup değişkenini desteklemiyor. Lütfen gruplamayı kaldırın veya DeLong testini devre dışı bırakın."
             ],
             "DeLong's test uses the validated pROC package implementation. Reference: DeLong ER, DeLong DM, Clarke-Pearson DL (1988). Comparing the areas under two or more correlated ROC curves: a nonparametric approach. Biometrics 44(3):837-845.": [
                 "DeLong testi, pROC paketinin doğrulanmış uygulamasını kullanır. Kaynak: DeLong ER, DeLong DM, Clarke-Pearson DL (1988). Comparing the areas under two or more correlated ROC curves: a nonparametric approach. Biometrics 44(3):837-845."
@@ -9568,6 +9586,9 @@
             "Every marker is compared in the selected Classification Direction. %s has an AUC below 0.5 in that direction, so a difference involving it reflects reading that marker backwards, not which marker discriminates better.": [
                 "Her belirteç seçilen Sınıflandırma Yönünde karşılaştırılır. %s bu yönde 0.5'in altında bir AUC'ye sahiptir; bu nedenle onu içeren bir fark, hangi belirtecin daha iyi ayırt ettiğini değil, o belirtecin ters yönde okunduğunu yansıtır."
             ],
+            "Every marker is compared in the selected Classification Direction. %s have AUCs below 0.5 in that direction, so a difference involving any of them reflects reading that marker backwards, not which marker discriminates better.": [
+                "Her belirteç seçilen Sınıflandırma Yönünde karşılaştırılır. %s bu yönde 0.5'in altında AUC'ye sahiptir; bu nedenle bunlardan herhangi birini içeren bir fark, hangi belirtecin daha iyi ayırt ettiğini değil, o belirtecin ters yönde okunduğunu yansıtır."
+            ],
             "Every model-based estimate, with confidence intervals.": [
                 "Modele dayalı tüm tahminler, güven aralıklarıyla birlikte."
             ],
@@ -9910,6 +9931,9 @@
             "F1 score is the harmonic mean of sensitivity and positive predictive value. When an external prevalence is supplied, this value uses the prevalence-adjusted positive predictive value.": [
                 "F1 puanı duyarlılık ve pozitif öngörü değerinin harmonik ortalamasıdır. Harici bir prevalans sağlandığında bu değer prevalansa göre ayarlanmış pozitif öngörü değerini kullanır."
             ],
+            "F1 score uses the positive predictive value at the population prevalence you supplied ({prior}). Youden's index, balanced accuracy, MCC and the diagnostic odds ratio use the entered table as it stands, at its own prevalence.": [
+                "F1 skoru, sağladığınız popülasyon prevalansındaki ({prior}) pozitif öngörü değerini kullanır. Youden indeksi, dengeli doğruluk, MCC ve tanısal olasılık oranı ise girilen tabloyu olduğu gibi, kendi prevalansında kullanır."
+            ],
             "Factor by which a negative result multiplies pre-test odds; practical importance depends on the starting probability and intended use.": [
                 "Negatif bir sonucun test öncesi odds'unu çarpma faktörü; pratik önem başlangıç olasılığına ve amaçlanan kullanıma bağlıdır."
             ],
@@ -9933,6 +9957,9 @@
             ],
             "Fagan nomogram plot": [
                 "Fagan nomogramı grafiği"
+            ],
+            "Fagan nomogram uses the corrected likelihood ratio": [
+                "Fagan nomogramı düzeltilmiş olabilirlik oranını kullanır"
             ],
             "Failed draws": [
                 "Başarısız çekilişler"
@@ -10505,7 +10532,7 @@
                 "Başlangıç özgüllüğü"
             ],
             "From the {lo}% threshold upwards, fewer than 10 patients are classified positive by {model} ({k} of the {total} thresholds analyzed).": [
-                "%{lo} eşiğinden itibaren {model} 10'dan az hastayı pozitif sınıflıyor (analiz edilen {total} eşiğin {k} tanesi)."
+                ""
             ],
             "Frozen evaluation requires a model version and an independently selected threshold. Use Development / exploratory for data-selected thresholds.": [
                 "Dondurulmuş değerlendirme bir model sürümü ve bağımsız olarak seçilmiş bir eşik gerektirir. Veriden seçilen eşikler için Geliştirme / keşifsel seçeneğini kullanın."
@@ -11363,10 +11390,10 @@
                 ""
             ],
             "In the analyzed rows the clinical rule recommends intervention for every patient, so its curve is the treat-all line.": [
-                "Analiz edilen satırlarda klinik kural her hasta için müdahale öneriyor; bu nedenle eğrisi herkesi tedavi etme çizgisidir."
+                ""
             ],
             "In the analyzed rows the clinical rule recommends intervention for no patient, so its curve is the treat-none line at zero.": [
-                "Analiz edilen satırlarda klinik kural hiçbir hasta için müdahale önermiyor; bu nedenle eğrisi sıfırdaki hiç kimseyi tedavi etmeme çizgisidir."
+                ""
             ],
             "In the simulations of Fluss et al. (2005) this empirical estimator, the most commonly used, had the worst overall bias and root mean square error of the four estimators compared (normal, transformed-normal, empirical and kernel); for the cutoff itself their results were more variable.": [
                 "Fluss ve ark. (2005) simülasyonlarında, en yaygın kullanılan bu ampirik kestirici, karşılaştırılan dört kestirici (normal, dönüştürülmüş normal, ampirik ve çekirdek) arasında genel olarak en kötü yanlılığa ve kök ortalama kare hataya sahipti; kesme noktasının kendisi için sonuçları daha değişkendi."
@@ -11379,9 +11406,6 @@
             ],
             "In this run every confidence interval overlaps every other one (%1$d of %2$d rows carry an interval). Overlapping intervals are consistent with a single underlying level of agreement, but they do not establish one.": [
                 "Bu çalıştırmada her güven aralığı diğer tüm aralıklarla örtüşüyor (aralık içeren satır: %1$d / %2$d). Örtüşen aralıklar tek bir temel uyum düzeyiyle tutarlıdır, ancak böyle bir düzeyi kanıtlamaz."
-            ],
-            "In this sample neither sensitivity nor specificity reached 85%, and neither likelihood ratio reached LR+ >= 5 or LR- <= 0.2. That describes these counts at this operating point, not the test in general; switch off the supplied prevalence and enable the 95% CI option to see how precisely each rate is pinned down by this many cases": [
-                "Bu örneklemde ne duyarlılık ne de özgüllük %85'e ulaştı ve olabilirlik oranlarının hiçbiri LR+ >= 5 ya da LR- <= 0.2 düzeyine ulaşmadı. Bu, testi genel olarak değil, bu çalışma noktasındaki bu sayıları tanımlar; her oranın bu kadar olguyla ne kadar kesin belirlendiğini görmek için girilen prevalansı kapatın ve %95 GA seçeneğini açın"
             ],
             "In this sample neither sensitivity nor specificity reached 85%, and neither likelihood ratio reached LR+ >= 5 or LR- <= 0.2. That describes these counts at this operating point, not the test in general; the Confidence Intervals table for this test (95% CI option) shows how precisely each rate is pinned down by this many cases": [
                 "Bu örneklemde ne duyarlılık ne de özgüllük %85'e ulaştı ve olabilirlik oranlarının hiçbiri LR+ >= 5 ya da LR- <= 0.2 düzeyine ulaşmadı. Bu, testi genel olarak değil, bu çalışma noktasındaki bu sayıları tanımlar; her oranın bu kadar olguyla ne kadar kesin belirlendiğini bu testin Güven Aralıkları tablosu (%95 GA seçeneği) gösterir"
@@ -11863,6 +11887,9 @@
             "Iota for one nominal variable {tag1}is{tag2} Conger's exact kappa - the same number under another name, and that option also gives you the rest of the kappa output": [
                 ""
             ],
+            "Iota needs at least two cases rated by every rater. Use Krippendorff's alpha, which is defined for incomplete designs.": [
+                "Iota, her değerlendiricinin puanladığı en az iki olgu gerektirir. Eksik tasarımlar için tanımlı olan Krippendorff alfasını kullanın."
+            ],
             "Iota needs at least two rater columns for one variable. Select two or more raters, or use ICC for continuous ratings and kappa for categorical ratings.": [
                 "Iota, bir değişken için en az iki değerlendirici sütunu gerektirir. İki veya daha fazla değerlendirici seçin ya da sürekli değerlendirmeler için ICC, kategorik değerlendirmeler için kappa kullanın."
             ],
@@ -11900,7 +11927,7 @@
                 "Sıralı dereceler için ağırlıklı kappaya uygulanmaz; ordinal bir derecelendirme çalışmasında dereceleri nominal kategoriler olarak ele alın ya da ağırlıklı kappaya özgü bir yöntem kullanın."
             ],
             "It is computed correctly at that exact value, but it is not shown on the decision curve, and the surrounding rows come from the analyzed range.": [
-                "Tam o değerde doğru şekilde hesaplanmıştır, ancak karar eğrisinde gösterilmez ve çevreleyen satırlar analiz edilen aralıktan gelir."
+                ""
             ],
             "It is computed over all cutoffs and does not depend on which cutoff was selected.": [
                 "Tüm kesme noktaları üzerinden hesaplanır ve hangi kesme noktasının seçildiğine bağlı değildir."
@@ -12158,7 +12185,7 @@
                 "Krippendorff Alfasu"
             ],
             "Krippendorff's alpha": [
-                "Krippendorff alfasu"
+                "Krippendorff alfası"
             ],
             "Krippendorff's Alpha ({method})": [
                 "Krippendorff Alfası ({method})"
@@ -14146,6 +14173,9 @@
             "no change in the probability of disease": [
                 "hastalık olasılığında değişiklik yok"
             ],
+            "No CI: vcd::Kappa returned no finite non-null standard error for this (near-degenerate) table; the null-hypothesis standard error is not used for an interval. z and p in this row test H0: kappa = 0 with that null standard error.": [
+                "GA yok: vcd::Kappa bu (neredeyse dejenere) tablo için sonlu bir sıfır-dışı standart hata döndürmedi; sıfır hipotezi altındaki standart hata aralık için kullanılmaz. Bu satırdaki z ve p, H0: kappa = 0 hipotezini bu sıfır hipotezi standart hatasıyla test eder."
+            ],
             "No complete case used for the combination analysis has gold standard \"{level}\" (the level chosen as disease present), so the combination analysis contains no disease-present cases. Sensitivity cannot be estimated; PPV and NPV are fixed at 0% and 100% by the sampling rather than by any test; Accuracy only repeats the specificity; and Balanced Accuracy and Youden's J, which combine sensitivity with specificity, cannot be formed. All of these are reported as blank in the combination table. So are LR+, LR- and the diagnostic odds ratio: each of those needs a sensitivity, and computing one from the continuity correction would report a number that reflects no patient. Diagnostic accuracy assessment requires both diseased and non-diseased cases. Individual-test tables use their own pairwise-complete cases and may still contain both outcomes.": [
                 "Kombinasyon analizinde kullanılan hiçbir eksiksiz olgunun altın standart değeri \"{level}\" (hastalık var olarak seçilen düzey) değildir, bu nedenle kombinasyon analizinde hastalığı olan olgu bulunmamaktadır. Duyarlılık tahmin edilemez; PPV ve NPV herhangi bir test tarafından değil örnekleme tarafından %0 ve %100 olarak sabitlenir; Doğruluk yalnızca özgüllüğü tekrarlar; duyarlılığı özgüllükle birleştiren Dengeli Doğruluk ve Youden J ise oluşturulamaz. Bunların tümü kombinasyon tablosunda boş bırakılır. LR+, LR- ve tanısal odds oranı da boş bırakılır: her biri bir duyarlılığa ihtiyaç duyar ve süreklilik düzeltmesinden bir duyarlılık hesaplamak hiçbir hastayı yansıtmayan bir sayı raporlar. Tanısal doğruluk değerlendirmesi hem hastalığı olan hem de olmayan olgular gerektirir. Tek test tabloları kendi ikili eksiksiz olgularını kullanır ve yine de her iki sonucu da içerebilir."
             ],
@@ -14190,6 +14220,9 @@
             ],
             "No confidence interval is shown: across three or more rater × time-point columns this row reports Fleiss' kappa, for which only the null-hypothesis test statistic is available here. That null standard error does not estimate uncertainty at the observed nonzero kappa. The per-rater rows above carry non-null intervals.": [
                 ""
+            ],
+            "No confidence interval is shown: vcd::Kappa returned no finite non-null standard error for this near-degenerate table (for example perfect agreement, or a category one rater never used), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0. The z and p-value still test H0: kappa = 0.": [
+                "Güven aralığı gösterilmiyor: vcd::Kappa bu neredeyse dejenere tablo için sonlu bir sıfır-dışı standart hata döndürmedi (örneğin tam uyum ya da bir değerlendiricinin hiç kullanmadığı bir kategori nedeniyle) ve sıfır hipotezi altındaki standart hata kappanın yayılımını yalnızca kappa = 0 iken tanımlar. z ve p değeri yine de H0: kappa = 0 hipotezini test eder."
             ],
             "No confidence intervals could be computed for these fixed effects: both the profile-likelihood and the Wald interval failed, which usually means the model is singular or a variance component is estimated at zero. The empty CI cells do not mean the effects are precisely estimated.": [
                 "Bu sabit etkiler için güven aralığı hesaplanamadı: hem profil olabilirlik aralığı hem de Wald aralığı başarısız oldu; bu genellikle modelin tekil olduğu veya bir varyans bileşeninin sıfır olarak tahmin edildiği anlamına gelir. Boş GA hücreleri, etkilerin yüksek kesinlikle tahmin edildiği anlamına gelmez."
@@ -14295,6 +14328,15 @@
             ],
             "No interval is shown for it: at least one institution's kappa had no non-null standard error.": [
                 "Bunun için aralık gösterilmemiştir: en az bir kurumun kappasının sıfır-dışı standart hatası yoktu."
+            ],
+            "No interval: no finite non-null standard error for this institution's table.": [
+                "Aralık yok: bu kurumun tablosu için sonlu bir sıfır-dışı standart hata yok."
+            ],
+            "No interval: no finite non-null standard error for this rater's table.": [
+                "Aralık yok: bu değerlendiricinin tablosu için sonlu bir sıfır-dışı standart hata yok."
+            ],
+            "No interval: see the note below the table.": [
+                "Aralık yok: tablonun altındaki nota bakın."
             ],
             "No kappa is reported: Fleiss' kappa for three or more raters is unweighted, so applying the selected weights would require a different coefficient, and silently showing unweighted Fleiss' kappa would not answer the request. Choose Unweighted to obtain the per-institution and stratified Fleiss' kappa.": [
                 "Kappa raporlanmamıştır: üç veya daha fazla değerlendirici için Fleiss kappası ağırlıksızdır; bu nedenle seçilen ağırlıkları uygulamak farklı bir katsayı gerektirir ve ağırlıksız Fleiss kappasını sessizce göstermek isteğe yanıt vermez. Kurum başına ve tabakalı Fleiss kappasını elde etmek için Ağırlıksız seçeneğini seçin."
@@ -14581,6 +14623,9 @@
             "Normalized pAUC": [
                 "Normalize edilmiş pEAA"
             ],
+            "Normalized pAUC is blank where the partial curve lies below the diagonal, because the McClish correction is undefined there.": [
+                "Kısmi eğrinin köşegenin altında kaldığı yerde normalleştirilmiş pAUC boştur, çünkü McClish düzeltmesi orada tanımlı değildir."
+            ],
             "Not %s": [
                 ""
             ],
@@ -14695,6 +14740,9 @@
             "Not estimable: FP = 0 makes LR+ infinite, and the 0.5 correction would reverse its direction.": [
                 "Tahmin edilemez: YP = 0 LR+ değerini sonsuz yapar ve 0.5 düzeltmesi yönünü tersine çevirirdi."
             ],
+            "Not estimable: its denominator is zero (no reference-positive or reference-negative cases, or no positive or negative results).": [
+                "Tahmin edilemez: paydası sıfırdır (referans-pozitif ya da referans-negatif olgu yok veya pozitif ya da negatif sonuç yok)."
+            ],
             "not estimable: no gold-standard negative cases": [
                 "tahmin edilemiyor: altın standart negatif olgu yok"
             ],
@@ -14724,6 +14772,9 @@
             ],
             "Not estimable: the test was never positive, so LR+ is 0/0.": [
                 "Tahmin edilemiyor: test hiç pozitif sonuç vermedi, bu nedenle LR+ 0/0'dır."
+            ],
+            "not estimable: this combination of results cannot occur in either disease group under the dependence entered (see the table footnote)": [
+                "tahmin edilemez: girilen bağımlılık altında bu sonuç birleşimi iki hastalık grubunda da ortaya çıkamaz (tablo dipnotuna bakın)"
             ],
             "Not estimable: this rater and the reference rater used only one and the same category, so chance agreement is complete and kappa is 0 divided by 0.": [
                 "Kestirilemiyor: bu değerlendirici ve referans değerlendirici yalnızca tek ve aynı kategoriyi kullandı; bu nedenle şans eseri uyum tamdır ve kappa 0 bölü 0'dır."
@@ -14784,6 +14835,9 @@
             ],
             "Not tested": [
                 "Test edilmedi"
+            ],
+            "Not tested in %s: DeLong's test needs both outcome classes in a subgroup.": [
+                "%s içinde test edilmedi: DeLong testi bir alt grupta her iki sonlanım sınıfını da gerektirir."
             ],
             "Not tested; the notice above says why.": [
                 "Test edilmedi; nedeni yukarıdaki bildirimde açıklanmaktadır."
@@ -15040,11 +15094,11 @@
             "Observed criterion met - the empirical %1$.0fth percentile of absolute differences is %2$.3g (limit: %3$.3g), and its upper confidence bound is also within the limit. This is not, by itself, an equivalence conclusion.": [
                 "Gözlenen ölçüt karşılandı - mutlak farkların ampirik %1$.0f. yüzdeliği %2$.3g (sınır: %3$.3g) olup üst güven sınırı da sınırın içindedir. Bu, tek başına bir eşdeğerlik sonucu değildir."
             ],
-            "Observed criterion not met - empirical TDI=%1$.3g exceeds the prespecified limit (%2$.3g) by %3$.3g (%4$.0f%%).": [
-                "Gözlenen ölçüt karşılanmadı - ampirik TDI=%1$.3g, önceden belirlenmiş sınırı (%2$.3g) %3$.3g (%%%4$.0f) aşmaktadır."
+            "Observed criterion not met - empirical TDI=%1$s exceeds the prespecified limit (%2$s) by %3$s (%4$s%%).": [
+                "Gözlenen ölçüt karşılanmadı - ampirik TDI=%1$s önceden belirlenen sınırı (%2$s) %3$s kadar aşıyor (%%%4$s)."
             ],
-            "Observed criterion not met - empirical TDI=%1$.3g exceeds the prespecified limit (%2$.3g) by %3$.3g.": [
-                "Gözlenen ölçüt karşılanmadı - ampirik TDI=%1$.3g, önceden belirlenmiş sınırı (%2$.3g) %3$.3g aşmaktadır."
+            "Observed criterion not met - empirical TDI=%1$s exceeds the prespecified limit (%2$s) by %3$s.": [
+                "Gözlenen ölçüt karşılanmadı - ampirik TDI=%1$s önceden belirlenen sınırı (%2$s) %3$s kadar aşıyor."
             ],
             "Observed Criterion?": [
                 "Gözlenen Ölçüt?"
@@ -15072,9 +15126,6 @@
             ],
             "Observed levels outside the selected positive/negative pair: %s. Select 'Selected positive and negative levels only' to omit these results, or explicitly recode the variable before analysis. Other levels are never treated as negative.": [
                 "Seçilen pozitif/negatif çiftin dışında gözlenen düzeyler: %s. Bu sonuçları dışarıda bırakmak için 'Yalnızca seçilen pozitif ve negatif düzeyler' seçeneğini işaretleyin ya da değişkeni analizden önce açıkça yeniden kodlayın. Diğer düzeyler hiçbir zaman negatif kabul edilmez."
-            ],
-            "Observed Power": [
-                "Gözlemlenen Güç"
             ],
             "Observed prevalence": [
                 "Gözlemlenen prevalans"
@@ -15236,10 +15287,10 @@
                 "Daha küçük referans standart grubunda yalnızca {n} olgu"
             ],
             "Only {n} events of the outcome are present in the analyzed cases.": [
-                "Analiz edilen olgularda sonucun yalnızca {n} olayı mevcuttur."
+                ""
             ],
             "Only {n} of the analyzed cases do not have the outcome.": [
-                "Analiz edilen olgulardan yalnızca {n} tanesinde sonuç yoktur."
+                ""
             ],
             "Only {positive} reference-positive and {negative} reference-negative observations are available. Estimates will be imprecise; inspect confidence intervals and justify sample size for the intended precision. This warning is not a clinical adequacy threshold.": [
                 "Yalnızca {positive} referans pozitif ve {negative} referans negatif gözlem mevcuttur. Tahminler kesin olmayacaktır; güven aralıklarını inceleyin ve amaçlanan kesinlik için örneklem büyüklüğünü gerekçelendirin. Bu uyarı klinik bir yeterlilik eşiği değildir."
@@ -15278,7 +15329,7 @@
                 "Yalnızca 1 uyumsuz çift var: tek bir çiftle McNemar testi p < 0.05 düzeyine ulaşamaz; bu nedenle testin anlamlı olmayan sonucu, testlerin farklı olup olmadığı hakkında hiçbir şey söylemez; doğruluk farkını ve eşleştirilmiş güven aralığını değerlendirin."
             ],
             "Only 1 event of the outcome is present in the analyzed cases.": [
-                "Analiz edilen olgularda sonucun yalnızca 1 olayı mevcuttur."
+                ""
             ],
             "Only 2 categories detected. For 2×2 tables, McNemar's test is more appropriate. Bhapkar test is designed for >2 categories.": [
                 "Yalnızca 2 kategori tespit edildi. 2×2 tablolar için McNemar testi daha uygundur. Bhapkar testi >2 kategori için tasarlanmıştır."
@@ -16651,6 +16702,12 @@
             "Power Approach for the Number of Subjects Required": [
                 "Gerekli Olgu Sayısı için Güç Yaklaşımı"
             ],
+            "Power at Current N": [
+                "Mevcut N'deki Güç"
+            ],
+            "Power is blank where the AUC is 0 or 1: the Hanley-McNeil variance is zero there, so the normal approximation is undefined.": [
+                "AUC 0 veya 1 olduğunda güç boştur: Hanley-McNeil varyansı orada sıfırdır, bu nedenle normal yaklaşım tanımsızdır."
+            ],
             "Power must be between 0.01 and 0.99.": [
                 "Güç 0.01 ile 0.99 arasında olmalıdır."
             ],
@@ -16726,8 +16783,11 @@
             "PPV, NPV and the other prevalence-dependent metrics use the prevalence you entered (%1$s), not the %2$s observed in the analyzed rows.": [
                 "PPV, NPV ve prevalansa bağlı diğer metrikler, analiz edilen satırlarda gözlenen %2$s yerine girdiğiniz prevalansı (%1$s) kullanır."
             ],
-            "PPV/NPV will be calculated using the supplied population prevalence (pp=TRUE). Confidence intervals are unavailable in this mode.": [
-                "PÖD/NÖD girilen popülasyon prevalansı kullanılarak hesaplanacak (pp=TRUE). Bu modda güven aralıkları kullanılamaz."
+            "PPV/NPV are calculated at the supplied population prevalence. Confidence intervals for them are not available, because the prevalence is supplied rather than estimated from the sample.": [
+                "PPV/NPV sağlanan popülasyon prevalansında hesaplanır. Prevalans örneklemden tahmin edilmeyip sağlandığı için bunların güven aralıkları yoktur."
+            ],
+            "PPV/NPV in the comparison table are calculated at the supplied population prevalence. The per-test confidence-interval tables are computed from the study sample, so their predictive values and intervals are at the prevalence observed in the sample, not at the supplied prevalence.": [
+                "Karşılaştırma tablosundaki PPV/NPV sağlanan popülasyon prevalansında hesaplanır. Teste özgü güven aralığı tabloları çalışma örnekleminden hesaplanır; bu nedenle oradaki öngörü değerleri ve aralıkları sağlanan prevalansta değil, örneklemde gözlenen prevalanstadır."
             ],
             "PRC Baseline": [
                 "PRC Temel Çizgisi"
@@ -17058,9 +17118,6 @@
             ],
             "Prior probability (prevalence)": [
                 "Ön test olasılığı (prevalans)"
-            ],
-            "Prior probability and confidence intervals cannot both be enabled. Please disable either the \"Prior Probability\" or the \"95% CI\" option. Use CI for sample-based estimates or custom prevalence for population-based PPV/NPV.": [
-                "Ön test olasılığı ve güven aralıkları aynı anda etkinleştirilemez. Lütfen \"Ön Test Olasılığı\" ya da \"%95 GA\" seçeneğinden birini kapatın. Örnekleme dayalı tahminler için GA'yı, popülasyona dayalı PÖD/NÖD için özel prevalansı kullanın."
             ],
             "Prior probability must be between 0 and 1 (exclusive). Current value: {value}. Enter a decimal value like 0.15 for 15% prevalence.": [
                 "Ön test olasılığı 0 ile 1 arasında olmalıdır (sınırlar hariç). Geçerli değer: {value}. %15 prevalans için 0.15 gibi ondalık bir değer girin."
@@ -17626,6 +17683,9 @@
             "Raw and Holm-adjusted pairwise p-values are shown. Holm adjustment controls family-wise error across all displayed pairs under the individual tests' assumptions. The 95% confidence intervals are pointwise and unadjusted; the global test evaluates joint equality of the AUCs.": [
                 "Ham ve Holm düzeltmeli ikili p değerleri gösterilir. Holm düzeltmesi, tek tek testlerin varsayımları altında gösterilen tüm çiftler için aile düzeyindeki hata oranını kontrol eder. %95 güven aralıkları noktasaldır ve düzeltilmemiştir; genel test AUC değerlerinin ortak eşitliğini değerlendirir."
             ],
+            "Raw and Holm-adjusted pairwise p-values are shown. Holm adjustment controls family-wise error across the pairs within each subgroup level, not across levels. The 95% confidence intervals are pointwise and unadjusted; the global test evaluates joint equality of the AUCs within each level.": [
+                "Ham ve Holm ile düzeltilmiş ikili p-değerleri gösterilmektedir. Holm düzeltmesi, ailesel hata oranını düzeyler arasında değil, her alt grup düzeyi içindeki çiftler arasında kontrol eder. %95 güven aralıkları noktasaldır ve düzeltilmemiştir; genel test, AUC'lerin her düzey içindeki ortak eşitliğini değerlendirir."
+            ],
             "Raw Data Tables": [
                 "Ham Veri Tabloları"
             ],
@@ -18132,6 +18192,9 @@
             ],
             "Review the decision curves and the range of benefit below.": [
                 "Aşağıdaki karar eğrilerini ve fayda aralığını inceleyin."
+            ],
+            "Review the decision curves below.": [
+                "Aşağıdaki karar eğrilerini inceleyin."
             ],
             "Ridge (L2)": [
                 "Ridge (L2)"
@@ -19072,6 +19135,9 @@
             "Several cut-points tie for the best %1$s (%2$s): %3$s. The cut-point shown, %4$s, is computed from them and is not one of them; its %1$s is %5$s. Choose 'All tied cutpoints' in Tie Breaking Method to list each one.": [
                 "Birden fazla kesim noktası en iyi %1$s (%2$s) değeri için eşittir: %3$s. Gösterilen kesim noktası %4$s, bunlardan hesaplanmıştır ve bunlardan biri değildir; %1$s değeri %5$s olur. Her birini listelemek için Eşitlikleri Çözme Yönteminde 'Tüm eşit kesim noktaları' seçeneğini seçin."
             ],
+            "Several cut-points tie for the best value of the selected cutpoint method: %1$s. The cut-point shown, %2$s, is their %3$s. Choose 'All tied cutpoints' in Tie Breaking Method to list each one.": [
+                "Seçilen kesme noktası yönteminin en iyi değerinde birden çok kesme noktası eşit çıkıyor: %1$s. Gösterilen kesme noktası, %2$s, bunların %3$s değeridir. Her birini listelemek için Eşitlik Bozma Yöntemi'nde 'Tüm bağlı kesme noktaları'nı seçin."
+            ],
             "Several Rows per Patient": [
                 "Hasta Başına Birden Fazla Satır"
             ],
@@ -19345,6 +19411,9 @@
             "Small paired sample or a cell below 5 (n={n}; paired counts both, first only, second only, neither: {counts}). The interval rests on these counts.": [
                 "Küçük eşleştirilmiş örneklem ya da 5'in altında bir hücre (n={n}; eşleştirilmiş sayılar (ikisi de, yalnızca birinci, yalnızca ikinci, hiçbiri): {counts}). Aralık bu sayılara dayanır."
             ],
+            "Small sample (%s). DeLong's test relies on a large-sample approximation to the variance of the AUC, so with fewer than 10 cases in a class the p-values and confidence intervals are unreliable and are likely to be too narrow. Treat any difference as provisional and confirm it in a larger sample.": [
+                "Küçük örneklem (%s). DeLong testi AUC varyansı için büyük örneklem yaklaşımına dayanır; bu nedenle bir sınıfta 10'dan az olgu olduğunda p-değerleri ve güven aralıkları güvenilir değildir ve muhtemelen fazla dardır. Herhangi bir farkı geçici kabul edin ve daha büyük bir örneklemde doğrulayın."
+            ],
             "Small Sample Size": [
                 "Küçük Örneklem Büyüklüğü"
             ],
@@ -19356,9 +19425,6 @@
             ],
             "Small sample size: n=%1$s analyzed rows (%2$s positive, %3$s negative). • ROC curve confidence intervals may be unreliable with limited data. • Bootstrap intervals are an alternative to DeLong's, but no interval method is exact at this size, and only more data make the estimates more stable. • Results should be interpreted cautiously and validated in larger samples.": [
                 "Küçük örneklem büyüklüğü: n=%1$s analiz edilen satır (%2$s pozitif, %3$s negatif). • Sınırlı veriyle ROC eğrisi güven aralıkları güvenilmez olabilir. • Bootstrap aralıkları DeLong yöntemine bir alternatiftir, ancak bu büyüklükte hiçbir aralık yöntemi kesin değildir ve tahminleri yalnızca daha fazla veri daha kararlı hale getirir. • Sonuçlar dikkatle yorumlanmalı ve daha büyük örneklemlerde doğrulanmalıdır."
-            ],
-            "Small sample: %1$d positive and %2$d negative case(s). DeLong's test relies on a large-sample approximation to the variance of the AUC, so with fewer than 10 cases in a class the p-values and confidence intervals below are unreliable and are likely to be too narrow. Treat any difference as provisional and confirm it in a larger sample.": [
-                "Küçük örneklem: %1$d pozitif ve %2$d negatif olgu. DeLong testi, AUC varyansı için büyük örneklem yaklaşımına dayanır; bu nedenle bir sınıfta 10'dan az olgu olduğunda aşağıdaki p-değerleri ve güven aralıkları güvenilir değildir ve aralıklar gereğinden dar olabilir. Herhangi bir farkı geçici bulgu olarak değerlendirin ve daha büyük bir örneklemde doğrulayın."
             ],
             "Small sample: n = {n} complete cases": [
                 "Küçük örneklem: n = {n} eksiksiz olgu"
@@ -19918,6 +19984,9 @@
             "Subgroup variable (optional)": [
                 "Alt Grup Değişkeni (İsteğe Bağlı)"
             ],
+            "Subgroup: %s": [
+                "Alt grup: %s"
+            ],
             "subject": [
                 "olgu"
             ],
@@ -19947,6 +20016,9 @@
             ],
             "Substantial concordance": [
                 "Önemli düzeyde uyum"
+            ],
+            "Substantial rater bias and high prevalence imbalance: the raters' category totals differ, so low kappa is not only a prevalence effect": [
+                "Belirgin değerlendirici yanlılığı ve yüksek prevalans dengesizliği: değerlendiricilerin kategori toplamları farklıdır, bu nedenle düşük kappa yalnızca bir prevalans etkisi değildir"
             ],
             "Substantial rater bias detected; PABAK may be more appropriate": [
                 "Belirgin değerlendirici yanlılığı tespit edildi; PABAK daha uygun olabilir"
@@ -20591,7 +20663,7 @@
                 "Analiz, tahmin model(ler)inizi kullanmanın tüm hastaları tedavi etmekten veya hiçbir hastayı tedavi etmemekten daha fazla klinik fayda sağlayıp sağlamadığını gösterecektir."
             ],
             "The analyzed cases contain {events} patients with the outcome and {nonevents} without it, an exact {ratio} ratio of patients with the outcome to patients without it, as a case-control design that samples a fixed number of controls per case (or of cases per control) would produce.": [
-                "Analiz edilen olgularda sonucu olan {events} ve olmayan {nonevents} hasta var; bu, sonucu olan hastaların olmayanlara tam olarak {ratio} oranıdır ve olgu başına (ya da kontrol başına) sabit sayıda kontrol (ya da olgu) örnekleyen bir olgu-kontrol tasarımının üreteceği orandır."
+                ""
             ],
             "The annotators tied on %1$d of %2$d cases (no single most-frequent label). %3$d of those could not be resolved under the selected tie-breaking rule and are excluded from the strict-consensus figures; the remainder were resolved by that rule. Strict agreement is sensitive to this choice when ties are common.": [
                 "İşaretleyiciler %1$d/%2$d olguda eşit oylu kaldı (en sık verilen tek bir etiket yok). Bunlardan %3$d tanesi seçilen eşitlik bozma kuralıyla çözülemedi ve katı uzlaşı değerlerinin dışında bırakıldı; geri kalanlar bu kuralla çözüldü. Eşitlikler sık olduğunda katı uyum bu seçime duyarlıdır."
@@ -20682,6 +20754,9 @@
             ],
             "The calibration slope is not estimable: the predicted probabilities separate the two outcome classes completely on these data, so the slope is infinite rather than a number. Treat the apparent performance as an artefact of separation.": [
                 "Kalibrasyon eğimi tahmin edilemez: tahmin edilen olasılıklar bu verilerde iki sonuç sınıfını tamamen ayırıyor, bu nedenle eğim bir sayı değil, sonsuzdur. Görünürdeki performansı ayrımdan kaynaklanan bir artefakt olarak değerlendirin."
+            ],
+            "The calibration-slope cells without a value are left blank.": [
+                "Değeri olmayan kalibrasyon eğimi hücreleri boş bırakılır."
             ],
             "The calibration-slope optimism rests on %1$d of the %2$d completed replicates: in the others the replicate model separated the outcome classes or gave every case the same probability, so it had no finite slope. Separation is most likely in the replicates that overfit most, so this correction may be too small.": [
                 "Kalibrasyon eğimi iyimserliği, tamamlanan %2$d tekrardan %1$d tanesine dayanmaktadır: diğerlerinde tekrar modeli sonuç sınıflarını ayırdı veya her olguya aynı olasılığı verdi, bu nedenle sonlu bir eğimi yoktu. Ayrım en çok, aşırı uyumun en fazla olduğu tekrarlarda ortaya çıkar, bu nedenle bu düzeltme olması gerekenden küçük olabilir."
@@ -21067,6 +21142,9 @@
             "The Hosmer-Lemeshow test (Hosmer, Lemeshow & Sturdivant, 2013) used up to %s groups of predicted risk (fewer where predicted risks tie; the Hosmer-Lemeshow table gives the number used); a non-significant result is not evidence of good calibration (Van Calster et al., 2019).": [
                 "Hosmer-Lemeshow testi (Hosmer, Lemeshow & Sturdivant, 2013) tahmin edilen riskten en fazla %s grup kullandı (tahmin edilen riskler eşit olduğunda daha az; kullanılan sayı Hosmer-Lemeshow tablosunda verilir); anlamlı olmayan bir sonuç iyi kalibrasyonun kanıtı değildir (Van Calster ve ark., 2019)."
             ],
+            "The hull is {gap} above the empirical AUC, but the empirical curve runs largely below the chance diagonal (AUC below 0.5) and the hull always contains that diagonal: the gap reflects a marker read against its direction, not a gain from mixing cutoffs. Check Positive class, then Direction": [
+                "Konveks örtü ampirik AUC'nin {gap} üzerindedir, ancak ampirik eğri büyük ölçüde şans köşegeninin altında seyreder (AUC 0.5'in altında) ve örtü her zaman bu köşegeni içerir: bu fark, kesme noktalarını karıştırmanın kazancını değil, yönünün tersine okunan bir belirteci yansıtır. Önce Pozitif sınıf'ı, sonra Yön'ü kontrol edin"
+            ],
             "The hull is {gap} above the empirical AUC; points between empirical operating points are reachable only by randomly mixing two cutoffs (Provost & Fawcett 2001); in-sample and optimistic": [
                 "Örtü, ampirik AUC'nin {gap} üzerindedir; ampirik çalışma noktaları arasındaki noktalara yalnızca iki kesme noktası rastgele karıştırılarak ulaşılabilir (Provost & Fawcett 2001); örneklem içi ve iyimserdir"
             ],
@@ -21076,8 +21154,8 @@
             "The institution variance was estimated at zero: the institutions do not differ detectably in case grade, so the model is in effect the one without an institution term.": [
                 "Kurum varyansı sıfır olarak tahmin edildi: kurumlar olgu derecesi açısından saptanabilir biçimde farklılık göstermiyor; bu nedenle model fiilen kurum terimi içermeyen modelle aynıdır."
             ],
-            "The institutions differ in their average rating tendency (p %s): at some institutions the raters as a group rate higher or lower. This is a difference in rating level, not in how well the raters agree - read the cluster-specific estimates for that.": [
-                "Kurumlar ortalama değerlendirme eğilimlerinde farklılık gösteriyor (p %s): bazı kurumlarda değerlendiriciler grup olarak daha yüksek ya da daha düşük değerlendirme veriyor. Bu, değerlendiricilerin ne kadar iyi uyum gösterdiğine ilişkin değil, değerlendirme düzeyine ilişkin bir farktır - uyum için kümeye özgü tahminlere bakın."
+            "The institutions' mean scores differ (p %s), which reflects case mix or site-level scoring; this design cannot separate the two. This is a difference in rating level, not in how well the raters agree - read the cluster-specific estimates for that.": [
+                "Kurumların ortalama puanları farklıdır (p %s); bu durum olgu bileşimini ya da merkez düzeyindeki puanlamayı yansıtır ve bu tasarım ikisini ayıramaz. Bu, değerlendiricilerin ne kadar iyi uyuştuğundaki değil, puanlama düzeyindeki bir farktır - uyum için kümeye özgü kestirimlere bakın."
             ],
             "The intercept is the log-odds of the event when every selected predictor is 0 (or at its reference level); with the coefficients above it reproduces the model's predicted probability as plogis(intercept + sum(coefficient x value)). No odds ratio or importance applies to it.": [
                 "Kesişim, seçilen her tahmin edici 0 olduğunda (veya referans düzeyinde olduğunda) olayın log-odds'udur; yukarıdaki katsayılarla modelin tahmin edilen olasılığını plogis(kesişim + toplam(katsayı x değer)) olarak yeniden üretir. Buna hiçbir odds oranı veya önem uygulanmaz."
@@ -21268,6 +21346,9 @@
             "The negative-response probability and PPV are fixed at 100% by construction and therefore are left blank.": [
                 "Negatif yanıt olasılığı ve PÖD yapı gereği %100'e sabitlenmiştir ve bu nedenle boş bırakılmıştır."
             ],
+            "The nomogram is drawn from the likelihood ratios in the table, and at least one of them is computed from the zero-cell corrected table (0.5 added to every cell). Its post-test probabilities therefore need not equal the predictive values in the table, which use the observed counts.": [
+                "Nomogram tablodaki olabilirlik oranlarından çizilir ve bunlardan en az biri sıfır hücre düzeltmesi uygulanmış tablodan (her hücreye 0.5 eklenerek) hesaplanmıştır. Bu nedenle test sonrası olasılıkları, gözlenen sayıları kullanan tablodaki öngörü değerlerine eşit olmayabilir."
+            ],
             "The nomogram is omitted.": [
                 "Nomogram çizilmedi."
             ],
@@ -21441,6 +21522,9 @@
             ],
             "The predictive values in this table are computed at the prevalence observed in this sample ({observed}), not at the population prior of {prior} used for the predictive values in the main table above. The intervals here belong to these estimates, not to those. Sensitivity and specificity are the same in both tables.": [
                 "Bu tablodaki öngörü değerleri, yukarıdaki ana tablodaki öngörü değerleri için kullanılan {prior} popülasyon öncülünde değil, bu örneklemde gözlemlenen prevalansta ({observed}) hesaplanmıştır. Buradaki aralıklar onlara değil, bu tahminlere aittir. Duyarlılık ve özgüllük her iki tabloda da aynıdır."
+            ],
+            "The predictive values, false discovery and false omission rates in this table are computed at the prevalence observed in this sample ({observed}), not at the population prevalence of {prior} used for PPV and NPV in the comparison table. The intervals here belong to these estimates, not to those.": [
+                "Bu tablodaki öngörü değerleri, yanlış keşif ve yanlış atlama oranları, karşılaştırma tablosunda PPV ve NPV için kullanılan {prior} popülasyon prevalansında değil, bu örneklemde gözlenen prevalansta ({observed}) hesaplanır. Buradaki aralıklar bu kestirimlere aittir, ötekilere değil."
             ],
             "The preliminary (anticipated) value of kappa - the agreement you expect to observe. It is not a null hypothesis value.": [
                 "Kappanın ön (beklenen) değeri; gözlemlemeyi beklediğiniz uyum. Bir sıfır hipotezi değeri değildir."
@@ -21710,10 +21794,10 @@
                 "Girilen prevalans {prevalence}. %50'den bu kadar uzak bir prevalansta öngörü değerleri hata oranlarına güçlü biçimde bağlıdır: düşük prevalansta özgüllükteki küçük bir değişiklik PÖD'ü belirgin biçimde değiştirir, yüksek prevalansta ise duyarlılıktaki küçük bir değişiklik NÖD'ü değiştirir."
             ],
             "The table reports a row at {value}, which falls outside the analyzed threshold range of {lo}% to {hi}%.": [
-                "Tablo, analiz edilen %{lo} ila %{hi} eşik aralığının dışına düşen {value} değerinde bir satır bildirmektedir."
+                ""
             ],
             "The table reports rows at {values}, which fall outside the analyzed threshold range of {lo}% to {hi}%.": [
-                "Tablo, analiz edilen %{lo} ila %{hi} eşik aralığının dışına düşen {values} değerlerinde satırlar bildirmektedir."
+                ""
             ],
             "The tables show these cells, with the reason in their notes.": [
                 "Tablolar bu hücreleri ve gerekçelerini notlarda gösterir."
@@ -21874,8 +21958,8 @@
             "These intervals treat each count as one independent patient. If a patient contributes several slides, blocks or lesions, they can be too narrow: count one result per patient, or use a method for clustered data.": [
                 "Bu aralıklar her sayımı bağımsız bir hasta olarak ele alır. Bir hasta birden fazla lam, blok veya lezyon katkısında bulunuyorsa aralıklar gereğinden dar olabilir: hasta başına tek bir sonuç sayın ya da kümelenmiş veriye yönelik bir yöntem kullanın."
             ],
-            "These labels describe discrimination in this sample only.": [
-                "Bu etiketler yalnızca bu örneklemdeki ayırt etmeyi açıklar."
+            "These labels describe discrimination in this sample only. They are descriptive conventions, not validated clinical decision thresholds.": [
+                "Bu etiketler yalnızca bu örneklemdeki ayırt ediciliği betimler. Betimsel uzlaşımlardır, doğrulanmış klinik karar eşikleri değildir."
             ],
             "These likelihood ratios describe each test <i>on its own</i>. Because the two tests are modeled as conditionally dependent, the combined likelihood ratio is <b>not</b> their product — use the Post-test Odds column of the Co-Testing Results table instead.": [
                 "Bu olabilirlik oranları her testi <i>tek başına</i> tanımlar. İki test koşullu olarak bağımlı modellendiğinden birleşik olabilirlik oranı bunların çarpımı <b>değildir</b> — bunun yerine Birlikte Test Sonuçları tablosundaki Test Sonrası Odds sütununu kullanın."
@@ -21923,7 +22007,7 @@
                 ""
             ],
             "They are computed correctly at those exact values, but they are not shown on the decision curve, and the surrounding rows come from the analyzed range.": [
-                "Tam o değerlerde doğru şekilde hesaplanmıştır, ancak karar eğrisinde gösterilmez ve çevreleyen satırlar analiz edilen aralıktan gelir."
+                ""
             ],
             "They are imprecise below about 200 patients with and 200 without the event (Van Calster et al. 2019); this sample has %1$s with and %2$s without. Sampling noise alone inflates them, so a well-calibrated model can look miscalibrated, and a small value is no proof of good calibration either.": [
                 "Olayı olan yaklaşık 200 ve olayı olmayan 200 hastanın altında bu değerlerin kesinliği düşüktür (Van Calster ve ark. 2019); bu örneklemde olayı olan %1$s ve olayı olmayan %2$s hasta var. Yalnızca örnekleme gürültüsü bu değerleri şişirir; bu nedenle iyi kalibre edilmiş bir model kötü kalibre edilmiş gibi görünebilir ve küçük bir değer de iyi kalibrasyonun kanıtı değildir."
@@ -21987,6 +22071,9 @@
             ],
             "This combination of expected proportions and rater count is too extreme for the kappaSize engine: with {raters} raters and a rarest category of {rarest}, some agreement patterns are so unlikely that the calculation loses them to rounding and never converges. About {n} subjects would be needed. Use fewer raters, or a less extreme expected prevalence — the same design usually computes with one rater fewer.": [
                 "Beklenen oranlar ve değerlendirici sayısının bu birleşimi kappaSize hesaplama motoru için fazla uçtur: {raters} değerlendirici ve {rarest} oranındaki en nadir kategoriyle bazı uyum örüntüleri o kadar olasılık dışıdır ki hesaplama bunları yuvarlama sırasında kaybeder ve hiçbir zaman yakınsamaz. Yaklaşık {n} olgu gerekir. Daha az değerlendirici veya daha az uç bir beklenen prevalans kullanın — aynı tasarım genellikle bir değerlendirici eksikle hesaplanabilir."
+            ],
+            "this combination of results cannot occur in either disease group under the dependence entered": [
+                "girilen bağımlılık altında bu sonuç birleşimi iki hastalık grubunda da ortaya çıkamaz"
             ],
             "This computational safeguard does not imply that 10 observations are statistically adequate.": [
                 "Bu hesaplama koruması, 10 gözlemin istatistiksel olarak yeterli olduğu anlamına gelmez."
@@ -23257,8 +23344,8 @@
             "Weights for Gwet's AC": [
                 "Gwet'in AC Katsayısı İçin Ağırlıklar"
             ],
-            "Weights for ordinal categories follow the {tag1}Weighted Kappa{tag2} option\n                    (unweighted / linear / squared). Confidence intervals use the non-null\n                    asymptotic standard error from {tag3}vcd::Kappa{tag4}, on the scale set by the\n                    kappa CI method option: symmetric Wald limits clamped to -1 and 1, or Fisher z\n                    limits transformed back. Where vcd cannot return a finite standard error the\n                    row falls back to the null-hypothesis standard error of {tag5}irr::kappa2{tag6}\n                    and a footnote says so. {tag7}z{tag8} and {tag9}p{tag10} are kappa / SE against the\n                    no-agreement null.": [
-                ""
+            "Weights for ordinal categories follow the {tag1}Weighted Kappa{tag2} option\n                    (unweighted / linear / squared). Confidence intervals use the non-null\n                    asymptotic standard error from {tag3}vcd::Kappa{tag4}, on the scale set by the\n                    kappa CI method option: symmetric Wald limits clamped to -1 and 1, or Fisher z\n                    limits transformed back. Where vcd cannot return a finite standard error the\n                    row shows no interval (the null-hypothesis standard error of {tag5}irr::kappa2{tag6}\n                    describes kappa only at 0) and a footnote says so. {tag7}z{tag8} and {tag9}p{tag10} are kappa / SE against the\n                    no-agreement null.": [
+                "Sıralı kategoriler için ağırlıklar {tag1}Ağırlıklı Kappa{tag2} seçeneğini izler\n                    (ağırlıksız / doğrusal / karesel). Güven aralıkları, kappa GA yöntemi seçeneğiyle\n                    belirlenen ölçekte {tag3}vcd::Kappa{tag4}'nın sıfır-dışı asimptotik standart hatasını\n                    kullanır: -1 ve 1'e kırpılan simetrik Wald sınırları ya da geri dönüştürülen Fisher z\n                    sınırları. vcd sonlu bir standart hata döndüremediğinde satırda aralık gösterilmez\n                    ({tag5}irr::kappa2{tag6}'nin sıfır hipotezi altındaki standart hatası kappayı yalnızca 0'da\n                    tanımlar) ve bir dipnot bunu belirtir. {tag7}z{tag8} ve {tag9}p{tag10}, uyumsuzluk sıfır hipotezine karşı kappa / SH'dir."
             ],
             "Welcome message": [
                 "Karşılama mesajı"
@@ -23407,8 +23494,8 @@
             "When the study is analyzed, estimate the category prevalences by maximum likelihood at each candidate value of kappa. With three or more raters or categories, plugging in the overall proportions of ratings instead can give an interval that covers kappa less often than stated (about 0.86 to 0.94 instead of 0.95 in the designs simulated for this analysis), generally more so with more raters or categories. Balanced categories do not prevent it: with four equally common categories and four raters the plug-in interval covered kappa about 0.88 of the time.": [
                 "Çalışma analiz edilirken kategori yaygınlıklarını her aday kappa değerinde en çok olabilirlik ile kestirin. Üç veya daha fazla değerlendirici ya da kategori olduğunda, bunun yerine değerlendirmelerin genel oranlarını yerine koymak kappayı belirtilenden daha seyrek kapsayan bir aralık verebilir (bu analiz için simüle edilen tasarımlarda 0.95 yerine yaklaşık 0.86 ila 0.94); bu durum genellikle değerlendirici ya da kategori sayısı arttıkça belirginleşir. Dengeli kategoriler bunu önlemez: eşit sıklıkta dört kategori ve dört değerlendirici ile yerine koyma aralığı kappayı zamanın yaklaşık 0.88'inde kapsadı."
             ],
-            "When the study is analyzed, estimate the category prevalences by maximum likelihood at each candidate value of κ: with three or more raters, or three or more categories, plugging in the overall proportions of ratings gives an interval that covers κ less often than stated (about 0.91 to 0.93 instead of 0.95 in the designs simulated for this analysis).": [
-                "Çalışma analiz edilirken kategori prevalanslarını her aday κ değerinde en çok olabilirlikle kestirin: üç veya daha fazla değerlendirici ya da üç veya daha fazla kategoriyle, değerlendirmelerin genel oranlarını yerine koymak κ değerini belirtilenden daha seyrek kapsayan bir aralık verir (bu analiz için simüle edilen tasarımlarda 0.95 yerine yaklaşık 0.91 ila 0.93)."
+            "When the study is analyzed, estimate the category prevalences by maximum likelihood at each candidate value of κ: with three or more raters, or three or more categories, plugging in the overall proportions of ratings gives an interval that covers κ less often than stated (about 0.86 to 0.93 instead of 0.95 in the designs simulated for this analysis, lowest with many raters and a rare category).": [
+                "Çalışma analiz edildiğinde, kategori prevalanslarını her aday κ değerinde en çok olabilirlik ile kestirin: üç ya da daha fazla değerlendirici veya üç ya da daha fazla kategori olduğunda, değerlendirmelerin genel oranlarını yerine koymak, κ'yı belirtilenden daha seyrek kapsayan bir aralık verir (bu analiz için simüle edilen tasarımlarda 0.95 yerine yaklaşık 0.86 ile 0.93 arasında; en düşük değer çok değerlendirici ve seyrek bir kategoride)."
             ],
             "When the test is negative, the probability that the patient does not have the condition named as the positive class": [
                 "Test negatif olduğunda, hastada pozitif sınıf olarak adlandırılan durumun bulunmama olasılığı"
@@ -23651,7 +23738,7 @@
                 "Küçük grupta %1$s hasta bulunduğundan DeLong aralığı yaklaşıktır ve fazla dar olma eğilimindedir; bu nedenle hiçbir bilgi taşımayan bir belirteç burada güven düzeyinin ima ettiğinden biraz daha sık işaretlenir."
             ],
             "With a step of {step}%, the threshold grid starting at {lo}% stops at {last}%, so thresholds above it, up to the requested maximum of {hi}%, are not analyzed.": [
-                "%{step} adımla, %{lo} değerinden başlayan eşik ızgarası %{last} değerinde durur; bu nedenle bunun üzerindeki, istenen en yüksek değer olan %{hi} değerine kadarki eşikler analiz edilmez."
+                ""
             ],
             "With an anticipated kappa of {kappa0} and these proportions, even 1,000,000 subjects, up to six raters and a significance level of 0.20 (the largest this analysis allows) leave the expected lower bound below 0.40, so changing the sample size, the raters or the significance level cannot support a claim of moderate or better reliability here.": [
                 "Beklenen kappa {kappa0} ve bu oranlarla, 1.000.000 olgu, altıya kadar değerlendirici ve 0.20 anlamlılık düzeyi bile (bu analizin izin verdiği en büyük değerler) beklenen alt sınırı 0.40'ın altında bırakır; bu nedenle örneklem büyüklüğünü, değerlendiricileri veya anlamlılık düzeyini değiştirmek burada orta veya daha iyi düzeyde bir güvenilirlik iddiasını destekleyemez."
@@ -23895,6 +23982,9 @@
             ],
             "Your ratings": [
                 ""
+            ],
+            "z and p here are a Wald test of H0: kappa = 0 that divides kappa by the same non-null standard error as the interval, so they can differ slightly from the main table and the Pairwise Kappa table, whose test uses the standard error under H0.": [
+                "Buradaki z ve p, kappayı aralıktaki aynı sıfır-dışı standart hataya bölen bir H0: kappa = 0 Wald testidir; bu nedenle testi H0 altındaki standart hatayı kullanan ana tablo ve İkili Kappa tablosundan biraz farklı olabilir."
             ],
             "Z-statistic": [
                 "Z-istatistiği"

@@ -1082,7 +1082,7 @@ decisioncurveBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "meddecide",
                 name = "decisioncurve",
-                version = c(1,1,6),
+                version = c(1,1,8),
                 options = options,
                 results = decisioncurveResults$new(options=options),
                 data = data,
@@ -1119,8 +1119,9 @@ decisioncurveBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' )
 #'}
 #' @param data The data as a data frame.
-#' @param outcome Binary outcome variable (0/1 or FALSE/TRUE). This represents
-#'   the condition or event you want to predict.
+#' @param outcome Binary factor outcome: the condition or event the models
+#'   predict. Choose the level that is the event under Positive Outcome
+#'   (outcomePositive); it is never taken from the order of the levels.
 #' @param outcomePositive Which level of the outcome variable represents the
 #'   positive case (presence of condition/event). It is never taken from the
 #'   order of the levels: until it is chosen the analysis lists the levels found

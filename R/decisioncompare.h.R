@@ -953,7 +953,8 @@ decisioncompareResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6C
                         `name`="niMargin", 
                         `title`="OPA Criterion", 
                         `type`="number", 
-                        `format`="pc"),
+                        `format`="pc", 
+                        `visible`="(useOpaCriterion)"),
                     list(
                         `name`="niResult", 
                         `title`="Criterion Met?", 
@@ -1880,7 +1881,7 @@ decisioncompareBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
             super$initialize(
                 package = "meddecide",
                 name = "decisioncompare",
-                version = c(1,1,6),
+                version = c(1,1,8),
                 options = options,
                 results = decisioncompareResults$new(options=options),
                 data = data,

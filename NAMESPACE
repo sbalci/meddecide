@@ -57,6 +57,7 @@ importFrom(dplyr,
   summarise
 )
 importFrom(epiR,epi.tests)
+importFrom(fANCOVA,loess.as)
 importFrom(forcats,
   as_factor,
   fct_relevel

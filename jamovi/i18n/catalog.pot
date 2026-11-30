@@ -5108,15 +5108,6 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid ""
-"{test}: sensitivity rests on {positives} reference-positive cases and "
-"specificity on {negatives} reference-negative cases. A percentage computed "
-"on a denominator this small is far less precise than the overall analyzed N "
-"suggests. Switch off the supplied prevalence and enable the 95% CI option to "
-"read the interval before quoting either figure."
-msgstr ""
-
-#: R/decisioncompare.b.R
-msgid ""
 "{test}: the test was never negative in these cases, so LR- is 0/0 and is "
 "left blank (its sensitivity is 1 and its specificity 0 here). A continuity "
 "correction cannot create rule-out evidence for a test that made no negative "
@@ -5249,25 +5240,9 @@ msgid ""
 "the interval's standard error."
 msgstr ""
 
-#: R/agreement.b.R
-msgid ""
-"%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built "
-"from the null-hypothesis standard error): vcd::Kappa could not return a "
-"finite SE for this (near-degenerate) table. This variance is estimated under "
-"zero agreement; interval coverage at nonzero kappa is uncertain."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
-"%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built "
-"from the null-hypothesis standard error). Install the 'vcd' package to "
-"enable the more accurate ASE-based interval. This variance is estimated "
-"under zero agreement; interval coverage at nonzero kappa is uncertain."
-msgstr ""
-
 #: R/nogoldstandard.b.R
 msgid ""
-"%.0f%% confidence intervals are not reported for latent-model response "
+"%.0f%% confidence intervals are left blank for latent-model response "
 "probabilities and predictive values without bootstrap refitting. Ordinary "
 "binomial intervals omit uncertainty from estimating the latent classes and "
 "can be substantially too narrow. Enable Bootstrap CI to obtain intervals."
@@ -5383,6 +5358,13 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
+"%1$d of %2$d cases were dropped because at least one rater was missing: iota "
+"uses complete cases only, and the Cases count above refers to the %3$d "
+"retained cases."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
 "%1$d of %2$d cases were dropped because at least one rater was missing: "
 "Kendall's W uses complete cases only, and both the Cases count and the "
 "chi-square degrees of freedom above refer to the %3$d retained cases."
@@ -5413,6 +5395,10 @@ msgstr ""
 msgid ""
 "%1$d of the %2$d raters have no estimable kappa and are not included in this "
 "average."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "%1$d positive and %2$d negative case(s)"
 msgstr ""
 
 #: R/agreement.b.R
@@ -5448,6 +5434,10 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "%1$d used of %2$d declared"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "%1$s (%2$d positive, %3$d negative)"
 msgstr ""
 
 #: R/cotest.b.R
@@ -5663,6 +5653,10 @@ msgstr ""
 msgid "%1$s predictors (best: %2$s, AUC=%3$s)"
 msgstr ""
 
+#: R/cotest.b.R
+msgid "%1$s probability (%2$s) - %3$s"
+msgstr ""
+
 #: R/enhancedROC.b.R
 msgid ""
 "%1$s produced no output because Analysis Type is set to \"%2$s\". Set "
@@ -5696,6 +5690,10 @@ msgstr ""
 msgid ""
 "%1$s were tied for the highest observed balanced accuracy; this panel "
 "describes %2$s, the first of them."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "%1$s: %2$d positive and %3$d negative case(s)"
 msgstr ""
 
 #: R/agreement.b.R
@@ -6019,6 +6017,13 @@ msgstr ""
 
 #: R/cotest.b.R
 msgid "%sx of prevalence, a decrease"
+msgstr ""
+
+#: R/kappaSizeCI.b.R
+msgid ""
+"• {n} lies below the range this large-sample method was validated for, so "
+"the figure reported is {floor}, the smallest sample kappaSize sizes; at "
+"least 25 subjects are advised"
 msgstr ""
 
 #: R/kappaSizeCI.b.R
@@ -7367,15 +7372,13 @@ msgid ""
 "                <p>Disease prevalence (pre-test probability): "
 "<strong>%1$s</strong></p>\n"
 "                <p><strong>Either test positive (parallel rule):</strong> "
-"%2$s probability (%3$s) - %4$s</p>\n"
-"                <p><strong>Both tests positive:</strong> %5$s probability "
-"(%6$s) - %7$s</p>\n"
-"                <p><strong>Both tests negative:</strong> %8$s probability "
-"(%9$s) - %10$s</p>\n"
+"%2$s</p>\n"
+"                <p><strong>Both tests positive:</strong> %3$s</p>\n"
+"                <p><strong>Both tests negative:</strong> %4$s</p>\n"
 "                <p><strong>Single positive test:</strong></p>\n"
 "                <ul>\n"
-"                <li>%11$s positive only: <strong>%12$s</strong> - %13$s</li>\n"
-"                <li>%14$s positive only: <strong>%15$s</strong> - %16$s</li>\n"
+"                <li>%5$s positive only: %6$s</li>\n"
+"                <li>%7$s positive only: %8$s</li>\n"
 "                </ul>\n"
 "                <p style='font-size: 90%%;'>These descriptions apply a "
 "conventional rule of thumb for likelihood ratios (Jaeschke et al. 1994) to "
@@ -7384,8 +7387,7 @@ msgid ""
 "                <div style='background-color: rgba(33, 152, 255, 0.07); "
 "padding: 10px; border-radius: 5px; margin-top: 15px; color: inherit;'>\n"
 "                <p><strong>Copy-ready summary:</strong></p>\n"
-"                <p style='font-family: monospace; font-size: "
-"12px;'>%17$s</p>\n"
+"                <p style='font-family: monospace; font-size: 12px;'>%9$s</p>\n"
 "                </div>"
 msgstr ""
 
@@ -7668,6 +7670,10 @@ msgid ""
 "sensitivity/specificity balance.</p>"
 msgstr ""
 
+#: R/cotest.b.R
+msgid "<strong>%1$s</strong> - %2$s"
+msgstr ""
+
 #: R/decisioncompare.b.R
 msgid ""
 "<strong>Cases where Test A and Test B have different CORRECTNESS</strong> "
@@ -7853,8 +7859,8 @@ msgstr ""
 
 #: R/psychopdaROC.b.R
 msgid ""
-"0.9 and above is excellent, 0.8 to 0.9 good, 0.7 to 0.8 fair, and below 0.7 "
-"poor."
+"0.9 and above is excellent, 0.8 to 0.9 good, 0.7 to 0.8 fair, 0.6 to 0.7 "
+"poor, 0.5 to 0.6 minimal, and below 0.5 below chance."
 msgstr ""
 
 #: R/enhancedROC.b.R
@@ -8189,11 +8195,24 @@ msgid ""
 "specificity with their confidence intervals instead."
 msgstr ""
 
+#: R/decisioncompare.b.R
+msgid ""
+"A blank rate is not estimable in that subgroup: its denominator is zero (no "
+"reference-positive cases for sensitivity, no reference-negative cases for "
+"specificity, no positive or no negative results for PPV or NPV)."
+msgstr ""
+
 #: R/decision.b.R
 msgid ""
 "A blank ratio is not estimable from these counts: its denominator count is "
 "zero, so it would be infinite, and the continuity correction (0.5 added to "
 "every cell) would not keep it above 1."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"A blank row is not estimable: its denominator is zero (for example, no "
+"positive results for the positive predictive value and false discovery rate)."
 msgstr ""
 
 #: R/kappaSizeFixedN.b.R
@@ -8298,6 +8317,15 @@ msgstr ""
 
 #: R/enhancedROC.b.R
 msgid "A higher prevalence raises the positive predictive value."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"A kappa below 0 means the raters agreed LESS often than chance alone would "
+"produce: their disagreements are systematic rather than random. Check "
+"whether one rater's categories are coded in reverse or shifted, and look at "
+"the off-diagonal cells of the contingency table to see which categories are "
+"swapped."
 msgstr ""
 
 #: R/agreement.b.R
@@ -10544,29 +10572,10 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"At least one interval in this table was built from the null-hypothesis "
-"standard error (kappa divided by its H0 test statistic) because the non-null "
-"asymptotic standard error from vcd::Kappa was unavailable for that rater, "
-"most often because a rating category is unused at one time point and the "
-"agreement table is near-degenerate. Null-SE intervals use a variance under "
-"zero agreement; their coverage at nonzero kappa is uncertain."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
-"At least one interval in this table was built from the null-hypothesis "
-"standard error (kappa divided by its H0 test statistic) because the non-null "
-"asymptotic standard error from vcd::Kappa was unavailable for that subgroup. "
-"Null-SE intervals use a variance under zero agreement; their coverage at "
-"nonzero kappa is uncertain."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
-"At least one interval was built from the null-hypothesis standard error, "
-"because vcd::Kappa returned no finite asymptotic standard error for that "
-"institution (most often a category unused there). These intervals use a "
-"variance under zero agreement; their coverage at nonzero kappa is uncertain."
+"At least one institution has no confidence interval: vcd::Kappa returned no "
+"finite non-null standard error for its table (most often a category unused "
+"there), and the null-hypothesis standard error describes the spread of kappa "
+"only at kappa = 0, so no interval is built from it."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -10577,6 +10586,24 @@ msgid ""
 "precision. Complete separation in a sample this size is far more often label "
 "leakage, an outcome-derived predictor, or overfitting than a genuinely "
 "perfect test. Validate externally before drawing any conclusion."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"At least one rater has no confidence interval: vcd::Kappa returned no finite "
+"non-null standard error for that rater's table (for example perfect "
+"agreement, or a category unused at one time point), and the null-hypothesis "
+"standard error describes the spread of kappa only at kappa = 0, so no "
+"interval is built from it."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"At least one subgroup has no confidence interval: vcd::Kappa returned no "
+"finite non-null standard error for its table (for example perfect agreement, "
+"or a category one rater never used), and the null-hypothesis standard error "
+"describes the spread of kappa only at kappa = 0, so no interval is built "
+"from it."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -11747,6 +11774,10 @@ msgstr ""
 msgid "Bootstrap replications"
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid "Bootstrap resamples averaged for the cutpoint"
+msgstr ""
+
 #: psychopdaROC/ui[12][0]/bayesianAnalysis.label
 msgid "Bootstrap ROC analysis (with optional prior)"
 msgstr ""
@@ -11761,10 +11792,6 @@ msgstr ""
 
 #: psychopdaROC/ui[12].label
 msgid "Bootstrap ROC with Prior Weighting"
-msgstr ""
-
-#: R/psychopdaROC.b.R
-msgid "Bootstrap Runs"
 msgstr ""
 
 #: enhancedROC/options/bootstrapSamples.title
@@ -11914,6 +11941,18 @@ msgstr ""
 #: R/enhancedROC.b.R
 #: enhancedROC/options/brierScore.title
 msgid "Brier score"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"Brier score is blank for markers whose values are not all between 0 and 1, "
+"because those values are not positive-class probabilities."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"Brier score is not shown: it needs test values that are positive-class "
+"probabilities between 0 and 1, and no marker here has only such values."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -12893,18 +12932,6 @@ msgstr ""
 msgid "CI upper"
 msgstr ""
 
-#: R/agreement.b.R
-msgid ""
-"CI via irr::kappa2 fallback (approximate, null-SE). Install the 'vcd' "
-"package to enable the more accurate ASE-based confidence interval."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
-"CI via irr::kappa2 fallback; vcd::Kappa could not return a finite SE for "
-"this (near-degenerate) table."
-msgstr ""
-
 #: psychopdaROC/options/quantileCIs.title
 #: psychopdaROC/ui[8][0][1][0][0]/quantileCIs.label
 msgid "CIs at quantiles"
@@ -13684,8 +13711,8 @@ msgstr ""
 msgid ""
 "Cohen's kappa intervals use the non-null asymptotic standard error from "
 "vcd::Kappa, on the scale set by the kappa CI method option; where that "
-"standard error is unavailable the null-hypothesis standard error is used and "
-"a note says so. The pooled Fleiss' kappa row carries no interval"
+"standard error is unavailable no interval is shown and a note says so. The "
+"pooled Fleiss' kappa row carries no interval"
 msgstr ""
 
 #: R/agreement.b.R
@@ -14048,6 +14075,13 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Comparison with Overall Metrics"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"Comparisons are made within each level of %s, on the patients of that level "
+"only; markers are never compared across levels. Holm adjustment is applied "
+"within each level."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -14515,7 +14549,7 @@ msgstr ""
 
 #: R/nogoldstandard.b.R
 msgid ""
-"Confidence limits are not reported for latent-model parameters without "
+"Confidence limits are left blank for latent-model parameters without "
 "bootstrap refitting because ordinary binomial intervals do not include "
 "latent-variable estimation uncertainty. Enable Bootstrap CI to obtain "
 "intervals."
@@ -14567,10 +14601,6 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid "Confirmatory Tests (Rule-In):"
-msgstr ""
-
-#: R/decisioncompare.b.R
-msgid "Conflicting Options"
 msgstr ""
 
 #: psychopdaROC/results/sensSpecTable.title
@@ -15874,12 +15904,6 @@ msgstr ""
 msgid ""
 "DeLong's standard error is 0 or undefined here, so its interval would have "
 "zero width; the interval and the standard error are left blank."
-msgstr ""
-
-#: R/psychopdaROC.b.R
-msgid ""
-"DeLong's test does not currently support the group variable. Please remove "
-"grouping or disable DeLong test."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -17751,6 +17775,14 @@ msgid ""
 "reading that marker backwards, not which marker discriminates better."
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid ""
+"Every marker is compared in the selected Classification Direction. %s have "
+"AUCs below 0.5 in that direction, so a difference involving any of them "
+"reflects reading that marker backwards, not which marker discriminates "
+"better."
+msgstr ""
+
 #: R/agreement.b.R
 msgid "Every model-based estimate, with confidence intervals."
 msgstr ""
@@ -18397,6 +18429,14 @@ msgstr ""
 
 #: R/decisioncalculator.b.R
 msgid ""
+"F1 score uses the positive predictive value at the population prevalence you "
+"supplied ({prior}). Youden's index, balanced accuracy, MCC and the "
+"diagnostic odds ratio use the entered table as it stands, at its own "
+"prevalence."
+msgstr ""
+
+#: R/decisioncalculator.b.R
+msgid ""
 "Factor by which a negative result multiplies pre-test odds; practical "
 "importance depends on the starting probability and intended use."
 msgstr ""
@@ -18439,6 +18479,10 @@ msgstr ""
 #: decision/options/fagan.title
 #: decisioncalculator/options/fagan.title
 msgid "Fagan nomogram plot"
+msgstr ""
+
+#: R/decision.b.R
+msgid "Fagan nomogram uses the corrected likelihood ratio"
 msgstr ""
 
 #: enhancedROC/results/results/frozenMetrics.columns.title
@@ -20930,15 +20974,6 @@ msgstr ""
 msgid ""
 "In this sample neither sensitivity nor specificity reached 85%, and neither "
 "likelihood ratio reached LR+ >= 5 or LR- <= 0.2. That describes these counts "
-"at this operating point, not the test in general; switch off the supplied "
-"prevalence and enable the 95% CI option to see how precisely each rate is "
-"pinned down by this many cases"
-msgstr ""
-
-#: R/decisioncompare.b.R
-msgid ""
-"In this sample neither sensitivity nor specificity reached 85%, and neither "
-"likelihood ratio reached LR+ >= 5 or LR- <= 0.2. That describes these counts "
 "at this operating point, not the test in general; the Confidence Intervals "
 "table for this test (95% CI option) shows how precisely each rate is pinned "
 "down by this many cases"
@@ -21762,6 +21797,12 @@ msgid ""
 "Iota for one nominal variable {tag1}is{tag2} Conger's exact kappa - the same "
 "number under another name, and that option also gives you the rest of the "
 "kappa output"
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Iota needs at least two cases rated by every rater. Use Krippendorff's "
+"alpha, which is defined for incomplete designs."
 msgstr ""
 
 #: R/agreement.b.R
@@ -25696,6 +25737,14 @@ msgstr ""
 msgid "no change in the probability of disease"
 msgstr ""
 
+#: R/agreement.b.R
+msgid ""
+"No CI: vcd::Kappa returned no finite non-null standard error for this "
+"(near-degenerate) table; the null-hypothesis standard error is not used for "
+"an interval. z and p in this row test H0: kappa = 0 with that null standard "
+"error."
+msgstr ""
+
 #: R/decisioncombine.b.R
 msgid ""
 "No complete case used for the combination analysis has gold standard "
@@ -25790,6 +25839,15 @@ msgid ""
 "test statistic is available here. That null standard error does not estimate "
 "uncertainty at the observed nonzero kappa. The per-rater rows above carry "
 "non-null intervals."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"No confidence interval is shown: vcd::Kappa returned no finite non-null "
+"standard error for this near-degenerate table (for example perfect "
+"agreement, or a category one rater never used), and the null-hypothesis "
+"standard error describes the spread of kappa only at kappa = 0. The z and "
+"p-value still test H0: kappa = 0."
 msgstr ""
 
 #: R/agreement.b.R
@@ -25982,6 +26040,18 @@ msgstr ""
 msgid ""
 "No interval is shown for it: at least one institution's kappa had no "
 "non-null standard error."
+msgstr ""
+
+#: R/agreement.b.R
+msgid "No interval: no finite non-null standard error for this institution's table."
+msgstr ""
+
+#: R/agreement.b.R
+msgid "No interval: no finite non-null standard error for this rater's table."
+msgstr ""
+
+#: R/agreement.b.R
+msgid "No interval: see the note below the table."
 msgstr ""
 
 #: R/agreement.b.R
@@ -26516,6 +26586,12 @@ msgstr ""
 msgid "Normalized pAUC"
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid ""
+"Normalized pAUC is blank where the partial curve lies below the diagonal, "
+"because the McClish correction is undefined there."
+msgstr ""
+
 #: R/agreement.b.R
 msgid "Not %s"
 msgstr ""
@@ -26699,6 +26775,12 @@ msgid ""
 "reverse its direction."
 msgstr ""
 
+#: R/decisioncompare.b.R
+msgid ""
+"Not estimable: its denominator is zero (no reference-positive or "
+"reference-negative cases, or no positive or negative results)."
+msgstr ""
+
 #: R/decision.b.R
 msgid "not estimable: no gold-standard negative cases"
 msgstr ""
@@ -26745,6 +26827,12 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid "Not estimable: the test was never positive, so LR+ is 0/0."
+msgstr ""
+
+#: R/cotest.b.R
+msgid ""
+"not estimable: this combination of results cannot occur in either disease "
+"group under the dependence entered (see the table footnote)"
 msgstr ""
 
 #: R/agreement.b.R
@@ -26846,6 +26934,10 @@ msgstr ""
 
 #: R/enhancedROC.b.R
 msgid "Not tested"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Not tested in %s: DeLong's test needs both outcome classes in a subgroup."
 msgstr ""
 
 #: R/enhancedROC.b.R
@@ -27327,14 +27419,14 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"Observed criterion not met - empirical TDI=%1$.3g exceeds the prespecified "
-"limit (%2$.3g) by %3$.3g (%4$.0f%%)."
+"Observed criterion not met - empirical TDI=%1$s exceeds the prespecified "
+"limit (%2$s) by %3$s (%4$s%%)."
 msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"Observed criterion not met - empirical TDI=%1$.3g exceeds the prespecified "
-"limit (%2$.3g) by %3$.3g."
+"Observed criterion not met - empirical TDI=%1$s exceeds the prespecified "
+"limit (%2$s) by %3$s."
 msgstr ""
 
 #: agreement/results/iccGroup/tdiTable.columns.title
@@ -27384,10 +27476,6 @@ msgid ""
 "'Selected positive and negative levels only' to omit these results, or "
 "explicitly recode the variable before analysis. Other levels are never "
 "treated as negative."
-msgstr ""
-
-#: psychopdaROC/results/powerAnalysisTable.columns.title
-msgid "Observed Power"
 msgstr ""
 
 #: enhancedROC/options/useObservedPrevalence.title
@@ -30133,6 +30221,16 @@ msgstr ""
 msgid "Power Approach for the Number of Subjects Required"
 msgstr ""
 
+#: psychopdaROC/results/powerAnalysisTable.columns.title
+msgid "Power at Current N"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"Power is blank where the AUC is 0 or 1: the Hanley-McNeil variance is zero "
+"there, so the normal approximation is undefined."
+msgstr ""
+
 #: R/kappaSizePower.b.R
 msgid "Power must be between 0.01 and 0.99."
 msgstr ""
@@ -30316,8 +30414,17 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid ""
-"PPV/NPV will be calculated using the supplied population prevalence "
-"(pp=TRUE). Confidence intervals are unavailable in this mode."
+"PPV/NPV are calculated at the supplied population prevalence. Confidence "
+"intervals for them are not available, because the prevalence is supplied "
+"rather than estimated from the sample."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"PPV/NPV in the comparison table are calculated at the supplied population "
+"prevalence. The per-test confidence-interval tables are computed from the "
+"study sample, so their predictive values and intervals are at the prevalence "
+"observed in the sample, not at the supplied prevalence."
 msgstr ""
 
 #: enhancedROC/results/results/imbalanceMetrics.columns.title
@@ -30908,13 +31015,6 @@ msgstr ""
 
 #: decisioncalculator/options/pprob.title
 msgid "Prior probability (prevalence)"
-msgstr ""
-
-#: R/decisioncompare.b.R
-msgid ""
-"Prior probability and confidence intervals cannot both be enabled. Please "
-"disable either the \"Prior Probability\" or the \"95% CI\" option. Use CI "
-"for sample-based estimates or custom prevalence for population-based PPV/NPV."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -31826,6 +31926,14 @@ msgid ""
 "global test evaluates joint equality of the AUCs."
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid ""
+"Raw and Holm-adjusted pairwise p-values are shown. Holm adjustment controls "
+"family-wise error across the pairs within each subgroup level, not across "
+"levels. The 95% confidence intervals are pointwise and unadjusted; the "
+"global test evaluates joint equality of the AUCs within each level."
+msgstr ""
+
 #: R/decision.b.R
 msgid "Raw Data Tables"
 msgstr ""
@@ -32670,6 +32778,10 @@ msgstr ""
 
 #: R/decisioncurve.b.R
 msgid "Review the decision curves and the range of benefit below."
+msgstr ""
+
+#: R/decisioncurve.b.R
+msgid "Review the decision curves below."
 msgstr ""
 
 #: R/lassologistic.b.R
@@ -34318,6 +34430,13 @@ msgid ""
 "'All tied cutpoints' in Tie Breaking Method to list each one."
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid ""
+"Several cut-points tie for the best value of the selected cutpoint method: "
+"%1$s. The cut-point shown, %2$s, is their %3$s. Choose 'All tied cutpoints' "
+"in Tie Breaking Method to list each one."
+msgstr ""
+
 #: R/enhancedROC.b.R
 msgid "Several Rows per Patient"
 msgstr ""
@@ -34773,6 +34892,14 @@ msgid ""
 "only, second only, neither: {counts}). The interval rests on these counts."
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid ""
+"Small sample (%s). DeLong's test relies on a large-sample approximation to "
+"the variance of the AUC, so with fewer than 10 cases in a class the p-values "
+"and confidence intervals are unreliable and are likely to be too narrow. "
+"Treat any difference as provisional and confirm it in a larger sample."
+msgstr ""
+
 #: R/decisioncompare.b.R
 #: R/decisioncurve.b.R
 #: R/enhancedROC.b.R
@@ -34794,15 +34921,6 @@ msgid ""
 "Bootstrap intervals are an alternative to DeLong's, but no interval method "
 "is exact at this size, and only more data make the estimates more stable. • "
 "Results should be interpreted cautiously and validated in larger samples."
-msgstr ""
-
-#: R/psychopdaROC.b.R
-msgid ""
-"Small sample: %1$d positive and %2$d negative case(s). DeLong's test relies "
-"on a large-sample approximation to the variance of the AUC, so with fewer "
-"than 10 cases in a class the p-values and confidence intervals below are "
-"unreliable and are likely to be too narrow. Treat any difference as "
-"provisional and confirm it in a larger sample."
 msgstr ""
 
 #: R/decisioncombine.b.R
@@ -35749,6 +35867,10 @@ msgstr ""
 msgid "Subgroup variable (optional)"
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid "Subgroup: %s"
+msgstr ""
+
 #: R/kappaSizeCI.b.R
 #: R/kappaSizePower.b.R
 msgid "subject"
@@ -35789,6 +35911,12 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Substantial concordance"
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Substantial rater bias and high prevalence imbalance: the raters' category "
+"totals differ, so low kappa is not only a prevalence effect"
 msgstr ""
 
 #: R/agreement.b.R
@@ -37113,6 +37241,10 @@ msgid ""
 msgstr ""
 
 #: R/lassologistic.b.R
+msgid "The calibration-slope cells without a value are left blank."
+msgstr ""
+
+#: R/lassologistic.b.R
 msgid ""
 "The calibration-slope optimism rests on %1$d of the %2$d completed "
 "replicates: in the others the replicate model separated the outcome classes "
@@ -38030,6 +38162,15 @@ msgstr ""
 
 #: R/enhancedROC.b.R
 msgid ""
+"The hull is {gap} above the empirical AUC, but the empirical curve runs "
+"largely below the chance diagonal (AUC below 0.5) and the hull always "
+"contains that diagonal: the gap reflects a marker read against its "
+"direction, not a gain from mixing cutoffs. Check Positive class, then "
+"Direction"
+msgstr ""
+
+#: R/enhancedROC.b.R
+msgid ""
 "The hull is {gap} above the empirical AUC; points between empirical "
 "operating points are reachable only by randomly mixing two cutoffs (Provost "
 "& Fawcett 2001); in-sample and optimistic"
@@ -38050,8 +38191,8 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"The institutions differ in their average rating tendency (p %s): at some "
-"institutions the raters as a group rate higher or lower. This is a "
+"The institutions' mean scores differ (p %s), which reflects case mix or "
+"site-level scoring; this design cannot separate the two. This is a "
 "difference in rating level, not in how well the raters agree - read the "
 "cluster-specific estimates for that."
 msgstr ""
@@ -38499,6 +38640,14 @@ msgid ""
 "and therefore are left blank."
 msgstr ""
 
+#: R/decision.b.R
+msgid ""
+"The nomogram is drawn from the likelihood ratios in the table, and at least "
+"one of them is computed from the zero-cell corrected table (0.5 added to "
+"every cell). Its post-test probabilities therefore need not equal the "
+"predictive values in the table, which use the observed counts."
+msgstr ""
+
 #: R/decisioncalculator.b.R
 msgid "The nomogram is omitted."
 msgstr ""
@@ -38905,6 +39054,14 @@ msgid ""
 "the predictive values in the main table above. The intervals here belong to "
 "these estimates, not to those. Sensitivity and specificity are the same in "
 "both tables."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"The predictive values, false discovery and false omission rates in this "
+"table are computed at the prevalence observed in this sample ({observed}), "
+"not at the population prevalence of {prior} used for PPV and NPV in the "
+"comparison table. The intervals here belong to these estimates, not to those."
 msgstr ""
 
 #: kappaSizeFixedN/options/kappa0.description.ui
@@ -39960,7 +40117,9 @@ msgid ""
 msgstr ""
 
 #: R/psychopdaROC.b.R
-msgid "These labels describe discrimination in this sample only."
+msgid ""
+"These labels describe discrimination in this sample only. They are "
+"descriptive conventions, not validated clinical decision thresholds."
 msgstr ""
 
 #: R/cotest.b.R
@@ -40246,6 +40405,12 @@ msgid ""
 "them to rounding and never converges. About {n} subjects would be needed. "
 "Use fewer raters, or a less extreme expected prevalence — the same design "
 "usually computes with one rater fewer."
+msgstr ""
+
+#: R/cotest.b.R
+msgid ""
+"this combination of results cannot occur in either disease group under the "
+"dependence entered"
 msgstr ""
 
 #: R/decisioncurve.b.R
@@ -42596,10 +42761,10 @@ msgid ""
 "-1 and 1, or Fisher z\n"
 "                    limits transformed back. Where vcd cannot return a "
 "finite standard error the\n"
-"                    row falls back to the null-hypothesis standard error of "
-"{tag5}irr::kappa2{tag6}\n"
-"                    and a footnote says so. {tag7}z{tag8} and {tag9}p{tag10} "
-"are kappa / SE against the\n"
+"                    row shows no interval (the null-hypothesis standard "
+"error of {tag5}irr::kappa2{tag6}\n"
+"                    describes kappa only at 0) and a footnote says so. "
+"{tag7}z{tag8} and {tag9}p{tag10} are kappa / SE against the\n"
 "                    no-agreement null."
 msgstr ""
 
@@ -42842,8 +43007,9 @@ msgid ""
 "When the study is analyzed, estimate the category prevalences by maximum "
 "likelihood at each candidate value of κ: with three or more raters, or three "
 "or more categories, plugging in the overall proportions of ratings gives an "
-"interval that covers κ less often than stated (about 0.91 to 0.93 instead of "
-"0.95 in the designs simulated for this analysis)."
+"interval that covers κ less often than stated (about 0.86 to 0.93 instead of "
+"0.95 in the designs simulated for this analysis, lowest with many raters and "
+"a rare category)."
 msgstr ""
 
 #: R/enhancedROC.b.R
@@ -43757,6 +43923,14 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Your ratings"
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"z and p here are a Wald test of H0: kappa = 0 that divides kappa by the same "
+"non-null standard error as the interval, so they can differ slightly from "
+"the main table and the Pairwise Kappa table, whose test uses the standard "
+"error under H0."
 msgstr ""
 
 #: psychopdaROC/results/delongComparisonTable.columns.title

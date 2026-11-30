@@ -2659,9 +2659,6 @@
             "{test}: sensitivity rests on {positives} reference-positive cases and specificity on {negatives} reference-negative cases. A percentage computed on a denominator this small is far less precise than the overall analyzed N suggests. Enable the 95% CI option and read the interval before quoting either figure.": [
                 ""
             ],
-            "{test}: sensitivity rests on {positives} reference-positive cases and specificity on {negatives} reference-negative cases. A percentage computed on a denominator this small is far less precise than the overall analyzed N suggests. Switch off the supplied prevalence and enable the 95% CI option to read the interval before quoting either figure.": [
-                ""
-            ],
             "{test}: the test was never negative in these cases, so LR- is 0/0 and is left blank (its sensitivity is 1 and its specificity 0 here). A continuity correction cannot create rule-out evidence for a test that made no negative call.": [
                 ""
             ],
@@ -2725,13 +2722,7 @@
             "%.0f%% confidence interval from the non-null asymptotic standard error (vcd::Kappa), which agrees with psych::cohen.kappa. The z and p-value test H0: kappa = 0 and use the null standard error, so z is not kappa divided by the interval's standard error.": [
                 ""
             ],
-            "%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built from the null-hypothesis standard error): vcd::Kappa could not return a finite SE for this (near-degenerate) table. This variance is estimated under zero agreement; interval coverage at nonzero kappa is uncertain.": [
-                ""
-            ],
-            "%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built from the null-hypothesis standard error). Install the 'vcd' package to enable the more accurate ASE-based interval. This variance is estimated under zero agreement; interval coverage at nonzero kappa is uncertain.": [
-                ""
-            ],
-            "%.0f%% confidence intervals are not reported for latent-model response probabilities and predictive values without bootstrap refitting. Ordinary binomial intervals omit uncertainty from estimating the latent classes and can be substantially too narrow. Enable Bootstrap CI to obtain intervals.": [
+            "%.0f%% confidence intervals are left blank for latent-model response probabilities and predictive values without bootstrap refitting. Ordinary binomial intervals omit uncertainty from estimating the latent classes and can be substantially too narrow. Enable Bootstrap CI to obtain intervals.": [
                 ""
             ],
             "%.0f%% intervals are Wilson score intervals for agreement with the observed reference rule.": [
@@ -2785,6 +2776,9 @@
             "%1$d of %2$d cases have the outcome and every predictor recorded; %3$d were excluded because a predictor was missing.": [
                 ""
             ],
+            "%1$d of %2$d cases were dropped because at least one rater was missing: iota uses complete cases only, and the Cases count above refers to the %3$d retained cases.": [
+                ""
+            ],
             "%1$d of %2$d cases were dropped because at least one rater was missing: Kendall's W uses complete cases only, and both the Cases count and the chi-square degrees of freedom above refer to the %3$d retained cases.": [
                 ""
             ],
@@ -2798,6 +2792,9 @@
                 ""
             ],
             "%1$d of the %2$d raters have no estimable kappa and are not included in this average.": [
+                ""
+            ],
+            "%1$d positive and %2$d negative case(s)": [
                 ""
             ],
             "%1$d rating combinations across %2$d cases, most frequent first.": [
@@ -2816,6 +2813,9 @@
                 ""
             ],
             "%1$d used of %2$d declared": [
+                ""
+            ],
+            "%1$s (%2$d positive, %3$d negative)": [
                 ""
             ],
             "%1$s (%2$s given, %3$s used — this selects which model is fitted)": [
@@ -2920,6 +2920,9 @@
             "%1$s predictors (best: %2$s, AUC=%3$s)": [
                 ""
             ],
+            "%1$s probability (%2$s) - %3$s": [
+                ""
+            ],
             "%1$s produced no output because Analysis Type is set to \"%2$s\". Set Analysis Type to \"Comparative ROC Analysis\" to compare predictors.": [
                 ""
             ],
@@ -2936,6 +2939,9 @@
                 ""
             ],
             "%1$s were tied for the highest observed balanced accuracy; this panel describes %2$s, the first of them.": [
+                ""
+            ],
+            "%1$s: %2$d positive and %3$d negative case(s)": [
                 ""
             ],
             "%1$s: %2$s": [
@@ -3113,6 +3119,9 @@
                 ""
             ],
             "%sx of prevalence, a decrease": [
+                ""
+            ],
+            "• {n} lies below the range this large-sample method was validated for, so the figure reported is {floor}, the smallest sample kappaSize sizes; at least 25 subjects are advised": [
                 ""
             ],
             "• Anticipated kappa (κ₀): {kappa0}": [
@@ -3604,7 +3613,7 @@
             "<p><strong>PPV:</strong> Probability of disease when test positive</p>": [
                 ""
             ],
-            "<p><strong>Reading the results (a rough guide):</strong></p>\n                <p>Disease prevalence (pre-test probability): <strong>%1$s</strong></p>\n                <p><strong>Either test positive (parallel rule):</strong> %2$s probability (%3$s) - %4$s</p>\n                <p><strong>Both tests positive:</strong> %5$s probability (%6$s) - %7$s</p>\n                <p><strong>Both tests negative:</strong> %8$s probability (%9$s) - %10$s</p>\n                <p><strong>Single positive test:</strong></p>\n                <ul>\n                <li>%11$s positive only: <strong>%12$s</strong> - %13$s</li>\n                <li>%14$s positive only: <strong>%15$s</strong> - %16$s</li>\n                </ul>\n                <p style='font-size: 90%%;'>These descriptions apply a conventional rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help read the table. They are a guide, not a clinical judgement; the numbers are in the table above.</p>\n                <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px; border-radius: 5px; margin-top: 15px; color: inherit;'>\n                <p><strong>Copy-ready summary:</strong></p>\n                <p style='font-family: monospace; font-size: 12px;'>%17$s</p>\n                </div>": [
+            "<p><strong>Reading the results (a rough guide):</strong></p>\n                <p>Disease prevalence (pre-test probability): <strong>%1$s</strong></p>\n                <p><strong>Either test positive (parallel rule):</strong> %2$s</p>\n                <p><strong>Both tests positive:</strong> %3$s</p>\n                <p><strong>Both tests negative:</strong> %4$s</p>\n                <p><strong>Single positive test:</strong></p>\n                <ul>\n                <li>%5$s positive only: %6$s</li>\n                <li>%7$s positive only: %8$s</li>\n                </ul>\n                <p style='font-size: 90%%;'>These descriptions apply a conventional rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help read the table. They are a guide, not a clinical judgement; the numbers are in the table above.</p>\n                <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px; border-radius: 5px; margin-top: 15px; color: inherit;'>\n                <p><strong>Copy-ready summary:</strong></p>\n                <p style='font-family: monospace; font-size: 12px;'>%9$s</p>\n                </div>": [
                 ""
             ],
             "<p><strong>Sensitivity:</strong> Probability test is positive when disease present (rule-out ability)</p>": [
@@ -3730,6 +3739,9 @@
             "<span style='color:inherit;'><b>Significant difference detected.</b></span> %1$s classified significantly more cases correctly than %2$s: of the %3$d cases where exactly one test was correct, %4$d favored %1$s. McNemar's test compares overall correctness only; the two tests may still differ in the sensitivity/specificity balance.</p>": [
                 ""
             ],
+            "<strong>%1$s</strong> - %2$s": [
+                ""
+            ],
             "<strong>Cases where Test A and Test B have different CORRECTNESS</strong> relative to the reference standard (e.g., Test A correct but Test B wrong, or vice versa). McNemar's test examines whether the imbalance between these discordant types is statistically significant. The p-value comes from the McNemar mid-p test or, if chosen, the asymptotic test without continuity correction, the two versions recommended by Fagerland et al. (2013); precision and power still depend on the number of discordant pairs.": [
                 ""
             ],
@@ -3844,7 +3856,7 @@
             "0.80 to below 0.90 = Good": [
                 ""
             ],
-            "0.9 and above is excellent, 0.8 to 0.9 good, 0.7 to 0.8 fair, and below 0.7 poor.": [
+            "0.9 and above is excellent, 0.8 to 0.9 good, 0.7 to 0.8 fair, 0.6 to 0.7 poor, 0.5 to 0.6 minimal, and below 0.5 below chance.": [
                 ""
             ],
             "0.90 or more = Excellent": [
@@ -4045,7 +4057,13 @@
             "A blank likelihood ratio is not estimable from these counts: its denominator count is zero, so it would be infinite, and the continuity correction (0.5 added to every cell) would not keep it above 1. Read the sensitivity and specificity with their confidence intervals instead.": [
                 ""
             ],
+            "A blank rate is not estimable in that subgroup: its denominator is zero (no reference-positive cases for sensitivity, no reference-negative cases for specificity, no positive or no negative results for PPV or NPV).": [
+                ""
+            ],
             "A blank ratio is not estimable from these counts: its denominator count is zero, so it would be infinite, and the continuity correction (0.5 added to every cell) would not keep it above 1.": [
+                ""
+            ],
+            "A blank row is not estimable: its denominator is zero (for example, no positive results for the positive predictive value and false discovery rate).": [
                 ""
             ],
             "A bound at or below zero means this many subjects cannot rule out agreement no better than chance.": [
@@ -4088,6 +4106,9 @@
                 ""
             ],
             "A higher prevalence raises the positive predictive value.": [
+                ""
+            ],
+            "A kappa below 0 means the raters agreed LESS often than chance alone would produce: their disagreements are systematic rather than random. Check whether one rater's categories are coded in reverse or shifted, and look at the off-diagonal cells of the contingency table to see which categories are swapped.": [
                 ""
             ],
             "A kappa below 0.40 means the raters agreed little more often than chance alone would produce, so in these data one rater's category does not reliably predict another's. Before reading that as a rater problem, look at the Data Summary: when nearly all cases fall into one category, kappa can be low even though the raters matched on most cases - compare it with the Agreement % above.": [
@@ -5311,16 +5332,16 @@
             "at least one estimate is at 0% or 100%. Perfect agreement between tests does not show that the tests are perfectly accurate; read the boundary warning before reporting these values.": [
                 ""
             ],
-            "At least one interval in this table was built from the null-hypothesis standard error (kappa divided by its H0 test statistic) because the non-null asymptotic standard error from vcd::Kappa was unavailable for that rater, most often because a rating category is unused at one time point and the agreement table is near-degenerate. Null-SE intervals use a variance under zero agreement; their coverage at nonzero kappa is uncertain.": [
-                ""
-            ],
-            "At least one interval in this table was built from the null-hypothesis standard error (kappa divided by its H0 test statistic) because the non-null asymptotic standard error from vcd::Kappa was unavailable for that subgroup. Null-SE intervals use a variance under zero agreement; their coverage at nonzero kappa is uncertain.": [
-                ""
-            ],
-            "At least one interval was built from the null-hypothesis standard error, because vcd::Kappa returned no finite asymptotic standard error for that institution (most often a category unused there). These intervals use a variance under zero agreement; their coverage at nonzero kappa is uncertain.": [
+            "At least one institution has no confidence interval: vcd::Kappa returned no finite non-null standard error for its table (most often a category unused there), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0, so no interval is built from it.": [
                 ""
             ],
             "At least one marker separates the two classes completely in this sample (AUC 1.000). The empirical variance may be zero; the AUC summary withholds the interval and p-value rather than presenting degenerate inference as precision. Complete separation in a sample this size is far more often label leakage, an outcome-derived predictor, or overfitting than a genuinely perfect test. Validate externally before drawing any conclusion.": [
+                ""
+            ],
+            "At least one rater has no confidence interval: vcd::Kappa returned no finite non-null standard error for that rater's table (for example perfect agreement, or a category unused at one time point), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0, so no interval is built from it.": [
+                ""
+            ],
+            "At least one subgroup has no confidence interval: vcd::Kappa returned no finite non-null standard error for its table (for example perfect agreement, or a category one rater never used), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0, so no interval is built from it.": [
                 ""
             ],
             "At least one test variable must be specified. Select diagnostic test variables to compare against the gold standard.": [
@@ -6004,6 +6025,9 @@
             "Bootstrap replications": [
                 ""
             ],
+            "Bootstrap resamples averaged for the cutpoint": [
+                ""
+            ],
             "Bootstrap ROC analysis (with optional prior)": [
                 ""
             ],
@@ -6014,9 +6038,6 @@
                 ""
             ],
             "Bootstrap ROC with Prior Weighting": [
-                ""
-            ],
-            "Bootstrap Runs": [
                 ""
             ],
             "Bootstrap samples": [
@@ -6107,6 +6128,12 @@
                 ""
             ],
             "Brier score": [
+                ""
+            ],
+            "Brier score is blank for markers whose values are not all between 0 and 1, because those values are not positive-class probabilities.": [
+                ""
+            ],
+            "Brier score is not shown: it needs test values that are positive-class probabilities between 0 and 1, and no marker here has only such values.": [
                 ""
             ],
             "Brier score is withheld when Classification Direction is \"<=\": Brier score requires positive-class probabilities where higher values indicate higher risk of the positive class.": [
@@ -6706,12 +6733,6 @@
             "CI upper": [
                 ""
             ],
-            "CI via irr::kappa2 fallback (approximate, null-SE). Install the 'vcd' package to enable the more accurate ASE-based confidence interval.": [
-                ""
-            ],
-            "CI via irr::kappa2 fallback; vcd::Kappa could not return a finite SE for this (near-degenerate) table.": [
-                ""
-            ],
             "CIs at quantiles": [
                 ""
             ],
@@ -7195,7 +7216,7 @@
             "Cohen's Kappa (2 raters)": [
                 ""
             ],
-            "Cohen's kappa intervals use the non-null asymptotic standard error from vcd::Kappa, on the scale set by the kappa CI method option; where that standard error is unavailable the null-hypothesis standard error is used and a note says so. The pooled Fleiss' kappa row carries no interval": [
+            "Cohen's kappa intervals use the non-null asymptotic standard error from vcd::Kappa, on the scale set by the kappa CI method option; where that standard error is unavailable no interval is shown and a note says so. The pooled Fleiss' kappa row carries no interval": [
                 ""
             ],
             "Cohen's kappa sample size requires exactly 2 raters. Use Fleiss' kappa for 3+ raters.": [
@@ -7409,6 +7430,9 @@
                 ""
             ],
             "Comparison with Overall Metrics": [
+                ""
+            ],
+            "Comparisons are made within each level of %s, on the patients of that level only; markers are never compared across levels. Holm adjustment is applied within each level.": [
                 ""
             ],
             "Comparisons without discordant pairs are left out of the Holm-Bonferroni adjustment: their p = 1 is a convention, not a test result.": [
@@ -7696,7 +7720,7 @@
             "Confidence limits are case-resampling percentile bootstrap intervals obtained by refitting the selected method.": [
                 ""
             ],
-            "Confidence limits are not reported for latent-model parameters without bootstrap refitting because ordinary binomial intervals do not include latent-variable estimation uncertainty. Enable Bootstrap CI to obtain intervals.": [
+            "Confidence limits are left blank for latent-model parameters without bootstrap refitting because ordinary binomial intervals do not include latent-variable estimation uncertainty. Enable Bootstrap CI to obtain intervals.": [
                 ""
             ],
             "Confidence limits are Wilson score intervals for the observed proportion meeting the reference rule.": [
@@ -7727,9 +7751,6 @@
                 ""
             ],
             "Confirmatory Tests (Rule-In):": [
-                ""
-            ],
-            "Conflicting Options": [
                 ""
             ],
             "Confusion Matrices": [
@@ -8507,9 +8528,6 @@
                 ""
             ],
             "DeLong's standard error is 0 or undefined here, so its interval would have zero width; the interval and the standard error are left blank.": [
-                ""
-            ],
-            "DeLong's test does not currently support the group variable. Please remove grouping or disable DeLong test.": [
                 ""
             ],
             "DeLong's test uses the validated pROC package implementation. Reference: DeLong ER, DeLong DM, Clarke-Pearson DL (1988). Comparing the areas under two or more correlated ROC curves: a nonparametric approach. Biometrics 44(3):837-845.": [
@@ -9568,6 +9586,9 @@
             "Every marker is compared in the selected Classification Direction. %s has an AUC below 0.5 in that direction, so a difference involving it reflects reading that marker backwards, not which marker discriminates better.": [
                 ""
             ],
+            "Every marker is compared in the selected Classification Direction. %s have AUCs below 0.5 in that direction, so a difference involving any of them reflects reading that marker backwards, not which marker discriminates better.": [
+                ""
+            ],
             "Every model-based estimate, with confidence intervals.": [
                 ""
             ],
@@ -9910,6 +9931,9 @@
             "F1 score is the harmonic mean of sensitivity and positive predictive value. When an external prevalence is supplied, this value uses the prevalence-adjusted positive predictive value.": [
                 ""
             ],
+            "F1 score uses the positive predictive value at the population prevalence you supplied ({prior}). Youden's index, balanced accuracy, MCC and the diagnostic odds ratio use the entered table as it stands, at its own prevalence.": [
+                ""
+            ],
             "Factor by which a negative result multiplies pre-test odds; practical importance depends on the starting probability and intended use.": [
                 ""
             ],
@@ -9932,6 +9956,9 @@
                 ""
             ],
             "Fagan nomogram plot": [
+                ""
+            ],
+            "Fagan nomogram uses the corrected likelihood ratio": [
                 ""
             ],
             "Failed draws": [
@@ -11380,9 +11407,6 @@
             "In this run every confidence interval overlaps every other one (%1$d of %2$d rows carry an interval). Overlapping intervals are consistent with a single underlying level of agreement, but they do not establish one.": [
                 ""
             ],
-            "In this sample neither sensitivity nor specificity reached 85%, and neither likelihood ratio reached LR+ >= 5 or LR- <= 0.2. That describes these counts at this operating point, not the test in general; switch off the supplied prevalence and enable the 95% CI option to see how precisely each rate is pinned down by this many cases": [
-                ""
-            ],
             "In this sample neither sensitivity nor specificity reached 85%, and neither likelihood ratio reached LR+ >= 5 or LR- <= 0.2. That describes these counts at this operating point, not the test in general; the Confidence Intervals table for this test (95% CI option) shows how precisely each rate is pinned down by this many cases": [
                 ""
             ],
@@ -11861,6 +11885,9 @@
                 ""
             ],
             "Iota for one nominal variable {tag1}is{tag2} Conger's exact kappa - the same number under another name, and that option also gives you the rest of the kappa output": [
+                ""
+            ],
+            "Iota needs at least two cases rated by every rater. Use Krippendorff's alpha, which is defined for incomplete designs.": [
                 ""
             ],
             "Iota needs at least two rater columns for one variable. Select two or more raters, or use ICC for continuous ratings and kappa for categorical ratings.": [
@@ -14146,6 +14173,9 @@
             "no change in the probability of disease": [
                 ""
             ],
+            "No CI: vcd::Kappa returned no finite non-null standard error for this (near-degenerate) table; the null-hypothesis standard error is not used for an interval. z and p in this row test H0: kappa = 0 with that null standard error.": [
+                ""
+            ],
             "No complete case used for the combination analysis has gold standard \"{level}\" (the level chosen as disease present), so the combination analysis contains no disease-present cases. Sensitivity cannot be estimated; PPV and NPV are fixed at 0% and 100% by the sampling rather than by any test; Accuracy only repeats the specificity; and Balanced Accuracy and Youden's J, which combine sensitivity with specificity, cannot be formed. All of these are reported as blank in the combination table. So are LR+, LR- and the diagnostic odds ratio: each of those needs a sensitivity, and computing one from the continuity correction would report a number that reflects no patient. Diagnostic accuracy assessment requires both diseased and non-diseased cases. Individual-test tables use their own pairwise-complete cases and may still contain both outcomes.": [
                 ""
             ],
@@ -14189,6 +14219,9 @@
                 ""
             ],
             "No confidence interval is shown: across three or more rater × time-point columns this row reports Fleiss' kappa, for which only the null-hypothesis test statistic is available here. That null standard error does not estimate uncertainty at the observed nonzero kappa. The per-rater rows above carry non-null intervals.": [
+                ""
+            ],
+            "No confidence interval is shown: vcd::Kappa returned no finite non-null standard error for this near-degenerate table (for example perfect agreement, or a category one rater never used), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0. The z and p-value still test H0: kappa = 0.": [
                 ""
             ],
             "No confidence intervals could be computed for these fixed effects: both the profile-likelihood and the Wald interval failed, which usually means the model is singular or a variance component is estimated at zero. The empty CI cells do not mean the effects are precisely estimated.": [
@@ -14294,6 +14327,15 @@
                 ""
             ],
             "No interval is shown for it: at least one institution's kappa had no non-null standard error.": [
+                ""
+            ],
+            "No interval: no finite non-null standard error for this institution's table.": [
+                ""
+            ],
+            "No interval: no finite non-null standard error for this rater's table.": [
+                ""
+            ],
+            "No interval: see the note below the table.": [
                 ""
             ],
             "No kappa is reported: Fleiss' kappa for three or more raters is unweighted, so applying the selected weights would require a different coefficient, and silently showing unweighted Fleiss' kappa would not answer the request. Choose Unweighted to obtain the per-institution and stratified Fleiss' kappa.": [
@@ -14581,6 +14623,9 @@
             "Normalized pAUC": [
                 ""
             ],
+            "Normalized pAUC is blank where the partial curve lies below the diagonal, because the McClish correction is undefined there.": [
+                ""
+            ],
             "Not %s": [
                 ""
             ],
@@ -14695,6 +14740,9 @@
             "Not estimable: FP = 0 makes LR+ infinite, and the 0.5 correction would reverse its direction.": [
                 ""
             ],
+            "Not estimable: its denominator is zero (no reference-positive or reference-negative cases, or no positive or negative results).": [
+                ""
+            ],
             "not estimable: no gold-standard negative cases": [
                 ""
             ],
@@ -14723,6 +14771,9 @@
                 ""
             ],
             "Not estimable: the test was never positive, so LR+ is 0/0.": [
+                ""
+            ],
+            "not estimable: this combination of results cannot occur in either disease group under the dependence entered (see the table footnote)": [
                 ""
             ],
             "Not estimable: this rater and the reference rater used only one and the same category, so chance agreement is complete and kappa is 0 divided by 0.": [
@@ -14783,6 +14834,9 @@
                 ""
             ],
             "Not tested": [
+                ""
+            ],
+            "Not tested in %s: DeLong's test needs both outcome classes in a subgroup.": [
                 ""
             ],
             "Not tested; the notice above says why.": [
@@ -15040,10 +15094,10 @@
             "Observed criterion met - the empirical %1$.0fth percentile of absolute differences is %2$.3g (limit: %3$.3g), and its upper confidence bound is also within the limit. This is not, by itself, an equivalence conclusion.": [
                 ""
             ],
-            "Observed criterion not met - empirical TDI=%1$.3g exceeds the prespecified limit (%2$.3g) by %3$.3g (%4$.0f%%).": [
+            "Observed criterion not met - empirical TDI=%1$s exceeds the prespecified limit (%2$s) by %3$s (%4$s%%).": [
                 ""
             ],
-            "Observed criterion not met - empirical TDI=%1$.3g exceeds the prespecified limit (%2$.3g) by %3$.3g.": [
+            "Observed criterion not met - empirical TDI=%1$s exceeds the prespecified limit (%2$s) by %3$s.": [
                 ""
             ],
             "Observed Criterion?": [
@@ -15071,9 +15125,6 @@
                 ""
             ],
             "Observed levels outside the selected positive/negative pair: %s. Select 'Selected positive and negative levels only' to omit these results, or explicitly recode the variable before analysis. Other levels are never treated as negative.": [
-                ""
-            ],
-            "Observed Power": [
                 ""
             ],
             "Observed prevalence": [
@@ -16651,6 +16702,12 @@
             "Power Approach for the Number of Subjects Required": [
                 ""
             ],
+            "Power at Current N": [
+                ""
+            ],
+            "Power is blank where the AUC is 0 or 1: the Hanley-McNeil variance is zero there, so the normal approximation is undefined.": [
+                ""
+            ],
             "Power must be between 0.01 and 0.99.": [
                 ""
             ],
@@ -16726,7 +16783,10 @@
             "PPV, NPV and the other prevalence-dependent metrics use the prevalence you entered (%1$s), not the %2$s observed in the analyzed rows.": [
                 ""
             ],
-            "PPV/NPV will be calculated using the supplied population prevalence (pp=TRUE). Confidence intervals are unavailable in this mode.": [
+            "PPV/NPV are calculated at the supplied population prevalence. Confidence intervals for them are not available, because the prevalence is supplied rather than estimated from the sample.": [
+                ""
+            ],
+            "PPV/NPV in the comparison table are calculated at the supplied population prevalence. The per-test confidence-interval tables are computed from the study sample, so their predictive values and intervals are at the prevalence observed in the sample, not at the supplied prevalence.": [
                 ""
             ],
             "PRC Baseline": [
@@ -17057,9 +17117,6 @@
                 ""
             ],
             "Prior probability (prevalence)": [
-                ""
-            ],
-            "Prior probability and confidence intervals cannot both be enabled. Please disable either the \"Prior Probability\" or the \"95% CI\" option. Use CI for sample-based estimates or custom prevalence for population-based PPV/NPV.": [
                 ""
             ],
             "Prior probability must be between 0 and 1 (exclusive). Current value: {value}. Enter a decimal value like 0.15 for 15% prevalence.": [
@@ -17626,6 +17683,9 @@
             "Raw and Holm-adjusted pairwise p-values are shown. Holm adjustment controls family-wise error across all displayed pairs under the individual tests' assumptions. The 95% confidence intervals are pointwise and unadjusted; the global test evaluates joint equality of the AUCs.": [
                 ""
             ],
+            "Raw and Holm-adjusted pairwise p-values are shown. Holm adjustment controls family-wise error across the pairs within each subgroup level, not across levels. The 95% confidence intervals are pointwise and unadjusted; the global test evaluates joint equality of the AUCs within each level.": [
+                ""
+            ],
             "Raw Data Tables": [
                 ""
             ],
@@ -18131,6 +18191,9 @@
                 ""
             ],
             "Review the decision curves and the range of benefit below.": [
+                ""
+            ],
+            "Review the decision curves below.": [
                 ""
             ],
             "Ridge (L2)": [
@@ -19072,6 +19135,9 @@
             "Several cut-points tie for the best %1$s (%2$s): %3$s. The cut-point shown, %4$s, is computed from them and is not one of them; its %1$s is %5$s. Choose 'All tied cutpoints' in Tie Breaking Method to list each one.": [
                 ""
             ],
+            "Several cut-points tie for the best value of the selected cutpoint method: %1$s. The cut-point shown, %2$s, is their %3$s. Choose 'All tied cutpoints' in Tie Breaking Method to list each one.": [
+                ""
+            ],
             "Several Rows per Patient": [
                 ""
             ],
@@ -19345,6 +19411,9 @@
             "Small paired sample or a cell below 5 (n={n}; paired counts both, first only, second only, neither: {counts}). The interval rests on these counts.": [
                 ""
             ],
+            "Small sample (%s). DeLong's test relies on a large-sample approximation to the variance of the AUC, so with fewer than 10 cases in a class the p-values and confidence intervals are unreliable and are likely to be too narrow. Treat any difference as provisional and confirm it in a larger sample.": [
+                ""
+            ],
             "Small Sample Size": [
                 ""
             ],
@@ -19355,9 +19424,6 @@
                 ""
             ],
             "Small sample size: n=%1$s analyzed rows (%2$s positive, %3$s negative). • ROC curve confidence intervals may be unreliable with limited data. • Bootstrap intervals are an alternative to DeLong's, but no interval method is exact at this size, and only more data make the estimates more stable. • Results should be interpreted cautiously and validated in larger samples.": [
-                ""
-            ],
-            "Small sample: %1$d positive and %2$d negative case(s). DeLong's test relies on a large-sample approximation to the variance of the AUC, so with fewer than 10 cases in a class the p-values and confidence intervals below are unreliable and are likely to be too narrow. Treat any difference as provisional and confirm it in a larger sample.": [
                 ""
             ],
             "Small sample: n = {n} complete cases": [
@@ -19918,6 +19984,9 @@
             "Subgroup variable (optional)": [
                 ""
             ],
+            "Subgroup: %s": [
+                ""
+            ],
             "subject": [
                 ""
             ],
@@ -19946,6 +20015,9 @@
                 ""
             ],
             "Substantial concordance": [
+                ""
+            ],
+            "Substantial rater bias and high prevalence imbalance: the raters' category totals differ, so low kappa is not only a prevalence effect": [
                 ""
             ],
             "Substantial rater bias detected; PABAK may be more appropriate": [
@@ -20683,6 +20755,9 @@
             "The calibration slope is not estimable: the predicted probabilities separate the two outcome classes completely on these data, so the slope is infinite rather than a number. Treat the apparent performance as an artefact of separation.": [
                 ""
             ],
+            "The calibration-slope cells without a value are left blank.": [
+                ""
+            ],
             "The calibration-slope optimism rests on %1$d of the %2$d completed replicates: in the others the replicate model separated the outcome classes or gave every case the same probability, so it had no finite slope. Separation is most likely in the replicates that overfit most, so this correction may be too small.": [
                 ""
             ],
@@ -21067,6 +21142,9 @@
             "The Hosmer-Lemeshow test (Hosmer, Lemeshow & Sturdivant, 2013) used up to %s groups of predicted risk (fewer where predicted risks tie; the Hosmer-Lemeshow table gives the number used); a non-significant result is not evidence of good calibration (Van Calster et al., 2019).": [
                 ""
             ],
+            "The hull is {gap} above the empirical AUC, but the empirical curve runs largely below the chance diagonal (AUC below 0.5) and the hull always contains that diagonal: the gap reflects a marker read against its direction, not a gain from mixing cutoffs. Check Positive class, then Direction": [
+                ""
+            ],
             "The hull is {gap} above the empirical AUC; points between empirical operating points are reachable only by randomly mixing two cutoffs (Provost & Fawcett 2001); in-sample and optimistic": [
                 ""
             ],
@@ -21076,7 +21154,7 @@
             "The institution variance was estimated at zero: the institutions do not differ detectably in case grade, so the model is in effect the one without an institution term.": [
                 ""
             ],
-            "The institutions differ in their average rating tendency (p %s): at some institutions the raters as a group rate higher or lower. This is a difference in rating level, not in how well the raters agree - read the cluster-specific estimates for that.": [
+            "The institutions' mean scores differ (p %s), which reflects case mix or site-level scoring; this design cannot separate the two. This is a difference in rating level, not in how well the raters agree - read the cluster-specific estimates for that.": [
                 ""
             ],
             "The intercept is the log-odds of the event when every selected predictor is 0 (or at its reference level); with the coefficients above it reproduces the model's predicted probability as plogis(intercept + sum(coefficient x value)). No odds ratio or importance applies to it.": [
@@ -21268,6 +21346,9 @@
             "The negative-response probability and PPV are fixed at 100% by construction and therefore are left blank.": [
                 ""
             ],
+            "The nomogram is drawn from the likelihood ratios in the table, and at least one of them is computed from the zero-cell corrected table (0.5 added to every cell). Its post-test probabilities therefore need not equal the predictive values in the table, which use the observed counts.": [
+                ""
+            ],
             "The nomogram is omitted.": [
                 ""
             ],
@@ -21440,6 +21521,9 @@
                 ""
             ],
             "The predictive values in this table are computed at the prevalence observed in this sample ({observed}), not at the population prior of {prior} used for the predictive values in the main table above. The intervals here belong to these estimates, not to those. Sensitivity and specificity are the same in both tables.": [
+                ""
+            ],
+            "The predictive values, false discovery and false omission rates in this table are computed at the prevalence observed in this sample ({observed}), not at the population prevalence of {prior} used for PPV and NPV in the comparison table. The intervals here belong to these estimates, not to those.": [
                 ""
             ],
             "The preliminary (anticipated) value of kappa - the agreement you expect to observe. It is not a null hypothesis value.": [
@@ -21874,7 +21958,7 @@
             "These intervals treat each count as one independent patient. If a patient contributes several slides, blocks or lesions, they can be too narrow: count one result per patient, or use a method for clustered data.": [
                 ""
             ],
-            "These labels describe discrimination in this sample only.": [
+            "These labels describe discrimination in this sample only. They are descriptive conventions, not validated clinical decision thresholds.": [
                 ""
             ],
             "These likelihood ratios describe each test <i>on its own</i>. Because the two tests are modeled as conditionally dependent, the combined likelihood ratio is <b>not</b> their product — use the Post-test Odds column of the Co-Testing Results table instead.": [
@@ -21986,6 +22070,9 @@
                 ""
             ],
             "This combination of expected proportions and rater count is too extreme for the kappaSize engine: with {raters} raters and a rarest category of {rarest}, some agreement patterns are so unlikely that the calculation loses them to rounding and never converges. About {n} subjects would be needed. Use fewer raters, or a less extreme expected prevalence — the same design usually computes with one rater fewer.": [
+                ""
+            ],
+            "this combination of results cannot occur in either disease group under the dependence entered": [
                 ""
             ],
             "This computational safeguard does not imply that 10 observations are statistically adequate.": [
@@ -23257,7 +23344,7 @@
             "Weights for Gwet's AC": [
                 ""
             ],
-            "Weights for ordinal categories follow the {tag1}Weighted Kappa{tag2} option\n                    (unweighted / linear / squared). Confidence intervals use the non-null\n                    asymptotic standard error from {tag3}vcd::Kappa{tag4}, on the scale set by the\n                    kappa CI method option: symmetric Wald limits clamped to -1 and 1, or Fisher z\n                    limits transformed back. Where vcd cannot return a finite standard error the\n                    row falls back to the null-hypothesis standard error of {tag5}irr::kappa2{tag6}\n                    and a footnote says so. {tag7}z{tag8} and {tag9}p{tag10} are kappa / SE against the\n                    no-agreement null.": [
+            "Weights for ordinal categories follow the {tag1}Weighted Kappa{tag2} option\n                    (unweighted / linear / squared). Confidence intervals use the non-null\n                    asymptotic standard error from {tag3}vcd::Kappa{tag4}, on the scale set by the\n                    kappa CI method option: symmetric Wald limits clamped to -1 and 1, or Fisher z\n                    limits transformed back. Where vcd cannot return a finite standard error the\n                    row shows no interval (the null-hypothesis standard error of {tag5}irr::kappa2{tag6}\n                    describes kappa only at 0) and a footnote says so. {tag7}z{tag8} and {tag9}p{tag10} are kappa / SE against the\n                    no-agreement null.": [
                 ""
             ],
             "Welcome message": [
@@ -23407,7 +23494,7 @@
             "When the study is analyzed, estimate the category prevalences by maximum likelihood at each candidate value of kappa. With three or more raters or categories, plugging in the overall proportions of ratings instead can give an interval that covers kappa less often than stated (about 0.86 to 0.94 instead of 0.95 in the designs simulated for this analysis), generally more so with more raters or categories. Balanced categories do not prevent it: with four equally common categories and four raters the plug-in interval covered kappa about 0.88 of the time.": [
                 ""
             ],
-            "When the study is analyzed, estimate the category prevalences by maximum likelihood at each candidate value of κ: with three or more raters, or three or more categories, plugging in the overall proportions of ratings gives an interval that covers κ less often than stated (about 0.91 to 0.93 instead of 0.95 in the designs simulated for this analysis).": [
+            "When the study is analyzed, estimate the category prevalences by maximum likelihood at each candidate value of κ: with three or more raters, or three or more categories, plugging in the overall proportions of ratings gives an interval that covers κ less often than stated (about 0.86 to 0.93 instead of 0.95 in the designs simulated for this analysis, lowest with many raters and a rare category).": [
                 ""
             ],
             "When the test is negative, the probability that the patient does not have the condition named as the positive class": [
@@ -23894,6 +23981,9 @@
                 ""
             ],
             "Your ratings": [
+                ""
+            ],
+            "z and p here are a Wald test of H0: kappa = 0 that divides kappa by the same non-null standard error as the interval, so they can differ slightly from the main table and the Pairwise Kappa table, whose test uses the standard error under H0.": [
                 ""
             ],
             "Z-statistic": [
