@@ -1,0 +1,23 @@
+# Authors and Citation
+
+## Authors
+
+- **Serdar Balci**. Author, maintainer, copyright holder.
+  [](https://orcid.org/0000-0002-7852-3851)
+
+## Citation
+
+Source:
+[`DESCRIPTION`](https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/DESCRIPTION)
+
+Balci S (2026). *meddecide: Medical Decision and Reliability Analysis
+for 'jamovi'*. R package version 1.1.7,
+<https://github.com/sbalci/ClinicoPathJamoviModule/>.
+
+    @Manual{,
+      title = {meddecide: Medical Decision and Reliability Analysis for 'jamovi'},
+      author = {Serdar Balci},
+      year = {2026},
+      note = {R package version 1.1.7},
+      url = {https://github.com/sbalci/ClinicoPathJamoviModule/},
+    }
