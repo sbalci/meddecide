@@ -52,8 +52,8 @@ Release checks distinguish regression tests, independent numerical
 comparisons, native jamovi behavior, and clinical validation. A passing
 comparison supports the methods and cases checked; it does not establish
 correctness of every option or clinical validity in a new population.
-See the [1.1.7 release
-review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.7_20261129.md).
+See the [1.1.8 release
+review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.8_20261130.md).
 
 ------------------------------------------------------------------------
 
@@ -104,7 +104,7 @@ for settings and interpretation.
 
 ### In jamovi (Recommended)
 
-1.  Open **jamovi** (2.7 or later; meddecide 1.1.7 needs at least
+1.  Open **jamovi** (2.7 or later; meddecide 1.1.8 needs at least
     2.7.27).
 2.  Click the **Modules** (+) button in the top right corner, then
     **jamovi library**.

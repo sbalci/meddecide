@@ -297,4 +297,4 @@ conditional independence.
 
 ------------------------------------------------------------------------
 
-*Generated with `meddecide` version 1.1.7.*
+*Generated with `meddecide` version 1.1.8.*

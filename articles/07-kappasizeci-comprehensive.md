@@ -62,6 +62,10 @@ Interobserver agreement studies require adequate sample sizes to:
   category proportions with 3+ raters or 3-5 categories
 - **Exact Minimum Sample Size**: Computes the exact integer N under the
   stated model, with arithmetic shown in the explanation panel
+- **Validated Range**: The reported N is never below 11, the smallest
+  design the kappaSize engines evaluate. When the closed form gives
+  fewer, the explanation shows that value, says it lies below the
+  validated range, and advises at least 25 subjects
 
 ### Installation and Setup
 

@@ -19,7 +19,7 @@ apparent performance and require validation in the intended setting."></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -276,7 +276,9 @@ methods optimize different aspects of classifier performance.</p></dd>
 <dd><p>Metric to optimize when determining the cutpoint.  Only
 applies to maximize/minimize methods. The legacy p_chisquared option
 identifier denotes the Pearson chi-squared statistic (without continuity
-correction), not its p-value.</p></dd>
+correction), not its p-value. It is signed: negative when the cut-point's
+association runs against the Classification Direction, so a reversed
+cut-point is never selected as optimal.</p></dd>
 
 
 <dt id="arg-direction">direction<a class="anchor" aria-label="anchor" href="#arg-direction"></a></dt>
@@ -313,8 +315,10 @@ as potential cutpoints, not just the optimal cutpoint.</p></dd>
 
 
 <dt id="arg-boot-runs">boot_runs<a class="anchor" aria-label="anchor" href="#arg-boot-runs"></a></dt>
-<dd><p>Number of bootstrap iterations for methods using
-bootstrapping. Set to 0 to disable bootstrapping.</p></dd>
+<dd><p>Number of bootstrap resamples over which the bootstrapped
+cutpoint methods (Maximize/Minimize metric, bootstrapped) average the
+optimal cutpoint. 0 uses the cutpointr default of 50. Other cutpoint
+methods do not use this option.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
@@ -355,7 +359,8 @@ threshold table.</p></dd>
 <dt id="arg-delongtest">delongTest<a class="anchor" aria-label="anchor" href="#arg-delongtest"></a></dt>
 <dd><p>Test whether the diagnostic performance differs
 significantly between multiple tests. Uses DeLong's method to compare Area
-Under the Curve (AUC) values. Requires at least two test variables.</p></dd>
+Under the Curve (AUC) values. Requires at least two test variables. With a
+subgroup variable, the tests are compared within each subgroup level.</p></dd>
 
 
 <dt id="arg-plotroc">plotROC<a class="anchor" aria-label="anchor" href="#arg-plotroc"></a></dt>

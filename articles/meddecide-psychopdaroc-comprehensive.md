@@ -177,6 +177,11 @@ psychopdaROC(
 
 #### LOESS-smoothed Youden
 
+The LOESS methods smooth the metric over the candidate cutpoints before
+taking its maximum (cutpointr uses the `fANCOVA` package, installed with
+meddecide since 1.1.8; before 1.1.8 these methods silently fell back to
+the plain Youden search).
+
 ``` r
 
 psychopdaROC(
@@ -192,6 +197,10 @@ psychopdaROC(
 ```
 
 #### Bootstrap-optimized cutpoint
+
+`boot_runs` is the number of bootstrap resamples the cutpoint is
+averaged over (0 uses cutpointr’s default of 50). Fix `seed` to make the
+cutpoint reproducible.
 
 ``` r
 

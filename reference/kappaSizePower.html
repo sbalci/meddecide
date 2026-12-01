@@ -15,7 +15,7 @@ and kappaSizeFixedN when the number of subjects is already fixed."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -148,7 +148,7 @@ exceed alpha.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># kappaSize::PowerBinary example: test kappa0 = 0.4 against kappa1 = 0.6</span></span></span>
 <span class="r-in"><span><span class="co"># with a trait prevalence of 0.30, two raters, alpha 0.05 and power 0.80</span></span></span>
 <span class="r-in"><span><span class="fu">kappaSizePower</span><span class="op">(</span></span></span>
@@ -159,77 +159,7 @@ exceed alpha.</p></dd>
 <span class="r-in"><span>    raters <span class="op">=</span> <span class="st">"2"</span>,</span></span>
 <span class="r-in"><span>    alpha <span class="op">=</span> <span class="fl">0.05</span>,</span></span>
 <span class="r-in"><span>    power <span class="op">=</span> <span class="fl">0.80</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  POWER APPROACH FOR THE NUMBER OF SUBJECTS REQUIRED</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin:6px 0; padding:8px 10px; border-left:3px solid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  inherit;'&gt;Required sample size: 191 subjects, each rated by both</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  raters.&lt;div style='margin:6px 0; padding:8px 10px; border-left:3px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  inherit;'&gt;Note: Methodology. Power-based sample size for a two-sided</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  test of H0: kappa = κ₀ against H1: kappa = κ₁, using the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  goodness-of-fit (non-central chi-square) approach of Donner and</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Eliasziw (two raters, binary outcome), Altaye, Donner and Klar (binary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  outcome, more raters) and Altaye, Donner and Eliasziw (three to five</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  categories), as implemented in the kappaSize package (Rotondi and</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Donner). Kappa here is the unweighted intraclass kappa for nominal</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  categories (Scott's pi for two raters, Fleiss' kappa for more), which</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  assumes that all raters share the same category prevalences; when</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  raters differ systematically (rater bias), other methods are more</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  appropriate. The sample size is for the papers' goodness-of-fit</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  chi-square test on one degree of freedom, computed over the cells in</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  which all raters agree on a category plus one pooled cell for any</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  disagreement; a likelihood-ratio test of kappa is an approximate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  alternative. Like the published formulas, it treats the expected</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  proportions as known and rests on a large-sample approximation, so the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  power actually achieved can differ from the stated power in either</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  direction: by several percentage points in many designs, and by much</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  more with several raters or a rare finding. For a binary outcome the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  analysis therefore simulates the recommended test at the sample size</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  shown and, when the simulated power falls more than 0.03 short, gives</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  a simulated sample size; with three to five categories and three or</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  more raters, where the simulated power at the published sample size</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  was below 0.75 for a stated 0.80 in 8 of 12 designs checked, a note</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  asks for the sample size to be confirmed by simulation (both from 10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  subjects upwards). With two raters, estimate the prevalence for the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  test by maximum likelihood with kappa held at κ₀ rather than plugging</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  in the overall proportion of positive ratings, as the published</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  procedure does: in simulations of a rare finding (1 to 5 cases in 100)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  at a 0.05 level, the plug-in test rejected a true κ₀ at a rate of</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.055-0.066 and the maximum-likelihood version at 0.043-0.052. It does</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  not apply to weighted kappa for ordered grades; for an ordinal grading</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  study either treat the grades as nominal categories or use a dedicated</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  weighted-kappa method. It answers 'how many subjects do I need to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  reject κ₀ in favor of κ₁?' - not how precisely kappa will be</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  estimated; to plan the expected confidence limits around an</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  anticipated kappa, use kappaSizeCI instead. Note that κ₀ here is the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  null hypothesis value, whereas in kappaSizeCI and kappaSizeFixedN it</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  is the agreement you anticipate observing.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> A minimum of 191 subjects are required for this study of interobserver agreement. Power-Based Sample Size Estimation for Studies of Interobserver Agreement with a Binary Outcome </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Assuming: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Kappa0: 0.4 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Kappa1: 0.6 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Event Proportion: 0.3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Type I Error Rate (alpha) = 0.05 and Power = 0.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> A minimum of 191 subjects are required for this study of interobserver agreement if 2 raters are available. </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  This is a POWER calculation: it returns the number of subjects needed to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> REJECT κ₀ in favor of κ₁ in a two-sided test at the stated significance level</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> and power. It answers a different question from the confidence-interval</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> approach (kappaSizeCI), which sizes a study so that the expected confidence</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> limits around an anticipated kappa fall at chosen values, so the two will not</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> agree on a sample size for the same study - pick the one that matches how the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> result will be reported.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Researchers would like to determine the required sample size to test the null</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hypothesis kappa = 0.4 against the alternative kappa = 0.6 at a two-sided</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> significance level of 0.05 with power 0.80, in a study of interobserver</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> agreement with 2 raters.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Further suppose that the prevalence of the trait is 0.3.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> The required sample size is 191 subjects.</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -26,7 +26,8 @@ nomogrammer(
   DetailLabels = c(prevalence = "Prevalence", plr = "PLR", nlr = "NLR", post_pos =
     "Post(+)", post_neg = "Post(-)"),
   Colors = c(pos = "red", neg = "blue"),
-  LegendLabels = NULL
+  LegendLabels = NULL,
+  PercentAccuracy = 1
 )
 ```
 
@@ -119,6 +120,12 @@ nomogrammer(
   Named character vector (`pos`, `neg`) naming the two lines. When
   given, a legend is drawn at the bottom; colour is then not the only
   key to the lines.
+
+- PercentAccuracy:
+
+  Rounding of the probabilities from 1\\ text, as for
+  [`scales::percent()`](https://scales.r-lib.org/reference/percent_format.html):
+  1 (default) prints whole percents, 0.1 one decimal.
 
 ## Value
 

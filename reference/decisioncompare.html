@@ -25,7 +25,7 @@ recoding; they are never pooled as negative."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -376,7 +376,7 @@ rows.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Level arguments are explicit in the generated R API. Pass NULL for</span></span></span>
 <span class="r-in"><span><span class="co"># the unused optional third test selectors only.</span></span></span>
 <span class="r-in"><span><span class="fu">decisioncompare</span><span class="op">(</span></span></span>
@@ -395,143 +395,7 @@ rows.</p></dd>
 <span class="r-in"><span>    test3Negative <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>    statComp <span class="op">=</span> <span class="cn">TRUE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  COMPARE MEDICAL DECISION TESTS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin: 10px 0;'&gt;&lt;div style='background-color: rgba(202,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  138, 4, 0.12); border-left: 4px solid #fde047; padding: 12px; margin:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8px 0; border-radius: 4px;'&gt;Warning: Available-Case Missing-Data</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Handling</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;Missing values were retained for</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  transparent, test-specific handling (Rater 1=1). Each standalone test</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  uses rows observed for that test and the reference standard; paired</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  comparisons use rows observed for both tests and the reference</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  standard. Missing stratifier values affect only subgroup results.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Report this handling and assess whether missingness could bias</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  accuracy estimates (STARD 2015).&lt;div style='background-color: rgba(37,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  99, 235, 0.08); border-left: 4px solid #93c5fd; padding: 12px; margin:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8px 0; border-radius: 4px;'&gt;Note: Missing Results Excluded Per Test</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;Rater 1: 1 of 250 rows lacked this test</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  result or the reference result and were excluded only from analyses</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  requiring those values.&lt;div style='background-color: rgba(37, 99, 235,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.08); border-left: 4px solid #93c5fd; padding: 12px; margin: 8px 0;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  border-radius: 4px;'&gt;Note: Analysis Completed Successfully</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;2 diagnostic tests compared among 250</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  selected rows. Per-test available determinate denominators: New Test</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  n=250; Rater 1 n=249. Paired comparisons use only rows determinate for</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  both tests and the reference standard.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Selected Levels and Exclusions                                                                                                                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Variable           Positive level    Negative level    Positive n    Negative n    Other n    Missing n    Other observed levels (counts)   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Golden Standart    1                 0                         98           152          0            0    None                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    New Test           1                 0                        107           143          0            0    None                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Rater 1            1                 0                        169            80          0            1    None                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Positive and negative mean exactly the selected levels, not ordinal cutoffs. Other observed levels are never negative. Column</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    counts may overlap across variables. Missing results are excluded per test; paired comparisons use common eligible cases.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Test 1 - Recoded Data                                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ──────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                     Gold Positive    Gold Negative    Total   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ──────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Test Positive            70.00            37.00    107.0   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Test Negative            28.00           115.00    143.0   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Total                    98.00           152.00    250.0   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ──────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Reference Positive is "1" and Reference Negative</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    is "0" (Golden Standart); Test Positive is "1" and</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Test Negative is "0" (New Test). Sensitivity is the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    proportion of "1" cases that the test calls "1".</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Test 2 - Recoded Data                                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                     Gold Positive    Gold Negative    Total    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Test Positive            66.00           103.00    169.00   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Test Negative            31.00            49.00     80.00   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Total                    97.00           152.00    249.00   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Reference Positive is "1" and Reference Negative</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    is "0" (Golden Standart); Test Positive is "1" and Test</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Negative is "0" (Rater 1). Sensitivity is the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    proportion of "1" cases that the test calls "1".</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Decision Test Comparison                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Test                                                                                                                                                                                                                                                                                                                                           Analyzed N    Excluded    Excluded Rate    Sensitivity    Specificity    Accuracy    Positive Predictive Value    Negative Predictive Value    Positive Likelihood Ratio    Negative Likelihood Ratio   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    New Test                                                                                                                                                                                                                                                                                                                                              250           0           0.00 %        71.43 %        75.66 %     74.00 %                      65.42 %                      80.42 %                        2.934                       0.3776   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      → In this sample neither sensitivity nor specificity reached 85%, and neither likelihood ratio reached LR+ &gt;= 5 or LR- &lt;= 0.2. That describes these counts at this operating point, not the test in general; the Confidence Intervals table for this test (95% CI option) shows how precisely each rate is pinned down by this many cases                                                                                                                                                                                                            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Rater 1                                                                                                                                                                                                                                                                                                                                               249           1           0.40 %        68.04 %        32.24 %     46.18 %                      39.05 %                      61.25 %                        1.004                       0.9914   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      → In this sample neither sensitivity nor specificity reached 85%, and neither likelihood ratio reached LR+ &gt;= 5 or LR- &lt;= 0.2. That describes these counts at this operating point, not the test in general; the Confidence Intervals table for this test (95% CI option) shows how precisely each rate is pinned down by this many cases                                                                                                                                                                                                            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Qualitative performance labels are illustrative summaries of the observed sample only. They are not clinical guides, validated decision rules, or recommendations for patient care.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Statistical Comparison of Test Accuracy                                                                                       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Comparison             Paired N    Method           Statistic    df    p-value    Statistical Interpretation                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    New Test vs Rater 1         249    McNemar mid-p            .     .     &lt; .001    Highly significant difference (p&lt;0.001)   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. For 2 tests: McNemar's test compares diagnostic CORRECTNESS (agreement with gold standard) between paired tests.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    For 3+ tests: Cochran's Q test provides an overall test, followed by pairwise McNemar's tests, Holm-Bonferroni adjusted</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    whenever more than one pair is tested. Tests examine discordant pairs (cases where one test is correct and the other is</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wrong relative to the gold standard) to determine if differences in accuracy are statistically significant.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. McNemar's test here compares overall accuracy, which weights sensitivity and specificity by the prevalence of the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    target condition among the compared cases. Its verdict can therefore change with the case mix, and under case-control</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    sampling it does not estimate population accuracy. The Differences with 95% Confidence Intervals table also compares</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    sensitivity and specificity separately, each with its own McNemar p-value; those two comparisons do not depend on</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    prevalence.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Only one pairwise comparison was tested (had discordant pairs), so no multiplicity adjustment applies and the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    p-value shown is the unadjusted one.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. The McNemar mid-p test is computed directly from the binomial distribution of the discordant pairs, so it has no</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    chi-squared statistic or degrees of freedom; those cells are empty in its rows.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Differences with 95% Confidence Intervals                                                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Comparison             Metric         Paired N    Difference    Lower       Upper      p-value   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    New Test vs Rater 1    Sensitivity          97        3.09 %    -10.64 %    16.67 %       .665   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    New Test vs Rater 1    Specificity         152       43.42 %     32.49 %    52.82 %     &lt; .001   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    New Test vs Rater 1    Accuracy            249       27.71 %     18.85 %    35.98 %          .   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Only one pairwise comparison was tested by McNemar's test, so neither this interval</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    nor the McNemar p-value is adjusted for multiplicity.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Differences are paired (within-subject). Confidence intervals use Newcombe's method</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    10, combining Wilson score intervals with the paired correlation and its recommended</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    continuity correction. They are not affected by the "CI Method for Agreement" option, which</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    applies only to overall percent agreement.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Each difference is the first-named test minus the second: for 'A vs B', a positive</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    value favors A and a negative value favors B.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. The p-values for sensitivity and specificity come from the McNemar mid-p test on the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    discordant pairs among reference-positive and reference-negative cases respectively. Without</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    discordant pairs p is 1 by convention. They are not adjusted for multiplicity. Overall</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    accuracy is tested in the Statistical Comparison of Test Accuracy table, so its p cell here</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    is empty.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Reference and Target                                                                                                                                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Setting                        Value                                                                                                                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Reference interpretation       Not specified                                                                                                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Comparator description         Not specified                                                                                                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Target definition              Not specified                                                                                                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Positive and negative rules    Golden Standart: positive = 1; negative = 0 | New Test: positive = 1; negative = 0 | Rater 1: positive = 1; negative = 0   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Analysis population            Per-test selected positive/negative pairs; differences use common paired cases; missing results excluded                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Sampling unit                  Independent cases; repeated reads require a reader/cluster analysis                                                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Reference interpretation is not specified. Existing diagnostic wording is retained for compatibility; it requires a suitable disease reference.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Choose consensus or comparative method when measuring agreement.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -398,6 +398,10 @@ optimal cutpoint.</p>
 <div class="section level4">
 <h4 id="loess-smoothed-youden">LOESS-smoothed Youden<a class="anchor" aria-label="anchor" href="#loess-smoothed-youden"></a>
 </h4>
+<p>The LOESS methods smooth the metric over the candidate cutpoints
+before taking its maximum (cutpointr uses the <code>fANCOVA</code>
+package, installed with meddecide since 1.1.8; before 1.1.8 these
+methods silently fell back to the plain Youden search).</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
@@ -413,6 +417,9 @@ optimal cutpoint.</p>
 <div class="section level4">
 <h4 id="bootstrap-optimized-cutpoint">Bootstrap-optimized cutpoint<a class="anchor" aria-label="anchor" href="#bootstrap-optimized-cutpoint"></a>
 </h4>
+<p><code>boot_runs</code> is the number of bootstrap resamples the
+cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
+<code>seed</code> to make the cutpoint reproducible.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>

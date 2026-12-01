@@ -13,7 +13,7 @@ input via sensitivity/specificity or directly via likelihood ratios."></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -100,7 +100,8 @@ input via sensitivity/specificity or directly via likelihood ratios.</p>
 <span>  DetailLabels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>prevalence <span class="op">=</span> <span class="st">"Prevalence"</span>, plr <span class="op">=</span> <span class="st">"PLR"</span>, nlr <span class="op">=</span> <span class="st">"NLR"</span>, post_pos <span class="op">=</span></span>
 <span>    <span class="st">"Post(+)"</span>, post_neg <span class="op">=</span> <span class="st">"Post(-)"</span><span class="op">)</span>,</span>
 <span>  Colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>pos <span class="op">=</span> <span class="st">"red"</span>, neg <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span>,</span>
-<span>  LegendLabels <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  LegendLabels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  PercentAccuracy <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -185,6 +186,11 @@ Callers pass <code>.faganColors(choice, theme)</code> so the lines can follow ja
 <dt id="arg-legendlabels">LegendLabels<a class="anchor" aria-label="anchor" href="#arg-legendlabels"></a></dt>
 <dd><p>Named character vector (<code>pos</code>, <code>neg</code>) naming the two lines. When
 given, a legend is drawn at the bottom; colour is then not the only key to the lines.</p></dd>
+
+
+<dt id="arg-percentaccuracy">PercentAccuracy<a class="anchor" aria-label="anchor" href="#arg-percentaccuracy"></a></dt>
+<dd><p>Rounding of the probabilities from 1\<!-- % to 99.45\\% in the \code{Detail} -->
+text, as for <code><a href="https://scales.r-lib.org/reference/percent_format.html" class="external-link">scales::percent()</a></code>: 1 (default) prints whole percents, 0.1 one decimal.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -17,7 +17,7 @@ separately, and this analysis does not handle censoring."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -146,8 +146,9 @@ separately, and this analysis does not handle censoring.</p>
 
 
 <dt id="arg-outcome">outcome<a class="anchor" aria-label="anchor" href="#arg-outcome"></a></dt>
-<dd><p>Binary outcome variable (0/1 or FALSE/TRUE). This represents
-the condition or event you want to predict.</p></dd>
+<dd><p>Binary factor outcome: the condition or event the models
+predict. Choose the level that is the event under Positive Outcome
+(outcomePositive); it is never taken from the order of the levels.</p></dd>
 
 
 <dt id="arg-outcomepositive">outcomePositive<a class="anchor" aria-label="anchor" href="#arg-outcomepositive"></a></dt>
@@ -411,7 +412,7 @@ model to default strategies.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># outcomePositive and decisionRulePositive are Level options: jamovi forbids a</span></span></span>
 <span class="r-in"><span><span class="co"># default on them, so both are REQUIRED arguments. Pass NULL for the rule level</span></span></span>
 <span class="r-in"><span><span class="co"># when no clinical decision rule is used.</span></span></span>
@@ -422,72 +423,7 @@ model to default strategies.</p></dd>
 <span class="r-in"><span>    models <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"basic_model"</span>, <span class="st">"enhanced_model"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>    decisionRulePositive <span class="op">=</span> <span class="cn">NULL</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  DECISION CURVE ANALYSIS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Decision Curve Analysis Summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Outcome Variable: cardiac_event (Yes = positive)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Models Analyzed: basic_model, enhanced_model</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Sample Size: 800 complete cases; 0 of 800 rows excluded for missing</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  required values</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Prevalence: 13.6% Net benefit and the treat-all line use this sample</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  prevalence, so they are valid only when the analyzed rows have the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  outcome rate of the target population (a cohort or consecutive</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  series). In a case-control or otherwise enriched sample the curves do</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  not describe the source population.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Unit of Analysis: Each row is treated as an independent patient, so</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  the data must have one row per patient; several specimens, blocks or</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  lesions from one patient make the bootstrap intervals and p-values too</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  narrow.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Threshold Range: 5% to 50%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Prediction Requirement: Inputs must be probabilities for the clinical</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  outcome and prediction horizon being evaluated. A value range of 0 to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1 does not establish calibration; calibration must be assessed</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  separately in the target population. This binary analysis does not</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  account for censoring.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin: 10px 0;'&gt;&lt;div style='background-color: rgba(202,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  138, 4, 0.12); border-left: 4px solid #fde047; padding: 12px; margin:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8px 0; border-radius: 4px;'&gt;Warning: Net Benefit Is Not</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Optimism-Corrected</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;This analysis cannot tell whether the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  predicted risks, or a clinical rule, were developed on these same</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rows, and it applies no optimism correction. If they were - including</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  a cutpoint, a score, or a regression developed here - the net benefit</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  is apparent and optimistically biased, and the model can appear to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  beat treat-all when it does not. Predictions from an external dataset</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  or from cross-validation avoid this; report which was used.&lt;div</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  style='background-color: rgba(37, 99, 235, 0.08); border-left: 4px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #93c5fd; padding: 12px; margin: 8px 0; border-radius:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4px;'&gt;Note: Analysis Complete</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;Decision curve analysis completed: 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  model(s) evaluated using 800 complete cases. Outcome prevalence: 13.6%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  (109&amp;#x2F;800). Threshold range: 5.0% to 50.0%. Review the decision</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  curves and the range of benefit below.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Net Benefit at Selected Thresholds                                                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Threshold Probability    Treat All    Treat None    basic_model    enhanced_model   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                   5.00 %       0.0908        0.0000         0.0828            0.0951   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  10.00 %       0.0403        0.0000         0.0519            0.0657   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  15.00 %      -0.0162        0.0000         0.0410            0.0406   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  20.00 %      -0.0797        0.0000         0.0216            0.0288   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  25.00 %      -0.1517        0.0000         0.0071            0.0129   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  30.00 %      -0.2339        0.0000         0.0086            0.0052   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Each row is calculated at the exact displayed threshold; selected</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    thresholds do not need to coincide with the plotting grid.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-plt img"><img src="decisioncurve-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

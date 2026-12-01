@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,7 +91,7 @@
 confidence limits under the common-correlation model</h3>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/07-kappasizeci-comprehensive.Rmd" class="external-link"><code>vignettes/07-kappasizeci-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>07-kappasizeci-comprehensive.Rmd</code></div>
@@ -175,6 +175,11 @@ re-estimating category proportions with 3+ raters or 3-5 categories</li>
 <strong>Exact Minimum Sample Size</strong>: Computes the exact
 integer N under the stated model, with arithmetic shown in the
 explanation panel</li>
+<li>
+<strong>Validated Range</strong>: The reported N is never below 11,
+the smallest design the kappaSize engines evaluate. When the closed form
+gives fewer, the explanation shows that value, says it lies below the
+validated range, and advises at least 25 subjects</li>
 </ul>
 </div>
 <div class="section level3">

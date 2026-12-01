@@ -17,7 +17,7 @@ when the number of subjects is already fixed."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -171,7 +171,7 @@ output.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># kappaSize::CIBinary example: anticipated kappa 0.60 to be reported with a</span></span></span>
 <span class="r-in"><span><span class="co"># 95 percent CI of [0.40, 0.80], 2 raters, trait prevalence 0.20</span></span></span>
 <span class="r-in"><span><span class="fu">kappaSizeCI</span><span class="op">(</span></span></span>
@@ -183,31 +183,7 @@ output.</p></dd>
 <span class="r-in"><span>    props <span class="op">=</span> <span class="st">"0.20, 0.80"</span>,</span></span>
 <span class="r-in"><span>    raters <span class="op">=</span> <span class="st">"2"</span>,</span></span>
 <span class="r-in"><span>    alpha <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  CONFIDENCE INTERVAL APPROACH FOR THE NUMBER OF SUBJECTS REQUIRED</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin:6px 0; padding:8px 10px; border-left:3px solid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  inherit;'&gt;Required sample size: 118 subjects, each rated by both</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  raters.&lt;div style='margin:6px 0; padding:8px 10px; border-left:3px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  inherit;'&gt;Note: This is a planning expectation, not a guarantee. The</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  sample size delivers the stated limits only if the study observes the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  anticipated kappa. Roughly half of such studies observe less and</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  finish with a lower limit short of the target, so plan on a</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  conservative anticipated kappa or enroll above the figure shown. This</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  sample size is planned for the model-based goodness-of-fit interval;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  it does not establish the requested precision for the Wald, Fisher-z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  or bootstrap intervals that agreement software usually reports for</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Cohen's or Fleiss' κ. Report the goodness-of-fit interval, or size the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  study for the interval that will be reported. For any pair of raters</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  this κ equals Cohen's κ when the raters share the same category</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  frequencies (no rater bias); when their frequencies differ, it does</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  not.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Required sample size: 118</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> At least 118 subjects rated by 2 raters are needed for the confidence limits to fall within [0.4, 0.8], if the observed kappa comes in at 0.6.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> The lower limit (0.4) drives the sample size; the expected upper limit then falls at or inside 0.8.</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -231,7 +231,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] meddecide_1.1.7
+    ## [1] meddecide_1.1.8
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      
@@ -280,4 +280,5 @@ sessionInfo()
     ## [130] listenv_1.1.0           glmnet_5.2              mvtnorm_1.5-0          
     ## [133] lmerTest_3.2-1          ipred_0.9-16            scales_1.4.0           
     ## [136] prodlim_2026.03.11      e1071_1.7-17            purrr_1.2.2            
-    ## [139] flextable_0.10.5        rlang_1.3.0             poLCA_1.6.0.2
+    ## [139] fANCOVA_0.6-1           flextable_0.10.5        rlang_1.3.0            
+    ## [142] poLCA_1.6.0.2

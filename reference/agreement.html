@@ -19,7 +19,7 @@ and agreement-level variables, and sample size for an agreement study."></head><
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -1453,82 +1453,13 @@ outputs keep their own documented inference.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Two raters scoring the same 250 cases as 0 or 1</span></span></span>
 <span class="r-in"><span><span class="fu">agreement</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    data <span class="op">=</span> <span class="va">histopathology</span>,</span></span>
 <span class="r-in"><span>    vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Rater 1"</span>, <span class="st">"Rater 2"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>    sft <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  INTERRATER RELIABILITY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Interrater Reliability        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                    Cohen's κ   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Subjects              249   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Raters                  2   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Agreement %         91.97   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Kappa              0.8206   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    95% CI Lower       0.7454   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    95% CI Upper       0.8957   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    z                   12.98   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    p-value            &lt; .001   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Note: 1 of 250</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    cases excluded due to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    missing values (0.4%).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Analysis based on 249</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    complete cases.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Read as category</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    codes, not</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    measurements: Rater 1,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Rater 2. These columns</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    are numeric and every</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    value is a whole number</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    no greater than 10,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    which is what a rating</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    scale looks like, so</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    kappa was computed on</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    them. If they are</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    measurements (a</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    percentage, a count, a</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    size), kappa is the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wrong coefficient - use</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    ICC, Lin's CCC or the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Bland-Altman limits</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    instead.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. 95% confidence</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    interval from the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    non-null asymptotic</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    standard error</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    (vcd::Kappa), which</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    agrees with</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    psych::cohen.kappa. The</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    z and p-value test H0:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    kappa = 0 and use the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    null standard error, so</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    z is not kappa divided</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    by the interval's</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    standard error.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  DATA SUMMARY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Contingency Table (2 Raters)      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Rater 1    0     1      Total   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    0          74      6       80   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    1          14    155      169   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Total      88    161      249   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. N = 249 cases. Cell</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    counts show frequency of</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    agreement/disagreement</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    patterns.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

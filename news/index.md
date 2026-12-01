@@ -1,5 +1,138 @@
 # Changelog
 
+## meddecide 1.1.8 (2026-11-30)
+
+Independent re-review of all 15 analyses before jamovi library
+submission. Every displayed statistic was recomputed with an independent
+reference (irr, irrCAC, DescTools, vcd, pROC, cutpointr, epiR, dcurves,
+glmnet, poLCA, kappaSize, closed forms or simulation) across non-default
+options and ordinary data codings, and every analysis was run the way
+jamovi runs it (set up with no data rows, then run). One wrong headline
+p-value and five wrong-in-realistic-cases outputs were found and fixed;
+the rest are reporting corrections.
+
+### Statistical corrections
+
+- **Interrater Reliability (`agreement`):** the Stuart-Maxwell and
+  Bhapkar tests of marginal homogeneity now use k - 1 degrees of freedom
+  (fewer when groups of categories are never confused with each other).
+  They often used k, which made p-values too large: in one 3-grade
+  example p = 0.063 (“no significant departure”) where the correct value
+  is 0.026. The test statistics were already correct.
+- **Interrater Reliability:** with missing ratings, Iota is computed on
+  complete cases only, with a note giving the number dropped. Before, it
+  printed a value that matched neither form of Conger’s kappa.
+- **Interrater Reliability:** PABAK checks for rater bias before calling
+  a low kappa a “prevalence paradox”, and names both when both apply. A
+  reader who never calls positive is no longer described as a paradox.
+- **Interrater Reliability:** when a two-rater kappa has no non-null
+  standard error (for example perfect agreement), its confidence
+  interval is left blank with a note instead of being built from the
+  null-hypothesis standard error (“1.00 (0.56 to 1.00)”). This applies
+  to the main, All-Pairs, subgroup, institution and inter/intra-rater
+  tables; z and p still test kappa = 0.
+- **Advanced ROC Analysis (`psychopdaROC`):** the LOESS-smoothed
+  cutpoint methods now work. They need the `fANCOVA` package, which is
+  now installed with the module; before, they always fell back to a
+  plain Youden search and ignored the chosen metric.
+- **Advanced ROC Analysis:** “Bootstrap iterations” now sets how many
+  bootstrap resamples the bootstrapped cutpoint methods average over (0
+  = cutpointr’s default of 50). Before, the cutpoint always used 50
+  resamples and the requested iterations ran an unused validation
+  bootstrap that only cost time.
+- **Advanced ROC Analysis:** the Chi-squared optimization metric is
+  signed, so it can no longer pick a cutpoint that separates the groups
+  in the wrong direction (for example Youden -0.34 shown as “optimal”).
+- **Advanced ROC Analysis:** “AUC comparison (DeLong’s test)” now works
+  with a subgroup variable. The markers are compared within each
+  subgroup level, on that level’s patients only, with Holm adjustment
+  within each level; a level left with one outcome class is skipped and
+  named. Before, choosing both refused the whole analysis.
+- **Advanced ROC Analysis:** notes name a subgroup marker as “marker
+  (level)” instead of the internal key (“marker ::: level”), in the
+  AUC-below-0.5 warnings and the per-marker sample counts, and the
+  DeLong warning reads “have AUCs below 0.5” when it lists several
+  markers.
+- **Advanced ROC Analysis:** the cost-benefit, equal
+  sensitivity/specificity and closest-to-(0,1) methods follow Tie
+  Breaking Method and disclose tied cutpoints, instead of silently
+  taking the lowest or highest tied cut.
+- **Co-Testing Analysis (`cotest`):** at very high prevalence a row with
+  a large likelihood ratio is no longer called “about the same as the
+  prevalence”; the ratio to prevalence is printed with enough digits.
+- **Confidence Interval Approach for the Number of Subjects Required
+  (`kappaSizeCI`):** the required sample size is never reported below
+  11, the smallest design the kappaSize engines evaluate (some
+  many-rater designs showed 4 to 9 while the Notes advised at least 25).
+  The explanation still shows the closed-form value and why it is not
+  used. The Methodology note now gives the simulated coverage of the
+  plug-in interval as about 0.86 to 0.93 (lowest with many raters and a
+  rare category).
+- **Compare Medical Decision Tests (`decisioncompare`):** a known
+  population prevalence and 95% confidence intervals can now be used
+  together, as in Medical Decision. PPV/NPV in the comparison table are
+  at the supplied prevalence; the per-test CI tables stay at the sample
+  prevalence, and a note says so.
+
+### Reporting corrections
+
+- **Blank instead of “NaN”:** values that cannot be estimated are now
+  blank cells (with the existing or a new footnote) instead of “NaN” in
+  `agreement` (every table, including latent-model standard errors,
+  rater-cluster similarities and refused coefficients), `psychopdaROC`
+  (0/0 predictive values, Brier score, normalized partial AUC, power at
+  AUC 0 or 1), `decision` (number needed to diagnose), `decisioncompare`
+  (OPA criterion, not-estimable rates and predictive values, epiR rows),
+  `nogoldstandard` (intervals that are not reported and the columns
+  fixed by the all/any-positive rules), `lassologistic` (an unestimable
+  calibration slope) and `cotest`.
+- **Advanced ROC Analysis:** the Brier column is hidden, with a note,
+  when no marker is a probability; the Detailed Threshold table no
+  longer lists the infinite endpoint as a cut-off; the Metric Tolerance
+  note appears only for methods that use it; the Basic guidance uses the
+  same six AUC bands as the Clinical Interpretation table; the power
+  column is titled “Power at Current N”.
+- **Clinical ROC Analysis (`enhancedROC`):** with table notes off (the
+  default), the multi-class and partial-AUC tables still name their
+  interval method, and three caveats stay visible: Score-scale
+  calibration refits a logistic model to the same patients, a
+  non-significant Hosmer-Lemeshow test is not evidence of good
+  calibration, and PPV/NPV at the observed prevalence hold only for a
+  consecutive sample. A round seed prints as typed (“100000”, not
+  “1e+05”); an optimism of “-0.0000” prints as 0; the screening
+  prevalence warning is not shown when a target prevalence is entered;
+  the convex-hull row explains a curve below chance.
+- **Interrater Reliability:** a kappa or ICC exactly on a band boundary
+  takes the higher band, as the notes state; a negative kappa is
+  described as agreement less often than chance; the TDI verdict prints
+  enough digits to differ from its limit; the institution homogeneity
+  test attributes a difference in mean scores to case mix or site-level
+  scoring, not to the raters; the All-Pairs note says its z and p are a
+  Wald test on the non-null standard error.
+- **Medical Decision (`decision`):** when a likelihood ratio comes from
+  the zero-cell corrected table, a notice explains that the Fagan
+  nomogram’s post-test probabilities need not equal the table’s
+  predictive values; the nomogram prints prevalence to one decimal
+  (62.5%, not 62%).
+- **Medical Decision Calculator (`decisioncalculator`):** with a
+  supplied prevalence, an always-visible note says F1 uses it while
+  Youden’s index, balanced accuracy, MCC and DOR use the entered table.
+- **Compare Medical Decision Tests:** advice to “switch off the supplied
+  prevalence and enable the 95% CI” is gone, since both can now be on.
+- **Decision Curve Analysis (`decisioncurve`):** each strategy keeps the
+  same colour in all four curve plots; the completion notice mentions
+  the range of benefit only when it is shown; the outcome option is
+  documented as a binary factor with an event level.
+- Turkish translations for the 57 new or reworded messages.
+
+### Verification
+
+- New regression tests
+  `test-meddecide-release-1-1-8-{agreement,roc,enhancedroc,diagnostic,models,calculators}.R`;
+  each fails on 1.1.7 and passes on 1.1.8. Full suite: 47 files, 269
+  tests, 2,057 expectations, 0 failures.
+- Record: `docs/audit/RELEASE_READINESS_1.1.8_20261130.md`.
+
 ## meddecide 1.1.7 (2026-11-29)
 
 Critical pre-release mathematical, statistical, clinical, UI, and
