@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,7 +35,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -67,6 +67,31 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.9" id="meddecide-119-2026-12-01">meddecide 1.1.9 (2026-12-01)<a class="anchor" aria-label="anchor" href="#meddecide-119-2026-12-01"></a></h2>
+<div class="section level3">
+<h3 id="analysis-corrections-1-1-9">Analysis corrections<a class="anchor" aria-label="anchor" href="#analysis-corrections-1-1-9"></a></h3>
+<ul><li>
+<strong>Interrater Reliability</strong> treats an explicit missing factor level as a missing rating. Counts, agreement coefficients and paired comparisons now use the intended cases. A category literally labelled <code>NA</code> remains a rating.</li>
+<li>
+<strong>Clinical ROC Analysis</strong> uses distinct numeric patient, site and partition identifiers when checking repeat observations, leakage and bootstrap clusters. Large numeric IDs no longer merge during label conversion.</li>
+<li>
+<strong>Compare Medical Decision Tests</strong> preserves precision when reporting small or near-100% prevalences in the per-test confidence interval footnotes.</li>
+<li>
+<strong>Kappa power planning</strong> explains that the goodness-of-fit test is two-sided when the specified alternative is below the null benchmark.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="teaching-workbooks-and-documentation-1-1-9">Teaching workbooks and documentation<a class="anchor" aria-label="anchor" href="#teaching-workbooks-and-documentation-1-1-9"></a></h3>
+<ul><li>The nine jamovi Data Library workbooks include teaching notes and saved settings for all 15 analyses. Examples compare prevalence, conditional dependence, testing strategies, agreement weights, ROC cutpoint methods, model penalties, decision-curve intervals and latent-class versus reference-rule interpretations.</li>
+<li>The new <strong>Kappa Study Planning</strong> workbook demonstrates two-sided and one-sided precision planning, power planning and the fixed-sample-size lower confidence bound.</li>
+<li>The README, introduction and analysis guides explain how to open and compare the workbooks. The methods guide clarifies how to read target-prevalence point estimates alongside sample-prevalence confidence intervals.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="jamovi-library-submission-1-1-9">jamovi library submission<a class="anchor" aria-label="anchor" href="#jamovi-library-submission-1-1-9"></a></h3>
+<ul><li>The submission uses the OSL-3.0 option for <code>pander</code>, shipped through <code>epiR</code>. The release gate recognizes the license in the bundled <code>pander/LICENSE</code>.</li>
+</ul><p>See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.9_20261201.md" class="external-link">release review</a> for verification and the submission notes.</p>
+</div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.8" id="meddecide-118-2026-11-30">meddecide 1.1.8 (2026-11-30)<a class="anchor" aria-label="anchor" href="#meddecide-118-2026-11-30"></a></h2>
 <p>Independent re-review of all 15 analyses before jamovi library submission. Every displayed statistic was recomputed with an independent reference (irr, irrCAC, DescTools, vcd, pROC, cutpointr, epiR, dcurves, glmnet, poLCA, kappaSize, closed forms or simulation) across non-default options and ordinary data codings, and every analysis was run the way jamovi runs it (set up with no data rows, then run). One wrong headline p-value and five wrong-in-realistic-cases outputs were found and fixed; the rest are reporting corrections.</p>

@@ -187,6 +187,25 @@ kable(param_examples, caption = "Parameter Relationships and Expected Sample Siz
 
 ## Basic Usage Examples
 
+### Compare the saved interval designs in jamovi
+
+Open **Kappa Study Planning** in the jamovi Data Library. The two saved
+**Confidence Interval Approach for the Number of Subjects Required**
+analyses use two raters, proportions `0.20, 0.80`, anticipated kappa
+`0.60`, a lower limit of `0.40`, and alpha `0.05`.
+
+| Confidence interval type | Planning target | Required subjects |
+|----|----|---:|
+| Two-sided | Stay within `0.40` to `0.80` at anticipated kappa `0.60` | 118 |
+| One-sided | Reach a lower limit of `0.40` at anticipated kappa `0.60` | 83 |
+
+Select each saved analysis to inspect **Confidence Interval Type**. The
+one-sided design asks only about the lower limit, so jamovi disables
+**Upper confidence limit**. The two-sided design allocates the error
+across both tails. In this example the lower limit drives the sample
+size. A realized study interval can differ from these planning targets
+because the ratings are random.
+
 ### Binary Outcomes (2 Categories)
 
 The simplest case involves binary classifications (e.g., Disease/No

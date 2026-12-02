@@ -61,11 +61,15 @@ and
 [`sequentialtests()`](https://www.serdarbalci.com/meddecide/reference/sequentialtests.md)
 accept prevalence from 0.001 to 0.999; very rare-disease scenarios
 outside that range are refused.
+[`decision()`](https://www.serdarbalci.com/meddecide/reference/decision.md)
+and
 [`decisioncompare()`](https://www.serdarbalci.com/meddecide/reference/decisioncompare.md)
-refuses simultaneous population-prevalence adjustment and confidence
-intervals; it does not supply transported uncertainty for that
-combination. Repeated observations require analysis at the patient level
-or a method that accounts for clustering.
+allow target prevalence and confidence intervals together. The main
+tables use the target prevalence for PPV and NPV. The per-test interval
+tables give sample predictive values and uncertainty at the observed
+sampling fraction. Read the prevalence note before pairing a point
+estimate with its interval. Repeated observations require analysis at
+the patient level or a method that accounts for clustering.
 
 ## Combining tests
 

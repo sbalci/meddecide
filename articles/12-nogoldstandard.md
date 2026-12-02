@@ -55,6 +55,14 @@ Four imperfect tests on 200 patients. In this simulation the true status
 is known, so we can compare the estimates with the truth; in practice it
 is not.
 
+In jamovi, open **Three Imperfect Tests Without a Gold Standard** under
+**File \> Open \> Data Library \> meddecide**. The saved teaching
+analyses use `Positive` for each test. Compare the latent-class analysis
+with bootstrap intervals and the all-positive reference rule. The rule’s
+positive group consists of patients with three positive tests. Read its
+reported proportion and response probabilities as properties of the rule
+and the selected tests.
+
 ``` r
 
 library(meddecide)
@@ -87,9 +95,9 @@ head(data)
 
 ## Running the Analysis
 
-In R every test slot and every positive-level argument must be supplied.
-Unused slots are passed as `NULL` (a positive level is a required
-argument of the R function even when its test is not used).
+In R, supply the positive-level argument for each slot. Pass `NULL` for
+the positive level of an unused test. The example also passes `NULL` for
+the unused test’s variable argument so the assignment is explicit.
 
 ``` r
 
@@ -222,13 +230,13 @@ sharing a mechanism alone does not prove conditional dependence.
   dependence between two tests so that the misfit appears elsewhere.
   Penalized EM shows the same table, computed from the unpenalized fit
   of the same model.
-- **Three tests**: the two-class model has 7 parameters for 7 free cell
-  frequencies, so it usually reproduces the observed table exactly.
-  Dependence cannot be detected from the data, the residuals read “Not
-  assessable”, and the analysis warns that conditional independence
-  cannot be checked. A fourth test creates residual degrees of freedom
-  and permits some model checks; it does not guarantee detection of
-  dependence or identify the responsible test pair.
+- **Three tests**: the two-class model has seven parameters for seven
+  free cell frequencies. The probability constraints can still prevent
+  an exact fit. Read fit discrepancies and residuals descriptively
+  because the nominal residual degrees of freedom are zero. A small
+  discrepancy cannot establish conditional independence. A fourth test
+  permits some fit checks. Identifying the mechanism or the tests
+  responsible for a discrepancy requires further evidence.
 
 The analysis does not fit dependence models (direct test-to-test
 associations, more than two classes, or random-effects latent class
@@ -243,9 +251,11 @@ completely at random, the estimates can be biased.
 
 ## Recommendations for Practice
 
-1.  Use latent class analysis as the primary method, with at least four
-    tests when you can, and read its conditional-independence check
-    before interpreting the response probabilities as accuracy.
+1.  Use the latent-class estimates when the model assumptions and
+    clinical meaning of the classes are plausible. If four or more
+    informative tests are available, use the descriptive residuals to
+    look for model misfit before interpreting the response probabilities
+    as accuracy.
 2.  Treat penalized EM as a stabilized version of the same model for
     small samples, not as a way to supply prior knowledge; its priors
     are fixed.
@@ -301,7 +311,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] meddecide_1.1.8
+#> [1] meddecide_1.1.9
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      
@@ -322,7 +332,7 @@ sessionInfo()
 #>  [46] textshaping_1.1.0       timechange_0.4.0        httr_1.4.9             
 #>  [49] compiler_4.6.2          proxy_0.4-29            fontquiver_0.2.1       
 #>  [52] withr_3.0.3             pander_0.6.6            S7_1.0.0               
-#>  [55] DBI_1.3.0               BiasedUrn_2.0.12        MASS_7.3-66            
+#>  [55] DBI_1.4.0               BiasedUrn_2.0.12        MASS_7.3-66            
 #>  [58] lava_1.11               openssl_2.6.0           scatterplot3d_0.3-45   
 #>  [61] classInt_0.4-11         epiR_3.0.1              gld_2.6.8              
 #>  [64] tools_4.6.2             units_1.0-1             lmtest_0.9-40          
@@ -337,7 +347,7 @@ sessionInfo()
 #>  [91] dplyr_1.2.1             lattice_0.23-1          survival_3.8-12        
 #>  [94] tidyselect_1.2.1        fontLiberation_0.1.0    kappaSize_1.2          
 #>  [97] knitr_1.52              reformulas_0.4.4        fontBitstreamVera_0.1.1
-#> [100] stats4_4.6.2            xfun_0.62               expm_1.0-1             
+#> [100] stats4_4.6.2            xfun_0.63               expm_1.0-1             
 #> [103] hardhat_1.4.4           jmvcore_28.3            timeDate_4052.112      
 #> [106] stringi_1.8.9           yaml_2.3.12             boot_1.3-32            
 #> [109] evaluate_1.0.5          codetools_0.2-20        officer_0.7.9          

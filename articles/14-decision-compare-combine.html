@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -117,6 +117,28 @@ independence.</li>
 <p>See <a href="17-methods-and-interpretation.html">Choosing and
 interpreting an analysis</a> for reference-standard requirements,
 denominator alignment, and verification bias.</p>
+<div class="section level2">
+<h2 id="try-the-saved-analyses-in-jamovi">Try the saved analyses in jamovi<a class="anchor" aria-label="anchor" href="#try-the-saved-analyses-in-jamovi"></a>
+</h2>
+<p>Open <strong>Imaging Tests Comparison</strong> from the meddecide
+Data Library and select the saved <strong>Compare Medical Decision
+Tests</strong> analysis. Turn on the statistical comparisons and examine
+<strong>Paired N</strong> beside each comparison. Try dropping the third
+test. The global three-test result drops away and the remaining pair
+continues to use its joint complete cases. To compare predictive values
+at a specific population prevalence, enable <strong>Known population
+prevalence</strong> and enter a proportion. The per-test interval tables
+still use the observed sample prevalence.</p>
+<p>Open <strong>Screening and Confirmatory Testing</strong> and select
+the saved <strong>Combine Medical Decision Tests</strong> analysis. Read
+the <strong>Row type</strong> in the combination table before
+interpreting a row. A pattern such as <code>+/-</code> describes one
+exact result pattern. Parallel and serial strategy rows count everyone
+classified positive by the named rule. Enable <strong>Combinations vs
+each test alone</strong> and use the paired difference columns to see
+the trade-off between finding more cases and raising more false
+positives.</p>
+</div>
 <div class="section level2">
 <h2 id="bundled-dataset">Bundled dataset<a class="anchor" aria-label="anchor" href="#bundled-dataset"></a>
 </h2>
@@ -234,15 +256,20 @@ unless <code>excludeIndeterminate = TRUE</code> is enabled.</p>
 <ul>
 <li>
 <code>comparisonTable</code> summarizes each test against the
-reference standard.</li>
+reference on that test’s available determinate cases.</li>
 <li>
-<code>mcnemarTable</code> reports Cochran’s Q across all three tests
-(on cases complete for all three) and pairwise McNemar mid-p tests
-(Fagerland et al., 2013).</li>
+<code>mcnemarTable</code> reports Cochran’s Q on cases complete for
+all three tests and the reference. Each McNemar comparison uses the
+cases complete for the two tests and the reference. Multiple pairwise
+accuracy p-values are adjusted by Holm’s method. <a href="https://doi.org/10.1186/1471-2288-13-91" class="external-link">Fagerland et al.,
+2013</a>.</li>
 <li>
-<code>diffTable</code> reports Newcombe Method 10 score confidence
-intervals for the paired differences in sensitivity and
-specificity.</li>
+<code>diffTable</code> gives first-test-minus-second differences in
+sensitivity, specificity and accuracy with Newcombe Method 10 score
+intervals. The sensitivity and specificity p-values are unadjusted and
+are calculated within the corresponding reference-status group. Overall
+accuracy depends on the case mix. Read it alongside the class-specific
+differences.</li>
 </ul>
 <div class="section level3">
 <h3 id="comparator-imperfect-reference-mode">Comparator (imperfect reference) mode<a class="anchor" aria-label="anchor" href="#comparator-imperfect-reference-mode"></a>
@@ -252,8 +279,13 @@ specificity.</li>
 disease reference, set <code>referenceType = "method"</code> (or
 <code>"consensus"</code>). The output switches from
 sensitivity/specificity/PPV to Positive Percent Agreement (PPA),
-Negative Percent Agreement (NPA), and Overall Percent Agreement (OPA),
-withholding disease-risk claims:</p>
+Negative Percent Agreement (NPA), and Overall Percent Agreement (OPA).
+PPA and NPA condition on the comparator-positive and comparator-negative
+groups respectively, so state which method supplied the comparison
+result. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda" class="external-link">FDA
+statistical guidance for diagnostic-test studies</a>.</p>
+<p>The example below relabels the simulated reference as a comparator to
+illustrate the output:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cmp_method</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/decisioncompare.html">decisioncompare</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">bc</span>,</span>
@@ -409,16 +441,21 @@ test can perform worse in combination than the stronger test alone.</li>
 <strong>Paired incremental trade-offs:</strong>
 <code>pairedComparisonTable</code> shows how many diseased and
 non-diseased cases each combination gains or loses relative to each
-constituent test, with Newcombe paired intervals and McNemar mid-p
-values.</li>
+constituent test. For an OR rule, adding a test can only add positive
+calls. For an AND rule, it can only remove them. The table uses a score
+interval for the fraction changed in those one-directional comparisons,
+and Newcombe paired intervals and unadjusted McNemar mid-p values for
+majority rules that can move either way.</li>
 <li>
 <strong>Partial verification and reflex testing:</strong> If a
 second test (such as <code>mri</code> in
 <code>breast_cancer_data</code>) or the reference standard was obtained
 selectively after a positive screen, complete-case sensitivity,
 specificity, and single-test or combined-rule predictive values can be
-severely biased. Always inspect missingness notices before interpreting
-combined-rule accuracy.</li>
+severely biased. In <code><a href="../reference/decisioncombine.html">decisioncombine()</a></code>, the single tests and
+rules in the main combination table share the all-tests-complete
+denominator. Check the missingness and exclusion counts before comparing
+it with a per-test row from <code><a href="../reference/decisioncompare.html">decisioncompare()</a></code>.</li>
 <li>
 <strong>Selection optimism:</strong> Choosing the highest-ranking
 rule on the same data yields optimistic apparent performance; enable

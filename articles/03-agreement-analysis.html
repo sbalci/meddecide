@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -105,6 +105,36 @@ guide</a>.</p>
 <p>Each rater is one column of <code>data</code>; each row is one case.
 Pass the rater columns to <code>vars</code>. With two raters the
 analysis reports Cohen’s kappa; with three or more, Fleiss’ kappa.</p>
+<div class="section level2">
+<h2 id="explore-the-jamovi-workbooks">Explore the jamovi workbooks<a class="anchor" aria-label="anchor" href="#explore-the-jamovi-workbooks"></a>
+</h2>
+<p>Open <strong>☰ &gt; Open &gt; Data Library</strong> and select a
+meddecide workbook.</p>
+<ul>
+<li>
+<strong>Histopathology Diagnostic and Agreement Examples</strong>
+uses <code>Rater A</code> and <code>Rater B</code> on a shared ordered
+scale. In the saved <strong>Interrater Reliability</strong> analysis,
+compare <strong>Unweighted (standard)</strong> with <strong>Squared
+weights (severity weighted)</strong>. Inspect the rating
+cross-tabulation under <strong>Frequency tables</strong> to see which
+grade disagreements drive the change. Weighted kappa depends on the
+order of the levels. Check that both variables declare the same order in
+the data editor.</li>
+<li>
+<strong>Thyroid Cytology Agreement (Bethesda)</strong> illustrates
+an unweighted panel analysis with five cytopathologists. Read the panel
+kappa alongside <strong>Per-pathologist agreement</strong> to see each
+reader’s agreement with colleagues on shared cases. Those comparisons
+use colleague ratings as the reference. Establishing accuracy against a
+verified outcome requires a separate study.</li>
+</ul>
+<p><strong>Agreement %</strong> is the percentage of fully rated cases
+on which all selected raters agree. The unweighted Fleiss or Conger
+coefficient for three or more raters can use observed ratings on
+incomplete cases. Use the table notes to identify the denominator for
+each estimate.</p>
+</div>
 <div class="section level2">
 <h2 id="choosing-a-statistic">Choosing a statistic<a class="anchor" aria-label="anchor" href="#choosing-a-statistic"></a>
 </h2>
@@ -292,9 +322,14 @@ matters</td>
 </tr>
 </tbody>
 </table>
-<p>The <code>1</code> forms give the reliability of a single rater; the
-<code>k</code> forms give the reliability of the mean of the k raters,
-which is always higher.</p>
+<p>The <code>1</code> forms describe a single rating. The <code>k</code>
+forms describe the mean of the <code>k</code> ratings and apply when the
+intended workflow actually uses that mean. For measurements in the same
+units, inspect the Bland–Altman plot for the direction and size of their
+disagreements. Define acceptable differences in those units before
+looking at the plot. <strong>Coverage for limits of agreement</strong>
+sets the target fraction of differences under the normal-difference
+model.</p>
 </div>
 <div class="section level2">
 <h2 id="rater-clustering">Rater clustering<a class="anchor" aria-label="anchor" href="#rater-clustering"></a>
@@ -346,7 +381,10 @@ moderate, 0.75 - 0.90 good and &gt; 0.90 excellent, judged on the 95%
 confidence interval.</p>
 <p>Kappa depends on prevalence: with one very common category, kappa can
 be low while percent agreement is high (the “kappa paradox”). Report
-percent agreement alongside kappa, and consider Gwet’s AC1 or PABAK.</p>
+percent agreement alongside kappa and inspect the rating margins. Gwet’s
+AC1 and PABAK use different reference values for chance agreement.
+Report the method and explain what it measures when presenting either
+alongside kappa.</p>
 </div>
 <div class="section level2">
 <h2 id="sample-size">Sample size<a class="anchor" aria-label="anchor" href="#sample-size"></a>

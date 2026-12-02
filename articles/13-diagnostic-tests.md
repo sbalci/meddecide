@@ -11,7 +11,35 @@ This article shows the two basic diagnostic-accuracy analyses:
   **meddecide \> Decision Calculators**) works from the four cell
   counts.
 
-## From raw data: `decision()`
+## Try the saved analyses in jamovi
+
+Open **Histopathology Diagnostic and Agreement Examples** from the
+meddecide Data Library. In **Medical Decision**, inspect the positive
+and negative levels selected for the reference and index test. Read the
+four counts in the recoded table before interpreting the rates. Turn on
+**95% confidence intervals** to see the uncertainty for those counts.
+Then enable **Known population prevalence** and inspect the saved 0.30
+(30%) scenario or enter a different proportion. Compare the predictive
+values in the main table with the sample-prevalence values in the
+interval table. The four counts, sensitivity and specificity still
+describe the same sample.
+
+In **Medical Decision Calculator**, enter the four counts from the
+recoded table and use the same prevalence to reproduce the main
+predictive values. The calculator omits PPV and NPV intervals when you
+supply a population prevalence. Try **Observed and projected workload**
+with a target population size of 1,000 and target prevalences
+`0.01, 0.02`. The saved cut-off scenarios show the
+sensitivity–specificity trade-off. The counts alone support a
+descriptive comparison. Validate a selected cut-off on independent
+observations. Projected counts can be fractional. They assume
+sensitivity and specificity carry over to the target population.
+
+## From raw data
+
+Use
+[`decision()`](https://www.serdarbalci.com/meddecide/reference/decision.md)
+when each observation has separate reference and index-test columns.
 
 A tiny example file ships with the package.
 
@@ -27,8 +55,15 @@ str(df_dec)
 ```
 
 Columns are passed **by name**. Name the positive *and* the negative
-level of both the reference standard and the test; all four are
-required, so the analysis never guesses which level means “disease”.
+level of both the reference standard and the test. Passing all four
+levels makes the definition of a positive result explicit. The
+disease-reference mode requires both reference levels and both test
+levels to be observed after exclusions. If both reference groups are
+present but every valid test result is the same, tabulate the four
+counts, including the two zero cells, and use
+[`decisioncalculator()`](https://www.serdarbalci.com/meddecide/reference/decisioncalculator.md).
+It can report sensitivity and specificity and marks the affected
+predictive value and likelihood ratio as undefined.
 
 ``` r
 
@@ -61,7 +96,7 @@ res$epirTable_ratio$asDF  # sensitivity, specificity, PPV, NPV with 95% CIs (ci 
 With only 10 cases the confidence intervals are very wide; the example
 only shows the mechanics.
 
-## From counts: `decisioncalculator()`
+## From counts
 
 ``` r
 
@@ -138,14 +173,28 @@ calc_rare$screeningWorkload$asDF
 
 ### Zero-cell rule
 
-When a 2 x 2 cell is zero,
-[`decision()`](https://www.serdarbalci.com/meddecide/reference/decision.md)
-and
-[`decisioncalculator()`](https://www.serdarbalci.com/meddecide/reference/decisioncalculator.md)
-apply one explicit rule: a likelihood ratio or DOR with an empty
-denominator cell uses a 0.5 continuity adjustment; an empty numerator
-cell gives an exact 0 with a one-sided `[0, U]` interval; and `0/0` or
-an inverted small-arm ratio is left blank rather than fabricated.
+A likelihood ratio or diagnostic odds ratio with an empty denominator
+and a non-empty numerator uses the Haldane–Anscombe adjustment of 0.5 to
+all four cells. An empty numerator with a non-empty denominator gives an
+observed ratio of zero. Its interval runs from zero to the upper limit
+of the corresponding log-scale interval computed on the adjusted counts.
+A `0/0` ratio is blank, as is an observed infinite ratio whose adjusted
+estimate would be 1 or less.
+
+The Fagan nomogram follows the displayed likelihood ratios. When one was
+adjusted, the post-test probability read from the plot can differ from
+the predictive value calculated from the observed counts. A zero or
+undefined likelihood ratio can prevent the logarithmic plot from being
+drawn.
+
+The confidence intervals in these examples assume independent
+observations. If a patient contributes multiple slides, blocks, or
+lesions, the displayed intervals can understate uncertainty. Fractional
+frequencies in the calculator support point estimates only because the
+weighting design and effective sample size are unknown. Prespecify how
+you will handle indeterminate and missing results and report their
+denominators. [STARD 2015 explanation and
+elaboration](https://doi.org/10.1136/bmjopen-2016-012799).
 
 ## See also
 

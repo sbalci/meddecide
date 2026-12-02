@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -193,7 +193,7 @@
 <td align="left">Power (Power Analysis by meddecide)</td>
 <td align="left"><strong>Power Approach for the Number of Subjects Required</strong></td>
 <td align="left"><code>kappaSizePower</code></td>
-<td align="left">Subjects needed to show that kappa exceeds a null value with the chosen power.</td>
+<td align="left">Subjects needed for a two-sided goodness-of-fit test of a null kappa, with power evaluated at the specified alternative.</td>
 </tr>
 <tr>
 <td align="left">Power (Power Analysis by meddecide)</td>
@@ -203,7 +203,7 @@
 </tr>
 </tbody>
 </table>
-<p>Release checks distinguish regression tests, independent numerical comparisons, native jamovi behavior, and clinical validation. A passing comparison supports the methods and cases checked; it does not establish correctness of every option or clinical validity in a new population. See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.8_20261130.md" class="external-link">1.1.8 release review</a>.</p>
+<p>Release checks distinguish regression tests, independent numerical comparisons, native jamovi behavior, and clinical validation. A passing comparison supports the methods and cases checked; it does not establish correctness of every option or clinical validity in a new population. See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.9_20261201.md" class="external-link">1.1.9 release review</a>.</p>
 <hr>
 </div>
 <div class="section level2">
@@ -214,10 +214,67 @@
 <p>The kappa planners use a common-correlation model and goodness-of-fit inference. Their target is not automatically Cohen’s kappa with unequal rater margins, a weighted kappa, or an ICC. Precision planning and power planning answer different questions. See the <a href="https://www.serdarbalci.com/meddecide/articles/17-methods-and-interpretation.html">methods and interpretation guide</a>.</p>
 </div>
 <div class="section level2">
-<h2 id="no-gold-standard-teaching-example">No-gold-standard teaching example<a class="anchor" aria-label="anchor" href="#no-gold-standard-teaching-example"></a>
+<h2 id="teaching-workbooks-in-jamovi">Teaching workbooks in jamovi<a class="anchor" aria-label="anchor" href="#teaching-workbooks-in-jamovi"></a>
 </h2>
-<p>Open <strong>Three Imperfect Tests Without a Gold Standard</strong> in the jamovi Data Library. The file <a href="https://github.com/sbalci/meddecide/blob/master/data/nogoldstandard_validation.omv" class="external-link">nogoldstandard_validation.omv</a> contains 190 simulated patient records and a configured <code>nogoldstandard</code> analysis of <code>New_Test</code>, <code>Reference1</code> and <code>Reference2</code>, with <code>Positive</code> selected for each. Neither reference test is assumed perfect. It includes 1,000 bootstrap refits at 95% confidence, seed 42, analysis diagnostics and a plain-language summary. This replaces the pathologist-reading example; reader reproducibility belongs in the agreement examples.</p>
-<p>The high-positive latent class is not automatically disease, and three tests cannot establish conditional independence. The filename describes a simulated validation-study scenario, not demonstrated clinical validation. See the <a href="https://github.com/sbalci/meddecide/blob/master/vignettes/nogoldstandard-validation-example.md" class="external-link">example guide</a> for settings and interpretation.</p>
+<p>Open <strong>File → Open → Data Library → meddecide</strong> and select an example. Read the note at the top, then click an analysis heading to inspect its saved options. Use <strong>Save As</strong> to keep a copy for experimentation. After changing an Advanced ROC setup, click <strong>Run selected analyses</strong> if jamovi requests it.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th align="left">Data Library entry</th>
+<th align="left">What to compare in the saved analyses</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left"><strong>Histopathology Diagnostic and Agreement Examples</strong></td>
+<td align="left">Exact multi-rater agreement and quadratic two-rater kappa. Also compare observed and supplied prevalence, four-count cut-off and workload scenarios, co-testing dependence, and sequential versus parallel testing. <a href="https://github.com/sbalci/meddecide/blob/master/data/histopathologyMedicalDecision.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Thyroid Cytology Agreement (Bethesda)</strong></td>
+<td align="left">Five nominal raters, category-use summaries and all-pairs agreement. <a href="https://github.com/sbalci/meddecide/blob/master/data/thyroid_agreement_data.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Imaging Tests Comparison</strong></td>
+<td align="left">Three paired tests, mid-p McNemar tests, exact per-test intervals at sample prevalence and point predictive values at 30% target prevalence. <a href="https://github.com/sbalci/meddecide/blob/master/data/decisioncompare_imaging.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Screening and Confirmatory Testing</strong></td>
+<td align="left">Observed result patterns and accuracy of AND and OR rules from two tests measured on the same cases. <a href="https://github.com/sbalci/meddecide/blob/master/data/decisioncombine_screening.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Three Imperfect Tests Without a Gold Standard</strong></td>
+<td align="left">Latent-class estimates with bootstrap intervals and descriptive agreement against an all-positive reference rule. <a href="https://github.com/sbalci/meddecide/blob/master/data/nogoldstandard_validation.omv" class="external-link">Workbook</a> · <a href="https://github.com/sbalci/meddecide/blob/master/vignettes/nogoldstandard-validation-example.md" class="external-link">Guide</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Cardiac Biomarker ROC</strong></td>
+<td align="left">Empirical and LOESS-smoothed Youden cutpoints, paired AUC comparison, and partial AUC in a high-specificity region. <a href="https://github.com/sbalci/meddecide/blob/master/data/psychopdaROC_cardiac.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Cardiac Risk Models</strong></td>
+<td align="left">Net benefit on two threshold grids, simultaneous bootstrap bands and interventions avoided. <a href="https://github.com/sbalci/meddecide/blob/master/data/dca_test_data.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>PanNEN Classification</strong></td>
+<td align="left">The one-standard-error and minimum-error LASSO penalties using the same cross-validation folds. <a href="https://github.com/sbalci/meddecide/blob/master/data/lassologistic_pannen.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Kappa Study Planning</strong></td>
+<td align="left">Two-sided and one-sided precision targets, power at a specified alternative, and the expected lower confidence limit at fixed N. <a href="https://github.com/sbalci/meddecide/blob/master/data/kappa_study_planning.omv" class="external-link">Workbook</a>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The saved settings are for learning the analyses. Use study-specific clinical thresholds, test-accuracy inputs, and validation data for your own research.</p>
 </div>
 <div class="section level2">
 <h2 id="rocket-installation">🚀 Installation<a class="anchor" aria-label="anchor" href="#rocket-installation"></a>
@@ -226,7 +283,7 @@
 <h3 id="in-jamovi-recommended">In jamovi (Recommended)<a class="anchor" aria-label="anchor" href="#in-jamovi-recommended"></a>
 </h3>
 <ol style="list-style-type: decimal">
-<li>Open <strong>jamovi</strong> (2.7 or later; meddecide 1.1.8 needs at least 2.7.27).</li>
+<li>Open <strong>jamovi</strong> 2.7.27 or later.</li>
 <li>Click the <strong>Modules</strong> (+) button in the top right corner, then <strong>jamovi library</strong>.</li>
 <li>Search for <strong>meddecide</strong> and click <strong>Install</strong>.</li>
 </ol>
@@ -288,13 +345,13 @@
 </h2>
 <ul>
 <li>
-<strong>Module Website &amp; Vignettes</strong>: <a href="https://www.serdarbalci.com/meddecide/">https://www.serdarbalci.com/meddecide/</a>
+<strong>Module Website &amp; Vignettes</strong>: <a href="https://www.serdarbalci.com/meddecide/" class="uri">https://www.serdarbalci.com/meddecide/</a>
 </li>
 <li>
-<strong>ClinicoPath Umbrella Ecosystem</strong>: <a href="https://www.serdarbalci.com/ClinicoPathJamoviModule/" class="external-link">https://www.serdarbalci.com/ClinicoPathJamoviModule/</a>
+<strong>ClinicoPath Umbrella Ecosystem</strong>: <a href="https://www.serdarbalci.com/ClinicoPathJamoviModule/" class="external-link uri">https://www.serdarbalci.com/ClinicoPathJamoviModule/</a>
 </li>
 <li>
-<strong>GitHub Repository</strong>: <a href="https://github.com/sbalci/meddecide/" class="external-link">https://github.com/sbalci/meddecide/</a>
+<strong>GitHub Repository</strong>: <a href="https://github.com/sbalci/meddecide/" class="external-link uri">https://github.com/sbalci/meddecide/</a>
 </li>
 <li>
 <strong>Issue Tracking &amp; Feedback</strong>: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/issues" class="external-link">GitHub Issues</a>
@@ -318,7 +375,7 @@
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
-<p>GPL (&gt;= 2) — see the <a href="LICENSE.html">LICENSE.md</a> file for details.</p>
+<p>meddecide is licensed under GPL (&gt;= 2). The jamovi library submission uses the OSL-3.0 option for <code>pander</code>, a dependency of <code>epiR</code>. The module archive includes the OSL-3.0 license text shipped with <code>pander</code>. <a href="LICENSE.html">meddecide license</a> · <a href="https://opensource.org/license/OSL-3.0" class="external-link">Open Software License 3.0</a></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

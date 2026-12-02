@@ -231,7 +231,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] meddecide_1.1.8
+    ## [1] meddecide_1.1.9
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      
@@ -252,7 +252,7 @@ sessionInfo()
     ##  [46] textshaping_1.1.0       timechange_0.4.0        httr_1.4.9             
     ##  [49] compiler_4.6.2          proxy_0.4-29            fontquiver_0.2.1       
     ##  [52] withr_3.0.3             pander_0.6.6            S7_1.0.0               
-    ##  [55] DBI_1.3.0               BiasedUrn_2.0.12        MASS_7.3-66            
+    ##  [55] DBI_1.4.0               BiasedUrn_2.0.12        MASS_7.3-66            
     ##  [58] lava_1.11               openssl_2.6.0           scatterplot3d_0.3-45   
     ##  [61] classInt_0.4-11         epiR_3.0.1              gld_2.6.8              
     ##  [64] tools_4.6.2             units_1.0-1             lmtest_0.9-40          
@@ -267,7 +267,7 @@ sessionInfo()
     ##  [91] dplyr_1.2.1             lattice_0.23-1          survival_3.8-12        
     ##  [94] tidyselect_1.2.1        fontLiberation_0.1.0    kappaSize_1.2          
     ##  [97] knitr_1.52              reformulas_0.4.4        fontBitstreamVera_0.1.1
-    ## [100] stats4_4.6.2            xfun_0.62               expm_1.0-1             
+    ## [100] stats4_4.6.2            xfun_0.63               expm_1.0-1             
     ## [103] hardhat_1.4.4           jmvcore_28.3            timeDate_4052.112      
     ## [106] stringi_1.8.9           yaml_2.3.12             boot_1.3-32            
     ## [109] evaluate_1.0.5          codetools_0.2-20        officer_0.7.9          

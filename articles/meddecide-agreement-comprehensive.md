@@ -17,6 +17,12 @@ repository](https://github.com/sbalci/ClinicoPathJamoviModule); on this
 website the code is shown without output. In jamovi, open the
 corresponding `.omv` file. From R, read the `.csv` directly.
 
+To start with the module’s saved analyses, open **Histopathology
+Diagnostic and Agreement Examples** or **Thyroid Cytology Agreement
+(Bethesda)** from the jamovi Data Library. The [short agreement
+guide](https://www.serdarbalci.com/meddecide/articles/03-agreement-analysis.md)
+explains which settings to change and how to read their denominators.
+
 ------------------------------------------------------------------------
 
 ### Datasets Used in This Guide
@@ -51,6 +57,14 @@ corresponding `.omv` file. From R, read the `.csv` directly.
 
 The default analysis computes Cohen’s kappa (2 raters) or Fleiss’ kappa
 (3+ raters) with percent agreement.
+
+With missing ratings, check the table footnotes. **Agreement %** uses
+complete cases and requires unanimity across the selected raters.
+Unweighted panel kappa uses the available ratings. A case with one
+rating contributes to the chance-agreement calculation and a case with
+two or more can also contribute to observed agreement. The All-Pairs
+table uses the available paired cases for each pair of raters, so its
+denominator can vary by pair.
 
 #### Basic two-rater kappa
 

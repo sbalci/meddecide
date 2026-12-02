@@ -45,15 +45,15 @@ titles are given as they appear in jamovi.
 | meddecide (Agreement) | **Interrater Reliability** | `agreement` | Cohen’s, weighted and Fleiss’ kappa, Krippendorff’s alpha, Gwet’s AC1/AC2, ICC, Lin’s CCC, Bland–Altman, specific (positive/negative) agreement, rater clustering and more. |
 | meddecide (Prediction Models) | **LASSO Logistic** | `lassologistic` | Penalized logistic regression (LASSO, ridge or elastic net) with cross-validated λ and a data-suitability check. |
 | Power (Power Analysis by meddecide) | **Confidence Interval Approach for the Number of Subjects Required** | `kappaSizeCI` | Subjects needed so that the expected kappa confidence interval stays within the lower and upper limits you set. |
-| Power (Power Analysis by meddecide) | **Power Approach for the Number of Subjects Required** | `kappaSizePower` | Subjects needed to show that kappa exceeds a null value with the chosen power. |
+| Power (Power Analysis by meddecide) | **Power Approach for the Number of Subjects Required** | `kappaSizePower` | Subjects needed for a two-sided goodness-of-fit test of a null kappa, with power evaluated at the specified alternative. |
 | Power (Power Analysis by meddecide) | **Lowest Expected Kappa for a Fixed Sample Size** | `kappaSizeFixedN` | Expected one-sided lower confidence bound around an anticipated kappa for a fixed number of subjects; this does not calculate power. |
 
 Release checks distinguish regression tests, independent numerical
 comparisons, native jamovi behavior, and clinical validation. A passing
 comparison supports the methods and cases checked; it does not establish
 correctness of every option or clinical validity in a new population.
-See the [1.1.8 release
-review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.8_20261130.md).
+See the [1.1.9 release
+review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.9_20261201.md).
 
 ------------------------------------------------------------------------
 
@@ -80,32 +80,35 @@ rater margins, a weighted kappa, or an ICC. Precision planning and power
 planning answer different questions. See the [methods and interpretation
 guide](https://www.serdarbalci.com/meddecide/articles/17-methods-and-interpretation.html).
 
-## No-gold-standard teaching example
+## Teaching workbooks in jamovi
 
-Open **Three Imperfect Tests Without a Gold Standard** in the jamovi
-Data Library. The file
-[nogoldstandard_validation.omv](https://github.com/sbalci/meddecide/blob/master/data/nogoldstandard_validation.omv)
-contains 190 simulated patient records and a configured `nogoldstandard`
-analysis of `New_Test`, `Reference1` and `Reference2`, with `Positive`
-selected for each. Neither reference test is assumed perfect. It
-includes 1,000 bootstrap refits at 95% confidence, seed 42, analysis
-diagnostics and a plain-language summary. This replaces the
-pathologist-reading example; reader reproducibility belongs in the
-agreement examples.
+Open **File → Open → Data Library → meddecide** and select an example.
+Read the note at the top, then click an analysis heading to inspect its
+saved options. Use **Save As** to keep a copy for experimentation. After
+changing an Advanced ROC setup, click **Run selected analyses** if
+jamovi requests it.
 
-The high-positive latent class is not automatically disease, and three
-tests cannot establish conditional independence. The filename describes
-a simulated validation-study scenario, not demonstrated clinical
-validation. See the [example
-guide](https://github.com/sbalci/meddecide/blob/master/vignettes/nogoldstandard-validation-example.md)
-for settings and interpretation.
+| Data Library entry | What to compare in the saved analyses |
+|:---|:---|
+| **Histopathology Diagnostic and Agreement Examples** | Exact multi-rater agreement and quadratic two-rater kappa. Also compare observed and supplied prevalence, four-count cut-off and workload scenarios, co-testing dependence, and sequential versus parallel testing. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/histopathologyMedicalDecision.omv) |
+| **Thyroid Cytology Agreement (Bethesda)** | Five nominal raters, category-use summaries and all-pairs agreement. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/thyroid_agreement_data.omv) |
+| **Imaging Tests Comparison** | Three paired tests, mid-p McNemar tests, exact per-test intervals at sample prevalence and point predictive values at 30% target prevalence. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/decisioncompare_imaging.omv) |
+| **Screening and Confirmatory Testing** | Observed result patterns and accuracy of AND and OR rules from two tests measured on the same cases. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/decisioncombine_screening.omv) |
+| **Three Imperfect Tests Without a Gold Standard** | Latent-class estimates with bootstrap intervals and descriptive agreement against an all-positive reference rule. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/nogoldstandard_validation.omv) · [Guide](https://github.com/sbalci/meddecide/blob/master/vignettes/nogoldstandard-validation-example.md) |
+| **Cardiac Biomarker ROC** | Empirical and LOESS-smoothed Youden cutpoints, paired AUC comparison, and partial AUC in a high-specificity region. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/psychopdaROC_cardiac.omv) |
+| **Cardiac Risk Models** | Net benefit on two threshold grids, simultaneous bootstrap bands and interventions avoided. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/dca_test_data.omv) |
+| **PanNEN Classification** | The one-standard-error and minimum-error LASSO penalties using the same cross-validation folds. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/lassologistic_pannen.omv) |
+| **Kappa Study Planning** | Two-sided and one-sided precision targets, power at a specified alternative, and the expected lower confidence limit at fixed N. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/kappa_study_planning.omv) |
+
+The saved settings are for learning the analyses. Use study-specific
+clinical thresholds, test-accuracy inputs, and validation data for your
+own research.
 
 ## 🚀 Installation
 
 ### In jamovi (Recommended)
 
-1.  Open **jamovi** (2.7 or later; meddecide 1.1.8 needs at least
-    2.7.27).
+1.  Open **jamovi** 2.7.27 or later.
 2.  Click the **Modules** (+) button in the top right corner, then
     **jamovi library**.
 3.  Search for **meddecide** and click **Install**.
@@ -201,6 +204,8 @@ If you use meddecide in your research or publications, please cite:
 
 ## License
 
-GPL (\>= 2) — see the
-[LICENSE.md](https://www.serdarbalci.com/meddecide/LICENSE.md) file for
-details.
+meddecide is licensed under GPL (\>= 2). The jamovi library submission
+uses the OSL-3.0 option for `pander`, a dependency of `epiR`. The module
+archive includes the OSL-3.0 license text shipped with `pander`.
+[meddecide license](https://www.serdarbalci.com/meddecide/LICENSE.md) ·
+[Open Software License 3.0](https://opensource.org/license/OSL-3.0)

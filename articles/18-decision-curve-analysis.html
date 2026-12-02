@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -127,6 +127,16 @@ binary outcome (<code>cardiac_event</code>) and predicted risks from
 several models (<code>basic_model</code>, <code>enhanced_model</code>,
 <code>biomarker_model</code>, <code>miscalibrated_model</code>,
 <code>poor_model</code>).</p>
+<p>Open <strong>Cardiac Risk Models</strong> under <strong>File &gt;
+Open &gt; Data Library &gt; meddecide</strong> to compare the saved
+analyses. In the custom-range example, open <strong>Analysis
+Options</strong> to see the 10% to 30% range in 5-percentage-point
+steps. Under <strong>Bootstrap and Resampling</strong>, compare the
+simultaneous confidence band with the default pointwise band. The
+<strong>Net interventions avoided</strong> plot compares each strategy
+with Treat All and expresses the difference in net benefit as equivalent
+interventions avoided per 100 patients. It is a trade-off measure, so
+its values can be negative.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"dca_test_data"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span></span>
 <span><span class="va">dca</span> <span class="op">&lt;-</span> <span class="va">dca_test_data</span></span>
@@ -256,19 +266,26 @@ disease), not a parameter to optimize from the curve. Report the
 strategies, and verify that it covers clinically relevant
 thresholds.</li>
 <li>
-<strong>Pointwise intervals vs. simultaneous bands:</strong>
+<strong>Pointwise intervals and simultaneous bands:</strong>
 Pointwise bootstrap intervals (<code>ciBand = "pointwise"</code>)
-quantify uncertainty at a single threshold; use simultaneous bands
-(<code>ciBand = "simultaneous"</code>) for inference across the entire
-threshold window, and use <code>compareModels = TRUE</code>
-(Holm-adjusted paired bootstrap) to test differences between
-models.</li>
+describe sampling uncertainty separately at each threshold. A
+simultaneous band (<code>ciBand = "simultaneous"</code>) targets joint
+coverage across the evaluated thresholds of one strategy. Its coverage
+is approximate, especially with sparse events.
+<code>compareModels = TRUE</code> adds exploratory paired bootstrap
+comparisons averaged across the threshold window with Holm-adjusted
+p-values. For a decision at a prespecified threshold, examine the net
+benefit at that threshold. <a href="https://doi.org/10.1186/s41512-023-00148-y" class="external-link">Vickers et
+al. (2023)</a>
+</li>
 <li>
 <strong>No case-control prevalence transport:</strong> Net benefit
-and Treat All use the observed event proportion in the dataset. Do
-<strong>not</strong> apply <code><a href="../reference/decisioncurve.html">decisioncurve()</a></code> directly to
-case-control or artificially enriched samples without prior
-recalibration to the target population prevalence.</li>
+and Treat All use the observed event proportion in the dataset.
+Recalibrating model probabilities does not change that denominator. Use
+a representative validation cohort or a method that weights the true-
+and false-positive rates by the target prevalence. <a href="https://doi.org/10.1186/1472-6947-11-45" class="external-link">Rousson and Zumbrunn
+(2011)</a>
+</li>
 <li>
 <strong>Fixed-horizon binary outcomes only:</strong> Right-censored
 time-to-event data cannot be analyzed by dropping censored observations;

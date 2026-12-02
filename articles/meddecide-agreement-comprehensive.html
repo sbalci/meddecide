@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -113,6 +113,12 @@ calculators.</p>
 repository</a>; on this website the code is shown without output. In
 jamovi, open the corresponding <code>.omv</code> file. From R, read the
 <code>.csv</code> directly.</p>
+<p>To start with the module’s saved analyses, open
+<strong>Histopathology Diagnostic and Agreement Examples</strong> or
+<strong>Thyroid Cytology Agreement (Bethesda)</strong> from the jamovi
+Data Library. The <a href="03-agreement-analysis.html">short agreement
+guide</a> explains which settings to change and how to read their
+denominators.</p>
 <hr>
 </div>
 <div class="section level3">
@@ -267,6 +273,13 @@ jamovi, open the corresponding <code>.omv</code> file. From R, read the
 </h3>
 <p>The default analysis computes Cohen’s kappa (2 raters) or Fleiss’
 kappa (3+ raters) with percent agreement.</p>
+<p>With missing ratings, check the table footnotes. <strong>Agreement
+%</strong> uses complete cases and requires unanimity across the
+selected raters. Unweighted panel kappa uses the available ratings. A
+case with one rating contributes to the chance-agreement calculation and
+a case with two or more can also contribute to observed agreement. The
+All-Pairs table uses the available paired cases for each pair of raters,
+so its denominator can vary by pair.</p>
 <div class="section level4">
 <h4 id="basic-two-rater-kappa">Basic two-rater kappa<a class="anchor" aria-label="anchor" href="#basic-two-rater-kappa"></a>
 </h4>

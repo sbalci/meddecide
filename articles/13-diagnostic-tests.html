@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -107,8 +107,35 @@ column for the reference standard, one for the test.</li>
 Calculators</strong>) works from the four cell counts.</li>
 </ul>
 <div class="section level2">
-<h2 id="from-raw-data-decision">From raw data: <code>decision()</code><a class="anchor" aria-label="anchor" href="#from-raw-data-decision"></a>
+<h2 id="try-the-saved-analyses-in-jamovi">Try the saved analyses in jamovi<a class="anchor" aria-label="anchor" href="#try-the-saved-analyses-in-jamovi"></a>
 </h2>
+<p>Open <strong>Histopathology Diagnostic and Agreement
+Examples</strong> from the meddecide Data Library. In <strong>Medical
+Decision</strong>, inspect the positive and negative levels selected for
+the reference and index test. Read the four counts in the recoded table
+before interpreting the rates. Turn on <strong>95% confidence
+intervals</strong> to see the uncertainty for those counts. Then enable
+<strong>Known population prevalence</strong> and inspect the saved 0.30
+(30%) scenario or enter a different proportion. Compare the predictive
+values in the main table with the sample-prevalence values in the
+interval table. The four counts, sensitivity and specificity still
+describe the same sample.</p>
+<p>In <strong>Medical Decision Calculator</strong>, enter the four
+counts from the recoded table and use the same prevalence to reproduce
+the main predictive values. The calculator omits PPV and NPV intervals
+when you supply a population prevalence. Try <strong>Observed and
+projected workload</strong> with a target population size of 1,000 and
+target prevalences <code>0.01, 0.02</code>. The saved cut-off scenarios
+show the sensitivity–specificity trade-off. The counts alone support a
+descriptive comparison. Validate a selected cut-off on independent
+observations. Projected counts can be fractional. They assume
+sensitivity and specificity carry over to the target population.</p>
+</div>
+<div class="section level2">
+<h2 id="from-raw-data">From raw data<a class="anchor" aria-label="anchor" href="#from-raw-data"></a>
+</h2>
+<p>Use <code><a href="../reference/decision.html">decision()</a></code> when each observation has separate
+reference and index-test columns.</p>
 <p>A tiny example file ships with the package.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df_dec</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"decision_example.csv"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span><span class="op">)</span></span>
@@ -120,8 +147,14 @@ Calculators</strong>) works from the four cell counts.</li>
 <span><span class="co">#&gt;  $ gold   : Factor w/ 2 levels "0","1": 2 1 2 2 1 1 2 2 1 1</span></span></code></pre></div>
 <p>Columns are passed <strong>by name</strong>. Name the positive
 <em>and</em> the negative level of both the reference standard and the
-test; all four are required, so the analysis never guesses which level
-means “disease”.</p>
+test. Passing all four levels makes the definition of a positive result
+explicit. The disease-reference mode requires both reference levels and
+both test levels to be observed after exclusions. If both reference
+groups are present but every valid test result is the same, tabulate the
+four counts, including the two zero cells, and use
+<code><a href="../reference/decisioncalculator.html">decisioncalculator()</a></code>. It can report sensitivity and
+specificity and marks the affected predictive value and likelihood ratio
+as undefined.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/decision.html">decision</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">df_dec</span>,</span>
@@ -151,7 +184,7 @@ means “disease”.</p>
 example only shows the mechanics.</p>
 </div>
 <div class="section level2">
-<h2 id="from-counts-decisioncalculator">From counts: <code>decisioncalculator()</code><a class="anchor" aria-label="anchor" href="#from-counts-decisioncalculator"></a>
+<h2 id="from-counts">From counts<a class="anchor" aria-label="anchor" href="#from-counts"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">calc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/decisioncalculator.html">decisioncalculator</a></span><span class="op">(</span>TP <span class="op">=</span> <span class="fl">90</span>, FN <span class="op">=</span> <span class="fl">10</span>, TN <span class="op">=</span> <span class="fl">80</span>, FP <span class="op">=</span> <span class="fl">20</span>,</span>
@@ -239,12 +272,26 @@ transport PPV and NPV to a known population prevalence:</p>
 <div class="section level3">
 <h3 id="zero-cell-rule">Zero-cell rule<a class="anchor" aria-label="anchor" href="#zero-cell-rule"></a>
 </h3>
-<p>When a 2 x 2 cell is zero, <code><a href="../reference/decision.html">decision()</a></code> and
-<code><a href="../reference/decisioncalculator.html">decisioncalculator()</a></code> apply one explicit rule: a likelihood
-ratio or DOR with an empty denominator cell uses a 0.5 continuity
-adjustment; an empty numerator cell gives an exact 0 with a one-sided
-<code>[0, U]</code> interval; and <code>0/0</code> or an inverted
-small-arm ratio is left blank rather than fabricated.</p>
+<p>A likelihood ratio or diagnostic odds ratio with an empty denominator
+and a non-empty numerator uses the Haldane–Anscombe adjustment of 0.5 to
+all four cells. An empty numerator with a non-empty denominator gives an
+observed ratio of zero. Its interval runs from zero to the upper limit
+of the corresponding log-scale interval computed on the adjusted counts.
+A <code>0/0</code> ratio is blank, as is an observed infinite ratio
+whose adjusted estimate would be 1 or less.</p>
+<p>The Fagan nomogram follows the displayed likelihood ratios. When one
+was adjusted, the post-test probability read from the plot can differ
+from the predictive value calculated from the observed counts. A zero or
+undefined likelihood ratio can prevent the logarithmic plot from being
+drawn.</p>
+<p>The confidence intervals in these examples assume independent
+observations. If a patient contributes multiple slides, blocks, or
+lesions, the displayed intervals can understate uncertainty. Fractional
+frequencies in the calculator support point estimates only because the
+weighting design and effective sample size are unknown. Prespecify how
+you will handle indeterminate and missing results and report their
+denominators. <a href="https://doi.org/10.1136/bmjopen-2016-012799" class="external-link">STARD 2015
+explanation and elaboration</a>.</p>
 </div>
 </div>
 <div class="section level2">

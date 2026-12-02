@@ -1,5 +1,48 @@
 # Changelog
 
+## meddecide 1.1.9 (2026-12-01)
+
+### Analysis corrections
+
+- **Interrater Reliability** treats an explicit missing factor level as
+  a missing rating. Counts, agreement coefficients and paired
+  comparisons now use the intended cases. A category literally labelled
+  `NA` remains a rating.
+- **Clinical ROC Analysis** uses distinct numeric patient, site and
+  partition identifiers when checking repeat observations, leakage and
+  bootstrap clusters. Large numeric IDs no longer merge during label
+  conversion.
+- **Compare Medical Decision Tests** preserves precision when reporting
+  small or near-100% prevalences in the per-test confidence interval
+  footnotes.
+- **Kappa power planning** explains that the goodness-of-fit test is
+  two-sided when the specified alternative is below the null benchmark.
+
+### Teaching workbooks and documentation
+
+- The nine jamovi Data Library workbooks include teaching notes and
+  saved settings for all 15 analyses. Examples compare prevalence,
+  conditional dependence, testing strategies, agreement weights, ROC
+  cutpoint methods, model penalties, decision-curve intervals and
+  latent-class versus reference-rule interpretations.
+- The new **Kappa Study Planning** workbook demonstrates two-sided and
+  one-sided precision planning, power planning and the fixed-sample-size
+  lower confidence bound.
+- The README, introduction and analysis guides explain how to open and
+  compare the workbooks. The methods guide clarifies how to read
+  target-prevalence point estimates alongside sample-prevalence
+  confidence intervals.
+
+### jamovi library submission
+
+- The submission uses the OSL-3.0 option for `pander`, shipped through
+  `epiR`. The release gate recognizes the license in the bundled
+  `pander/LICENSE`.
+
+See the [release
+review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.9_20261201.md)
+for verification and the submission notes.
+
 ## meddecide 1.1.8 (2026-11-30)
 
 Independent re-review of all 15 analyses before jamovi library

@@ -28,6 +28,16 @@ where $`\pi`$ is the observed event proportion).
 (`basic_model`, `enhanced_model`, `biomarker_model`,
 `miscalibrated_model`, `poor_model`).
 
+Open **Cardiac Risk Models** under **File \> Open \> Data Library \>
+meddecide** to compare the saved analyses. In the custom-range example,
+open **Analysis Options** to see the 10% to 30% range in
+5-percentage-point steps. Under **Bootstrap and Resampling**, compare
+the simultaneous confidence band with the default pointwise band. The
+**Net interventions avoided** plot compares each strategy with Treat All
+and expresses the difference in net benefit as equivalent interventions
+avoided per 100 patients. It is a trade-off measure, so its values can
+be negative.
+
 ``` r
 
 data("dca_test_data", package = "meddecide")
@@ -141,17 +151,22 @@ dca_rule$benefitRangeTable$asDF
     the curve. Report the **Range of Benefit** where the model beats
     both default strategies, and verify that it covers clinically
     relevant thresholds.
-3.  **Pointwise intervals vs. simultaneous bands:** Pointwise bootstrap
-    intervals (`ciBand = "pointwise"`) quantify uncertainty at a single
-    threshold; use simultaneous bands (`ciBand = "simultaneous"`) for
-    inference across the entire threshold window, and use
-    `compareModels = TRUE` (Holm-adjusted paired bootstrap) to test
-    differences between models.
+3.  **Pointwise intervals and simultaneous bands:** Pointwise bootstrap
+    intervals (`ciBand = "pointwise"`) describe sampling uncertainty
+    separately at each threshold. A simultaneous band
+    (`ciBand = "simultaneous"`) targets joint coverage across the
+    evaluated thresholds of one strategy. Its coverage is approximate,
+    especially with sparse events. `compareModels = TRUE` adds
+    exploratory paired bootstrap comparisons averaged across the
+    threshold window with Holm-adjusted p-values. For a decision at a
+    prespecified threshold, examine the net benefit at that threshold.
+    [Vickers et al. (2023)](https://doi.org/10.1186/s41512-023-00148-y)
 4.  **No case-control prevalence transport:** Net benefit and Treat All
-    use the observed event proportion in the dataset. Do **not** apply
-    [`decisioncurve()`](https://www.serdarbalci.com/meddecide/reference/decisioncurve.md)
-    directly to case-control or artificially enriched samples without
-    prior recalibration to the target population prevalence.
+    use the observed event proportion in the dataset. Recalibrating
+    model probabilities does not change that denominator. Use a
+    representative validation cohort or a method that weights the true-
+    and false-positive rates by the target prevalence. [Rousson and
+    Zumbrunn (2011)](https://doi.org/10.1186/1472-6947-11-45)
 5.  **Fixed-horizon binary outcomes only:** Right-censored time-to-event
     data cannot be analyzed by dropping censored observations; use
     survival-specific decision curve methods when follow-up is

@@ -18,6 +18,18 @@ repository](https://github.com/sbalci/ClinicoPathJamoviModule) (`.omv`
 for jamovi, `.csv` for R). On this website the code is shown without
 output.
 
+Open **Cardiac Biomarker ROC** under **File \> Open \> Data Library \>
+meddecide** for a saved comparison. In the two Advanced ROC analyses,
+inspect **Cutpoint Optimization \> Cutpoint method**. Maximizing the
+empirical Youden index uses the observed sensitivity and specificity at
+candidate cuts. The LOESS method smooths the objective before choosing a
+cutoff. Compare the selected cutoffs and their operating
+characteristics. The empirical ROC AUC describes the marker’s ranking
+over all cutoffs and does not depend on this choice. The selected
+cutoffs and their apparent performance come from the teaching data. For
+troponin, the saved cutoffs are 2.14 and 1.95, respectively. Both
+analyses give an AUC of about 0.896.
+
 ------------------------------------------------------------------------
 
 ### Datasets Used in This Guide
@@ -396,6 +408,12 @@ psychopdaROC(
 ```
 
 #### DeLong test for AUC comparison
+
+The paired comparison uses cases with an observed outcome and all
+compared test values. When a subgroup is selected, the paired
+comparisons and Holm adjustment are performed within each subgroup. The
+AUCs shown in the paired comparison can differ from the single-marker
+AUCs when the markers have different missing values.
 
 ``` r
 
