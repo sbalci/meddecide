@@ -1,4 +1,4 @@
-# Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making
+# Co-Testing Analysis of Two Diagnostic Tests
 
 ## Introduction to Co-Testing Analysis
 
@@ -10,22 +10,24 @@ checking dependence; it does not quantify it. See [Choosing and
 interpreting an
 analysis](https://www.serdarbalci.com/meddecide/articles/17-methods-and-interpretation.md).
 
-In clinical practice, physicians often use multiple diagnostic tests to
-improve diagnostic accuracy. The **Co-Testing Analysis**
+**Co-Testing Analysis**
 ([`cotest()`](https://www.serdarbalci.com/meddecide/reference/cotest.md))
-function in `meddecide` helps clinicians evaluate how combining two
-binary diagnostic tests affects post-test probabilities and clinical
-decision-making.
+calculates post-test disease probabilities for two simultaneous binary
+tests under specified assumptions about their accuracy, prevalence, and
+dependence. It reports the probability for exact result patterns such as
+`Test 1 positive only` as well as the combined rules.
 
-### What is Co-Testing?
+### Try the saved analyses in jamovi
 
-Co-testing refers to the simultaneous use of two diagnostic tests to
-improve diagnostic performance. This approach is common in:
-
-- **Cancer screening** (e.g., mammography + ultrasound)
-- **Infectious disease diagnosis** (e.g., antigen test + PCR)
-- **Cardiac evaluation** (e.g., troponin + ECG)
-- **Neurological assessment** (e.g., MRI + clinical examination)
+Open **Histopathology Diagnostic and Agreement Examples** from the
+meddecide Data Library. Compare the two saved **Co-Testing Analysis**
+runs. The test accuracy inputs and prevalence stay fixed. One run
+assumes conditional independence and the other supplies two conditional
+correlations. Start with **Both Tests Positive** and **Either Test
+Positive** and compare the two post-test probabilities. The Fagan
+nomogram uses the OR rule, so its positive arm belongs to the **Either
+Test Positive** row. Open **Test Dependence** to see the fitted model
+and any adjustments to the entered correlations.
 
 ### Key Concepts
 
@@ -36,8 +38,9 @@ using Bayes’ theorem.
 
 #### Test Independence
 
-Whether the results of one test influence the results of another test,
-given the patient’s true disease status.
+Whether knowing one test result changes the probability of the other
+result among people in the same disease-status group. This is a
+statistical property of the paired results.
 
 #### Likelihood Ratios
 
@@ -50,9 +53,9 @@ given the patient’s true disease status.
 
 ### Independent Tests
 
-Tests are **conditionally independent** when the result of one test
-doesn’t affect the probability of the other test result, given the
-disease status.
+Tests are **conditionally independent** when the paired positive
+probability equals the product of the marginal positive probabilities
+within each disease-status group.
 
 **Mathematical formulation for independent tests:** - P(Test1+ and
 Test2+ \| Disease+) = Sensitivity₁ × Sensitivity₂ - P(Test1+ and Test2+
@@ -569,12 +572,13 @@ population.
 
 ![](34-cotest-analysis_files/figure-html/cancer_screening-1.png)
 
-#### Clinical Decision Points
+#### Reading the results
 
-This analysis helps determine: - **When to biopsy**: High post-test
-probability after positive tests - **When to reassure**: Very low
-probability after negative tests - **When to use additional testing**:
-Intermediate probabilities
+Compare **Either Test Positive** with **Both Tests Positive**. The first
+rule retains every positive result from either modality. The second
+requires concordant positive results. The output gives the disease
+probability among people with the specified result under the assumptions
+entered above.
 
 ### Example 4: Cardiac Biomarkers in Emergency Department
 
@@ -744,42 +748,40 @@ Evaluating chest pain patients using troponin and CK-MB.
 
 ![](34-cotest-analysis_files/figure-html/cardiac_biomarkers-1.png)
 
-#### Clinical Application
+#### Reading the results
 
-- **Both positive**: Strong evidence for MI, immediate intervention
-- **Both negative**: Low MI probability, consider discharge protocols
-- **Discordant results**: May need additional testing or clinical
-  correlation
+Compare the two discordant rows separately. The probabilities depend on
+which marker is positive, the two conditional distributions, and the
+same pre-test probability. These hypothetical inputs give an example of
+probability updating.
 
 ## Practical Guidelines for Co-Testing Analysis
 
 ### When to Use Independent vs. Dependent Models
 
-#### Use **Independent Model** when:
+Use conditional independence when paired evidence in the target setting
+supports it, or label it as a baseline scenario and vary plausible
+dependence values. Different assays or specimens and sparse evidence
+leave dependence uncertain. Estimate dependence separately among
+reference-positive and reference-negative observations using paired
+data.
 
-- Tests measure completely different biological phenomena
-- Tests use different specimens or mechanisms
-- No evidence of correlation between test results
-- Limited information about test interactions
+### Estimating dependence parameters
 
-#### Use **Dependent Model** when:
+The two inputs are Pearson correlations (phi coefficients) between the
+0/1 test results within each reference-status group. For a group with
+marginal positive probabilities $`p_1`$ and $`p_2`$, the modeled joint
+positive probability is $`p_1 p_2 + \rho \sqrt{p_1 (1-p_1)p_2(1-p_2)}`$.
+This probability must lie between $`\max(0,p_1+p_2-1)`$ and
+$`\min(p_1,p_2)`$. The attainable range of $`\rho`$ is therefore
+specific to the two sensitivities, or to the two false-positive rates,
+in that group. An input outside that range is clipped to the nearest
+joint-probability bound. The analysis identifies the affected group and
+reports the realized correlation in **Test Dependence**.
 
-- Tests measure similar biological phenomena
-- Tests use the same specimen
-- Previous studies show correlation
-- Both tests affected by same confounding factors
-
-### Estimating Dependence Parameters
-
-When dependence parameters are unknown:
-
-1.  **Literature Review**: Look for studies with paired testing data
-2.  **Expert Opinion**: Consult specialists familiar with the tests
-3.  **Sensitivity Analysis**: Test range of plausible values (0.05, 0.1,
-    0.2, 0.3)
-4.  **Report uncertainty**: There is no universally conservative
-    dependence value. Show a justified range separately in each disease
-    group rather than choosing 0.1–0.2 as a clinical default.
+Report the span of plausible correlations in each group. The following
+values illustrate sensitivity analysis. Consider negative correlations
+too when paired observations or the study design support them.
 
 \
 `# Sensitivity analysis with different dependence levels`\
@@ -1259,640 +1261,17 @@ Analysis](https://www.serdarbalci.com/meddecide/articles/36-sequential-testing-c
 `#>     combined_sens combined_spec combined_ppv combined_npv nnt`\
 `#> "1"        0.8075         0.996    0.9139785    0.9899302  25`
 
-### Cost-Effectiveness Considerations
+### What the calculator estimates
 
-Co-testing analysis can inform cost-effectiveness decisions:
-
-\
-`# High-cost, high-accuracy test combination`\
-`high_cost_scenario`` ``<-`` `[`cotest`](https://www.serdarbalci.com/meddecide/reference/cotest.md)`(`\
-`  test1_sens ``=`` ``0.98``,    ``# Expensive, highly accurate test 1`\
-`  test1_spec ``=`` ``0.99``,`\
-`  test2_sens ``=`` ``0.96``,    ``# Expensive, highly accurate test 2`\
-`  test2_spec ``=`` ``0.99``,`\
-`  prevalence ``=`` ``0.02``,    ``# Low prevalence setting`\
-`  indep ``=`` ``TRUE``,`\
-`  fagan ``=`` ``TRUE`\
-`)`\
-\
-`# Moderate-cost, good-accuracy test combination`\
-`moderate_cost_scenario`` ``<-`` `[`cotest`](https://www.serdarbalci.com/meddecide/reference/cotest.md)`(`\
-`  test1_sens ``=`` ``0.85``,    ``# Moderate cost, good accuracy test 1`\
-`  test1_spec ``=`` ``0.90``,`\
-`  test2_sens ``=`` ``0.88``,    ``# Moderate cost, good accuracy test 2`\
-`  test2_spec ``=`` ``0.92``,`\
-`  prevalence ``=`` ``0.02``,    ``# Same prevalence`\
-`  indep ``=`` ``TRUE``,`\
-`  fagan ``=`` ``TRUE`\
-`)`\
-\
-[`cat`](https://rdrr.io/r/base/cat.html)`(``"High-Cost Scenario:\n"``)`\
-`#> High-Cost Scenario:`\
-[`print`](https://rdrr.io/r/base/print.html)`(``high_cost_scenario``)`\
-`#> `\
-`#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#>  <div style="background-color: rgba(138, 155, 172, 0.06); border: 1px`\
-`#>  solid rgba(138, 155, 172, 0.35); border-radius: 5px; padding: 15px;`\
-`#>  margin: 10px 0; color: inherit;"><ul style="margin-bottom: 0;`\
-`#>  padding-left: 0; list-style: none;"><li style="margin: 6px 0; padding:`\
-`#>  6px 10px; list-style: none; background-color: rgba(255, 193, 7, 0.16);`\
-`#>  border-left: 3px solid rgba(217, 164, 6, 0.90); border-radius: 3px;`\
-`#>  color: inherit;">Warning: Low prevalence (below 5%): check that this`\
-`#>  is the pre-test probability in the population you are actually`\
-`#>  testing. At a prevalence this low a small absolute change (for example`\
-`#>  from 1% to 2%) about doubles the pre-test odds and moves every`\
-`#>  post-test probability with it, so re-run with a plausible range before`\
-`#>  acting on the numbers.`\
-`#> `\
-`#>  Test Parameters                                                        `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test      Sensitivity    Specificity    Positive LR    Negative LR   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test 1       98.00000       99.00000       98.00000     0.02020202   `\
-`#>    Test 2       96.00000       99.00000       96.00000     0.04040404   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Worth checking: if a test's sensitivity plus specificity`\
-`#>    is below 1, a positive result makes disease less likely, which`\
-`#>    usually means its sensitivity and specificity (or its positive`\
-`#>    and negative categories) have been entered the wrong way round.`\
-`#>    Prevalence should be the pre-test probability in the population`\
-`#>    you are testing, not the figure from the study that validated`\
-`#>    the test.`\
-`#>    Note. LR+ is how many times more likely a positive result is in`\
-`#>    someone with the disease than in someone without it; LR- is the`\
-`#>    same ratio for a negative result. A common rule of thumb`\
-`#>    (Jaeschke et al. 1994) reads values above 10 or below 0.1 as`\
-`#>    large shifts in the probability of disease, 5 to 10 or 0.1 to`\
-`#>    0.2 as moderate, 2 to 5 or 0.2 to 0.5 as small, and 0.5 to 2 as`\
-`#>    little change; it is a convention to help reading, not a`\
-`#>    threshold.`\
-`#> `\
-`#> `\
-`#>  Co-Testing Results                                                                                            `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Scenario                                Post-test Probability    Relative to Prevalence    Post-test Odds   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Either Test Positive (Parallel Rule)                 50.61034                 25.305171        1.02471541   `\
-`#>    Test 1 Positive Only                                  7.47664                  3.738318        0.08080808   `\
-`#>    Test 2 Positive Only                                  3.80726                  1.903629        0.03957947   `\
-`#>    Both Tests Positive                                  99.48187                 49.740933      192.00000000   `\
-`#>    Both Tests Negative                               1.665775e-5               8.328874e-4       1.665803e-5   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Sensitivity, specificity and prevalence are treated as exact. These post-test probabilities`\
-`#>    therefore carry <i>no</i> confidence interval and do not reflect sampling uncertainty in the values`\
-`#>    entered — published test performance estimates and local prevalence both vary.`\
-`#> `\
-`#> `\
-`#>  The two tests are run in parallel on the same subject and are assumed`\
-`#>  to be conditionally independent: within the diseased group, and again`\
-`#>  within the non-diseased group, the result of one test carries no`\
-`#>  information about the other, so each joint probability is the plain`\
-`#>  product of the two tests' sensitivities (or false-positive rates).`\
-`#> `\
-`#>  If the two tests in fact tend to err together — same specimen, same`\
-`#>  operator, same biology — independence usually overstates how much the`\
-`#>  pair adds, and which rows move up or down depends on where the`\
-`#>  dependence lies (see *Understanding Test Dependence*). Clear *Assume`\
-`#>  the two tests are conditionally independent* and enter a dependence`\
-`#>  parameter to see how far the conclusion moves.`\
-`#> `\
-`#>  Reading the results (a rough guide):`\
-`#> `\
-`#>  Disease prevalence (pre-test probability): 2.0%`\
-`#> `\
-`#>  Either test positive (parallel rule): 50.6% probability (25.3x`\
-`#>  increase) - combined likelihood ratio 50.2; by the usual rule of`\
-`#>  thumb, a large shift towards disease`\
-`#> `\
-`#>  Both tests positive: 99.48% probability (49.7x increase) - combined`\
-`#>  likelihood ratio 9408; by the usual rule of thumb, a large shift`\
-`#>  towards disease`\
-`#> `\
-`#>  Both tests negative: 0.0017% probability (0.000833x of prevalence, a`\
-`#>  decrease) - combined likelihood ratio 0.000816; by the usual rule of`\
-`#>  thumb, a large shift away from disease`\
-`#> `\
-`#>  Single positive test:`\
-`#> `\
-`#> `\
-`#>  Test 1 positive only: 7.5% - combined likelihood ratio 3.96; by the`\
-`#>  usual rule of thumb, a small shift towards disease`\
-`#>  Test 2 positive only: 3.8% - combined likelihood ratio 1.94; by the`\
-`#>  usual rule of thumb, little shift either way`\
-`#> `\
-`#>  <p style='font-size: 90%;'>These descriptions apply a conventional`\
-`#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help`\
-`#>  read the table. They are a guide, not a clinical judgement; the`\
-`#>  numbers are in the table above.`\
-`#> `\
-`#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;`\
-`#>  border-radius: 5px; margin-top: 15px; color: inherit;'>`\
-`#> `\
-`#> `\
-`#>  Copy-ready summary:`\
-`#> `\
-`#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with`\
-`#>  Test 1 (sensitivity 98%, specificity 99%) and Test 2 (sensitivity 96%,`\
-`#>  specificity 99%) at a pre-test probability of 2.0% gave calculated`\
-`#>  post-test probabilities of disease of 50.6% after a positive result on`\
-`#>  either test (the parallel rule; 25.3x increase), 99.48% when both`\
-`#>  tests were positive (49.7x increase) and 0.0017% when both were`\
-`#>  negative (reduced to 0.000833x of prevalence). The calculation assumes`\
-`#>  both tests are performed in parallel and are conditionally`\
-`#>  independent. Sensitivity, specificity and prevalence were treated as`\
-`#>  exact, so these probabilities carry no confidence interval.`
-
-![](34-cotest-analysis_files/figure-html/cost_effectiveness-1.png)
-
-\
-\
-[`cat`](https://rdrr.io/r/base/cat.html)`(``"\nModerate-Cost Scenario:\n"``)`\
-`#> `\
-`#> Moderate-Cost Scenario:`\
-[`print`](https://rdrr.io/r/base/print.html)`(``moderate_cost_scenario``)`\
-`#> `\
-`#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#>  <div style="background-color: rgba(138, 155, 172, 0.06); border: 1px`\
-`#>  solid rgba(138, 155, 172, 0.35); border-radius: 5px; padding: 15px;`\
-`#>  margin: 10px 0; color: inherit;"><ul style="margin-bottom: 0;`\
-`#>  padding-left: 0; list-style: none;"><li style="margin: 6px 0; padding:`\
-`#>  6px 10px; list-style: none; background-color: rgba(255, 193, 7, 0.16);`\
-`#>  border-left: 3px solid rgba(217, 164, 6, 0.90); border-radius: 3px;`\
-`#>  color: inherit;">Warning: Low prevalence (below 5%): check that this`\
-`#>  is the pre-test probability in the population you are actually`\
-`#>  testing. At a prevalence this low a small absolute change (for example`\
-`#>  from 1% to 2%) about doubles the pre-test odds and moves every`\
-`#>  post-test probability with it, so re-run with a plausible range before`\
-`#>  acting on the numbers.`\
-`#> `\
-`#>  Test Parameters                                                        `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test      Sensitivity    Specificity    Positive LR    Negative LR   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test 1       85.00000       90.00000       8.500000      0.1666667   `\
-`#>    Test 2       88.00000       92.00000      11.000000      0.1304348   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Worth checking: if a test's sensitivity plus specificity`\
-`#>    is below 1, a positive result makes disease less likely, which`\
-`#>    usually means its sensitivity and specificity (or its positive`\
-`#>    and negative categories) have been entered the wrong way round.`\
-`#>    Prevalence should be the pre-test probability in the population`\
-`#>    you are testing, not the figure from the study that validated`\
-`#>    the test.`\
-`#>    Note. LR+ is how many times more likely a positive result is in`\
-`#>    someone with the disease than in someone without it; LR- is the`\
-`#>    same ratio for a negative result. A common rule of thumb`\
-`#>    (Jaeschke et al. 1994) reads values above 10 or below 0.1 as`\
-`#>    large shifts in the probability of disease, 5 to 10 or 0.1 to`\
-`#>    0.2 as moderate, 2 to 5 or 0.2 to 0.5 as small, and 0.5 to 2 as`\
-`#>    little change; it is a convention to help reading, not a`\
-`#>    threshold.`\
-`#> `\
-`#> `\
-`#>  Co-Testing Results                                                                                            `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Scenario                                Post-test Probability    Relative to Prevalence    Post-test Odds   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Either Test Positive (Parallel Rule)                 10.43571                5.21785335        0.11651637   `\
-`#>    Test 1 Positive Only                                  2.21258                1.10629067        0.02262644   `\
-`#>    Test 2 Positive Only                                  3.60656                1.80327869        0.03741497   `\
-`#>    Both Tests Positive                                  65.61404               32.80701754        1.90816327   `\
-`#>    Both Tests Negative                               4.434590e-4                0.02217295       4.436557e-4   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Sensitivity, specificity and prevalence are treated as exact. These post-test probabilities`\
-`#>    therefore carry <i>no</i> confidence interval and do not reflect sampling uncertainty in the values`\
-`#>    entered — published test performance estimates and local prevalence both vary.`\
-`#> `\
-`#> `\
-`#>  The two tests are run in parallel on the same subject and are assumed`\
-`#>  to be conditionally independent: within the diseased group, and again`\
-`#>  within the non-diseased group, the result of one test carries no`\
-`#>  information about the other, so each joint probability is the plain`\
-`#>  product of the two tests' sensitivities (or false-positive rates).`\
-`#> `\
-`#>  If the two tests in fact tend to err together — same specimen, same`\
-`#>  operator, same biology — independence usually overstates how much the`\
-`#>  pair adds, and which rows move up or down depends on where the`\
-`#>  dependence lies (see *Understanding Test Dependence*). Clear *Assume`\
-`#>  the two tests are conditionally independent* and enter a dependence`\
-`#>  parameter to see how far the conclusion moves.`\
-`#> `\
-`#>  Reading the results (a rough guide):`\
-`#> `\
-`#>  Disease prevalence (pre-test probability): 2.0%`\
-`#> `\
-`#>  Either test positive (parallel rule): 10.4% probability (5.22x`\
-`#>  increase) - combined likelihood ratio 5.71; by the usual rule of`\
-`#>  thumb, a moderate shift towards disease`\
-`#> `\
-`#>  Both tests positive: 65.6% probability (32.8x increase) - combined`\
-`#>  likelihood ratio 93.5; by the usual rule of thumb, a large shift`\
-`#>  towards disease`\
-`#> `\
-`#>  Both tests negative: 0.044% probability (0.0222x of prevalence, a`\
-`#>  decrease) - combined likelihood ratio 0.0217; by the usual rule of`\
-`#>  thumb, a large shift away from disease`\
-`#> `\
-`#>  Single positive test:`\
-`#> `\
-`#> `\
-`#>  Test 1 positive only: 2.2% - combined likelihood ratio 1.11; by the`\
-`#>  usual rule of thumb, little shift either way`\
-`#>  Test 2 positive only: 3.6% - combined likelihood ratio 1.83; by the`\
-`#>  usual rule of thumb, little shift either way`\
-`#> `\
-`#>  <p style='font-size: 90%;'>These descriptions apply a conventional`\
-`#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help`\
-`#>  read the table. They are a guide, not a clinical judgement; the`\
-`#>  numbers are in the table above.`\
-`#> `\
-`#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;`\
-`#>  border-radius: 5px; margin-top: 15px; color: inherit;'>`\
-`#> `\
-`#> `\
-`#>  Copy-ready summary:`\
-`#> `\
-`#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with`\
-`#>  Test 1 (sensitivity 85%, specificity 90%) and Test 2 (sensitivity 88%,`\
-`#>  specificity 92%) at a pre-test probability of 2.0% gave calculated`\
-`#>  post-test probabilities of disease of 10.4% after a positive result on`\
-`#>  either test (the parallel rule; 5.22x increase), 65.6% when both tests`\
-`#>  were positive (32.8x increase) and 0.044% when both were negative`\
-`#>  (reduced to 0.0222x of prevalence). The calculation assumes both tests`\
-`#>  are performed in parallel and are conditionally independent.`\
-`#>  Sensitivity, specificity and prevalence were treated as exact, so`\
-`#>  these probabilities carry no confidence interval.`
-
-![](34-cotest-analysis_files/figure-html/cost_effectiveness-2.png)
-
-## Clinical Decision Thresholds
-
-Understanding when co-testing changes clinical decisions:
-
-### Treatment Threshold Analysis
-
-\
-`# Define clinical scenarios with different action thresholds`\
-`scenarios`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
-`  Clinical_Setting ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Screening"``, ``"Symptomatic"``, ``"High_Risk"``)``,`\
-`  Prevalence ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.01``, ``0.15``, ``0.40``)``,`\
-`  Treatment_Threshold ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.05``, ``0.20``, ``0.60``)``,`\
-`  Test_Threshold ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.02``, ``0.08``, ``0.30``)`\
-`)`\
-\
-`for`` ``(``i`` ``in`` ``1``:`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``scenarios``)``)`` ``{`\
-`  ``setting`` ``<-`` ``scenarios``[``i``, ``]`\
-`  `\
-`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n"``, ``setting``$``Clinical_Setting``, ``"Setting:\n"``)`\
-`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Prevalence:"``, ``setting``$``Prevalence`` ``*`` ``100``, ``"%\n"``)`\
-`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Treatment threshold:"``, ``setting``$``Treatment_Threshold`` ``*`` ``100``, ``"%\n"``)`\
-`  `\
-`  ``result`` ``<-`` `[`cotest`](https://www.serdarbalci.com/meddecide/reference/cotest.md)`(`\
-`    test1_sens ``=`` ``0.85``,`\
-`    test1_spec ``=`` ``0.90``,`\
-`    test2_sens ``=`` ``0.80``,`\
-`    test2_spec ``=`` ``0.95``,`\
-`    prevalence ``=`` ``setting``$``Prevalence``,`\
-`    indep ``=`` ``TRUE`\
-`  ``)`\
-`  `\
-`  `[`print`](https://rdrr.io/r/base/print.html)`(``result``)`\
-`}`\
-`#> `\
-`#>  Screening Setting:`\
-`#> Prevalence: 1 %`\
-`#> Treatment threshold: 5 %`\
-`#> `\
-`#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#>  <div style="background-color: rgba(138, 155, 172, 0.06); border: 1px`\
-`#>  solid rgba(138, 155, 172, 0.35); border-radius: 5px; padding: 15px;`\
-`#>  margin: 10px 0; color: inherit;"><ul style="margin-bottom: 0;`\
-`#>  padding-left: 0; list-style: none;"><li style="margin: 6px 0; padding:`\
-`#>  6px 10px; list-style: none; background-color: rgba(255, 193, 7, 0.16);`\
-`#>  border-left: 3px solid rgba(217, 164, 6, 0.90); border-radius: 3px;`\
-`#>  color: inherit;">Warning: Low prevalence (below 5%): check that this`\
-`#>  is the pre-test probability in the population you are actually`\
-`#>  testing. At a prevalence this low a small absolute change (for example`\
-`#>  from 1% to 2%) about doubles the pre-test odds and moves every`\
-`#>  post-test probability with it, so re-run with a plausible range before`\
-`#>  acting on the numbers.`\
-`#> `\
-`#>  Test Parameters                                                        `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test      Sensitivity    Specificity    Positive LR    Negative LR   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test 1       85.00000       90.00000       8.500000      0.1666667   `\
-`#>    Test 2       80.00000       95.00000      16.000000      0.2105263   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Worth checking: if a test's sensitivity plus specificity`\
-`#>    is below 1, a positive result makes disease less likely, which`\
-`#>    usually means its sensitivity and specificity (or its positive`\
-`#>    and negative categories) have been entered the wrong way round.`\
-`#>    Prevalence should be the pre-test probability in the population`\
-`#>    you are testing, not the figure from the study that validated`\
-`#>    the test.`\
-`#>    Note. LR+ is how many times more likely a positive result is in`\
-`#>    someone with the disease than in someone without it; LR- is the`\
-`#>    same ratio for a negative result. A common rule of thumb`\
-`#>    (Jaeschke et al. 1994) reads values above 10 or below 0.1 as`\
-`#>    large shifts in the probability of disease, 5 to 10 or 0.1 to`\
-`#>    0.2 as moderate, 2 to 5 or 0.2 to 0.5 as small, and 0.5 to 2 as`\
-`#>    little change; it is a convention to help reading, not a`\
-`#>    threshold.`\
-`#> `\
-`#> `\
-`#>  Co-Testing Results                                                                                            `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Scenario                                Post-test Probability    Relative to Prevalence    Post-test Odds   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Either Test Positive (Parallel Rule)                  6.32953                6.32952692        0.06757227   `\
-`#>    Test 1 Positive Only                                  1.77546                1.77545692        0.01807549   `\
-`#>    Test 2 Positive Only                                  2.62295                2.62295082        0.02693603   `\
-`#>    Both Tests Positive                                  57.87234               57.87234043        1.37373737   `\
-`#>    Both Tests Negative                               3.542958e-4                0.03542958       3.544214e-4   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Sensitivity, specificity and prevalence are treated as exact. These post-test probabilities`\
-`#>    therefore carry <i>no</i> confidence interval and do not reflect sampling uncertainty in the values`\
-`#>    entered — published test performance estimates and local prevalence both vary.`\
-`#> `\
-`#> `\
-`#>  The two tests are run in parallel on the same subject and are assumed`\
-`#>  to be conditionally independent: within the diseased group, and again`\
-`#>  within the non-diseased group, the result of one test carries no`\
-`#>  information about the other, so each joint probability is the plain`\
-`#>  product of the two tests' sensitivities (or false-positive rates).`\
-`#> `\
-`#>  If the two tests in fact tend to err together — same specimen, same`\
-`#>  operator, same biology — independence usually overstates how much the`\
-`#>  pair adds, and which rows move up or down depends on where the`\
-`#>  dependence lies (see *Understanding Test Dependence*). Clear *Assume`\
-`#>  the two tests are conditionally independent* and enter a dependence`\
-`#>  parameter to see how far the conclusion moves.`\
-`#> `\
-`#>  Reading the results (a rough guide):`\
-`#> `\
-`#>  Disease prevalence (pre-test probability): 1.0%`\
-`#> `\
-`#>  Either test positive (parallel rule): 6.3% probability (6.33x`\
-`#>  increase) - combined likelihood ratio 6.69; by the usual rule of`\
-`#>  thumb, a moderate shift towards disease`\
-`#> `\
-`#>  Both tests positive: 57.9% probability (57.9x increase) - combined`\
-`#>  likelihood ratio 136; by the usual rule of thumb, a large shift`\
-`#>  towards disease`\
-`#> `\
-`#>  Both tests negative: 0.035% probability (0.0354x of prevalence, a`\
-`#>  decrease) - combined likelihood ratio 0.0351; by the usual rule of`\
-`#>  thumb, a large shift away from disease`\
-`#> `\
-`#>  Single positive test:`\
-`#> `\
-`#> `\
-`#>  Test 1 positive only: 1.8% - combined likelihood ratio 1.79; by the`\
-`#>  usual rule of thumb, little shift either way`\
-`#>  Test 2 positive only: 2.6% - combined likelihood ratio 2.67; by the`\
-`#>  usual rule of thumb, a small shift towards disease`\
-`#> `\
-`#>  <p style='font-size: 90%;'>These descriptions apply a conventional`\
-`#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help`\
-`#>  read the table. They are a guide, not a clinical judgement; the`\
-`#>  numbers are in the table above.`\
-`#> `\
-`#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;`\
-`#>  border-radius: 5px; margin-top: 15px; color: inherit;'>`\
-`#> `\
-`#> `\
-`#>  Copy-ready summary:`\
-`#> `\
-`#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with`\
-`#>  Test 1 (sensitivity 85%, specificity 90%) and Test 2 (sensitivity 80%,`\
-`#>  specificity 95%) at a pre-test probability of 1.0% gave calculated`\
-`#>  post-test probabilities of disease of 6.3% after a positive result on`\
-`#>  either test (the parallel rule; 6.33x increase), 57.9% when both tests`\
-`#>  were positive (57.9x increase) and 0.035% when both were negative`\
-`#>  (reduced to 0.0354x of prevalence). The calculation assumes both tests`\
-`#>  are performed in parallel and are conditionally independent.`\
-`#>  Sensitivity, specificity and prevalence were treated as exact, so`\
-`#>  these probabilities carry no confidence interval.`\
-`#> `\
-`#> `\
-`#> `\
-`#>  Symptomatic Setting:`\
-`#> Prevalence: 15 %`\
-`#> Treatment threshold: 20 %`\
-`#> `\
-`#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#> character(0)`\
-`#> `\
-`#>  Test Parameters                                                        `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test      Sensitivity    Specificity    Positive LR    Negative LR   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test 1       85.00000       90.00000       8.500000      0.1666667   `\
-`#>    Test 2       80.00000       95.00000      16.000000      0.2105263   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Worth checking: if a test's sensitivity plus specificity`\
-`#>    is below 1, a positive result makes disease less likely, which`\
-`#>    usually means its sensitivity and specificity (or its positive`\
-`#>    and negative categories) have been entered the wrong way round.`\
-`#>    Prevalence should be the pre-test probability in the population`\
-`#>    you are testing, not the figure from the study that validated`\
-`#>    the test.`\
-`#>    Note. LR+ is how many times more likely a positive result is in`\
-`#>    someone with the disease than in someone without it; LR- is the`\
-`#>    same ratio for a negative result. A common rule of thumb`\
-`#>    (Jaeschke et al. 1994) reads values above 10 or below 0.1 as`\
-`#>    large shifts in the probability of disease, 5 to 10 or 0.1 to`\
-`#>    0.2 as moderate, 2 to 5 or 0.2 to 0.5 as small, and 0.5 to 2 as`\
-`#>    little change; it is a convention to help reading, not a`\
-`#>    threshold.`\
-`#> `\
-`#> `\
-`#>  Co-Testing Results                                                                                            `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Scenario                                Post-test Probability    Relative to Prevalence    Post-test Odds   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Either Test Positive (Parallel Rule)                 54.13953                3.60930233       1.180527383   `\
-`#>    Test 1 Positive Only                                 24.00000                1.60000000       0.315789474   `\
-`#>    Test 2 Positive Only                                 32.00000                2.13333333       0.470588235   `\
-`#>    Both Tests Positive                                  96.00000                6.40000000      24.000000000   `\
-`#>    Both Tests Negative                                   0.61538                0.04102564       0.006191950   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Sensitivity, specificity and prevalence are treated as exact. These post-test probabilities`\
-`#>    therefore carry <i>no</i> confidence interval and do not reflect sampling uncertainty in the values`\
-`#>    entered — published test performance estimates and local prevalence both vary.`\
-`#> `\
-`#> `\
-`#>  The two tests are run in parallel on the same subject and are assumed`\
-`#>  to be conditionally independent: within the diseased group, and again`\
-`#>  within the non-diseased group, the result of one test carries no`\
-`#>  information about the other, so each joint probability is the plain`\
-`#>  product of the two tests' sensitivities (or false-positive rates).`\
-`#> `\
-`#>  If the two tests in fact tend to err together — same specimen, same`\
-`#>  operator, same biology — independence usually overstates how much the`\
-`#>  pair adds, and which rows move up or down depends on where the`\
-`#>  dependence lies (see *Understanding Test Dependence*). Clear *Assume`\
-`#>  the two tests are conditionally independent* and enter a dependence`\
-`#>  parameter to see how far the conclusion moves.`\
-`#> `\
-`#>  Reading the results (a rough guide):`\
-`#> `\
-`#>  Disease prevalence (pre-test probability): 15.0%`\
-`#> `\
-`#>  Either test positive (parallel rule): 54.1% probability (3.61x`\
-`#>  increase) - combined likelihood ratio 6.69; by the usual rule of`\
-`#>  thumb, a moderate shift towards disease`\
-`#> `\
-`#>  Both tests positive: 96.0% probability (6.4x increase) - combined`\
-`#>  likelihood ratio 136; by the usual rule of thumb, a large shift`\
-`#>  towards disease`\
-`#> `\
-`#>  Both tests negative: 0.62% probability (0.041x of prevalence, a`\
-`#>  decrease) - combined likelihood ratio 0.0351; by the usual rule of`\
-`#>  thumb, a large shift away from disease`\
-`#> `\
-`#>  Single positive test:`\
-`#> `\
-`#> `\
-`#>  Test 1 positive only: 24.0% - combined likelihood ratio 1.79; by the`\
-`#>  usual rule of thumb, little shift either way`\
-`#>  Test 2 positive only: 32.0% - combined likelihood ratio 2.67; by the`\
-`#>  usual rule of thumb, a small shift towards disease`\
-`#> `\
-`#>  <p style='font-size: 90%;'>These descriptions apply a conventional`\
-`#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help`\
-`#>  read the table. They are a guide, not a clinical judgement; the`\
-`#>  numbers are in the table above.`\
-`#> `\
-`#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;`\
-`#>  border-radius: 5px; margin-top: 15px; color: inherit;'>`\
-`#> `\
-`#> `\
-`#>  Copy-ready summary:`\
-`#> `\
-`#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with`\
-`#>  Test 1 (sensitivity 85%, specificity 90%) and Test 2 (sensitivity 80%,`\
-`#>  specificity 95%) at a pre-test probability of 15.0% gave calculated`\
-`#>  post-test probabilities of disease of 54.1% after a positive result on`\
-`#>  either test (the parallel rule; 3.61x increase), 96.0% when both tests`\
-`#>  were positive (6.4x increase) and 0.62% when both were negative`\
-`#>  (reduced to 0.041x of prevalence). The calculation assumes both tests`\
-`#>  are performed in parallel and are conditionally independent.`\
-`#>  Sensitivity, specificity and prevalence were treated as exact, so`\
-`#>  these probabilities carry no confidence interval.`\
-`#> `\
-`#> `\
-`#> `\
-`#>  High_Risk Setting:`\
-`#> Prevalence: 40 %`\
-`#> Treatment threshold: 60 %`\
-`#> `\
-`#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#> character(0)`\
-`#> `\
-`#>  Test Parameters                                                        `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test      Sensitivity    Specificity    Positive LR    Negative LR   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Test 1       85.00000       90.00000       8.500000      0.1666667   `\
-`#>    Test 2       80.00000       95.00000      16.000000      0.2105263   `\
-`#>  ────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Worth checking: if a test's sensitivity plus specificity`\
-`#>    is below 1, a positive result makes disease less likely, which`\
-`#>    usually means its sensitivity and specificity (or its positive`\
-`#>    and negative categories) have been entered the wrong way round.`\
-`#>    Prevalence should be the pre-test probability in the population`\
-`#>    you are testing, not the figure from the study that validated`\
-`#>    the test.`\
-`#>    Note. LR+ is how many times more likely a positive result is in`\
-`#>    someone with the disease than in someone without it; LR- is the`\
-`#>    same ratio for a negative result. A common rule of thumb`\
-`#>    (Jaeschke et al. 1994) reads values above 10 or below 0.1 as`\
-`#>    large shifts in the probability of disease, 5 to 10 or 0.1 to`\
-`#>    0.2 as moderate, 2 to 5 or 0.2 to 0.5 as small, and 0.5 to 2 as`\
-`#>    little change; it is a convention to help reading, not a`\
-`#>    threshold.`\
-`#> `\
-`#> `\
-`#>  Co-Testing Results                                                                                            `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Scenario                                Post-test Probability    Relative to Prevalence    Post-test Odds   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Either Test Positive (Parallel Rule)                 81.68421                2.04210526        4.45977011   `\
-`#>    Test 1 Positive Only                                 54.40000                1.36000000        1.19298246   `\
-`#>    Test 2 Positive Only                                 64.00000                1.60000000        1.77777778   `\
-`#>    Both Tests Positive                                  98.90909                2.47272727       90.66666667   `\
-`#>    Both Tests Negative                                   2.28571                0.05714286        0.02339181   `\
-`#>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── `\
-`#>    Note. Sensitivity, specificity and prevalence are treated as exact. These post-test probabilities`\
-`#>    therefore carry <i>no</i> confidence interval and do not reflect sampling uncertainty in the values`\
-`#>    entered — published test performance estimates and local prevalence both vary.`\
-`#> `\
-`#> `\
-`#>  The two tests are run in parallel on the same subject and are assumed`\
-`#>  to be conditionally independent: within the diseased group, and again`\
-`#>  within the non-diseased group, the result of one test carries no`\
-`#>  information about the other, so each joint probability is the plain`\
-`#>  product of the two tests' sensitivities (or false-positive rates).`\
-`#> `\
-`#>  If the two tests in fact tend to err together — same specimen, same`\
-`#>  operator, same biology — independence usually overstates how much the`\
-`#>  pair adds, and which rows move up or down depends on where the`\
-`#>  dependence lies (see *Understanding Test Dependence*). Clear *Assume`\
-`#>  the two tests are conditionally independent* and enter a dependence`\
-`#>  parameter to see how far the conclusion moves.`\
-`#> `\
-`#>  Reading the results (a rough guide):`\
-`#> `\
-`#>  Disease prevalence (pre-test probability): 40.0%`\
-`#> `\
-`#>  Either test positive (parallel rule): 81.7% probability (2.04x`\
-`#>  increase) - combined likelihood ratio 6.69; by the usual rule of`\
-`#>  thumb, a moderate shift towards disease`\
-`#> `\
-`#>  Both tests positive: 98.9% probability (2.47x increase) - combined`\
-`#>  likelihood ratio 136; by the usual rule of thumb, a large shift`\
-`#>  towards disease`\
-`#> `\
-`#>  Both tests negative: 2.3% probability (0.0571x of prevalence, a`\
-`#>  decrease) - combined likelihood ratio 0.0351; by the usual rule of`\
-`#>  thumb, a large shift away from disease`\
-`#> `\
-`#>  Single positive test:`\
-`#> `\
-`#> `\
-`#>  Test 1 positive only: 54.4% - combined likelihood ratio 1.79; by the`\
-`#>  usual rule of thumb, little shift either way`\
-`#>  Test 2 positive only: 64.0% - combined likelihood ratio 2.67; by the`\
-`#>  usual rule of thumb, a small shift towards disease`\
-`#> `\
-`#>  <p style='font-size: 90%;'>These descriptions apply a conventional`\
-`#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help`\
-`#>  read the table. They are a guide, not a clinical judgement; the`\
-`#>  numbers are in the table above.`\
-`#> `\
-`#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;`\
-`#>  border-radius: 5px; margin-top: 15px; color: inherit;'>`\
-`#> `\
-`#> `\
-`#>  Copy-ready summary:`\
-`#> `\
-`#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with`\
-`#>  Test 1 (sensitivity 85%, specificity 90%) and Test 2 (sensitivity 80%,`\
-`#>  specificity 95%) at a pre-test probability of 40.0% gave calculated`\
-`#>  post-test probabilities of disease of 81.7% after a positive result on`\
-`#>  either test (the parallel rule; 2.04x increase), 98.9% when both tests`\
-`#>  were positive (2.47x increase) and 2.3% when both were negative`\
-`#>  (reduced to 0.0571x of prevalence). The calculation assumes both tests`\
-`#>  are performed in parallel and are conditionally independent.`\
-`#>  Sensitivity, specificity and prevalence were treated as exact, so`\
-`#>  these probabilities carry no confidence interval.`
+[`cotest()`](https://www.serdarbalci.com/meddecide/reference/cotest.md)
+applies Bayes’ theorem to the entered point values and leaves their
+sampling uncertainty unmodeled. A row may show post-test probability
+zero or one when the entered model makes the result impossible in one
+disease-status group. If the result is impossible in both groups, the
+conditional probability is undefined and its cell is blank. When
+second-test workload and unit costs are the question, use the Cost
+Analysis in [Sequential Testing
+Analysis](https://www.serdarbalci.com/meddecide/articles/36-sequential-testing-comprehensive.md).
 
 ## Summary and Best Practices
 
@@ -1936,21 +1315,6 @@ Understanding when co-testing changes clinical decisions:
 - Requires known test characteristics
 - Dependence parameters may be difficult to estimate
 - Does not account for test timing or sequence effects
-
-### Conclusion
-
-Co-testing analysis provides a quantitative framework for understanding
-how multiple diagnostic tests interact to influence clinical
-decision-making. By properly accounting for test dependence and clinical
-context, this analysis can guide more informed use of diagnostic testing
-in clinical practice.
-
-The
-[`cotest()`](https://www.serdarbalci.com/meddecide/reference/cotest.md)
-function in `meddecide` makes these calculations accessible to
-clinicians and pathologists, providing deterministic post-test
-probability tables and Fagan nomograms to explore how test dependence
-and prevalence shape diagnostic decisions.
 
 ------------------------------------------------------------------------
 

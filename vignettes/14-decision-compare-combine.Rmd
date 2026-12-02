@@ -37,6 +37,25 @@ paired analyses keep within-patient correlation intact:
 See [Choosing and interpreting an analysis](17-methods-and-interpretation.html)
 for reference-standard requirements, denominator alignment, and verification bias.
 
+## Try the saved analyses in jamovi
+
+Open **Imaging Tests Comparison** from the meddecide Data Library and select the
+saved **Compare Medical Decision Tests** analysis. Turn on the statistical
+comparisons and examine **Paired N** beside each comparison. Try dropping the
+third test. The global three-test result drops away and the remaining pair
+continues to use its joint complete cases. To compare predictive values at a
+specific population prevalence, enable **Known population prevalence** and
+enter a proportion. The per-test interval tables still use the observed sample
+prevalence.
+
+Open **Screening and Confirmatory Testing** and select the saved **Combine
+Medical Decision Tests** analysis. Read the **Row type** in the combination
+table before interpreting a row. A pattern such as `+/-` describes one exact
+result pattern. Parallel and serial strategy rows count everyone classified
+positive by the named rule. Enable **Combinations vs each test alone** and use
+the paired difference columns to see the trade-off between finding more cases
+and raising more false positives.
+
 ## Bundled dataset
 
 `breast_cancer_data` contains 2,000 simulated screening records with a binary
@@ -82,11 +101,17 @@ cmp$mcnemarTable$asDF
 cmp$diffTable$asDF
 ```
 
-- `comparisonTable` summarizes each test against the reference standard.
-- `mcnemarTable` reports Cochran's Q across all three tests (on cases complete
-  for all three) and pairwise McNemar mid-p tests (Fagerland et al., 2013).
-- `diffTable` reports Newcombe Method 10 score confidence intervals for the
-  paired differences in sensitivity and specificity.
+- `comparisonTable` summarizes each test against the reference on that test's
+  available determinate cases.
+- `mcnemarTable` reports Cochran's Q on cases complete for all three tests and
+  the reference. Each McNemar comparison uses the cases complete for the two
+  tests and the reference. Multiple pairwise accuracy p-values are adjusted by
+  Holm's method. [Fagerland et al., 2013](https://doi.org/10.1186/1471-2288-13-91).
+- `diffTable` gives first-test-minus-second differences in sensitivity,
+  specificity and accuracy with Newcombe Method 10 score intervals. The
+  sensitivity and specificity p-values are unadjusted and are calculated
+  within the corresponding reference-status group. Overall accuracy depends on
+  the case mix. Read it alongside the class-specific differences.
 
 ### Comparator (imperfect reference) mode
 
@@ -94,7 +119,12 @@ When the benchmark is a **comparative method** or **expert consensus** rather
 than an established clinical disease reference, set `referenceType = "method"`
 (or `"consensus"`). The output switches from sensitivity/specificity/PPV to
 Positive Percent Agreement (PPA), Negative Percent Agreement (NPA), and Overall
-Percent Agreement (OPA), withholding disease-risk claims:
+Percent Agreement (OPA). PPA and NPA condition on the comparator-positive and
+comparator-negative groups respectively, so state which method supplied the
+comparison result. [FDA statistical guidance for diagnostic-test studies](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda).
+
+The example below relabels the simulated reference as a comparator to illustrate
+the output:
 
 ```{r compare-comparator}
 cmp_method <- decisioncompare(
@@ -151,12 +181,18 @@ cmb$pairedComparisonTable$asDF
    stronger test alone.
 2. **Paired incremental trade-offs:** `pairedComparisonTable` shows how many
    diseased and non-diseased cases each combination gains or loses relative to
-   each constituent test, with Newcombe paired intervals and McNemar mid-p values.
+   each constituent test. For an OR rule, adding a test can only add positive
+   calls. For an AND rule, it can only remove them. The table uses a score
+   interval for the fraction changed in those one-directional comparisons, and
+   Newcombe paired intervals and unadjusted McNemar mid-p values for majority
+   rules that can move either way.
 3. **Partial verification and reflex testing:** If a second test (such as `mri`
    in `breast_cancer_data`) or the reference standard was obtained selectively
    after a positive screen, complete-case sensitivity, specificity, and single-test
-   or combined-rule predictive values can be severely biased. Always inspect
-   missingness notices before interpreting combined-rule accuracy.
+   or combined-rule predictive values can be severely biased. In
+   `decisioncombine()`, the single tests and rules in the main combination table
+   share the all-tests-complete denominator. Check the missingness and exclusion
+   counts before comparing it with a per-test row from `decisioncompare()`.
 4. **Selection optimism:** Choosing the highest-ranking rule on the same data
    yields optimistic apparent performance; enable `optimismCorrection = TRUE`
    to assess internal optimism and validate the locked rule on independent patients.

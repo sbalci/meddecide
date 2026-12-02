@@ -56,7 +56,12 @@ Open **meddecide → Decision → Analysis Without Gold Standard** to recreate t
 | Method guide | Off |
 
 The saved document includes an introductory teaching annotation, populated tables,
-bootstrap intervals, diagnostics and the test agreement matrix.
+bootstrap intervals, diagnostics and the test agreement matrix. The saved
+**All tests positive** analysis uses the same three tests and positive levels.
+Here 44 of 190 patients (23.2%) meet the rule. Compare that fraction with the
+fitted high-positive class proportion. The rule uses the evaluated tests
+themselves, so some response probabilities are fixed by construction. Its
+estimates describe agreement with the rule.
 
 ## Reading the results
 

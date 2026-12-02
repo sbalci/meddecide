@@ -40,3 +40,10 @@ test_that("KSP-21-01: the Methodology no longer claims the note flags only large
     t2 <- gsub("\\s+", " ", kpr_run()$text2$content)
     expect_match(t2, "this sample size can fall well short of power 0.80", fixed = TRUE)
 })
+
+test_that("a lower alternative changes the power evaluation point of the two-sided test", {
+    result <- kpr_run(kappa0 = 0.60, kappa1 = 0.40)
+    note <- gsub("\\s+", " ", result$notices$content)
+    expect_match(note, "The alternative kappa (0.4) is below the null kappa (0.6).", fixed = TRUE)
+    expect_match(note, "The two-sided test can reject the null for a difference in either direction.", fixed = TRUE)
+})

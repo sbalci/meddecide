@@ -22,6 +22,27 @@ Each rater is one column of `data`; each row is one case. Pass the rater columns
 to `vars`. With two raters the analysis reports Cohen's kappa; with three or more,
 Fleiss' kappa.
 
+## Explore the jamovi workbooks
+
+Open **☰ > Open > Data Library** and select a meddecide workbook.
+
+- **Histopathology Diagnostic and Agreement Examples** uses `Rater A` and `Rater B`
+  on a shared ordered scale. In the saved **Interrater Reliability** analysis,
+  compare **Unweighted (standard)** with **Squared weights (severity weighted)**.
+  Inspect the rating cross-tabulation under **Frequency tables** to see which
+  grade disagreements drive the change. Weighted kappa depends on the order of
+  the levels. Check that both variables declare the same order in the data editor.
+- **Thyroid Cytology Agreement (Bethesda)** illustrates an unweighted panel
+  analysis with five cytopathologists. Read the panel kappa alongside
+  **Per-pathologist agreement** to see each reader's agreement with colleagues
+  on shared cases. Those comparisons use colleague ratings as the reference.
+  Establishing accuracy against a verified outcome requires a separate study.
+
+**Agreement %** is the percentage of fully rated cases on which all selected
+raters agree. The unweighted Fleiss or Conger coefficient for three or more
+raters can use observed ratings on incomplete cases. Use the table notes to
+identify the denominator for each estimate.
+
 ## Choosing a statistic
 
 | Ratings | Primary statistic | Options |
@@ -95,8 +116,12 @@ Pick the ICC model from the study design (Shrout & Fleiss 1979; McGraw & Wong 19
 | `icc21` / `icc2k` | Two-way random effects, absolute agreement | the same raters rate every case and are a sample of possible raters |
 | `icc31` / `icc3k` | Two-way mixed effects, consistency | the same fixed raters rate every case and only their ranking matters |
 
-The `1` forms give the reliability of a single rater; the `k` forms give the
-reliability of the mean of the k raters, which is always higher.
+The `1` forms describe a single rating. The `k` forms describe the mean of the
+`k` ratings and apply when the intended workflow actually uses that mean.
+For measurements in the same units, inspect the Bland–Altman plot for the
+direction and size of their disagreements. Define acceptable differences in
+those units before looking at the plot. **Coverage for limits of agreement**
+sets the target fraction of differences under the normal-difference model.
 
 ## Rater clustering
 
@@ -122,7 +147,9 @@ For the ICC, Koo and Li (2016) suggest < 0.50 poor, 0.50 - 0.75 moderate,
 
 Kappa depends on prevalence: with one very common category, kappa can be low
 while percent agreement is high (the "kappa paradox"). Report percent agreement
-alongside kappa, and consider Gwet's AC1 or PABAK.
+alongside kappa and inspect the rating margins. Gwet's AC1 and PABAK use different
+reference values for chance agreement. Report the method and explain what it
+measures when presenting either alongside kappa.
 
 ## Sample size
 

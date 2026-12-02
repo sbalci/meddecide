@@ -35,11 +35,26 @@ all 15 analyses with their R function names and links to the articles.
 **meddecide** and install it. Example data sets are under **File \> Open
 \> Data Library \> meddecide**.
 
+## Learn with a saved analysis
+
+Each Data Library workbook opens with configured analyses and a note
+that explains their options. Click a result heading to see the options
+that produced it. For an example with two saved setups, compare them
+before changing one setting at a time in your own copy. Some Advanced
+ROC settings require **Run selected analyses**.
+
+Start with **Histopathology Diagnostic and Agreement Examples** to see
+how target prevalence changes predictive values, or **Kappa Study
+Planning** to compare precision, power and fixed-size designs without
+loading study data. The [workbook
+catalogue](https://github.com/sbalci/meddecide#teaching-workbooks-in-jamovi)
+lists the options demonstrated in all nine workbooks.
+
 **In R:**
 
 \
 [`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"remotes"``)`\
-`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"sbalci/meddecide"``)`\
+`remotes``::`[`install_github`](https://rdrr.io/pkg/remotes/man/install_github.html)`(``"sbalci/meddecide"``)`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`meddecide`](https://github.com/sbalci/ClinicoPathJamoviModule/)`)`
 
 ## Where to start

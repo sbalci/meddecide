@@ -8146,7 +8146,7 @@
             "CT Scan": [
                 ""
             ],
-            "CT, MRI and a biomarker against pathology, for comparing diagnostic tests.": [
+            "Paired CT, MRI and biomarker results against pathology, with confidence intervals and predictive values at a supplied target prevalence.": [
                 ""
             ],
             "Current": [
@@ -15997,13 +15997,13 @@
             "Pathologists linked through shared cases": [
                 ""
             ],
-            "Pathology dataset with saved Interrater Reliability, Medical Decision, Medical Decision Calculator, Co-Testing and Sequential Testing analyses.": [
+            "Saved examples of nominal and ordinal agreement, diagnostic accuracy, target prevalence, count-based evaluation, and two-test strategies.": [
                 ""
             ],
             "Pathology Examples": [
                 ""
             ],
-            "Pathology features separating PanNEC from PanNET G3, for LASSO logistic regression.": [
+            "Pathology features for PanNEC and PanNET G3, with two LASSO logistic penalty choices on the same cross-validation folds.": [
                 ""
             ],
             "patient": [
@@ -16879,7 +16879,7 @@
             "Predicted risks differing by at most sqrt(machine epsilon), approximately 1.5e-8, are treated as numerical ties in both continuous and categorical NRI. This prevents numerical roundoff from becoming reclassification and is not a threshold for clinical importance.": [
                 ""
             ],
-            "Predicted risks from three cardiac risk models and the observed events, for decision curve analysis.": [
+            "Predicted risks and observed events, with net benefit on two threshold grids, simultaneous bootstrap intervals and interventions avoided.": [
                 ""
             ],
             "Prediction column: %1$s. Reference annotators: %2$s.": [
@@ -19303,7 +19303,7 @@
             "Simulated power below the stated power.": [
                 ""
             ],
-            "Simulated teaching example: 190 patients and three imperfect binary diagnostic tests, with a saved latent-class analysis and bootstrap intervals. Neither reference test is a gold standard; this is not clinical validation.": [
+            "Simulated teaching example: 190 patients and three imperfect binary diagnostic tests, with latent-class bootstrap intervals and agreement against an all-positive reference rule.": [
                 ""
             ],
             "Simultaneous band (whole curve at once)": [
@@ -20641,7 +20641,7 @@
             "The alternative hypothesis value of kappa - the level of agreement the study should be able to detect against kappa0.": [
                 ""
             ],
-            "The alternative kappa ({kappa1}) is BELOW the null ({kappa0}). This sizes a study to demonstrate that agreement is WORSE than the null value, not better. If you meant to detect an improvement, swap the two values - the required sample size is not the same either way.": [
+            "The alternative kappa ({kappa1}) is below the null kappa ({kappa0}). This calculation estimates power at that lower value. The two-sided test can reject the null for a difference in either direction.": [
                 ""
             ],
             "The analysis automatically selects appropriate statistics based on data type:": [
@@ -22582,7 +22582,7 @@
             "Troponin + ECG (demo only)": [
                 ""
             ],
-            "Troponin, BNP and creatinine for myocardial infarction, for ROC and cutpoint analysis.": [
+            "Troponin, BNP and creatinine for ROC comparisons, empirical and LOESS-smoothed cutpoints, and high-specificity partial AUC.": [
                 ""
             ],
             "True Negative": [
@@ -24032,6 +24032,12 @@
                 ""
             ],
             "τ² Between-Study Variance": [
+                ""
+            ],
+            "Kappa Study Planning": [
+                ""
+            ],
+            "Four saved study designs for expected kappa confidence limits, power at a specified alternative and the expected lower limit at fixed N.": [
                 ""
             ]
         }

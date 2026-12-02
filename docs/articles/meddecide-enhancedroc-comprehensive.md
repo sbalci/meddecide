@@ -17,6 +17,17 @@ repository](https://github.com/sbalci/ClinicoPathJamoviModule) (`.omv`
 for jamovi, `.csv` for R). On this website the code is shown without
 output.
 
+Open **Cardiac Biomarker ROC** under **File \> Open \> Data Library \>
+meddecide** to see Clinical ROC for troponin. The saved analysis
+restricts the partial AUC to specificity from 0.80 to 1.00. It also
+computes predictive values at a teaching target prevalence of 0.10. The
+specificity range determines the part of the ROC curve used in the
+partial area. The raw partial AUC is 0.132 out of a maximum of 0.20 for
+this range. Its McClish-normalized value is 0.811. The target prevalence
+gives a PPV of about 47.2% and an NPV of about 96.6% at the selected
+cutoff, assuming sensitivity and specificity carry over to the target
+setting.
+
 ------------------------------------------------------------------------
 
 ### Datasets Used in This Guide
@@ -101,7 +112,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
+`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
 `                    ``imaging_score``, ``genetic_risk_score``)``,`\
 `  analysisType ``=`` ``"comparative"``,`\
 `  pairwiseComparisons ``=`` ``TRUE``,`\
@@ -117,7 +128,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``)``,`\
+`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``)``,`\
 `  analysisType ``=`` ``"comparative"``,`\
 `  comparisonMethod ``=`` ``"bootstrap"``,`\
 `  bootstrapSamples ``=`` ``100``,`\
@@ -134,7 +145,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
+`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
 `                    ``imaging_score``, ``genetic_risk_score``)``,`\
 `  analysisType ``=`` ``"comprehensive"``,`\
 `  comprehensive_output ``=`` ``TRUE``,`\
@@ -238,7 +249,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``)``,`\
+`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``)``,`\
 `  analysisType ``=`` ``"comparative"``,`\
 `  rocCurve ``=`` ``TRUE``,`\
 `  customCutoffs ``=`` ``NULL`\
@@ -381,7 +392,7 @@ needed.
 `  outcome ``=`` ``"disease"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``ordinal_score``, ``rounded_lab``, ``composite_score``)``,`\
+`  predictors ``=`` ``vars``(``ordinal_score``, ``rounded_lab``, ``composite_score``)``,`\
 `  customCutoffs ``=`` ``NULL`\
 `)`
 
@@ -435,7 +446,7 @@ needed.
 `  outcome ``=`` ``"rare_disease"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``screening_marker``, ``confirmatory_marker``)``,`\
+`  predictors ``=`` ``vars``(``screening_marker``, ``confirmatory_marker``)``,`\
 `  detectImbalance ``=`` ``TRUE``,`\
 `  imbalanceThreshold ``=`` ``3.0``,`\
 `  showImbalanceWarning ``=`` ``TRUE``,`\
@@ -511,7 +522,7 @@ needed.
 `  outcome ``=`` ``"disease_status"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker1``, ``biomarker2``, ``clinical_risk_score``)``,`\
+`  predictors ``=`` ``vars``(``biomarker1``, ``biomarker2``, ``clinical_risk_score``)``,`\
 `  clinicalPresets ``=`` ``"research_comprehensive"``,`\
 `  customCutoffs ``=`` ``NULL`\
 `)`
@@ -544,7 +555,7 @@ needed.
 `  outcome ``=`` ``"outcome"``,`\
 `  positiveClass ``=`` ``"Event"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``predicted_prob``, ``risk_score``)``,`\
+`  predictors ``=`` ``vars``(``predicted_prob``, ``risk_score``)``,`\
 `  calibrationAnalysis ``=`` ``TRUE``,`\
 `  calibrationPlot ``=`` ``TRUE``,`\
 `  brierScore ``=`` ``TRUE``,`\
@@ -594,7 +605,7 @@ needed.
 `  outcome ``=`` ``"disease_severity"``,`\
 `  positiveClass ``=`` ``"Severe"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker_A``, ``biomarker_B``, ``imaging_severity_score``)``,`\
+`  predictors ``=`` ``vars``(``biomarker_A``, ``biomarker_B``, ``imaging_severity_score``)``,`\
 `  multiClassROC ``=`` ``TRUE``,`\
 `  multiClassStrategy ``=`` ``"ovr"``,`\
 `  multiClassAveraging ``=`` ``"macro"``,`\
@@ -620,7 +631,13 @@ needed.
 
 ### 12. Clinical Impact & Utility
 
-#### Clinical impact with NNT calculation
+#### Clinical impact at fixed score cutoffs
+
+`impactCutoffs` are fixed values on the marker’s measurement scale.
+`utilityThreshold` is a probability that specifies the harm-to-benefit
+trade-off for net benefit. `nntCalculation` adds the inverse net benefit
+and inverse Youden index columns. These reciprocals do not measure the
+number needed to treat or the number of tests required to detect a case.
 
 \
 [`enhancedROC`](https://www.serdarbalci.com/meddecide/reference/enhancedROC.md)`(`\
@@ -630,6 +647,8 @@ needed.
 `  validationNegative ``=`` ``NULL``,`\
 `  predictors ``=`` ``"biomarker1"``,`\
 `  clinicalImpact ``=`` ``TRUE``,`\
+`  impactCutoffs ``=`` ``"20, 30"``,`\
+`  utilityThreshold ``=`` ``0.10``,`\
 `  nntCalculation ``=`` ``TRUE``,`\
 `  decisionImpactTable ``=`` ``TRUE``,`\
 `  customCutoffs ``=`` ``NULL`\
@@ -644,6 +663,8 @@ needed.
 `  positiveClass ``=`` ``"Disease"``,`\
 `  validationNegative ``=`` ``NULL``,`\
 `  predictors ``=`` ``"biomarker1"``,`\
+`  clinicalImpact ``=`` ``TRUE``,`\
+`  impactCutoffs ``=`` ``"20, 30"``,`\
 `  clinicalUtilityCurve ``=`` ``TRUE``,`\
 `  customCutoffs ``=`` ``NULL`\
 `)`
@@ -694,7 +715,7 @@ needed.
 
 ------------------------------------------------------------------------
 
-### 13. Frozen-Model Validation Report
+### 14. Frozen-Model Validation Report
 
 When evaluating a **locked** risk model (with pre-specified cutoffs) on
 an independent cohort, enable `validationPanel = TRUE` and specify both
@@ -703,6 +724,13 @@ for multi-site summaries, `impactCutoffs` for pre-locked thresholds,
 `prevalenceScenarios` for rare-disease workload projections, and
 `validationBootstrap = TRUE` for patient-level bootstrap confidence
 intervals.
+
+Filter the input to the intended evaluation cohort before running the
+report. The optional partition identifier checks for patient IDs shared
+across partitions. Rows from multiple partitions with distinct patients
+are still included if they remain in the data. If patients contribute
+several rows, the bootstrap resamples whole patients; the point
+estimates continue to weight each analyzed row equally.
 
 \
 [`data`](https://rdrr.io/r/utils/data.html)`(``"dca_test_data"``, package ``=`` ``"meddecide"``)`\

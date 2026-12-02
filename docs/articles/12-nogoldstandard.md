@@ -55,6 +55,14 @@ Four imperfect tests on 200 patients. In this simulation the true status
 is known, so we can compare the estimates with the truth; in practice it
 is not.
 
+In jamovi, open **Three Imperfect Tests Without a Gold Standard** under
+**File \> Open \> Data Library \> meddecide**. The saved teaching
+analyses use `Positive` for each test. Compare the latent-class analysis
+with bootstrap intervals and the all-positive reference rule. The rule’s
+positive group consists of patients with three positive tests. Read its
+reported proportion and response probabilities as properties of the rule
+and the selected tests.
+
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`meddecide`](https://github.com/sbalci/ClinicoPathJamoviModule/)`)`\
 \
@@ -85,9 +93,9 @@ is not.
 
 ## Running the Analysis
 
-In R every test slot and every positive-level argument must be supplied.
-Unused slots are passed as `NULL` (a positive level is a required
-argument of the R function even when its test is not used).
+In R, supply the positive-level argument for each slot. Pass `NULL` for
+the positive level of an unused test. The example also passes `NULL` for
+the unused test’s variable argument so the assignment is explicit.
 
 \
 `result`` ``<-`` `[`nogoldstandard`](https://www.serdarbalci.com/meddecide/reference/nogoldstandard.md)`(`\
@@ -214,13 +222,13 @@ sharing a mechanism alone does not prove conditional dependence.
   dependence between two tests so that the misfit appears elsewhere.
   Penalized EM shows the same table, computed from the unpenalized fit
   of the same model.
-- **Three tests**: the two-class model has 7 parameters for 7 free cell
-  frequencies, so it usually reproduces the observed table exactly.
-  Dependence cannot be detected from the data, the residuals read “Not
-  assessable”, and the analysis warns that conditional independence
-  cannot be checked. A fourth test creates residual degrees of freedom
-  and permits some model checks; it does not guarantee detection of
-  dependence or identify the responsible test pair.
+- **Three tests**: the two-class model has seven parameters for seven
+  free cell frequencies. The probability constraints can still prevent
+  an exact fit. Read fit discrepancies and residuals descriptively
+  because the nominal residual degrees of freedom are zero. A small
+  discrepancy cannot establish conditional independence. A fourth test
+  permits some fit checks. Identifying the mechanism or the tests
+  responsible for a discrepancy requires further evidence.
 
 The analysis does not fit dependence models (direct test-to-test
 associations, more than two classes, or random-effects latent class
@@ -235,9 +243,11 @@ completely at random, the estimates can be biased.
 
 ## Recommendations for Practice
 
-1.  Use latent class analysis as the primary method, with at least four
-    tests when you can, and read its conditional-independence check
-    before interpreting the response probabilities as accuracy.
+1.  Use the latent-class estimates when the model assumptions and
+    clinical meaning of the classes are plausible. If four or more
+    informative tests are available, use the descriptive residuals to
+    look for model misfit before interpreting the response probabilities
+    as accuracy.
 2.  Treat penalized EM as a stabilized version of the same model for
     small samples, not as a way to supply prior knowledge; its priors
     are fixed.
@@ -289,7 +299,7 @@ completely at random, the estimates can be biased.
 `#> [1] stats     graphics  grDevices utils     datasets  methods   base     `\
 `#> `\
 `#> other attached packages:`\
-`#> [1] meddecide_1.1.7`\
+`#> [1] meddecide_1.1.9`\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
 `#>   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      `\
@@ -330,7 +340,7 @@ completely at random, the estimates can be biased.
 `#> [106] hardhat_1.4.3           jmvcore_2.7.38          timeDate_4052.112      `\
 `#> [109] stringi_1.8.9           yaml_2.3.12             boot_1.3-32            `\
 `#> [112] evaluate_1.0.5          codetools_0.2-20        officer_0.7.6          `\
-`#> [115] gdtools_0.5.1           irrCAC_1.4              tibble_3.3.1           `\
+`#> [115] irrCAC_1.4              gdtools_0.5.1           tibble_3.3.1           `\
 `#> [118] cli_3.6.6               rpart_4.1.27            Rdpack_2.6.6           `\
 `#> [121] DescTools_0.99.60       systemfonts_1.3.2       jquerylib_0.1.4        `\
 `#> [124] Rcpp_1.1.2              readxl_1.5.0.1          globals_0.19.1         `\
@@ -339,4 +349,5 @@ completely at random, the estimates can be biased.
 `#> [133] listenv_1.0.0           glmnet_5.0              mvtnorm_1.4-2          `\
 `#> [136] lmerTest_3.2-1          ipred_0.9-16            scales_1.4.0           `\
 `#> [139] prodlim_2026.03.11      e1071_1.7-17            purrr_1.2.2            `\
-`#> [142] flextable_0.10.1        rlang_1.3.0             poLCA_1.6.0.2`
+`#> [142] fANCOVA_0.6-1           flextable_0.10.1        rlang_1.3.0            `\
+`#> [145] poLCA_1.6.0.2`

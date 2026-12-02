@@ -33,6 +33,13 @@ We illustrate `lassologistic()` on the bundled `dca_test_data` cohort (800
 patients, binary `cardiac_event` outcome, demographic and laboratory predictors).
 For a pathology grading example in jamovi, open **PanNEN Classification**
 (`lassologistic_pannen.omv`) from **File > Open > Data Library > meddecide**.
+The saved analyses hold the predictors, outcome level, folds and random seed
+fixed while changing **Lambda Selection** in **Model Options**. Minimum CV
+Error (`lambda.min`) minimizes mean cross-validated deviance. One Standard
+Error (`lambda.1se`) takes the largest penalty within one standard error of
+that minimum. Both fits retain the same four predictors in this workbook.
+Compare their coefficient magnitudes and cross-validation curves to see the
+effect of stronger shrinkage.
 
 ```{r data}
 data("dca_test_data", package = "meddecide")
@@ -48,7 +55,9 @@ table(df$cardiac_event)
 Always specify `outcomeLevel` explicitly so the positive event class is never
 inferred from factor level order. Standardization (`standardize = TRUE`) is
 performed strictly **inside** every cross-validation fold and bootstrap resample
-to prevent preprocessing leakage.
+to prevent preprocessing leakage. This example uses 50 replicates to keep the
+vignette quick to run. Inspect the number of successful replicates when assessing
+the stability of the optimism correction.
 
 ```{r lasso-fit}
 res <- lassologistic(
@@ -123,9 +132,10 @@ res_score$methodComparison$asDF
    individual variable selection unstable even when overall risk predictions
    remain stable. Consider Elastic Net (`penalty = "elastic"`, $0 < \alpha < 1$)
    or Ridge (`penalty = "ridge"`) when correlated predictors should share weight.
-4. **Independent patients only:** Supply `patientID` to guard against accidental
-   duplicate patients; `lassologistic()` enforces one independent row per patient
-   and does not model clustered or repeated-measures data.
+4. **Independent patients only:** The analysis assumes independent rows. Supply
+   `patientID` to check for repeated patient IDs, and prepare one row per patient
+   before fitting. Clustered or repeated-measures data require a method designed
+   for that sampling structure.
 5. **Clinical utility:** After validating discrimination and calibration, assess
    net clinical utility across decision thresholds with
    [Decision Curve Analysis](18-decision-curve-analysis.html) (`decisioncurve()`).

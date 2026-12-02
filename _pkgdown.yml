@@ -44,3 +44,6 @@ articles:
       - 07-kappasizeci-comprehensive
       - 08-kappasizefixedn-comprehensive
       - 09-kappasizepower-comprehensive
+
+news:
+  cran_dates: false

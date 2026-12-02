@@ -17833,8 +17833,13 @@ msgid "CT Scan"
 msgstr "BT Taraması"
 
 #: package/datasets/ImagingTestsComparison.description
-msgid "CT, MRI and a biomarker against pathology, for comparing diagnostic tests."
+msgid ""
+"Paired CT, MRI and biomarker results against pathology, with confidence "
+"intervals and predictive values at a supplied target prevalence."
 msgstr ""
+"Patoloji sonuçlarına karşı değerlendirilen eşleştirilmiş BT, MRG ve "
+"biyobelirteç sonuçları. Güven aralıklarını ve girilen hedef "
+"prevalanstaki öngörü değerlerini içerir."
 
 #: R/decisioncalculator.b.R
 msgid "Current"
@@ -34196,9 +34201,12 @@ msgstr "Ortak olgular aracılığıyla bağlantılı patologlar"
 
 #: package/datasets/HistopathologyDiagnosticandAgreementExamples.description
 msgid ""
-"Pathology dataset with saved Interrater Reliability, Medical Decision, "
-"Medical Decision Calculator, Co-Testing and Sequential Testing analyses."
+"Saved examples of nominal and ordinal agreement, diagnostic accuracy, target "
+"prevalence, count-based evaluation, and two-test strategies."
 msgstr ""
+"Nominal ve ordinal uyum, tanısal doğruluk, hedef prevalans, sayımlara "
+"dayalı değerlendirme ve iki testli stratejiler için kaydedilmiş "
+"örnekler."
 
 #: R/agreement.b.R
 msgid "Pathology Examples"
@@ -34206,9 +34214,12 @@ msgstr ""
 
 #: package/datasets/PanNENClassification.description
 msgid ""
-"Pathology features separating PanNEC from PanNET G3, for LASSO logistic "
-"regression."
+"Pathology features for PanNEC and PanNET G3, with two LASSO logistic penalty "
+"choices on the same cross-validation folds."
 msgstr ""
+"PanNEC ve PanNET G3 patoloji özellikleri. Aynı çapraz doğrulama "
+"bölümleri üzerinde LASSO lojistik regresyonu için iki ceza seçimini "
+"gösterir."
 
 #: decisioncalculator/options/analysisUnit.default
 msgid "patient"
@@ -36011,9 +36022,12 @@ msgstr ""
 
 #: package/datasets/CardiacRiskModels.description
 msgid ""
-"Predicted risks from three cardiac risk models and the observed events, for "
-"decision curve analysis."
+"Predicted risks and observed events, with net benefit on two threshold "
+"grids, simultaneous bootstrap intervals and interventions avoided."
 msgstr ""
+"Öngörülen riskler ve gözlenen olaylar. İki ayrı eşik dizisinde net "
+"yararı, eşzamanlı bootstrap güven aralıklarını ve önlenen girişimleri "
+"gösterir."
 
 #: R/agreement.b.R
 msgid "Prediction column: %1$s. Reference annotators: %2$s."
@@ -40818,10 +40832,13 @@ msgstr "Simülasyonla bulunan güç belirtilen gücün altında."
 #: package/datasets/ThreeImperfectTestsWithoutaGoldStandard.description
 msgid ""
 "Simulated teaching example: 190 patients and three imperfect binary "
-"diagnostic tests, with a saved latent-class analysis and bootstrap "
-"intervals. Neither reference test is a gold standard; this is not clinical "
-"validation."
+"diagnostic tests, with latent-class bootstrap intervals and agreement "
+"against an all-positive reference rule."
 msgstr ""
+"Simülasyonla oluşturulmuş eğitim örneği. 190 hasta ve hatasız olmayan üç "
+"ikili tanı testi için gizli sınıf modelinin bootstrap güven aralıklarını "
+"ve tüm testler pozitif olduğunda referansı pozitif sayan kurala göre "
+"uyumu gösterir."
 
 #: decisioncurve/options/ciBand/simultaneous.title
 msgid "Simultaneous band (whole curve at once)"
@@ -43418,16 +43435,14 @@ msgstr ""
 
 #: R/kappaSizePower.b.R
 msgid ""
-"The alternative kappa ({kappa1}) is BELOW the null ({kappa0}). This sizes a "
-"study to demonstrate that agreement is WORSE than the null value, not "
-"better. If you meant to detect an improvement, swap the two values - the "
-"required sample size is not the same either way."
+"The alternative kappa ({kappa1}) is below the null kappa ({kappa0}). This "
+"calculation estimates power at that lower value. The two-sided test can "
+"reject the null for a difference in either direction."
 msgstr ""
-"Alternatif kappa ({kappa1}) sıfır hipotezi değerinin ({kappa0}) ALTINDADIR. "
-"Bu, uyumun sıfır hipotezi değerinden daha iyi değil daha KÖTÜ olduğunu "
-"göstermek üzere bir çalışma boyutlandırır. Bir iyileşmeyi saptamayı "
-"amaçlıyorsanız iki değeri yer değiştirin; gerekli örneklem büyüklüğü iki "
-"yönde aynı değildir."
+"Alternatif kappa ({kappa1}), sıfır hipotezindeki kappa değerinden "
+"({kappa0}) düşüktür. Bu hesaplama gücü bu daha düşük değer için tahmin "
+"eder. İki yönlü test, her iki yöndeki fark için de sıfır hipotezini "
+"reddedebilir."
 
 #: R/agreement.b.R
 msgid "The analysis automatically selects appropriate statistics based on data type:"
@@ -49493,9 +49508,12 @@ msgstr "Troponin + EKG (yalnızca demo)"
 
 #: package/datasets/CardiacBiomarkerROC.description
 msgid ""
-"Troponin, BNP and creatinine for myocardial infarction, for ROC and cutpoint "
-"analysis."
+"Troponin, BNP and creatinine for ROC comparisons, empirical and "
+"LOESS-smoothed cutpoints, and high-specificity partial AUC."
 msgstr ""
+"ROC karşılaştırmaları, ampirik ve LOESS ile düzleştirilmiş kesim "
+"noktaları ve yüksek özgüllük aralığında kısmi EAA için troponin, BNP ve "
+"kreatinin sonuçları."
 
 #: R/decision.b.R
 #: decisioncurve/results/decisionConsequencesTable.columns.title
@@ -52923,3 +52941,16 @@ msgstr "τ² Çalışmalar Arası Varyans"
 
 #~ msgid "Treatment Threshold Range"
 #~ msgstr "Tedavi Eşik Aralığı"
+
+#: package/datasets/KappaStudyPlanning.name
+msgid "Kappa Study Planning"
+msgstr "Kappa Çalışması Planlama"
+
+#: package/datasets/KappaStudyPlanning.description
+msgid ""
+"Four saved study designs for expected kappa confidence limits, power at a "
+"specified alternative and the expected lower limit at fixed N."
+msgstr ""
+"Kappa için beklenen güven sınırları, belirli bir alternatif kappa "
+"düzeyinde güç ve sabit örneklem büyüklüğünde beklenen alt sınır için "
+"kaydedilmiş dört çalışma tasarımı."

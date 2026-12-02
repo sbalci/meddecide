@@ -29,10 +29,8 @@ single population kappa against a prespecified null value
 
 - **Designing new agreement studies** with a target two-sided
   goodness-of-fit power against a null kappa
-- **Benchmarking a rater panel** against a prespecified minimum
-  acceptable null kappa (note: this tests a single panel’s agreement
-  against a fixed null, not pre/post-training change or a two-panel
-  comparison)
+- **Benchmarking a rater panel** against a prespecified fixed null kappa
+  when deviations in either direction matter
 - **Grant applications** requiring documented sample-size assumptions
   under the common-correlation model
 - **Multi-center planning** as a starting approximation before
@@ -53,11 +51,34 @@ For kappa agreement: **κ₁ - κ₀ + Power + Alpha → Required N**
 - **H₁**: κ = κ₁ (alternative hypothesis agreement level)
 - **Effect Size**: κ₁ - κ₀ (improvement in agreement)
 
-#### Direction of the test
+#### Direction of the alternative
 
-Usually κ₁ is greater than κ₀ (the study aims to show better agreement
-than κ₀). If κ₁ is below κ₀, the analysis warns that it is sizing a
-study to show *worse* agreement.
+Choose κ₁ to represent the agreement you expect when the null value κ₀
+is false. The calculator evaluates power at that design alternative. The
+planned test can reject κ₀ for a discrepancy in either direction. If the
+study only needs to show that agreement exceeds a minimum, prespecify a
+one-sided inference method and plan around it. The [one-sided confidence
+limit
+example](https://www.serdarbalci.com/meddecide/articles/07-kappasizeci-comprehensive.md)
+illustrates the different precision question answered by
+[`kappaSizeCI()`](https://www.serdarbalci.com/meddecide/reference/kappaSizeCI.md).
+
+### Explore the jamovi workbook
+
+Open **Kappa Study Planning** in the Data Library and select **Power
+Approach for the Number of Subjects Required**. For two raters,
+proportions `0.20, 0.80`, null kappa `0.40`, alternative kappa `0.60`,
+alpha `0.05` and power `0.80`, the published approximation gives 241
+subjects. The confidence-limit planners in the same workbook use `0.60`
+as the anticipated kappa. The power calculation uses it as the
+alternative and requires a separate null value.
+
+Check the Notes for sparse agreement patterns and simulation results.
+When the internal binary-design simulation detects a material shortfall,
+the published approximation remains the headline and the
+simulation-based estimate is reported in the notes. For designs with
+three to five categories and three or more raters, simulate the planned
+analysis to check whether the published N achieves the desired power.
 
 ## Theoretical Background
 
@@ -615,10 +636,9 @@ conclusions
 
 #### Warning: “Alternative below the null”
 
-**Cause**: κ₁ is smaller than κ₀. The analysis still runs, but it then
-sizes a study to show that agreement is *worse* than κ₀.
-
-**Solution**: if you want to show an improvement, swap the two values.
+κ₁ is smaller than κ₀, so power is calculated for a lower true kappa. If
+your design anticipates higher agreement, enter the expected value as κ₁
+and keep the prespecified benchmark as κ₀.
 
 \
 [`kappaSizePower`](https://www.serdarbalci.com/meddecide/reference/kappaSizePower.md)`(``kappa0 ``=`` ``0.60``, kappa1 ``=`` ``0.70``, props ``=`` ``"0.20, 0.80"``)`

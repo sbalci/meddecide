@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -117,15 +117,18 @@ limits.</p>
 </h2>
 <p>Suppose 100 independent subjects will each be rated by two raters.
 The anticipated kappa is 0.60 and the expected category proportions are
-0.30 and 0.70.</p>
+0.20 and 0.80. Open <strong>Kappa Study Planning</strong> from the
+jamovi Data Library and select <strong>Lowest Expected Kappa for a Fixed
+Sample Size</strong> to inspect these settings and the reported lower
+limit of 0.419.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizeFixedN.html">kappaSizeFixedN</a></span><span class="op">(</span></span>
-<span>  outcome <span class="op">=</span> <span class="st">"2"</span>, kappa0 <span class="op">=</span> <span class="fl">0.60</span>, props <span class="op">=</span> <span class="st">"0.30, 0.70"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"2"</span>, kappa0 <span class="op">=</span> <span class="fl">0.60</span>, props <span class="op">=</span> <span class="st">"0.20, 0.80"</span>,</span>
 <span>  raters <span class="op">=</span> <span class="st">"2"</span>, alpha <span class="op">=</span> <span class="fl">0.05</span>, n <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  showExplanations <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">r</span><span class="op">$</span><span class="va">text1</span></span>
-<span><span class="co">#&gt; A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.440.</span></span></code></pre></div>
+<span><span class="co">#&gt; A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.419.</span></span></code></pre></div>
 <p><code>kappa0</code> is the agreement anticipated in the study. In
 <code><a href="../reference/kappaSizePower.html">kappaSizePower()</a></code>, the same argument name instead denotes
 the <strong>null</strong> kappa. Always report which calculation was
@@ -253,7 +256,7 @@ from this goodness-of-fit interval.</p>
 <p>A suitable planning statement is:</p>
 <blockquote>
 <p>With 100 independent subjects, two raters, anticipated kappa 0.60,
-common category proportions 0.30 and 0.70, and alpha 0.05, we calculated
+common category proportions 0.20 and 0.80, and alpha 0.05, we calculated
 the expected one-sided 95% goodness-of-fit lower confidence bound using
 <code><a href="../reference/kappaSizeFixedN.html">kappaSizeFixedN()</a></code>. The reported bound is a planning
 quantity, not achieved power or an assurance that the realized study

@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -92,7 +92,7 @@
 Parallel Two-Test Diagnostic Strategies</h3>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/36-sequential-testing-comprehensive.Rmd" class="external-link"><code>vignettes/36-sequential-testing-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>36-sequential-testing-comprehensive.Rmd</code></div>
@@ -264,15 +264,19 @@ Confirmatory Assay)<a class="anchor" aria-label="anchor" href="#example-1-serial
 <span><span class="co">#&gt;               test_neg true_pos false_pos false_neg true_neg</span></span>
 <span><span class="co">#&gt; "initial"           NA       NA        NA        NA       NA</span></span>
 <span><span class="co">#&gt; "after_test1"   894.00       60     46.00        20   874.00</span></span>
-<span><span class="co">#&gt; "after_test2"   942.54       57      0.46        23   919.54</span></span></code></pre></div>
-<p>Note how serial positive testing sharply raises PPV by eliminating
-almost all false positives from the screening stage while requiring
-confirmatory RT-PCR only on subjects who tested positive in Stage 1.
-Because Test 2 is used to eliminate false positives rather than find
-additional cases beyond Test 1, economic comparisons of serial positive
-testing against Test 1 alone measure <strong>cost per false positive
-avoided</strong> rather than cost per additional true positive
-detected.</p>
+<span><span class="co">#&gt; "after_test2"   942.54       57      0.46        23   919.54</span></span>
+<span><span class="va">res_serial_pos</span><span class="op">$</span><span class="va">cost_analysis_table</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;                               item unit_cost number_tests total_cost</span></span>
+<span><span class="co">#&gt; "test1" Test 1: Rapid Antigen Test        25         1000      25000</span></span>
+<span><span class="co">#&gt; "test2"             Test 2: RT-PCR       100          106      10600</span></span>
+<span><span class="co">#&gt; "total"        Total Protocol Cost        NA         1106      35600</span></span></code></pre></div>
+<p>In this example, about 106 of 1,000 people receive Test 2 (60
+reference-positive and 46 reference-negative). Expected false positives
+fall from 46 after Test 1 to 0.46 after both tests. Expected true
+positives also fall from 60 to 57. The <strong>Cost Analysis</strong>
+table multiplies expected test volumes by unit costs. It covers testing
+costs only. The changes in correct and incorrect classifications appear
+in <strong>Population Flow Analysis</strong>.</p>
 </div>
 <div class="section level3">
 <h3 id="example-2-comparing-all-three-strategies-on-the-same-two-tests">Example 2: Comparing All Three Strategies on the Same Two Tests<a class="anchor" aria-label="anchor" href="#example-2-comparing-all-three-strategies-on-the-same-two-tests"></a>
@@ -520,14 +524,25 @@ examples).</li>
 <li>Select the strategy (<strong>Test all positives from first
 test</strong>, <strong>Test all negatives from first test</strong>, or
 <strong>Test all subjects with both tests (parallel)</strong>).</li>
-<li>Optional outputs include strategy explanations, step-by-step
-formulas, cost analysis, and five diagnostic plots: strategy flow
-diagram, performance comparison, probability transformation (showing
-disease probability after each stage — the analysis does not use a Fagan
-nomogram), population flow, and PPV/NPV versus prevalence.</li>
+<li>Read <strong>Population Flow Analysis</strong> and enable
+<strong>Cost Analysis</strong> to inspect the expected workload. The
+optional plots show the strategy, performance, probability
+transformation, population flow, and how PPV and NPV vary with
+prevalence.</li>
 </ol>
+<p>To start from a saved analysis, open <strong>Histopathology
+Diagnostic and Agreement Examples</strong> from the meddecide Data
+Library and choose <strong>Sequential Testing Analysis</strong>. Set the
+teaching example to <strong>Custom values</strong> before editing the
+inputs. The saved serial-positive and parallel runs show how the
+decision rule and the number of second tests can change together. To
+isolate the workload effect, switch the serial run to testing the
+first-test negatives. That rule and parallel testing give identical
+final classification probabilities in this model. <strong>Number Needed
+to Screen</strong> here counts people entering the pathway per expected
+true-positive classification, rounded up.</p>
 <hr>
-<p><em>Generated with <code>meddecide</code> version 1.1.7.</em></p>
+<p><em>Generated with <code>meddecide</code> version 1.1.9.</em></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -1,10 +1,10 @@
 ---
-title: "Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making"
+title: "Co-Testing Analysis of Two Diagnostic Tests"
 author: "meddecide"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making}
+  %\VignetteIndexEntry{Co-Testing Analysis of Two Diagnostic Tests}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -32,16 +32,21 @@ evidence from the intended population and a justified reference standard. Sharin
 a specimen or mechanism suggests checking dependence; it does not quantify it.
 See [Choosing and interpreting an analysis](17-methods-and-interpretation.html).
 
-In clinical practice, physicians often use multiple diagnostic tests to improve diagnostic accuracy. The **Co-Testing Analysis** (`cotest()`) function in `meddecide` helps clinicians evaluate how combining two binary diagnostic tests affects post-test probabilities and clinical decision-making.
+**Co-Testing Analysis** (`cotest()`) calculates post-test disease probabilities
+for two simultaneous binary tests under specified assumptions about their
+accuracy, prevalence, and dependence. It reports the probability for exact
+result patterns such as `Test 1 positive only` as well as the combined rules.
 
-## What is Co-Testing?
+## Try the saved analyses in jamovi
 
-Co-testing refers to the simultaneous use of two diagnostic tests to improve diagnostic performance. This approach is common in:
-
-- **Cancer screening** (e.g., mammography + ultrasound)
-- **Infectious disease diagnosis** (e.g., antigen test + PCR)
-- **Cardiac evaluation** (e.g., troponin + ECG)
-- **Neurological assessment** (e.g., MRI + clinical examination)
+Open **Histopathology Diagnostic and Agreement Examples** from the meddecide
+Data Library. Compare the two saved **Co-Testing Analysis** runs. The test
+accuracy inputs and prevalence stay fixed. One run assumes conditional
+independence and the other supplies two conditional correlations. Start with
+**Both Tests Positive** and **Either Test Positive** and compare the two
+post-test probabilities. The Fagan nomogram uses the OR rule, so its positive
+arm belongs to the **Either Test Positive** row. Open **Test Dependence** to see
+the fitted model and any adjustments to the entered correlations.
 
 ## Key Concepts
 
@@ -49,7 +54,9 @@ Co-testing refers to the simultaneous use of two diagnostic tests to improve dia
 The probability of disease after obtaining test results, calculated using Bayes' theorem.
 
 ### Test Independence
-Whether the results of one test influence the results of another test, given the patient's true disease status.
+Whether knowing one test result changes the probability of the other result
+among people in the same disease-status group. This is a statistical property
+of the paired results.
 
 ### Likelihood Ratios
 - **Positive Likelihood Ratio (PLR)**: How much more likely a positive result is in diseased vs. non-diseased patients
@@ -59,7 +66,9 @@ Whether the results of one test influence the results of another test, given the
 
 ## Independent Tests
 
-Tests are **conditionally independent** when the result of one test doesn't affect the probability of the other test result, given the disease status.
+Tests are **conditionally independent** when the paired positive
+probability equals the product of the marginal positive probabilities within
+each disease-status group.
 
 **Mathematical formulation for independent tests:**
 - P(Test1+ and Test2+ | Disease+) = Sensitivity₁ × Sensitivity₂
@@ -154,11 +163,12 @@ cancer_screening <- cotest(
 print(cancer_screening)
 ```
 
-### Clinical Decision Points
-This analysis helps determine:
-- **When to biopsy**: High post-test probability after positive tests
-- **When to reassure**: Very low probability after negative tests
-- **When to use additional testing**: Intermediate probabilities
+### Reading the results
+
+Compare **Either Test Positive** with **Both Tests Positive**. The first rule
+retains every positive result from either modality. The second requires
+concordant positive results. The output gives the disease probability among
+people with the specified result under the assumptions entered above.
 
 ## Example 4: Cardiac Biomarkers in Emergency Department
 
@@ -182,37 +192,37 @@ cardiac_biomarkers <- cotest(
 print(cardiac_biomarkers)
 ```
 
-### Clinical Application
-- **Both positive**: Strong evidence for MI, immediate intervention
-- **Both negative**: Low MI probability, consider discharge protocols
-- **Discordant results**: May need additional testing or clinical correlation
+### Reading the results
+
+Compare the two discordant rows separately. The probabilities depend on which
+marker is positive, the two conditional distributions, and the same pre-test
+probability. These hypothetical inputs give an example of probability updating.
 
 # Practical Guidelines for Co-Testing Analysis
 
 ## When to Use Independent vs. Dependent Models
 
-### Use **Independent Model** when:
-- Tests measure completely different biological phenomena
-- Tests use different specimens or mechanisms
-- No evidence of correlation between test results
-- Limited information about test interactions
+Use conditional independence when paired evidence in the target setting
+supports it, or label it as a baseline scenario and vary plausible dependence
+values. Different assays or specimens and sparse evidence leave dependence
+uncertain. Estimate dependence separately among reference-positive and
+reference-negative observations using paired data.
 
-### Use **Dependent Model** when:
-- Tests measure similar biological phenomena
-- Tests use the same specimen
-- Previous studies show correlation
-- Both tests affected by same confounding factors
+## Estimating dependence parameters
 
-## Estimating Dependence Parameters
+The two inputs are Pearson correlations (phi coefficients) between the 0/1 test
+results within each reference-status group. For a group with marginal positive
+probabilities $p_1$ and $p_2$, the modeled joint positive probability is
+$p_1 p_2 + \rho \sqrt{p_1 (1-p_1)p_2(1-p_2)}$. This probability must lie between
+$\max(0,p_1+p_2-1)$ and $\min(p_1,p_2)$. The attainable range of $\rho$ is
+therefore specific to the two sensitivities, or to the two false-positive
+rates, in that group. An input outside that range is clipped to the nearest
+joint-probability bound. The analysis identifies the affected group and
+reports the realized correlation in **Test Dependence**.
 
-When dependence parameters are unknown:
-
-1. **Literature Review**: Look for studies with paired testing data
-2. **Expert Opinion**: Consult specialists familiar with the tests
-3. **Sensitivity Analysis**: Test range of plausible values (0.05, 0.1, 0.2, 0.3)
-4. **Report uncertainty**: There is no universally conservative dependence value.
-   Show a justified range separately in each disease group rather than choosing
-   0.1–0.2 as a clinical default.
+Report the span of plausible correlations in each group. The following values
+illustrate sensitivity analysis. Consider negative correlations too when
+paired observations or the study design support them.
 
 ```{r sensitivity_analysis}
 # Sensitivity analysis with different dependence levels
@@ -271,74 +281,14 @@ seq_res <- sequentialtests(
 seq_res$summary_table$asDF
 ```
 
-## Cost-Effectiveness Considerations
+## What the calculator estimates
 
-Co-testing analysis can inform cost-effectiveness decisions:
-
-```{r cost_effectiveness}
-# High-cost, high-accuracy test combination
-high_cost_scenario <- cotest(
-  test1_sens = 0.98,    # Expensive, highly accurate test 1
-  test1_spec = 0.99,
-  test2_sens = 0.96,    # Expensive, highly accurate test 2
-  test2_spec = 0.99,
-  prevalence = 0.02,    # Low prevalence setting
-  indep = TRUE,
-  fagan = TRUE
-)
-
-# Moderate-cost, good-accuracy test combination
-moderate_cost_scenario <- cotest(
-  test1_sens = 0.85,    # Moderate cost, good accuracy test 1
-  test1_spec = 0.90,
-  test2_sens = 0.88,    # Moderate cost, good accuracy test 2
-  test2_spec = 0.92,
-  prevalence = 0.02,    # Same prevalence
-  indep = TRUE,
-  fagan = TRUE
-)
-
-cat("High-Cost Scenario:\n")
-print(high_cost_scenario)
-
-cat("\nModerate-Cost Scenario:\n")
-print(moderate_cost_scenario)
-```
-
-# Clinical Decision Thresholds
-
-Understanding when co-testing changes clinical decisions:
-
-## Treatment Threshold Analysis
-
-```{r threshold_analysis}
-# Define clinical scenarios with different action thresholds
-scenarios <- data.frame(
-  Clinical_Setting = c("Screening", "Symptomatic", "High_Risk"),
-  Prevalence = c(0.01, 0.15, 0.40),
-  Treatment_Threshold = c(0.05, 0.20, 0.60),
-  Test_Threshold = c(0.02, 0.08, 0.30)
-)
-
-for (i in 1:nrow(scenarios)) {
-  setting <- scenarios[i, ]
-  
-  cat("\n", setting$Clinical_Setting, "Setting:\n")
-  cat("Prevalence:", setting$Prevalence * 100, "%\n")
-  cat("Treatment threshold:", setting$Treatment_Threshold * 100, "%\n")
-  
-  result <- cotest(
-    test1_sens = 0.85,
-    test1_spec = 0.90,
-    test2_sens = 0.80,
-    test2_spec = 0.95,
-    prevalence = setting$Prevalence,
-    indep = TRUE
-  )
-  
-  print(result)
-}
-```
+`cotest()` applies Bayes' theorem to the entered point values and leaves their
+sampling uncertainty unmodeled. A row may show post-test probability zero or
+one when the entered model makes the result impossible in one disease-status
+group. If the result is impossible in both groups, the conditional probability
+is undefined and its cell is blank. When second-test workload and unit costs
+are the question, use the Cost Analysis in [Sequential Testing Analysis](36-sequential-testing-comprehensive.html).
 
 # Summary and Best Practices
 
@@ -376,12 +326,6 @@ for (i in 1:nrow(scenarios)) {
 - Requires known test characteristics
 - Dependence parameters may be difficult to estimate
 - Does not account for test timing or sequence effects
-
-## Conclusion
-
-Co-testing analysis provides a quantitative framework for understanding how multiple diagnostic tests interact to influence clinical decision-making. By properly accounting for test dependence and clinical context, this analysis can guide more informed use of diagnostic testing in clinical practice.
-
-The `cotest()` function in `meddecide` makes these calculations accessible to clinicians and pathologists, providing deterministic post-test probability tables and Fagan nomograms to explore how test dependence and prevalence shape diagnostic decisions.
 
 ---
 

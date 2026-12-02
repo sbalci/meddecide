@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -90,7 +90,7 @@
       <h1>Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</h1>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/09-kappasizepower-comprehensive.Rmd" class="external-link"><code>vignettes/09-kappasizepower-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>09-kappasizepower-comprehensive.Rmd</code></div>
@@ -129,9 +129,7 @@ single population kappa against a prespecified null value
 two-sided goodness-of-fit power against a null kappa</li>
 <li>
 <strong>Benchmarking a rater panel</strong> against a prespecified
-minimum acceptable null kappa (note: this tests a single panel’s
-agreement against a fixed null, not pre/post-training change or a
-two-panel comparison)</li>
+fixed null kappa when deviations in either direction matter</li>
 <li>
 <strong>Grant applications</strong> requiring documented sample-size
 assumptions under the common-correlation model</li>
@@ -166,12 +164,36 @@ agreement)</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="direction-of-the-test">Direction of the test<a class="anchor" aria-label="anchor" href="#direction-of-the-test"></a>
+<h4 id="direction-of-the-alternative">Direction of the alternative<a class="anchor" aria-label="anchor" href="#direction-of-the-alternative"></a>
 </h4>
-<p>Usually κ₁ is greater than κ₀ (the study aims to show better
-agreement than κ₀). If κ₁ is below κ₀, the analysis warns that it is
-sizing a study to show <em>worse</em> agreement.</p>
+<p>Choose κ₁ to represent the agreement you expect when the null value
+κ₀ is false. The calculator evaluates power at that design alternative.
+The planned test can reject κ₀ for a discrepancy in either direction. If
+the study only needs to show that agreement exceeds a minimum,
+prespecify a one-sided inference method and plan around it. The <a href="07-kappasizeci-comprehensive.html">one-sided confidence limit
+example</a> illustrates the different precision question answered by
+<code><a href="../reference/kappaSizeCI.html">kappaSizeCI()</a></code>.</p>
 </div>
+</div>
+<div class="section level3">
+<h3 id="explore-the-jamovi-workbook">Explore the jamovi workbook<a class="anchor" aria-label="anchor" href="#explore-the-jamovi-workbook"></a>
+</h3>
+<p>Open <strong>Kappa Study Planning</strong> in the Data Library and
+select <strong>Power Approach for the Number of Subjects
+Required</strong>. For two raters, proportions <code>0.20, 0.80</code>,
+null kappa <code>0.40</code>, alternative kappa <code>0.60</code>, alpha
+<code>0.05</code> and power <code>0.80</code>, the published
+approximation gives 241 subjects. The confidence-limit planners in the
+same workbook use <code>0.60</code> as the anticipated kappa. The power
+calculation uses it as the alternative and requires a separate null
+value.</p>
+<p>Check the Notes for sparse agreement patterns and simulation results.
+When the internal binary-design simulation detects a material shortfall,
+the published approximation remains the headline and the
+simulation-based estimate is reported in the notes. For designs with
+three to five categories and three or more raters, simulate the planned
+analysis to check whether the published N achieves the desired
+power.</p>
 </div>
 </div>
 <div class="section level2">
@@ -934,11 +956,9 @@ conclusions</p>
 <div class="section level4">
 <h4 id="warning-alternative-below-the-null">Warning: “Alternative below the null”<a class="anchor" aria-label="anchor" href="#warning-alternative-below-the-null"></a>
 </h4>
-<p><strong>Cause</strong>: κ₁ is smaller than κ₀. The analysis still
-runs, but it then sizes a study to show that agreement is <em>worse</em>
-than κ₀.</p>
-<p><strong>Solution</strong>: if you want to show an improvement, swap
-the two values.</p>
+<p>κ₁ is smaller than κ₀, so power is calculated for a lower true kappa.
+If your design anticipates higher agreement, enter the expected value as
+κ₁ and keep the prespecified benchmark as κ₀.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kappaSizePower.html">kappaSizePower</a></span><span class="op">(</span>kappa0 <span class="op">=</span> <span class="fl">0.60</span>, kappa1 <span class="op">=</span> <span class="fl">0.70</span>, props <span class="op">=</span> <span class="st">"0.20, 0.80"</span><span class="op">)</span></span></code></pre></div>
 </div>

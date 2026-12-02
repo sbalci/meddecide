@@ -1,12 +1,12 @@
 ---
 title: Medical Decision, Diagnostic Accuracy and Agreement Analysis
 name: meddecide
-version: 1.1.8
+version: 1.1.9
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-30'
+date: '2026-12-01'
 type: R
 description: >
   Medical decision analysis for clinicians and pathologists. Diagnostic test
@@ -267,14 +267,16 @@ datasets:
   - name: Histopathology Diagnostic and Agreement Examples
     path: histopathologyMedicalDecision.omv
     description: >-
-      Pathology dataset with saved Interrater Reliability, Medical Decision,
-      Medical Decision Calculator, Co-Testing and Sequential Testing analyses.
+      Saved examples of nominal and ordinal agreement, diagnostic accuracy,
+      target prevalence, count-based evaluation, and two-test strategies.
     tags:
       - Kappa
       - Sensitivity
   - name: Imaging Tests Comparison
     path: decisioncompare_imaging.omv
-    description: CT, MRI and a biomarker against pathology, for comparing diagnostic tests.
+    description: >-
+      Paired CT, MRI and biomarker results against pathology, with confidence
+      intervals and predictive values at a supplied target prevalence.
     tags:
       - Diagnostic Test Comparison
   - name: Screening and Confirmatory Testing
@@ -288,9 +290,8 @@ datasets:
     path: nogoldstandard_validation.omv
     description: >-
       Simulated teaching example: 190 patients and three imperfect binary
-      diagnostic tests, with a saved latent-class analysis and bootstrap
-      intervals. Neither reference test is a gold standard; this is not clinical
-      validation.
+      diagnostic tests, with latent-class bootstrap intervals and agreement
+      against an all-positive reference rule.
     tags:
       - No Gold Standard
       - Latent Class Analysis
@@ -304,25 +305,34 @@ datasets:
   - name: Cardiac Biomarker ROC
     path: psychopdaROC_cardiac.omv
     description: >-
-      Troponin, BNP and creatinine for myocardial infarction, for ROC and
-      cutpoint analysis.
+      Troponin, BNP and creatinine for ROC comparisons, empirical and
+      LOESS-smoothed cutpoints, and high-specificity partial AUC.
     tags:
       - ROC
   - name: Cardiac Risk Models
     path: dca_test_data.omv
     description: >-
-      Predicted risks from three cardiac risk models and the observed events,
-      for decision curve analysis.
+      Predicted risks and observed events, with net benefit on two threshold
+      grids, simultaneous bootstrap intervals and interventions avoided.
     tags:
       - Decision Curve Analysis
   - name: PanNEN Classification
     path: lassologistic_pannen.omv
     description: >-
-      Pathology features separating PanNEC from PanNET G3, for LASSO logistic
-      regression.
+      Pathology features for PanNEC and PanNET G3, with two LASSO logistic
+      penalty choices on the same cross-validation folds.
     tags:
       - LASSO
       - Prediction Model
+  - name: Kappa Study Planning
+    path: kappa_study_planning.omv
+    description: >-
+      Four saved study designs for expected kappa confidence limits, power
+      at a specified alternative and the expected lower limit at fixed N.
+    tags:
+      - Kappa
+      - Sample Size
+      - Power
 usesNative: true
 minApp: 2.7.27
 

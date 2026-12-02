@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -111,7 +111,15 @@ point-scoring system.</p>
 predictors). For a pathology grading example in jamovi, open
 <strong>PanNEN Classification</strong>
 (<code>lassologistic_pannen.omv</code>) from <strong>File &gt; Open &gt;
-Data Library &gt; meddecide</strong>.</p>
+Data Library &gt; meddecide</strong>. The saved analyses hold the
+predictors, outcome level, folds and random seed fixed while changing
+<strong>Lambda Selection</strong> in <strong>Model Options</strong>.
+Minimum CV Error (<code>lambda.min</code>) minimizes mean
+cross-validated deviance. One Standard Error (<code>lambda.1se</code>)
+takes the largest penalty within one standard error of that minimum.
+Both fits retain the same four predictors in this workbook. Compare
+their coefficient magnitudes and cross-validation curves to see the
+effect of stronger shrinkage.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"dca_test_data"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span></span>
 <span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">dca_test_data</span></span>
@@ -130,7 +138,10 @@ Data Library &gt; meddecide</strong>.</p>
 event class is never inferred from factor level order. Standardization
 (<code>standardize = TRUE</code>) is performed strictly
 <strong>inside</strong> every cross-validation fold and bootstrap
-resample to prevent preprocessing leakage.</p>
+resample to prevent preprocessing leakage. This example uses 50
+replicates to keep the vignette quick to run. Inspect the number of
+successful replicates when assessing the stability of the optimism
+correction.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lassologistic.html">lassologistic</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">df</span>,</span>
@@ -295,10 +306,11 @@ even when overall risk predictions remain stable. Consider Elastic Net
 or Ridge (<code>penalty = "ridge"</code>) when correlated predictors
 should share weight.</li>
 <li>
-<strong>Independent patients only:</strong> Supply
-<code>patientID</code> to guard against accidental duplicate patients;
-<code><a href="../reference/lassologistic.html">lassologistic()</a></code> enforces one independent row per patient
-and does not model clustered or repeated-measures data.</li>
+<strong>Independent patients only:</strong> The analysis assumes
+independent rows. Supply <code>patientID</code> to check for repeated
+patient IDs, and prepare one row per patient before fitting. Clustered
+or repeated-measures data require a method designed for that sampling
+structure.</li>
 <li>
 <strong>Clinical utility:</strong> After validating discrimination
 and calibration, assess net clinical utility across decision thresholds

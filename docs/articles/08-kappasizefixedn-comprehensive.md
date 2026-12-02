@@ -22,17 +22,19 @@ to size a study for expected confidence limits.
 ## Example
 
 Suppose 100 independent subjects will each be rated by two raters. The
-anticipated kappa is 0.60 and the expected category proportions are 0.30
-and 0.70.
+anticipated kappa is 0.60 and the expected category proportions are 0.20
+and 0.80. Open **Kappa Study Planning** from the jamovi Data Library and
+select **Lowest Expected Kappa for a Fixed Sample Size** to inspect
+these settings and the reported lower limit of 0.419.
 
 \
 `r`` ``<-`` `[`kappaSizeFixedN`](https://www.serdarbalci.com/meddecide/reference/kappaSizeFixedN.md)`(`\
-`  outcome ``=`` ``"2"``, kappa0 ``=`` ``0.60``, props ``=`` ``"0.30, 0.70"``,`\
+`  outcome ``=`` ``"2"``, kappa0 ``=`` ``0.60``, props ``=`` ``"0.20, 0.80"``,`\
 `  raters ``=`` ``"2"``, alpha ``=`` ``0.05``, n ``=`` ``100``,`\
 `  showExplanations ``=`` ``TRUE`\
 `)`\
 `r``$``text1`\
-`#> A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.440.`
+`#> A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.419.`
 
 `kappa0` is the agreement anticipated in the study. In
 [`kappaSizePower()`](https://www.serdarbalci.com/meddecide/reference/kappaSizePower.md),
@@ -111,7 +113,7 @@ goodness-of-fit interval.
 A suitable planning statement is:
 
 > With 100 independent subjects, two raters, anticipated kappa 0.60,
-> common category proportions 0.30 and 0.70, and alpha 0.05, we
+> common category proportions 0.20 and 0.80, and alpha 0.05, we
 > calculated the expected one-sided 95% goodness-of-fit lower confidence
 > bound using
 > [`kappaSizeFixedN()`](https://www.serdarbalci.com/meddecide/reference/kappaSizeFixedN.md).

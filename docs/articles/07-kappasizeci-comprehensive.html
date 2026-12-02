@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -92,7 +92,7 @@
 confidence limits under the common-correlation model</h3>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/07-kappasizeci-comprehensive.Rmd" class="external-link"><code>vignettes/07-kappasizeci-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>07-kappasizeci-comprehensive.Rmd</code></div>
@@ -318,6 +318,50 @@ permitted range 0.001 to 0.20)</li>
 <div class="section level2">
 <h2 id="basic-usage-examples">Basic Usage Examples<a class="anchor" aria-label="anchor" href="#basic-usage-examples"></a>
 </h2>
+<div class="section level3">
+<h3 id="compare-the-saved-interval-designs-in-jamovi">Compare the saved interval designs in jamovi<a class="anchor" aria-label="anchor" href="#compare-the-saved-interval-designs-in-jamovi"></a>
+</h3>
+<p>Open <strong>Kappa Study Planning</strong> in the jamovi Data
+Library. The two saved <strong>Confidence Interval Approach for the
+Number of Subjects Required</strong> analyses use two raters,
+proportions <code>0.20, 0.80</code>, anticipated kappa
+<code>0.60</code>, a lower limit of <code>0.40</code>, and alpha
+<code>0.05</code>.</p>
+<table class="table">
+<colgroup>
+<col width="30%">
+<col width="30%">
+<col width="40%">
+</colgroup>
+<thead><tr class="header">
+<th>Confidence interval type</th>
+<th>Planning target</th>
+<th align="right">Required subjects</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Two-sided</td>
+<td>Stay within <code>0.40</code> to <code>0.80</code> at anticipated
+kappa <code>0.60</code>
+</td>
+<td align="right">118</td>
+</tr>
+<tr class="even">
+<td>One-sided</td>
+<td>Reach a lower limit of <code>0.40</code> at anticipated kappa
+<code>0.60</code>
+</td>
+<td align="right">83</td>
+</tr>
+</tbody>
+</table>
+<p>Select each saved analysis to inspect <strong>Confidence Interval
+Type</strong>. The one-sided design asks only about the lower limit, so
+jamovi disables <strong>Upper confidence limit</strong>. The two-sided
+design allocates the error across both tails. In this example the lower
+limit drives the sample size. A realized study interval can differ from
+these planning targets because the ratings are random.</p>
+</div>
 <div class="section level3">
 <h3 id="binary-outcomes-2-categories">Binary Outcomes (2 Categories)<a class="anchor" aria-label="anchor" href="#binary-outcomes-2-categories"></a>
 </h3>

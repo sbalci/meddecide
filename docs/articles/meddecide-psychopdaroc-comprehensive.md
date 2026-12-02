@@ -18,6 +18,18 @@ repository](https://github.com/sbalci/ClinicoPathJamoviModule) (`.omv`
 for jamovi, `.csv` for R). On this website the code is shown without
 output.
 
+Open **Cardiac Biomarker ROC** under **File \> Open \> Data Library \>
+meddecide** for a saved comparison. In the two Advanced ROC analyses,
+inspect **Cutpoint Optimization \> Cutpoint method**. Maximizing the
+empirical Youden index uses the observed sensitivity and specificity at
+candidate cuts. The LOESS method smooths the objective before choosing a
+cutoff. Compare the selected cutoffs and their operating
+characteristics. The empirical ROC AUC describes the marker’s ranking
+over all cutoffs and does not depend on this choice. The selected
+cutoffs and their apparent performance come from the teaching data. For
+troponin, the saved cutoffs are 2.14 and 1.95, respectively. Both
+analyses give an AUC of about 0.896.
+
 ------------------------------------------------------------------------
 
 ### Datasets Used in This Guide
@@ -161,6 +173,11 @@ with `youden`) to find the optimal cutpoint.
 
 #### LOESS-smoothed Youden
 
+The LOESS methods smooth the metric over the candidate cutpoints before
+taking its maximum (cutpointr uses the `fANCOVA` package, installed with
+meddecide since 1.1.8; before 1.1.8 these methods silently fell back to
+the plain Youden search).
+
 \
 [`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
 `  data ``=`` ``test_data``,`\
@@ -174,6 +191,10 @@ with `youden`) to find the optimal cutpoint.
 `)`
 
 #### Bootstrap-optimized cutpoint
+
+`boot_runs` is the number of bootstrap resamples the cutpoint is
+averaged over (0 uses cutpointr’s default of 50). Fix `seed` to make the
+cutpoint reproducible.
 
 \
 [`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
@@ -338,7 +359,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
 `  plotROC ``=`` ``TRUE``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -346,13 +367,19 @@ with `youden`) to find the optimal cutpoint.
 
 #### DeLong test for AUC comparison
 
+The paired comparison uses cases with an observed outcome and all
+compared test values. When a subgroup is selected, the paired
+comparisons and Holm adjustment are performed within each subgroup. The
+AUCs shown in the paired comparison can differ from the single-marker
+AUCs when the markers have different missing values.
+
 \
 [`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
 `  data ``=`` ``multi_data``,`\
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
 `  delongTest ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -367,7 +394,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"mi_status"``,`\
 `  positiveClass ``=`` ``"MI"``,`\
 `  negativeClass ``=`` ``"No_MI"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``troponin``, ``creatinine``, ``bnp``)``,`\
+`  dependentVars ``=`` ``vars``(``troponin``, ``creatinine``, ``bnp``)``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  delongTest ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -427,7 +454,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  legendPosition ``=`` ``"bottom"``,`\
 `  refVar ``=`` ``NULL`\
@@ -441,7 +468,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  directLabel ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -578,7 +605,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"disease_status"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"No_Disease"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker1``, ``biomarker2``)``,`\
+`  dependentVars ``=`` ``vars``(``biomarker1``, ``biomarker2``)``,`\
 `  subGroup ``=`` ``"site"``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -739,7 +766,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
 `  calculateIDI ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL``,`\
 `  idiNriBootRuns ``=`` ``100`\
@@ -753,7 +780,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
 `  calculateNRI ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL``,`\
 `  nriThresholds ``=`` ``"0.3,0.7"`\
@@ -767,7 +794,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
 `  calculateNRI ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL``,`\
 `  nriThresholds ``=`` ``""`\
@@ -781,7 +808,7 @@ with `youden`) to find the optimal cutpoint.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
 `  compareClassifiers ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -1080,7 +1107,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"Healthy"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``test_a``, ``test_b``)``,`\
+`  dependentVars ``=`` ``vars``(``test_a``, ``test_b``)``,`\
 `  refVar ``=`` ``NULL`\
 `)`
 
@@ -1104,7 +1131,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  classVar ``=`` ``"disease_status"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"No_Disease"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker1``, ``biomarker2``)``,`\
+`  dependentVars ``=`` ``vars``(``biomarker1``, ``biomarker2``)``,`\
 `  refVar ``=`` ``NULL`\
 `)`
 
@@ -1122,7 +1149,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  classVar ``=`` ``"outcome"``,`\
 `  positiveClass ``=`` ``"Event"``,`\
 `  negativeClass ``=`` ``"No_Event"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``baseline_marker``, ``followup_marker``)``,`\
+`  dependentVars ``=`` ``vars``(``baseline_marker``, ``followup_marker``)``,`\
 `  delongTest ``=`` ``TRUE``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -1154,7 +1181,7 @@ Full research-grade analysis combining multiple features.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
+`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
 `  clinicalMode ``=`` ``"comprehensive"``,`\
 `  method ``=`` ``"maximize_metric"``,`\
 `  metric ``=`` ``"youden"``,`\

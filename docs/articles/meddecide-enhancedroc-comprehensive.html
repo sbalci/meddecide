@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -113,6 +113,16 @@ detection.</p>
 <code>data-raw/non-rda/</code> folder of the <a href="https://github.com/sbalci/ClinicoPathJamoviModule" class="external-link">ClinicoPath
 repository</a> (<code>.omv</code> for jamovi, <code>.csv</code> for R).
 On this website the code is shown without output.</p>
+<p>Open <strong>Cardiac Biomarker ROC</strong> under <strong>File &gt;
+Open &gt; Data Library &gt; meddecide</strong> to see Clinical ROC for
+troponin. The saved analysis restricts the partial AUC to specificity
+from 0.80 to 1.00. It also computes predictive values at a teaching
+target prevalence of 0.10. The specificity range determines the part of
+the ROC curve used in the partial area. The raw partial AUC is 0.132 out
+of a maximum of 0.20 for this range. Its McClish-normalized value is
+0.811. The target prevalence gives a PPV of about 47.2% and an NPV of
+about 96.6% at the selected cutoff, assuming sensitivity and specificity
+carry over to the target setting.</p>
 <hr>
 </div>
 <div class="section level3">
@@ -289,7 +299,7 @@ DeLong’s test.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span>, <span class="va">novel_marker2</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span>, <span class="va">novel_marker2</span>,</span>
 <span>                    <span class="va">imaging_score</span>, <span class="va">genetic_risk_score</span><span class="op">)</span>,</span>
 <span>  analysisType <span class="op">=</span> <span class="st">"comparative"</span>,</span>
 <span>  pairwiseComparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -306,7 +316,7 @@ DeLong’s test.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span><span class="op">)</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span><span class="op">)</span>,</span>
 <span>  analysisType <span class="op">=</span> <span class="st">"comparative"</span>,</span>
 <span>  comparisonMethod <span class="op">=</span> <span class="st">"bootstrap"</span>,</span>
 <span>  bootstrapSamples <span class="op">=</span> <span class="fl">100</span>,</span>
@@ -324,7 +334,7 @@ DeLong’s test.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span>, <span class="va">novel_marker2</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span>, <span class="va">novel_marker2</span>,</span>
 <span>                    <span class="va">imaging_score</span>, <span class="va">genetic_risk_score</span><span class="op">)</span>,</span>
 <span>  analysisType <span class="op">=</span> <span class="st">"comprehensive"</span>,</span>
 <span>  comprehensive_output <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -436,7 +446,7 @@ DeLong’s test.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span><span class="op">)</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">established_marker</span>, <span class="va">novel_marker1</span><span class="op">)</span>,</span>
 <span>  analysisType <span class="op">=</span> <span class="st">"comparative"</span>,</span>
 <span>  rocCurve <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  customCutoffs <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -589,7 +599,7 @@ is needed.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"disease"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">ordinal_score</span>, <span class="va">rounded_lab</span>, <span class="va">composite_score</span><span class="op">)</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">ordinal_score</span>, <span class="va">rounded_lab</span>, <span class="va">composite_score</span><span class="op">)</span>,</span>
 <span>  customCutoffs <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -648,7 +658,7 @@ is needed.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"rare_disease"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">screening_marker</span>, <span class="va">confirmatory_marker</span><span class="op">)</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">screening_marker</span>, <span class="va">confirmatory_marker</span><span class="op">)</span>,</span>
 <span>  detectImbalance <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  imbalanceThreshold <span class="op">=</span> <span class="fl">3.0</span>,</span>
 <span>  showImbalanceWarning <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -730,7 +740,7 @@ is needed.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span>, <span class="va">clinical_risk_score</span><span class="op">)</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span>, <span class="va">clinical_risk_score</span><span class="op">)</span>,</span>
 <span>  clinicalPresets <span class="op">=</span> <span class="st">"research_comprehensive"</span>,</span>
 <span>  customCutoffs <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -766,7 +776,7 @@ is needed.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"outcome"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Event"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">predicted_prob</span>, <span class="va">risk_score</span><span class="op">)</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">predicted_prob</span>, <span class="va">risk_score</span><span class="op">)</span>,</span>
 <span>  calibrationAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  calibrationPlot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  brierScore <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -820,7 +830,7 @@ is needed.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"disease_severity"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Severe"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">biomarker_A</span>, <span class="va">biomarker_B</span>, <span class="va">imaging_severity_score</span><span class="op">)</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">biomarker_A</span>, <span class="va">biomarker_B</span>, <span class="va">imaging_severity_score</span><span class="op">)</span>,</span>
 <span>  multiClassROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  multiClassStrategy <span class="op">=</span> <span class="st">"ovr"</span>,</span>
 <span>  multiClassAveraging <span class="op">=</span> <span class="st">"macro"</span>,</span>
@@ -849,8 +859,14 @@ is needed.</p>
 <h3 id="clinical-impact-utility">12. Clinical Impact &amp; Utility<a class="anchor" aria-label="anchor" href="#clinical-impact-utility"></a>
 </h3>
 <div class="section level4">
-<h4 id="clinical-impact-with-nnt-calculation">Clinical impact with NNT calculation<a class="anchor" aria-label="anchor" href="#clinical-impact-with-nnt-calculation"></a>
+<h4 id="clinical-impact-at-fixed-score-cutoffs">Clinical impact at fixed score cutoffs<a class="anchor" aria-label="anchor" href="#clinical-impact-at-fixed-score-cutoffs"></a>
 </h4>
+<p><code>impactCutoffs</code> are fixed values on the marker’s
+measurement scale. <code>utilityThreshold</code> is a probability that
+specifies the harm-to-benefit trade-off for net benefit.
+<code>nntCalculation</code> adds the inverse net benefit and inverse
+Youden index columns. These reciprocals do not measure the number needed
+to treat or the number of tests required to detect a case.</p>
 <div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/enhancedROC.html">enhancedROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">biomarker_data</span>,</span>
@@ -859,6 +875,8 @@ is needed.</p>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  predictors <span class="op">=</span> <span class="st">"biomarker1"</span>,</span>
 <span>  clinicalImpact <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  impactCutoffs <span class="op">=</span> <span class="st">"20, 30"</span>,</span>
+<span>  utilityThreshold <span class="op">=</span> <span class="fl">0.10</span>,</span>
 <span>  nntCalculation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  decisionImpactTable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  customCutoffs <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -874,6 +892,8 @@ is needed.</p>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  validationNegative <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  predictors <span class="op">=</span> <span class="st">"biomarker1"</span>,</span>
+<span>  clinicalImpact <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  impactCutoffs <span class="op">=</span> <span class="st">"20, 30"</span>,</span>
 <span>  clinicalUtilityCurve <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  customCutoffs <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -929,7 +949,7 @@ is needed.</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="frozen-model-validation-report">13. Frozen-Model Validation Report<a class="anchor" aria-label="anchor" href="#frozen-model-validation-report"></a>
+<h3 id="frozen-model-validation-report">14. Frozen-Model Validation Report<a class="anchor" aria-label="anchor" href="#frozen-model-validation-report"></a>
 </h3>
 <p>When evaluating a <strong>locked</strong> risk model (with
 pre-specified cutoffs) on an independent cohort, enable
@@ -940,6 +960,12 @@ also supply <code>siteID</code> for multi-site summaries,
 <code>prevalenceScenarios</code> for rare-disease workload projections,
 and <code>validationBootstrap = TRUE</code> for patient-level bootstrap
 confidence intervals.</p>
+<p>Filter the input to the intended evaluation cohort before running the
+report. The optional partition identifier checks for patient IDs shared
+across partitions. Rows from multiple partitions with distinct patients
+are still included if they remain in the data. If patients contribute
+several rows, the bootstrap resamples whole patients; the point
+estimates continue to weight each analyzed row equally.</p>
 <div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"dca_test_data"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span></span>
 <span><span class="va">val_df</span> <span class="op">&lt;-</span> <span class="va">dca_test_data</span></span>

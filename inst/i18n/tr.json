@@ -8146,8 +8146,8 @@
             "CT Scan": [
                 "BT Taraması"
             ],
-            "CT, MRI and a biomarker against pathology, for comparing diagnostic tests.": [
-                ""
+            "Paired CT, MRI and biomarker results against pathology, with confidence intervals and predictive values at a supplied target prevalence.": [
+                "Patoloji sonuçlarına karşı değerlendirilen eşleştirilmiş BT, MRG ve biyobelirteç sonuçları. Güven aralıklarını ve girilen hedef prevalanstaki öngörü değerlerini içerir."
             ],
             "Current": [
                 "Mevcut"
@@ -15997,14 +15997,14 @@
             "Pathologists linked through shared cases": [
                 "Ortak olgular aracılığıyla bağlantılı patologlar"
             ],
-            "Pathology dataset with saved Interrater Reliability, Medical Decision, Medical Decision Calculator, Co-Testing and Sequential Testing analyses.": [
-                ""
+            "Saved examples of nominal and ordinal agreement, diagnostic accuracy, target prevalence, count-based evaluation, and two-test strategies.": [
+                "Nominal ve ordinal uyum, tanısal doğruluk, hedef prevalans, sayımlara dayalı değerlendirme ve iki testli stratejiler için kaydedilmiş örnekler."
             ],
             "Pathology Examples": [
                 ""
             ],
-            "Pathology features separating PanNEC from PanNET G3, for LASSO logistic regression.": [
-                ""
+            "Pathology features for PanNEC and PanNET G3, with two LASSO logistic penalty choices on the same cross-validation folds.": [
+                "PanNEC ve PanNET G3 patoloji özellikleri. Aynı çapraz doğrulama bölümleri üzerinde LASSO lojistik regresyonu için iki ceza seçimini gösterir."
             ],
             "patient": [
                 "hasta"
@@ -16879,8 +16879,8 @@
             "Predicted risks differing by at most sqrt(machine epsilon), approximately 1.5e-8, are treated as numerical ties in both continuous and categorical NRI. This prevents numerical roundoff from becoming reclassification and is not a threshold for clinical importance.": [
                 "En fazla sqrt(makine epsilonu), yaklaşık 1.5e-8, kadar farklı olan tahmini riskler hem sürekli hem kategorik NRI'de sayısal eşitlik olarak değerlendirilir. Bu, sayısal yuvarlamanın yeniden sınıflandırma sayılmasını önler; klinik önem eşiği değildir."
             ],
-            "Predicted risks from three cardiac risk models and the observed events, for decision curve analysis.": [
-                ""
+            "Predicted risks and observed events, with net benefit on two threshold grids, simultaneous bootstrap intervals and interventions avoided.": [
+                "Öngörülen riskler ve gözlenen olaylar. İki ayrı eşik dizisinde net yararı, eşzamanlı bootstrap güven aralıklarını ve önlenen girişimleri gösterir."
             ],
             "Prediction column: %1$s. Reference annotators: %2$s.": [
                 "Tahmin sütunu: %1$s. Referans işaretleyiciler: %2$s."
@@ -19303,8 +19303,8 @@
             "Simulated power below the stated power.": [
                 "Simülasyonla bulunan güç belirtilen gücün altında."
             ],
-            "Simulated teaching example: 190 patients and three imperfect binary diagnostic tests, with a saved latent-class analysis and bootstrap intervals. Neither reference test is a gold standard; this is not clinical validation.": [
-                ""
+            "Simulated teaching example: 190 patients and three imperfect binary diagnostic tests, with latent-class bootstrap intervals and agreement against an all-positive reference rule.": [
+                "Simülasyonla oluşturulmuş eğitim örneği. 190 hasta ve hatasız olmayan üç ikili tanı testi için gizli sınıf modelinin bootstrap güven aralıklarını ve tüm testler pozitif olduğunda referansı pozitif sayan kurala göre uyumu gösterir."
             ],
             "Simultaneous band (whole curve at once)": [
                 "Eşzamanlı bant (tüm eğri bir kerede)"
@@ -20641,8 +20641,8 @@
             "The alternative hypothesis value of kappa - the level of agreement the study should be able to detect against kappa0.": [
                 "Kappanın alternatif hipotez değeri; çalışmanın kappa0'a karşı saptayabilmesi gereken uyum düzeyi."
             ],
-            "The alternative kappa ({kappa1}) is BELOW the null ({kappa0}). This sizes a study to demonstrate that agreement is WORSE than the null value, not better. If you meant to detect an improvement, swap the two values - the required sample size is not the same either way.": [
-                "Alternatif kappa ({kappa1}) sıfır hipotezi değerinin ({kappa0}) ALTINDADIR. Bu, uyumun sıfır hipotezi değerinden daha iyi değil daha KÖTÜ olduğunu göstermek üzere bir çalışma boyutlandırır. Bir iyileşmeyi saptamayı amaçlıyorsanız iki değeri yer değiştirin; gerekli örneklem büyüklüğü iki yönde aynı değildir."
+            "The alternative kappa ({kappa1}) is below the null kappa ({kappa0}). This calculation estimates power at that lower value. The two-sided test can reject the null for a difference in either direction.": [
+                "Alternatif kappa ({kappa1}), sıfır hipotezindeki kappa değerinden ({kappa0}) düşüktür. Bu hesaplama gücü bu daha düşük değer için tahmin eder. İki yönlü test, her iki yöndeki fark için de sıfır hipotezini reddedebilir."
             ],
             "The analysis automatically selects appropriate statistics based on data type:": [
                 ""
@@ -22582,8 +22582,8 @@
             "Troponin + ECG (demo only)": [
                 "Troponin + EKG (yalnızca demo)"
             ],
-            "Troponin, BNP and creatinine for myocardial infarction, for ROC and cutpoint analysis.": [
-                ""
+            "Troponin, BNP and creatinine for ROC comparisons, empirical and LOESS-smoothed cutpoints, and high-specificity partial AUC.": [
+                "ROC karşılaştırmaları, ampirik ve LOESS ile düzleştirilmiş kesim noktaları ve yüksek özgüllük aralığında kısmi EAA için troponin, BNP ve kreatinin sonuçları."
             ],
             "True Negative": [
                 "Gerçek Negatif"
@@ -24033,6 +24033,12 @@
             ],
             "τ² Between-Study Variance": [
                 "τ² Çalışmalar Arası Varyans"
+            ],
+            "Kappa Study Planning": [
+                "Kappa Çalışması Planlama"
+            ],
+            "Four saved study designs for expected kappa confidence limits, power at a specified alternative and the expected lower limit at fixed N.": [
+                "Kappa için beklenen güven sınırları, belirli bir alternatif kappa düzeyinde güç ve sabit örneklem büyüklüğünde beklenen alt sınır için kaydedilmiş dört çalışma tasarımı."
             ]
         }
     }

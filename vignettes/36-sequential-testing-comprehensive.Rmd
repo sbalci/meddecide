@@ -87,9 +87,15 @@ res_serial_pos <- sequentialtests(
 res_serial_pos$summary_table$asDF
 res_serial_pos$individual_tests_table$asDF
 res_serial_pos$population_flow_table$asDF
+res_serial_pos$cost_analysis_table$asDF
 ```
 
-Note how serial positive testing sharply raises PPV by eliminating almost all false positives from the screening stage while requiring confirmatory RT-PCR only on subjects who tested positive in Stage 1. Because Test 2 is used to eliminate false positives rather than find additional cases beyond Test 1, economic comparisons of serial positive testing against Test 1 alone measure **cost per false positive avoided** rather than cost per additional true positive detected.
+In this example, about 106 of 1,000 people receive Test 2 (60 reference-positive
+and 46 reference-negative). Expected false positives fall from 46 after
+Test 1 to 0.46 after both tests. Expected true positives also fall from 60
+to 57. The **Cost Analysis** table multiplies expected test volumes by unit
+costs. It covers testing costs only. The changes in correct and incorrect
+classifications appear in **Population Flow Analysis**.
 
 ## Example 2: Comparing All Three Strategies on the Same Two Tests
 
@@ -192,7 +198,19 @@ When conditional dependence must be modeled explicitly, use [Co-Testing Analysis
 1. Open **meddecide > Decision Calculators > Sequential Testing Analysis**.
 2. Enter test names, sensitivities, specificities, and disease prevalence (or choose one of the built-in illustrative teaching examples).
 3. Select the strategy (**Test all positives from first test**, **Test all negatives from first test**, or **Test all subjects with both tests (parallel)**).
-4. Optional outputs include strategy explanations, step-by-step formulas, cost analysis, and five diagnostic plots: strategy flow diagram, performance comparison, probability transformation (showing disease probability after each stage — the analysis does not use a Fagan nomogram), population flow, and PPV/NPV versus prevalence.
+4. Read **Population Flow Analysis** and enable **Cost Analysis** to inspect the
+   expected workload. The optional plots show the strategy, performance, probability
+   transformation, population flow, and how PPV and NPV vary with prevalence.
+
+To start from a saved analysis, open **Histopathology Diagnostic and Agreement
+Examples** from the meddecide Data Library and choose **Sequential Testing
+Analysis**. Set the teaching example to **Custom values** before editing the
+inputs. The saved serial-positive and parallel runs show how the decision rule
+and the number of second tests can change together. To isolate the workload
+effect, switch the serial run to testing the first-test negatives. That rule
+and parallel testing give identical final classification probabilities in this
+model. **Number Needed to Screen** here counts people entering the pathway per
+expected true-positive classification, rounded up.
 
 ---
 
