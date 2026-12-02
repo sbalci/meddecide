@@ -63,7 +63,7 @@ and all study inputs are entered in the analysis settings. See
 | Installed R package | `R CMD check --no-manual` finished with `Status: OK`. Installed namespace smoke scanned 1,908 functions with zero findings. The sibling test-namespace audit found no foreign umbrella resolutions. |
 | Native analysis and GUI | All 25 teaching analyses recalculated on jamovi 28.17.0. All nine worksheets were saved through the GUI and reopened from the final archive. The checks verified unchanged input data and saved options, nine top notes and 22 cached plot resources. |
 | Documentation | Rendered the README and updated vignettes and rebuilt the pkgdown articles, NEWS and search index. |
-| Release gate | Zero blockers and three advisories. The English and Turkish catalog entries match the updated Data Library metadata. |
+| Release gate (rerun 2026-12-02) | Zero blockers and two advisories. The gate recognizes the bundled OSL-3.0 option for `pander`. The English and Turkish catalog entries match the updated Data Library metadata. |
 
 The local artifact `meddecide_1.1.9.jmo` targets macOS Apple Silicon and
 jamovi 28.17. Its ZIP integrity check passed, and all nine embedded workbook
@@ -72,14 +72,22 @@ through the installed meddecide folder in the Data Library.
 
 SHA-256 `8ac81c0a54028e50c4f5afb23d77ab7bed3666f10b7e13890b18c2fff829a377`
 
-## Remaining limitations and submission decision
+## jamovi library submission
 
-- The packaged dependency chain includes `epiR → pander`. The installed
-  `pander` DESCRIPTION declares `AGPL-3 | file LICENSE` and the additional
-  license is OSL-3.0. The library's public rules exclude AGPL-3. Confirm the
-  dual-license distribution route with jamovi before submission or remove
-  the dependency through a separately verified numerical change.
-  [jamovi library requirements](https://dev.jamovi.org/tutorial/tuts0111-distributing-modules/)
+On 2026-12-02 the maintainer confirmed that jamovi accepts OSL-3.0 for
+submission. The 1.1.9 archive ships `pander` 0.6.6 through `epiR`. Its
+`DESCRIPTION` declares `AGPL-3 | file LICENSE`, and the referenced file in the
+archive contains the Open Software License 3.0. Identify that OSL-3.0 option in
+the submission comments. The license check passed on metadata from all 71
+packages in the archive.
+[jamovi library requirements](https://dev.jamovi.org/tutorial/tuts0111-distributing-modules/) ·
+[Open Software License 3.0](https://opensource.org/license/OSL-3.0)
+
+The jamovi team builds and reviews the platform variants from the submitted
+source repository. [Submission instructions](https://dev.jamovi.org/submit)
+
+## Remaining limitations
+
 - Medical Decision currently requires two observed levels of the index test.
   For an always-negative or always-positive test with both reference classes
   present, use the four-count Medical Decision Calculator with explicit zeros.
@@ -96,8 +104,3 @@ SHA-256 `8ac81c0a54028e50c4f5afb23d77ab7bed3666f10b7e13890b18c2fff829a377`
 - The numerical comparisons establish agreement on the tested inputs. They
   provide no clinical validation of a cutpoint, test, grading scale or model.
   Platform testing is scoped to macOS Apple Silicon, jamovi 28.17.0.
-
-Hold library submission pending confirmation of the distribution license. The
-jamovi team builds and reviews the platform variants from the submitted source
-repository.
-[Submission instructions](https://dev.jamovi.org/submit)

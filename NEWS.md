@@ -26,8 +26,13 @@
   the workbooks. The methods guide clarifies how to read target-prevalence point
   estimates alongside sample-prevalence confidence intervals.
 
+## jamovi library submission
+
+- The submission uses the OSL-3.0 option for `pander`, shipped through `epiR`.
+  The release gate recognizes the license in the bundled `pander/LICENSE`.
+
 See the [release review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.9_20261201.md) for
-validation and outstanding submission items.
+verification and the submission notes.
 
 # meddecide 1.1.8 (2026-11-30)
 

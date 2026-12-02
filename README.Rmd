@@ -185,4 +185,7 @@ If you use meddecide in your research or publications, please cite:
 
 ## License
 
-GPL (>= 2) — see the [LICENSE.md](LICENSE.md) file for details.
+meddecide is licensed under GPL (>= 2). The jamovi library submission uses the
+OSL-3.0 option for `pander`, a dependency of `epiR`. The module archive includes
+the OSL-3.0 license text shipped with `pander`.
+[meddecide license](LICENSE.md) · [Open Software License 3.0](https://opensource.org/license/OSL-3.0)
