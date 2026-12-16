@@ -6581,7 +6581,7 @@
                 "Çalışmaya özgü analiz planındaki tahmin hedefi (estimand) ve varsayımlara göre bir yöntem seçin."
             ],
             "Choose a step size that divides the threshold range to analyze all of it.": [
-                ""
+                "Aralığın tamamını analiz etmek için eşik aralığını tam bölen bir adım boyutu seçin."
             ],
             "Choose a unique rule label.": [
                 "Benzersiz bir kural etiketi seçin."
@@ -8145,9 +8145,6 @@
             ],
             "CT Scan": [
                 "BT Taraması"
-            ],
-            "Paired CT, MRI and biomarker results against pathology, with confidence intervals and predictive values at a supplied target prevalence.": [
-                "Patoloji sonuçlarına karşı değerlendirilen eşleştirilmiş BT, MRG ve biyobelirteç sonuçları. Güven aralıklarını ve girilen hedef prevalanstaki öngörü değerlerini içerir."
             ],
             "Current": [
                 "Mevcut"
@@ -10504,6 +10501,9 @@
             "Formulas Used": [
                 "Kullanılan Formüller"
             ],
+            "Four saved study designs for expected kappa confidence limits, power at a specified alternative and the expected lower limit at fixed N.": [
+                ""
+            ],
             "FP": [
                 "FP"
             ],
@@ -10532,7 +10532,7 @@
                 "Başlangıç özgüllüğü"
             ],
             "From the {lo}% threshold upwards, fewer than 10 patients are classified positive by {model} ({k} of the {total} thresholds analyzed).": [
-                ""
+                "%{lo} eşiğinden itibaren {model} 10'dan az hastayı pozitif sınıflıyor (analiz edilen {total} eşiğin {k} tanesi)."
             ],
             "Frozen evaluation requires a model version and an independently selected threshold. Use Development / exploratory for data-selected thresholds.": [
                 "Dondurulmuş değerlendirme bir model sürümü ve bağımsız olarak seçilmiş bir eşik gerektirir. Veriden seçilen eşikler için Geliştirme / keşifsel seçeneğini kullanın."
@@ -11390,10 +11390,10 @@
                 ""
             ],
             "In the analyzed rows the clinical rule recommends intervention for every patient, so its curve is the treat-all line.": [
-                ""
+                "Analiz edilen satırlarda klinik kural her hasta için müdahale öneriyor; bu nedenle eğrisi herkesi tedavi etme çizgisidir."
             ],
             "In the analyzed rows the clinical rule recommends intervention for no patient, so its curve is the treat-none line at zero.": [
-                ""
+                "Analiz edilen satırlarda klinik kural hiçbir hasta için müdahale önermiyor; bu nedenle eğrisi sıfırdaki hiç kimseyi tedavi etmeme çizgisidir."
             ],
             "In the simulations of Fluss et al. (2005) this empirical estimator, the most commonly used, had the worst overall bias and root mean square error of the four estimators compared (normal, transformed-normal, empirical and kernel); for the cutoff itself their results were more variable.": [
                 "Fluss ve ark. (2005) simülasyonlarında, en yaygın kullanılan bu ampirik kestirici, karşılaştırılan dört kestirici (normal, dönüştürülmüş normal, ampirik ve çekirdek) arasında genel olarak en kötü yanlılığa ve kök ortalama kare hataya sahipti; kesme noktasının kendisi için sonuçları daha değişkendi."
@@ -11927,7 +11927,7 @@
                 "Sıralı dereceler için ağırlıklı kappaya uygulanmaz; ordinal bir derecelendirme çalışmasında dereceleri nominal kategoriler olarak ele alın ya da ağırlıklı kappaya özgü bir yöntem kullanın."
             ],
             "It is computed correctly at that exact value, but it is not shown on the decision curve, and the surrounding rows come from the analyzed range.": [
-                ""
+                "Tam o değerde doğru şekilde hesaplanmıştır, ancak karar eğrisinde gösterilmez ve çevreleyen satırlar analiz edilen aralıktan gelir."
             ],
             "It is computed over all cutoffs and does not depend on which cutoff was selected.": [
                 "Tüm kesme noktaları üzerinden hesaplanır ve hangi kesme noktasının seçildiğine bağlı değildir."
@@ -12057,6 +12057,9 @@
             ],
             "Kappa sensitive to category prevalence": [
                 "Kappa kategori prevalansına duyarlıdır"
+            ],
+            "Kappa Study Planning": [
+                ""
             ],
             "kappa undefined": [
                 "kappa tanımsız"
@@ -13019,7 +13022,7 @@
                 "Tıbbi Karar Analizi"
             ],
             "Medical decision analysis for clinicians and pathologists. Diagnostic test accuracy: sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms, comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). ROC analysis: optimal cut-points, partial AUC, DeLong comparisons, NRI and IDI, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss' and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific agreement and related measures. Sample-size and power calculators for kappa studies are in the Power menu. Results support research and teaching; they do not replace clinical judgment. Report problems at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
-                "Klinisyenler ve patologlar için tıbbi karar analizi. Tanısal test doğruluğu: seçilen prevalansta duyarlılık, özgüllük, öngörü değerleri, tam aralıklar ve açık sıfır hücre kuralıyla olabilirlik oranları, Fagan nomogramları, testlerin karşılaştırılması ve birleştirilmesi, eşzamanlı ve ardışık testler ile altın standart olmadan analiz (gizli sınıf modelleri). ROC analizi: optimal kesim noktaları, kısmi AUC, DeLong karşılaştırmaları, NRI ve IDI, kalibrasyon ve sabit model doğrulaması. Karar eğrisi analizi ve LASSO lojistik öngörü modelleri. Değerlendiriciler arası güvenilirlik: Cohen, Fleiss ve ağırlıklı kappa, Krippendorff alfası, Gwet AC1/AC2, ICC, özgül uyum ve ilgili ölçütler. Kappa çalışmaları için örneklem büyüklüğü ve güç hesaplayıcıları Güç menüsündedir. Sonuçlar araştırma ve eğitimi destekler; klinik yargının yerini almaz. Sorunları <https://github.com/sbalci/ClinicoPathJamoviModule/issues/> adresinden bildirin."
+                ""
             ],
             "Medical Decision Calculator": [
                 "Tıbbi Karar Hesaplayıcı"
@@ -15287,10 +15290,10 @@
                 "Daha küçük referans standart grubunda yalnızca {n} olgu"
             ],
             "Only {n} events of the outcome are present in the analyzed cases.": [
-                ""
+                "Analiz edilen olgularda sonucun yalnızca {n} olayı mevcuttur."
             ],
             "Only {n} of the analyzed cases do not have the outcome.": [
-                ""
+                "Analiz edilen olgulardan yalnızca {n} tanesinde sonuç yoktur."
             ],
             "Only {positive} reference-positive and {negative} reference-negative observations are available. Estimates will be imprecise; inspect confidence intervals and justify sample size for the intended precision. This warning is not a clinical adequacy threshold.": [
                 "Yalnızca {positive} referans pozitif ve {negative} referans negatif gözlem mevcuttur. Tahminler kesin olmayacaktır; güven aralıklarını inceleyin ve amaçlanan kesinlik için örneklem büyüklüğünü gerekçelendirin. Bu uyarı klinik bir yeterlilik eşiği değildir."
@@ -15329,7 +15332,7 @@
                 "Yalnızca 1 uyumsuz çift var: tek bir çiftle McNemar testi p < 0.05 düzeyine ulaşamaz; bu nedenle testin anlamlı olmayan sonucu, testlerin farklı olup olmadığı hakkında hiçbir şey söylemez; doğruluk farkını ve eşleştirilmiş güven aralığını değerlendirin."
             ],
             "Only 1 event of the outcome is present in the analyzed cases.": [
-                ""
+                "Analiz edilen olgularda sonucun yalnızca 1 olayı mevcuttur."
             ],
             "Only 2 categories detected. For 2×2 tables, McNemar's test is more appropriate. Bhapkar test is designed for >2 categories.": [
                 "Yalnızca 2 kategori tespit edildi. 2×2 tablolar için McNemar testi daha uygundur. Bhapkar testi >2 kategori için tasarlanmıştır."
@@ -15796,6 +15799,9 @@
             "Paired cases": [
                 "Eşleştirilmiş olgular"
             ],
+            "Paired CT, MRI and biomarker results against pathology, with confidence intervals and predictive values at a supplied target prevalence.": [
+                ""
+            ],
             "Paired Difference Unavailable": [
                 "Eşleştirilmiş Fark Kullanılamıyor"
             ],
@@ -15997,14 +16003,11 @@
             "Pathologists linked through shared cases": [
                 "Ortak olgular aracılığıyla bağlantılı patologlar"
             ],
-            "Saved examples of nominal and ordinal agreement, diagnostic accuracy, target prevalence, count-based evaluation, and two-test strategies.": [
-                "Nominal ve ordinal uyum, tanısal doğruluk, hedef prevalans, sayımlara dayalı değerlendirme ve iki testli stratejiler için kaydedilmiş örnekler."
-            ],
             "Pathology Examples": [
                 ""
             ],
             "Pathology features for PanNEC and PanNET G3, with two LASSO logistic penalty choices on the same cross-validation folds.": [
-                "PanNEC ve PanNET G3 patoloji özellikleri. Aynı çapraz doğrulama bölümleri üzerinde LASSO lojistik regresyonu için iki ceza seçimini gösterir."
+                ""
             ],
             "patient": [
                 "hasta"
@@ -16876,11 +16879,11 @@
             "Predicted Probability": [
                 "Tahmin Edilen Olasılık"
             ],
+            "Predicted risks and observed events, with net benefit on two threshold grids, simultaneous bootstrap intervals and interventions avoided.": [
+                ""
+            ],
             "Predicted risks differing by at most sqrt(machine epsilon), approximately 1.5e-8, are treated as numerical ties in both continuous and categorical NRI. This prevents numerical roundoff from becoming reclassification and is not a threshold for clinical importance.": [
                 "En fazla sqrt(makine epsilonu), yaklaşık 1.5e-8, kadar farklı olan tahmini riskler hem sürekli hem kategorik NRI'de sayısal eşitlik olarak değerlendirilir. Bu, sayısal yuvarlamanın yeniden sınıflandırma sayılmasını önler; klinik önem eşiği değildir."
-            ],
-            "Predicted risks and observed events, with net benefit on two threshold grids, simultaneous bootstrap intervals and interventions avoided.": [
-                "Öngörülen riskler ve gözlenen olaylar. İki ayrı eşik dizisinde net yararı, eşzamanlı bootstrap güven aralıklarını ve önlenen girişimleri gösterir."
             ],
             "Prediction column: %1$s. Reference annotators: %2$s.": [
                 "Tahmin sütunu: %1$s. Referans işaretleyiciler: %2$s."
@@ -18583,6 +18586,9 @@
             "Save Variables": [
                 "Değişkenleri Kaydet"
             ],
+            "Saved examples of nominal and ordinal agreement, diagnostic accuracy, target prevalence, count-based evaluation, and two-test strategies.": [
+                ""
+            ],
             "Saved Plot Needs Recalculation": [
                 "Kaydedilmiş Grafiğin Yeniden Hesaplanması Gerekiyor"
             ],
@@ -19304,7 +19310,7 @@
                 "Simülasyonla bulunan güç belirtilen gücün altında."
             ],
             "Simulated teaching example: 190 patients and three imperfect binary diagnostic tests, with latent-class bootstrap intervals and agreement against an all-positive reference rule.": [
-                "Simülasyonla oluşturulmuş eğitim örneği. 190 hasta ve hatasız olmayan üç ikili tanı testi için gizli sınıf modelinin bootstrap güven aralıklarını ve tüm testler pozitif olduğunda referansı pozitif sayan kurala göre uyumu gösterir."
+                ""
             ],
             "Simultaneous band (whole curve at once)": [
                 "Eşzamanlı bant (tüm eğri bir kerede)"
@@ -20663,7 +20669,7 @@
                 "Analiz, tahmin model(ler)inizi kullanmanın tüm hastaları tedavi etmekten veya hiçbir hastayı tedavi etmemekten daha fazla klinik fayda sağlayıp sağlamadığını gösterecektir."
             ],
             "The analyzed cases contain {events} patients with the outcome and {nonevents} without it, an exact {ratio} ratio of patients with the outcome to patients without it, as a case-control design that samples a fixed number of controls per case (or of cases per control) would produce.": [
-                ""
+                "Analiz edilen olgularda sonucu olan {events} ve olmayan {nonevents} hasta var; bu, sonucu olan hastaların olmayanlara tam olarak {ratio} oranıdır ve olgu başına (ya da kontrol başına) sabit sayıda kontrol (ya da olgu) örnekleyen bir olgu-kontrol tasarımının üreteceği orandır."
             ],
             "The annotators tied on %1$d of %2$d cases (no single most-frequent label). %3$d of those could not be resolved under the selected tie-breaking rule and are excluded from the strict-consensus figures; the remainder were resolved by that rule. Strict agreement is sensitive to this choice when ties are common.": [
                 "İşaretleyiciler %1$d/%2$d olguda eşit oylu kaldı (en sık verilen tek bir etiket yok). Bunlardan %3$d tanesi seçilen eşitlik bozma kuralıyla çözülemedi ve katı uzlaşı değerlerinin dışında bırakıldı; geri kalanlar bu kuralla çözüldü. Eşitlikler sık olduğunda katı uyum bu seçime duyarlıdır."
@@ -21794,10 +21800,10 @@
                 "Girilen prevalans {prevalence}. %50'den bu kadar uzak bir prevalansta öngörü değerleri hata oranlarına güçlü biçimde bağlıdır: düşük prevalansta özgüllükteki küçük bir değişiklik PÖD'ü belirgin biçimde değiştirir, yüksek prevalansta ise duyarlılıktaki küçük bir değişiklik NÖD'ü değiştirir."
             ],
             "The table reports a row at {value}, which falls outside the analyzed threshold range of {lo}% to {hi}%.": [
-                ""
+                "Tablo, analiz edilen %{lo} ila %{hi} eşik aralığının dışına düşen {value} değerinde bir satır bildirmektedir."
             ],
             "The table reports rows at {values}, which fall outside the analyzed threshold range of {lo}% to {hi}%.": [
-                ""
+                "Tablo, analiz edilen %{lo} ila %{hi} eşik aralığının dışına düşen {values} değerlerinde satırlar bildirmektedir."
             ],
             "The tables show these cells, with the reason in their notes.": [
                 "Tablolar bu hücreleri ve gerekçelerini notlarda gösterir."
@@ -22007,7 +22013,7 @@
                 ""
             ],
             "They are computed correctly at those exact values, but they are not shown on the decision curve, and the surrounding rows come from the analyzed range.": [
-                ""
+                "Tam o değerlerde doğru şekilde hesaplanmıştır, ancak karar eğrisinde gösterilmez ve çevreleyen satırlar analiz edilen aralıktan gelir."
             ],
             "They are imprecise below about 200 patients with and 200 without the event (Van Calster et al. 2019); this sample has %1$s with and %2$s without. Sampling noise alone inflates them, so a well-calibrated model can look miscalibrated, and a small value is no proof of good calibration either.": [
                 "Olayı olan yaklaşık 200 ve olayı olmayan 200 hastanın altında bu değerlerin kesinliği düşüktür (Van Calster ve ark. 2019); bu örneklemde olayı olan %1$s ve olayı olmayan %2$s hasta var. Yalnızca örnekleme gürültüsü bu değerleri şişirir; bu nedenle iyi kalibre edilmiş bir model kötü kalibre edilmiş gibi görünebilir ve küçük bir değer de iyi kalibrasyonun kanıtı değildir."
@@ -22583,7 +22589,7 @@
                 "Troponin + EKG (yalnızca demo)"
             ],
             "Troponin, BNP and creatinine for ROC comparisons, empirical and LOESS-smoothed cutpoints, and high-specificity partial AUC.": [
-                "ROC karşılaştırmaları, ampirik ve LOESS ile düzleştirilmiş kesim noktaları ve yüksek özgüllük aralığında kısmi EAA için troponin, BNP ve kreatinin sonuçları."
+                ""
             ],
             "True Negative": [
                 "Gerçek Negatif"
@@ -23738,7 +23744,7 @@
                 "Küçük grupta %1$s hasta bulunduğundan DeLong aralığı yaklaşıktır ve fazla dar olma eğilimindedir; bu nedenle hiçbir bilgi taşımayan bir belirteç burada güven düzeyinin ima ettiğinden biraz daha sık işaretlenir."
             ],
             "With a step of {step}%, the threshold grid starting at {lo}% stops at {last}%, so thresholds above it, up to the requested maximum of {hi}%, are not analyzed.": [
-                ""
+                "%{step} adımla, %{lo} değerinden başlayan eşik ızgarası %{last} değerinde durur; bu nedenle bunun üzerindeki, istenen en yüksek değer olan %{hi} değerine kadarki eşikler analiz edilmez."
             ],
             "With an anticipated kappa of {kappa0} and these proportions, even 1,000,000 subjects, up to six raters and a significance level of 0.20 (the largest this analysis allows) leave the expected lower bound below 0.40, so changing the sample size, the raters or the significance level cannot support a claim of moderate or better reliability here.": [
                 "Beklenen kappa {kappa0} ve bu oranlarla, 1.000.000 olgu, altıya kadar değerlendirici ve 0.20 anlamlılık düzeyi bile (bu analizin izin verdiği en büyük değerler) beklenen alt sınırı 0.40'ın altında bırakır; bu nedenle örneklem büyüklüğünü, değerlendiricileri veya anlamlılık düzeyini değiştirmek burada orta veya daha iyi düzeyde bir güvenilirlik iddiasını destekleyemez."
@@ -24033,12 +24039,6 @@
             ],
             "τ² Between-Study Variance": [
                 "τ² Çalışmalar Arası Varyans"
-            ],
-            "Kappa Study Planning": [
-                "Kappa Çalışması Planlama"
-            ],
-            "Four saved study designs for expected kappa confidence limits, power at a specified alternative and the expected lower limit at fixed N.": [
-                "Kappa için beklenen güven sınırları, belirli bir alternatif kappa düzeyinde güç ve sabit örneklem büyüklüğünde beklenen alt sınır için kaydedilmiş dört çalışma tasarımı."
             ]
         }
     }

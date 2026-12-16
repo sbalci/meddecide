@@ -8146,9 +8146,6 @@
             "CT Scan": [
                 ""
             ],
-            "Paired CT, MRI and biomarker results against pathology, with confidence intervals and predictive values at a supplied target prevalence.": [
-                ""
-            ],
             "Current": [
                 ""
             ],
@@ -10504,6 +10501,9 @@
             "Formulas Used": [
                 ""
             ],
+            "Four saved study designs for expected kappa confidence limits, power at a specified alternative and the expected lower limit at fixed N.": [
+                ""
+            ],
             "FP": [
                 ""
             ],
@@ -12056,6 +12056,9 @@
                 ""
             ],
             "Kappa sensitive to category prevalence": [
+                ""
+            ],
+            "Kappa Study Planning": [
                 ""
             ],
             "kappa undefined": [
@@ -15796,6 +15799,9 @@
             "Paired cases": [
                 ""
             ],
+            "Paired CT, MRI and biomarker results against pathology, with confidence intervals and predictive values at a supplied target prevalence.": [
+                ""
+            ],
             "Paired Difference Unavailable": [
                 ""
             ],
@@ -15995,9 +16001,6 @@
                 ""
             ],
             "Pathologists linked through shared cases": [
-                ""
-            ],
-            "Saved examples of nominal and ordinal agreement, diagnostic accuracy, target prevalence, count-based evaluation, and two-test strategies.": [
                 ""
             ],
             "Pathology Examples": [
@@ -16876,10 +16879,10 @@
             "Predicted Probability": [
                 ""
             ],
-            "Predicted risks differing by at most sqrt(machine epsilon), approximately 1.5e-8, are treated as numerical ties in both continuous and categorical NRI. This prevents numerical roundoff from becoming reclassification and is not a threshold for clinical importance.": [
+            "Predicted risks and observed events, with net benefit on two threshold grids, simultaneous bootstrap intervals and interventions avoided.": [
                 ""
             ],
-            "Predicted risks and observed events, with net benefit on two threshold grids, simultaneous bootstrap intervals and interventions avoided.": [
+            "Predicted risks differing by at most sqrt(machine epsilon), approximately 1.5e-8, are treated as numerical ties in both continuous and categorical NRI. This prevents numerical roundoff from becoming reclassification and is not a threshold for clinical importance.": [
                 ""
             ],
             "Prediction column: %1$s. Reference annotators: %2$s.": [
@@ -18581,6 +18584,9 @@
                 ""
             ],
             "Save Variables": [
+                ""
+            ],
+            "Saved examples of nominal and ordinal agreement, diagnostic accuracy, target prevalence, count-based evaluation, and two-test strategies.": [
                 ""
             ],
             "Saved Plot Needs Recalculation": [
@@ -24032,12 +24038,6 @@
                 ""
             ],
             "τ² Between-Study Variance": [
-                ""
-            ],
-            "Kappa Study Planning": [
-                ""
-            ],
-            "Four saved study designs for expected kappa confidence limits, power at a specified alternative and the expected lower limit at fixed N.": [
                 ""
             ]
         }

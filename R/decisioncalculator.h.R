@@ -810,7 +810,7 @@ decisioncalculatorBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6C
             super$initialize(
                 package = "meddecide",
                 name = "decisioncalculator",
-                version = c(1,1,9),
+                version = c(1,2,0),
                 options = options,
                 results = decisioncalculatorResults$new(options=options),
                 data = data,

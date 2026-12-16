@@ -1,12 +1,12 @@
 ---
 title: Medical Decision, Diagnostic Accuracy and Agreement Analysis
 name: meddecide
-version: 1.1.9
+version: 1.2.0
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-12-01'
+date: '2026-12-05'
 type: R
 description: >
   Medical decision analysis for clinicians and pathologists. Diagnostic test
@@ -327,8 +327,8 @@ datasets:
   - name: Kappa Study Planning
     path: kappa_study_planning.omv
     description: >-
-      Four saved study designs for expected kappa confidence limits, power
-      at a specified alternative and the expected lower limit at fixed N.
+      Four saved study designs for expected kappa confidence limits, power at a
+      specified alternative and the expected lower limit at fixed N.
     tags:
       - Kappa
       - Sample Size

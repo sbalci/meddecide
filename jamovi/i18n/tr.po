@@ -14912,6 +14912,8 @@ msgstr ""
 #: R/decisioncurve.b.R
 msgid "Choose a step size that divides the threshold range to analyze all of it."
 msgstr ""
+"Aralığın tamamını analiz etmek için eşik aralığını tam bölen bir adım boyutu "
+"seçin."
 
 #: R/decisioncurve.b.R
 msgid "Choose a unique rule label."
@@ -17831,15 +17833,6 @@ msgstr "Çapraz doğrulama grafiği"
 #: R/sequentialtests.b.R
 msgid "CT Scan"
 msgstr "BT Taraması"
-
-#: package/datasets/ImagingTestsComparison.description
-msgid ""
-"Paired CT, MRI and biomarker results against pathology, with confidence "
-"intervals and predictive values at a supplied target prevalence."
-msgstr ""
-"Patoloji sonuçlarına karşı değerlendirilen eşleştirilmiş BT, MRG ve "
-"biyobelirteç sonuçları. Güven aralıklarını ve girilen hedef "
-"prevalanstaki öngörü değerlerini içerir."
 
 #: R/decisioncalculator.b.R
 msgid "Current"
@@ -20870,7 +20863,11 @@ msgid ""
 "AUCs below 0.5 in that direction, so a difference involving any of them "
 "reflects reading that marker backwards, not which marker discriminates "
 "better."
-msgstr "Her belirteç seçilen Sınıflandırma Yönünde karşılaştırılır. %s bu yönde 0.5'in altında AUC'ye sahiptir; bu nedenle bunlardan herhangi birini içeren bir fark, hangi belirtecin daha iyi ayırt ettiğini değil, o belirtecin ters yönde okunduğunu yansıtır."
+msgstr ""
+"Her belirteç seçilen Sınıflandırma Yönünde karşılaştırılır. %s bu yönde "
+"0.5'in altında AUC'ye sahiptir; bu nedenle bunlardan herhangi birini içeren "
+"bir fark, hangi belirtecin daha iyi ayırt ettiğini değil, o belirtecin ters "
+"yönde okunduğunu yansıtır."
 
 #: R/agreement.b.R
 msgid "Every model-based estimate, with confidence intervals."
@@ -22858,6 +22855,12 @@ msgstr ""
 msgid "Formulas Used"
 msgstr "Kullanılan Formüller"
 
+#: package/datasets/KappaStudyPlanning.description
+msgid ""
+"Four saved study designs for expected kappa confidence limits, power at a "
+"specified alternative and the expected lower limit at fixed N."
+msgstr ""
+
 #: decisioncalculator/ui[5][1][1][1]/fp1.label
 #: decisioncalculator/ui[5][2][1][1]/fp2.label
 #: decisioncombine/results/combinationTable.columns.title
@@ -22915,6 +22918,8 @@ msgid ""
 "From the {lo}% threshold upwards, fewer than 10 patients are classified "
 "positive by {model} ({k} of the {total} thresholds analyzed)."
 msgstr ""
+"%{lo} eşiğinden itibaren {model} 10'dan az hastayı pozitif sınıflıyor "
+"(analiz edilen {total} eşiğin {k} tanesi)."
 
 #: R/enhancedROC.b.R
 msgid ""
@@ -24575,12 +24580,16 @@ msgid ""
 "In the analyzed rows the clinical rule recommends intervention for every "
 "patient, so its curve is the treat-all line."
 msgstr ""
+"Analiz edilen satırlarda klinik kural her hasta için müdahale öneriyor; bu "
+"nedenle eğrisi herkesi tedavi etme çizgisidir."
 
 #: R/decisioncurve.b.R
 msgid ""
 "In the analyzed rows the clinical rule recommends intervention for no "
 "patient, so its curve is the treat-none line at zero."
 msgstr ""
+"Analiz edilen satırlarda klinik kural hiçbir hasta için müdahale önermiyor; "
+"bu nedenle eğrisi sıfırdaki hiç kimseyi tedavi etmeme çizgisidir."
 
 #: R/enhancedROC.b.R
 msgid ""
@@ -25707,6 +25716,8 @@ msgid ""
 "It is computed correctly at that exact value, but it is not shown on the "
 "decision curve, and the surrounding rows come from the analyzed range."
 msgstr ""
+"Tam o değerde doğru şekilde hesaplanmıştır, ancak karar eğrisinde "
+"gösterilmez ve çevreleyen satırlar analiz edilen aralıktan gelir."
 
 #: R/enhancedROC.b.R
 msgid ""
@@ -26096,6 +26107,10 @@ msgstr "Kappa Parametreleri:"
 #: R/agreement.b.R
 msgid "Kappa sensitive to category prevalence"
 msgstr "Kappa kategori prevalansına duyarlıdır"
+
+#: package/datasets/KappaStudyPlanning.name
+msgid "Kappa Study Planning"
+msgstr ""
 
 #: R/agreement.b.R
 msgid "kappa undefined"
@@ -28028,20 +28043,6 @@ msgid ""
 "research and teaching; they do not replace clinical judgment. Report "
 "problems at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>."
 msgstr ""
-"Klinisyenler ve patologlar için tıbbi karar analizi. Tanısal test doğruluğu: "
-"seçilen prevalansta duyarlılık, özgüllük, öngörü değerleri, tam aralıklar ve "
-"açık sıfır hücre kuralıyla olabilirlik oranları, Fagan nomogramları, "
-"testlerin karşılaştırılması ve birleştirilmesi, eşzamanlı ve ardışık testler "
-"ile altın standart olmadan analiz (gizli sınıf modelleri). ROC analizi: "
-"optimal kesim noktaları, kısmi AUC, DeLong karşılaştırmaları, NRI ve IDI, "
-"kalibrasyon ve sabit model doğrulaması. Karar eğrisi analizi ve LASSO "
-"lojistik öngörü modelleri. Değerlendiriciler arası güvenilirlik: Cohen, "
-"Fleiss ve ağırlıklı kappa, Krippendorff alfası, Gwet AC1/AC2, ICC, özgül "
-"uyum ve ilgili ölçütler. Kappa çalışmaları için örneklem büyüklüğü ve güç "
-"hesaplayıcıları Güç menüsündedir. Sonuçlar araştırma ve eğitimi destekler; "
-"klinik yargının yerini almaz. Sorunları "
-"<https://github.com/sbalci/ClinicoPathJamoviModule/issues/> adresinden "
-"bildirin."
 
 #: package/analyses/decisioncalculator.title
 #: package/analyses/decisioncalculator.menuTitle
@@ -32740,11 +32741,11 @@ msgstr "Daha küçük referans standart grubunda yalnızca {n} olgu"
 
 #: R/decisioncurve.b.R
 msgid "Only {n} events of the outcome are present in the analyzed cases."
-msgstr ""
+msgstr "Analiz edilen olgularda sonucun yalnızca {n} olayı mevcuttur."
 
 #: R/decisioncurve.b.R
 msgid "Only {n} of the analyzed cases do not have the outcome."
-msgstr ""
+msgstr "Analiz edilen olgulardan yalnızca {n} tanesinde sonuç yoktur."
 
 #: R/decisioncalculator.b.R
 msgid ""
@@ -32910,7 +32911,7 @@ msgstr ""
 
 #: R/decisioncurve.b.R
 msgid "Only 1 event of the outcome is present in the analyzed cases."
-msgstr ""
+msgstr "Analiz edilen olgularda sonucun yalnızca 1 olayı mevcuttur."
 
 #: R/agreement.b.R
 msgid ""
@@ -33850,6 +33851,12 @@ msgstr "Eşleştirilmiş uyum hatası: %s"
 msgid "Paired cases"
 msgstr "Eşleştirilmiş olgular"
 
+#: package/datasets/ImagingTestsComparison.description
+msgid ""
+"Paired CT, MRI and biomarker results against pathology, with confidence "
+"intervals and predictive values at a supplied target prevalence."
+msgstr ""
+
 #: R/decisioncompare.b.R
 msgid "Paired Difference Unavailable"
 msgstr "Eşleştirilmiş Fark Kullanılamıyor"
@@ -34199,15 +34206,6 @@ msgstr "Patologlar"
 msgid "Pathologists linked through shared cases"
 msgstr "Ortak olgular aracılığıyla bağlantılı patologlar"
 
-#: package/datasets/HistopathologyDiagnosticandAgreementExamples.description
-msgid ""
-"Saved examples of nominal and ordinal agreement, diagnostic accuracy, target "
-"prevalence, count-based evaluation, and two-test strategies."
-msgstr ""
-"Nominal ve ordinal uyum, tanısal doğruluk, hedef prevalans, sayımlara "
-"dayalı değerlendirme ve iki testli stratejiler için kaydedilmiş "
-"örnekler."
-
 #: R/agreement.b.R
 msgid "Pathology Examples"
 msgstr ""
@@ -34217,9 +34215,6 @@ msgid ""
 "Pathology features for PanNEC and PanNET G3, with two LASSO logistic penalty "
 "choices on the same cross-validation folds."
 msgstr ""
-"PanNEC ve PanNET G3 patoloji özellikleri. Aynı çapraz doğrulama "
-"bölümleri üzerinde LASSO lojistik regresyonu için iki ceza seçimini "
-"gösterir."
 
 #: decisioncalculator/options/analysisUnit.default
 msgid "patient"
@@ -36008,6 +36003,12 @@ msgstr ""
 msgid "Predicted Probability"
 msgstr "Tahmin Edilen Olasılık"
 
+#: package/datasets/CardiacRiskModels.description
+msgid ""
+"Predicted risks and observed events, with net benefit on two threshold "
+"grids, simultaneous bootstrap intervals and interventions avoided."
+msgstr ""
+
 #: R/psychopdaROC.b.R
 msgid ""
 "Predicted risks differing by at most sqrt(machine epsilon), approximately "
@@ -36019,15 +36020,6 @@ msgstr ""
 "riskler hem sürekli hem kategorik NRI'de sayısal eşitlik olarak "
 "değerlendirilir. Bu, sayısal yuvarlamanın yeniden sınıflandırma sayılmasını "
 "önler; klinik önem eşiği değildir."
-
-#: package/datasets/CardiacRiskModels.description
-msgid ""
-"Predicted risks and observed events, with net benefit on two threshold "
-"grids, simultaneous bootstrap intervals and interventions avoided."
-msgstr ""
-"Öngörülen riskler ve gözlenen olaylar. İki ayrı eşik dizisinde net "
-"yararı, eşzamanlı bootstrap güven aralıklarını ve önlenen girişimleri "
-"gösterir."
 
 #: R/agreement.b.R
 msgid "Prediction column: %1$s. Reference annotators: %2$s."
@@ -39330,6 +39322,12 @@ msgstr "Veriye kaydet"
 msgid "Save Variables"
 msgstr "Değişkenleri Kaydet"
 
+#: package/datasets/HistopathologyDiagnosticandAgreementExamples.description
+msgid ""
+"Saved examples of nominal and ordinal agreement, diagnostic accuracy, target "
+"prevalence, count-based evaluation, and two-test strategies."
+msgstr ""
+
 #: R/enhancedROC.b.R
 msgid "Saved Plot Needs Recalculation"
 msgstr "Kaydedilmiş Grafiğin Yeniden Hesaplanması Gerekiyor"
@@ -40835,10 +40833,6 @@ msgid ""
 "diagnostic tests, with latent-class bootstrap intervals and agreement "
 "against an all-positive reference rule."
 msgstr ""
-"Simülasyonla oluşturulmuş eğitim örneği. 190 hasta ve hatasız olmayan üç "
-"ikili tanı testi için gizli sınıf modelinin bootstrap güven aralıklarını "
-"ve tüm testler pozitif olduğunda referansı pozitif sayan kurala göre "
-"uyumu gösterir."
 
 #: decisioncurve/options/ciBand/simultaneous.title
 msgid "Simultaneous band (whole curve at once)"
@@ -43439,10 +43433,9 @@ msgid ""
 "calculation estimates power at that lower value. The two-sided test can "
 "reject the null for a difference in either direction."
 msgstr ""
-"Alternatif kappa ({kappa1}), sıfır hipotezindeki kappa değerinden "
-"({kappa0}) düşüktür. Bu hesaplama gücü bu daha düşük değer için tahmin "
-"eder. İki yönlü test, her iki yöndeki fark için de sıfır hipotezini "
-"reddedebilir."
+"Alternatif kappa ({kappa1}), sıfır hipotezindeki kappa değerinden ({kappa0}) "
+"düşüktür. Bu hesaplama gücü bu daha düşük değer için tahmin eder. İki yönlü "
+"test, her iki yöndeki fark için de sıfır hipotezini reddedebilir."
 
 #: R/agreement.b.R
 msgid "The analysis automatically selects appropriate statistics based on data type:"
@@ -43488,6 +43481,10 @@ msgid ""
 "to patients without it, as a case-control design that samples a fixed number "
 "of controls per case (or of cases per control) would produce."
 msgstr ""
+"Analiz edilen olgularda sonucu olan {events} ve olmayan {nonevents} hasta "
+"var; bu, sonucu olan hastaların olmayanlara tam olarak {ratio} oranıdır ve "
+"olgu başına (ya da kontrol başına) sabit sayıda kontrol (ya da olgu) "
+"örnekleyen bir olgu-kontrol tasarımının üreteceği orandır."
 
 #: R/agreement.b.R
 msgid ""
@@ -47356,12 +47353,16 @@ msgid ""
 "The table reports a row at {value}, which falls outside the analyzed "
 "threshold range of {lo}% to {hi}%."
 msgstr ""
+"Tablo, analiz edilen %{lo} ila %{hi} eşik aralığının dışına düşen {value} "
+"değerinde bir satır bildirmektedir."
 
 #: R/decisioncurve.b.R
 msgid ""
 "The table reports rows at {values}, which fall outside the analyzed "
 "threshold range of {lo}% to {hi}%."
 msgstr ""
+"Tablo, analiz edilen %{lo} ila %{hi} eşik aralığının dışına düşen {values} "
+"değerlerinde satırlar bildirmektedir."
 
 #: R/decisioncombine.b.R
 msgid "The tables show these cells, with the reason in their notes."
@@ -48071,6 +48072,8 @@ msgid ""
 "They are computed correctly at those exact values, but they are not shown on "
 "the decision curve, and the surrounding rows come from the analyzed range."
 msgstr ""
+"Tam o değerlerde doğru şekilde hesaplanmıştır, ancak karar eğrisinde "
+"gösterilmez ve çevreleyen satırlar analiz edilen aralıktan gelir."
 
 #: R/enhancedROC.b.R
 msgid ""
@@ -49511,9 +49514,6 @@ msgid ""
 "Troponin, BNP and creatinine for ROC comparisons, empirical and "
 "LOESS-smoothed cutpoints, and high-specificity partial AUC."
 msgstr ""
-"ROC karşılaştırmaları, ampirik ve LOESS ile düzleştirilmiş kesim "
-"noktaları ve yüksek özgüllük aralığında kısmi EAA için troponin, BNP ve "
-"kreatinin sonuçları."
 
 #: R/decision.b.R
 #: decisioncurve/results/decisionConsequencesTable.columns.title
@@ -51840,6 +51840,9 @@ msgid ""
 "{last}%, so thresholds above it, up to the requested maximum of {hi}%, are "
 "not analyzed."
 msgstr ""
+"%{step} adımla, %{lo} değerinden başlayan eşik ızgarası %{last} değerinde "
+"durur; bu nedenle bunun üzerindeki, istenen en yüksek değer olan %{hi} "
+"değerine kadarki eşikler analiz edilmez."
 
 #: R/kappaSizeFixedN.b.R
 msgid ""
@@ -52727,6 +52730,67 @@ msgstr "τ² Çalışmalar Arası Varyans"
 #~ "tabanlı aralığı etkinleştirmek için 'vcd' paketini kurun. Sıfır-SH aralığı "
 #~ "kappa yüksek olduğunda fazla dardır; bu nedenle onu iyimser kabul edin."
 
+#~ msgid "%s%%, identical in every case: beyond the %s%% margin"
+#~ msgstr "%%%s, her vakada aynı: %%%s marjının ötesinde"
+
+#~ msgid "<strong>DOR &lt; 5:</strong> Limited discriminative ability"
+#~ msgstr "<strong>DOR &lt; 5:</strong> Sınırlı ayırt etme gücü"
+
+#~ msgid "<strong>DOR > 25:</strong> Excellent overall discriminative ability"
+#~ msgstr "<strong>DOR > 25:</strong> Mükemmel genel ayırt etme gücü"
+
+#~ msgid "<strong>DOR 10-25:</strong> Good discriminative ability"
+#~ msgstr "<strong>DOR 10-25:</strong> İyi ayırt etme gücü"
+
+#~ msgid "<strong>DOR 5-10:</strong> Moderate discriminative ability"
+#~ msgstr "<strong>DOR 5-10:</strong> Orta ayırt etme gücü"
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> a negative result reduces, but does not "
+#~ "remove, the possibility of disease at this sensitivity."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu duyarlılık düzeyinde negatif bir sonuç hastalık "
+#~ "olasılığını azaltır ancak tamamen ortadan kaldırmaz."
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> at this sensitivity a substantial "
+#~ "proportion of diseased patients are expected to test negative."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu duyarlılık düzeyinde hastalıklı hastaların önemli "
+#~ "bir bölümünün negatif sonuç vermesi beklenir."
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> at this specificity a large share of "
+#~ "positive results are expected to be false positives."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların büyük bir "
+#~ "kısmının yanlış pozitif olması beklenir."
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> at this specificity an appreciable share of "
+#~ "positive results are expected to be false positives."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların kayda değer "
+#~ "bir kısmının yanlış pozitif olması beklenir."
+
+#~ msgid ""
+#~ "A percentage CI is not available where the comparison mean cannot be "
+#~ "distinguished from zero; such a difference is inconclusive."
+#~ msgstr ""
+#~ "Karşılaştırma ortalamasının sıfırdan ayırt edilemediği durumlarda yüzde GA "
+#~ "hesaplanamaz; böyle bir fark belirsizdir."
+
+#~ msgid ""
+#~ "A single region differs from the reference by about %s%% (root-mean-square "
+#~ "relative difference, which includes any systematic offset). Averaging "
+#~ "several regions per case reduces the random part of this difference by about "
+#~ "the square root of their number."
+#~ msgstr ""
+#~ "Tek bir bölge referanstan yaklaşık %%%s farklıdır (herhangi bir sistematik "
+#~ "sapmayı da içeren kök ortalama kare göreli fark). Vaka başına birkaç "
+#~ "bölgenin ortalamasını almak, bu farkın rastgele kısmını yaklaşık olarak "
+#~ "bölge sayısının karekökü oranında azaltır."
+
 #~ msgid "Alpha for Confidence Intervals"
 #~ msgstr "Güven Aralıkları İçin Alfa"
 
@@ -52786,6 +52850,26 @@ msgstr "τ² Çalışmalar Arası Varyans"
 
 #~ msgid "Clinical Range Highlight"
 #~ msgstr "Klinik Aralık Vurgulama"
+
+#~ msgid ""
+#~ "Correlation CIs use the Fisher z transformation with the Spearman variance "
+#~ "of Bonett & Wright (2000); the CI of the mean correlation uses the smallest "
+#~ "number of pairs and is conservative. Coverage falls below 95% when r is "
+#~ "above about 0.97."
+#~ msgstr ""
+#~ "Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z "
+#~ "dönüşümünü kullanır; ortalama korelasyonun GA'sı en küçük çift sayısını "
+#~ "kullanır ve konservatiftir. r yaklaşık 0.97'nin üzerinde olduğunda kapsama "
+#~ "oranı %95'in altına düşer."
+
+#~ msgid ""
+#~ "Correlation CIs use the Fisher z transformation with the Spearman variance "
+#~ "of Bonett & Wright (2000). Coverage falls below 95% when r is above about "
+#~ "0.97."
+#~ msgstr ""
+#~ "Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z "
+#~ "dönüşümünü kullanır. r yaklaşık 0.97'nin üzerinde olduğunda kapsama oranı "
+#~ "%95'in altına düşer."
 
 #~ msgid "Cost Ratio (FP:FN)"
 #~ msgstr "Maliyet Oranı (YP:YN)"
@@ -52891,6 +52975,9 @@ msgstr "τ² Çalışmalar Arası Varyans"
 #~ msgid "Prior Prevalence Value"
 #~ msgstr "Öncül Prevalans Değeri"
 
+#~ msgid "Proportional-hazards SROC model does not fit"
+#~ msgstr "Orantılı tehlikeler SROC modeli uygun değil"
+
 #~ msgid "Quantile Positions"
 #~ msgstr "Kantil Konumları"
 
@@ -52899,6 +52986,20 @@ msgstr "τ² Çalışmalar Arası Varyans"
 
 #~ msgid "Reference Test for IDI/NRI"
 #~ msgstr "IDI/NRI için Referans Test"
+
+#~ msgid ""
+#~ "Region '%s' differs from region '%s' by exactly %s in every case (%s%% of "
+#~ "their mean)."
+#~ msgstr ""
+#~ "'%s' bölgesi, her vakada '%s' bölgesinden tam olarak %s farklıdır (iki "
+#~ "bölgenin ortalamasının %%%s kadarı)."
+
+#~ msgid ""
+#~ "Region '%s' differs from the reference by exactly %s in every case (%s%% of "
+#~ "the reference mean)."
+#~ msgstr ""
+#~ "'%s' bölgesi, her vakada referanstan tam olarak %s farklıdır (referans "
+#~ "ortalamasının %%%s kadarı)."
 
 #~ msgid "Resource Utilization Analysis"
 #~ msgstr "Kaynak Kullanımı Analizi"
@@ -52914,6 +53015,34 @@ msgstr "τ² Çalışmalar Arası Varyans"
 
 #~ msgid "Sensitivity/Specificity vs threshold"
 #~ msgstr "Duyarlılık/Özgüllük - eşik"
+
+#~ msgid ""
+#~ "Single regions of a case differ by about %s%% (root-mean-square within-case "
+#~ "CV). Averaging several regions per case reduces this by about the square "
+#~ "root of their number."
+#~ msgstr ""
+#~ "Bir vakanın tek tek bölgeleri yaklaşık %%%s farklılık gösterir (vaka içi "
+#~ "CV'nin karesel ortalaması). Vaka başına birkaç bölgenin ortalamasının "
+#~ "alınması bu değeri yaklaşık olarak bölge sayısının kareköküne böler."
+
+#~ msgid ""
+#~ "Systematic differences from the reference measurement were assessed for each "
+#~ "region, and for the mean of all regions, with paired t-tests (mean "
+#~ "difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a "
+#~ "margin of %s%% of the reference mean, a difference was ruled out when its "
+#~ "90%% CI lay within the margin (two one-sided tests) and considered material "
+#~ "when a CI adjusted for the number of comparisons (Bonferroni) lay entirely "
+#~ "beyond it; the CIs of the percentage difference are Fieller intervals, which "
+#~ "allow for the uncertainty in the reference mean."
+#~ msgstr ""
+#~ "Referans ölçümünden sistematik farklar, her bölge ve tüm bölgelerin "
+#~ "ortalaması için eşleştirilmiş t-testleri (%%95 GA ile ortalama fark) ve "
+#~ "Bland-Altman %%95 uyum sınırları ile değerlendirildi. Referans ortalamasının "
+#~ "%%%s kadarı olan bir marj ile, bir farkın %%90 GA'sı marj içinde kaldığında "
+#~ "fark dışlandı (iki tek yönlü test), karşılaştırma sayısına göre düzeltilmiş "
+#~ "bir GA (Bonferroni) tamamen marjın ötesinde kaldığında ise fark önemli kabul "
+#~ "edildi; yüzde farkın GA'ları, referans ortalamasındaki belirsizliği hesaba "
+#~ "katan Fieller aralıklarıdır."
 
 #~ msgid "Test 1 Negative Level"
 #~ msgstr "Test 1 Negatif Düzey"
@@ -52936,21 +53065,136 @@ msgstr "τ² Çalışmalar Arası Varyans"
 #~ msgid "Test 3 Positive Level"
 #~ msgstr "Test 3 Pozitif Düzey"
 
+#~ msgid ""
+#~ "The bivariate model gives no usable curve here either; if most study points "
+#~ "also fall below the diagonal, check the TP/FP/FN/TN column assignment."
+#~ msgstr ""
+#~ "İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışma "
+#~ "noktalarının çoğu da köşegenin altındaysa TP/FP/FN/TN sütun atamalarını "
+#~ "kontrol edin."
+
+#~ msgid ""
+#~ "The mean of all regions differs from the reference by exactly %s in every "
+#~ "case (%s%% of the reference mean)."
+#~ msgstr ""
+#~ "Tüm bölgelerin ortalaması her vakada referanstan tam olarak %s farklıdır "
+#~ "(referans ortalamasının %%%s kadarı)."
+
+#~ msgid ""
+#~ "The pooled sensitivity and specificity above are unaffected. Use the "
+#~ "bivariate model and its SROC curve instead. If the pooled pair above is also "
+#~ "below chance, check the TP/FP/FN/TN column assignment."
+#~ msgstr ""
+#~ "Yukarıdaki birleştirilmiş duyarlılık ve özgüllük etkilenmez. Bunun yerine "
+#~ "iki değişkenli modeli ve onun SROC eğrisini kullanın. Yukarıdaki "
+#~ "birleştirilmiş değerler de şansın altındaysa TP/FP/FN/TN sütun atamalarını "
+#~ "kontrol edin."
+
+#~ msgid ""
+#~ "The proportional-hazards SROC AUC is %.2f (< 0.70), indicating poor overall "
+#~ "discrimination."
+#~ msgstr ""
+#~ "Orantılı tehlikeler SROC EAA değeri %.2f'dir (< 0.70); bu zayıf genel ayırt "
+#~ "ediciliği gösterir."
+
+#~ msgid ""
+#~ "The proportional-hazards SROC curve falls below the diagonal (area %.2f, "
+#~ "below 0.5). This means the Lehmann family used by this model does not "
+#~ "describe these studies; it is not evidence that the test performs worse than "
+#~ "chance."
+#~ msgstr ""
+#~ "Orantılı tehlikeler SROC eğrisi köşegenin altına düşer (alan %.2f, 0,5'ten "
+#~ "küçük). Bu, modelin Lehmann ailesinin çalışmaları tanımlamadığını gösterir; "
+#~ "testin şanstan kötü olduğu kanıtı değildir."
+
 #~ msgid "Threshold Step Size"
 #~ msgstr "Eşik Adım Boyutu"
+
+#~ msgid ""
+#~ "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; "
+#~ "if its pooled pair is also below chance, check the TP/FP/FN/TN column "
+#~ "assignment."
+#~ msgstr ""
+#~ "Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele "
+#~ "etkiler modeli' seçeneğini işaretleyin; onun birleştirilmiş değerleri de "
+#~ "şansın altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
 
 #~ msgid "Treatment Threshold Range"
 #~ msgstr "Tedavi Eşik Aralığı"
 
-#: package/datasets/KappaStudyPlanning.name
-msgid "Kappa Study Planning"
-msgstr "Kappa Çalışması Planlama"
+#~ msgid ""
+#~ "Where every case differs by exactly the same amount, the precision of that "
+#~ "difference cannot be estimated: no p-value, effect size, CI or limits of "
+#~ "agreement are reported, and the difference is never ruled out. It is called "
+#~ "material only when every case lies beyond the margin in the same direction "
+#~ "and there are enough cases for a sign test at the adjusted level."
+#~ msgstr ""
+#~ "Her vakanın tam olarak aynı miktarda farklı olduğu durumlarda bu farkın "
+#~ "kesinliği tahmin edilemez: p-değeri, etki büyüklüğü, GA veya uyum sınırları "
+#~ "raporlanmaz ve fark asla dışlanmaz. Fark ancak her vaka aynı yönde marjın "
+#~ "ötesindeyse ve düzeltilmiş düzeyde bir işaret testi için yeterli vaka varsa "
+#~ "önemli kabul edilir."
 
-#: package/datasets/KappaStudyPlanning.description
-msgid ""
-"Four saved study designs for expected kappa confidence limits, power at a "
-"specified alternative and the expected lower limit at fixed N."
-msgstr ""
-"Kappa için beklenen güven sınırları, belirli bir alternatif kappa "
-"düzeyinde güç ve sabit örneklem büyüklüğünde beklenen alt sınır için "
-"kaydedilmiş dört çalışma tasarımı."
+#~ msgid ""
+#~ "Where more than a quarter of the studies have a zero cell, no verdict is "
+#~ "reported, as a precaution: the continuity correction the test needs can "
+#~ "produce asymmetry by itself (up to 42% of null meta-analyses at 80% "
+#~ "zero-cell studies in this module's simulations). The test always uses the "
+#~ "raw counts, so the Zero-Cell Correction option does not change this"
+#~ msgstr ""
+#~ "Çalışmaların dörtte birinden fazlasında sıfır hücre varsa önlem olarak "
+#~ "hiçbir karar bildirilmez: testin gerektirdiği süreklilik düzeltmesi kendi "
+#~ "başına asimetri üretebilir (bu modülün simülasyonlarında, sıfır hücreli "
+#~ "çalışma oranı %80 iken sıfır hipotezi altındaki meta-analizlerin %42 "
+#~ "kadarında). Test her zaman ham sayımları kullanır, bu nedenle Sıfır Hücre "
+#~ "Düzeltmesi seçeneği bunu değiştirmez"
+
+#~ msgid ""
+#~ "Where the slope was shown, the limits of agreement, which assume a "
+#~ "difference that does not change with the level, are too wide in the middle "
+#~ "of the range and too narrow at its ends."
+#~ msgstr ""
+#~ "Eğimin gösterildiği yerlerde, düzeye göre değişmeyen bir fark varsayan uyum "
+#~ "sınırları aralığın ortasında fazla geniş, uçlarında ise fazla dardır."
+
+#~ msgid ""
+#~ "With %s%% sensitivity, approximately %.0f out of 100 diseased patients will "
+#~ "be correctly identified."
+#~ msgstr ""
+#~ "%%%s duyarlılık ile, hastalıklı 100 hastadan yaklaşık %.0f tanesi doğru "
+#~ "olarak tanımlanacaktır."
+
+#~ msgid "With %s%% sensitivity, up to %.0f out of 100 diseased patients may be missed."
+#~ msgstr "%%%s duyarlılık ile, hastalıklı 100 hastadan %.0f kadarı kaçırılabilir."
+
+#~ msgid ""
+#~ "With %s%% specificity, approximately %.0f out of 100 healthy individuals "
+#~ "will be correctly classified."
+#~ msgstr ""
+#~ "%%%s özgüllük ile, sağlıklı 100 bireyden yaklaşık %.0f tanesi doğru olarak "
+#~ "sınıflandırılacaktır."
+
+#~ msgid ""
+#~ "With %s%% specificity, up to %.0f out of 100 healthy individuals may test "
+#~ "positive."
+#~ msgstr ""
+#~ "%%%s özgüllük ile, sağlıklı 100 bireyden %.0f kadarı pozitif test sonucu "
+#~ "verebilir."
+
+#~ msgid ""
+#~ "With only %d studies the test is fragile: a single small study can drive the "
+#~ "slope, so confirm the asymmetry visually on the funnel plot before acting on "
+#~ "it."
+#~ msgstr ""
+#~ "Yalnızca %d çalışmada test kırılgandır: tek küçük çalışma eğimi "
+#~ "belirleyebilir. Karar vermeden önce asimetriyi huni grafiğinde görsel olarak "
+#~ "doğrulayın."
+
+#~ msgid ""
+#~ "With only %d studies the test is underpowered (at least 10 are usually "
+#~ "required), so a non-significant result does not establish that publication "
+#~ "bias is absent."
+#~ msgstr ""
+#~ "Yalnızca %d çalışma ile testin istatistiksel gücü yetersizdir (genellikle en "
+#~ "az 10 gereklidir), bu nedenle anlamlı olmayan bir sonuç yayın yanlılığının "
+#~ "olmadığını kanıtlamaz."

@@ -437,12 +437,12 @@ refs:
         url: "https://doi.org/10.1037/h0031643"
 
     MASS:
-        type: software
-        author: "Ripley, B., Venables W., Bates, D. M., Hornik, K., Gebhardt, A., & Firth, D."
-        year: 2018
-        title: "MASS: Support Functions and Datasets for Venables and Ripley's MASS"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=MASS"
-        url: "https://CRAN.R-project.org/package=MASS"
+        type: book
+        author: "Venables, W. N., & Ripley, B. D."
+        year: 2002
+        title: "Modern Applied Statistics with S (4th ed.)"
+        publisher: Springer
+        url: "https://www.stats.ox.ac.uk/pub/MASS4/"
 
     MontielOleaPlagborgMoller2019:
         type: article
@@ -649,12 +649,16 @@ refs:
         url: "https://CRAN.R-project.org/package=boot"
 
     caret:
-        type: software
-        author: Max Kuhn
-        year: 2020
-        title: "caret: Classification and Regression Training"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=caret"
-        url: "https://CRAN.R-project.org/package=caret"
+        type: article
+        author: "Kuhn, M."
+        year: 2008
+        title: "Building Predictive Models in R Using the caret Package"
+        publisher: "Journal of Statistical Software"
+        volume: 28
+        issue: 5
+        pages: 1-26
+        doi: 10.18637/jss.v028.i05
+        url: "https://doi.org/10.18637/jss.v028.i05"
 
     cochran1950:
         type: article
@@ -728,13 +732,12 @@ refs:
         url: "https://CRAN.R-project.org/package=forcats"
 
     ggplot2:
-        type: software
-        author: "Wickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K., Yutani, H., Dunnington, D., & van den Brand, T."
-        year: 2026
-        title: "ggplot2: Create Elegant Data Visualisations Using the Grammar of Graphics"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggplot2"
-        doi: 10.32614/CRAN.package.ggplot2
-        url: "https://CRAN.R-project.org/package=ggplot2"
+        type: book
+        author: "Wickham, H."
+        year: 2016
+        title: "ggplot2: Elegant Graphics for Data Analysis"
+        publisher: "Springer-Verlag New York"
+        url: "https://ggplot2.tidyverse.org"
 
     glmnet:
         type: software
@@ -749,8 +752,8 @@ refs:
         author: R Core Team and contributors worldwide
         year: 2026
         title: The R Graphics Package
-        publisher: "[R package version 4.6.0]. Retrieved from https://CRAN.R-project.org/package=graphics"
-        url: "https://CRAN.R-project.org/package=graphics"
+        publisher: "[R base package]. R Foundation for Statistical Computing, Vienna, Austria"
+        url: "https://www.R-project.org/"
 
     haldane1956:
         type: article

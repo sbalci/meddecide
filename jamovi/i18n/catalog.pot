@@ -15244,12 +15244,6 @@ msgstr ""
 msgid "CT Scan"
 msgstr ""
 
-#: package/datasets/ImagingTestsComparison.description
-msgid ""
-"Paired CT, MRI and biomarker results against pathology, with confidence "
-"intervals and predictive values at a supplied target prevalence."
-msgstr ""
-
 #: R/decisioncalculator.b.R
 msgid "Current"
 msgstr ""
@@ -19437,6 +19431,12 @@ msgstr ""
 msgid "Formulas Used"
 msgstr ""
 
+#: package/datasets/KappaStudyPlanning.description
+msgid ""
+"Four saved study designs for expected kappa confidence limits, power at a "
+"specified alternative and the expected lower limit at fixed N."
+msgstr ""
+
 #: decisioncalculator/ui[5][1][1][1]/fp1.label
 #: decisioncalculator/ui[5][2][1][1]/fp2.label
 #: decisioncombine/results/combinationTable.columns.title
@@ -22168,6 +22168,10 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Kappa sensitive to category prevalence"
+msgstr ""
+
+#: package/datasets/KappaStudyPlanning.name
+msgid "Kappa Study Planning"
 msgstr ""
 
 #: R/agreement.b.R
@@ -28704,6 +28708,12 @@ msgstr ""
 msgid "Paired cases"
 msgstr ""
 
+#: package/datasets/ImagingTestsComparison.description
+msgid ""
+"Paired CT, MRI and biomarker results against pathology, with confidence "
+"intervals and predictive values at a supplied target prevalence."
+msgstr ""
+
 #: R/decisioncompare.b.R
 msgid "Paired Difference Unavailable"
 msgstr ""
@@ -29018,12 +29028,6 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Pathologists linked through shared cases"
-msgstr ""
-
-#: package/datasets/HistopathologyDiagnosticandAgreementExamples.description
-msgid ""
-"Saved examples of nominal and ordinal agreement, diagnostic accuracy, target "
-"prevalence, count-based evaluation, and two-test strategies."
 msgstr ""
 
 #: R/agreement.b.R
@@ -30563,18 +30567,18 @@ msgstr ""
 msgid "Predicted Probability"
 msgstr ""
 
+#: package/datasets/CardiacRiskModels.description
+msgid ""
+"Predicted risks and observed events, with net benefit on two threshold "
+"grids, simultaneous bootstrap intervals and interventions avoided."
+msgstr ""
+
 #: R/psychopdaROC.b.R
 msgid ""
 "Predicted risks differing by at most sqrt(machine epsilon), approximately "
 "1.5e-8, are treated as numerical ties in both continuous and categorical "
 "NRI. This prevents numerical roundoff from becoming reclassification and is "
 "not a threshold for clinical importance."
-msgstr ""
-
-#: package/datasets/CardiacRiskModels.description
-msgid ""
-"Predicted risks and observed events, with net benefit on two threshold "
-"grids, simultaneous bootstrap intervals and interventions avoided."
 msgstr ""
 
 #: R/agreement.b.R
@@ -33447,6 +33451,12 @@ msgstr ""
 
 #: lassologistic/ui[6][0].label
 msgid "Save Variables"
+msgstr ""
+
+#: package/datasets/HistopathologyDiagnosticandAgreementExamples.description
+msgid ""
+"Saved examples of nominal and ordinal agreement, diagnostic accuracy, target "
+"prevalence, count-based evaluation, and two-test strategies."
 msgstr ""
 
 #: R/enhancedROC.b.R
@@ -44215,13 +44225,3 @@ msgstr ""
 
 #~ msgid "Treatment Threshold Range"
 #~ msgstr ""
-
-#: package/datasets/KappaStudyPlanning.name
-msgid "Kappa Study Planning"
-msgstr ""
-
-#: package/datasets/KappaStudyPlanning.description
-msgid ""
-"Four saved study designs for expected kappa confidence limits, power at a "
-"specified alternative and the expected lower limit at fixed N."
-msgstr ""
