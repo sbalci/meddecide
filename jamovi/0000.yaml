@@ -335,5 +335,8 @@ datasets:
       - Power
 usesNative: true
 minApp: 2.7.27
+menuIcons:
+  meddecide: icon.svg
+  Power: icon.svg
 
 ...

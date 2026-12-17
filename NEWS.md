@@ -1,3 +1,12 @@
+# meddecide 1.2.0 (2026-12-05)
+
+## Module metadata and polish
+
+- **Analysis descriptions.** Updated analysis descriptions across all 15 `meddecide` and `Power`
+  analyses for clarity and consistency.
+- **Ribbon icon.** Declared the `meddecide` and `Power` ribbon icon mappings in `jamovi/0000.yaml`
+  and removed the duplicate icon file.
+
 # meddecide 1.1.9 (2026-12-01)
 
 ## Analysis corrections
