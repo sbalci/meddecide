@@ -7320,8 +7320,8 @@ msgstr ""
 
 #: R/psychopdaROC.b.R
 msgid ""
-"<p>Dot plots aren't available in combined plot mode. Please uncheck 'Combine "
-"plots' to view individual dot plots.</p>"
+"Dot plots aren't available in combined plot mode. Please uncheck 'Combine "
+"plots' to view individual dot plots."
 msgstr ""
 
 #: R/lassologistic.b.R
@@ -16779,10 +16779,6 @@ msgstr ""
 msgid "DOR (diagnostic odds ratio)"
 msgstr ""
 
-#: psychopdaROC/results/dotPlotMessage.title
-msgid "Dot Plot Note"
-msgstr ""
-
 #: R/decisioncurve.b.R
 msgid "Duplicate Model Names"
 msgstr ""
@@ -22512,16 +22508,8 @@ msgstr ""
 msgid "LCA Sample Size"
 msgstr ""
 
-#: psychopdaROC/options/forestPlot.title
-msgid "Legacy forest plot (inactive)"
-msgstr ""
-
 #: psychopdaROC/options/heterogeneityTest.title
 msgid "Legacy heterogeneity test (inactive)"
-msgstr ""
-
-#: psychopdaROC/options/metaAnalysisMethod.title
-msgid "Legacy meta-analysis method (inactive)"
 msgstr ""
 
 #: psychopdaROC/options/overrideMetaAnalysisWarning.title
@@ -23769,16 +23757,8 @@ msgid ""
 "a study-level meta-analysis with independent cohorts."
 msgstr ""
 
-#: psychopdaROC/options/metaAnalysis.title
-msgid "Meta-analysis limitation"
-msgstr ""
-
 #: psychopdaROC/results/metaAnalysisTable.title
 msgid "Meta-Analysis Results"
-msgstr ""
-
-#: psychopdaROC/results/metaAnalysisWarning.title
-msgid "Meta-Analysis Warning"
 msgstr ""
 
 #: R/agreement.b.R
@@ -38322,10 +38302,6 @@ msgstr ""
 msgid "The mean is the plain arithmetic mean of the pairwise coefficients."
 msgstr ""
 
-#: R/psychopdaROC.b.R
-msgid "The meta-analysis forest plot could not be built: {msg}"
-msgstr ""
-
 #: R/agreement.b.R
 msgid ""
 "The method-of-moments estimate of the rater (systematic) variance is %1$.4g. "
@@ -42350,10 +42326,6 @@ msgstr ""
 msgid "Warnings"
 msgstr ""
 
-#: R/psychopdaROC.b.R
-msgid "Warnings:"
-msgstr ""
-
 #: R/decisioncompare.b.R
 msgid ""
 "We compared the diagnostic performance of %1$s tests (%2$s) against the "
@@ -44484,4 +44456,56 @@ msgstr ""
 
 #: R/utils-native-notices.R
 msgid "{title}: {detail}"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "To pool one test variable across independent cohorts held in the same data, select the cohort variable as the Group Variable."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "{marker}: nothing was pooled, because fewer than two cohorts have an AUC strictly between 0 and 1 with a usable standard error."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "{marker}: left out of the pool because the AUC is 0 or 1 or has no usable standard error: {cohorts}."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Pooling assumes that no patient contributes to more than one cohort. Supply a Patient ID to have this checked."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Each patient contributes to one cohort only (checked with the Patient ID)."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Fewer than five cohorts were pooled. The between-cohort variance is then poorly estimated: the random-effects interval can be too narrow, I-squared is imprecise, and a non-significant Q does not show that the cohorts agree."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Cohort"
+msgstr ""
+
+#: psychopdaROC/results/metaAnalysisTable.columns.title
+msgid "Cohorts"
+msgstr ""
+
+#: psychopdaROC/options/metaAnalysis.title
+msgid "Pool AUC across cohorts (group variable levels)"
+msgstr ""
+
+#: psychopdaROC/options/metaAnalysisMethod.title
+msgid "Pooling model"
+msgstr ""
+
+#: psychopdaROC/options/forestPlot.title
+msgid "Forest plot of cohort and pooled AUCs"
+msgstr ""
+
+#: psychopdaROC/ui.label
+msgid "Pooling Across Cohorts"
 msgstr ""

@@ -8423,12 +8423,12 @@ msgstr "<p>Hesaplama adımları:</p>"
 
 #: R/psychopdaROC.b.R
 msgid ""
-"<p>Dot plots aren't available in combined plot mode. Please uncheck 'Combine "
-"plots' to view individual dot plots.</p>"
+"Dot plots aren't available in combined plot mode. Please uncheck 'Combine "
+"plots' to view individual dot plots."
 msgstr ""
-"<p>Nokta grafikleri birleştirilmiş grafik modunda kullanılamaz. Bireysel "
+"Nokta grafikleri birleştirilmiş grafik modunda kullanılamaz. Bireysel "
 "nokta grafiklerini görüntülemek için lütfen 'Grafikleri birleştir' işaretini "
-"kaldırın.</p>"
+"kaldırın."
 
 #: R/lassologistic.b.R
 msgid ""
@@ -19617,10 +19617,6 @@ msgstr "DOR"
 msgid "DOR (diagnostic odds ratio)"
 msgstr "DOR (tanısal odds oranı)"
 
-#: psychopdaROC/results/dotPlotMessage.title
-msgid "Dot Plot Note"
-msgstr "Nokta Grafiği Notu"
-
 #: R/decisioncurve.b.R
 msgid "Duplicate Model Names"
 msgstr "Yinelenen Model Adları"
@@ -26521,17 +26517,9 @@ msgstr ""
 msgid "LCA Sample Size"
 msgstr "Örtük Sınıf Analizi Örneklem Büyüklüğü"
 
-#: psychopdaROC/options/forestPlot.title
-msgid "Legacy forest plot (inactive)"
-msgstr "Eski orman grafiği (etkin değil)"
-
 #: psychopdaROC/options/heterogeneityTest.title
 msgid "Legacy heterogeneity test (inactive)"
 msgstr "Eski heterojenlik testi (etkin değil)"
-
-#: psychopdaROC/options/metaAnalysisMethod.title
-msgid "Legacy meta-analysis method (inactive)"
-msgstr "Eski meta-analiz yöntemi (etkin değil)"
 
 #: psychopdaROC/options/overrideMetaAnalysisWarning.title
 msgid "Legacy override (inactive)"
@@ -27935,17 +27923,9 @@ msgstr ""
 "karşılaştırmalarını veya bağımsız kohortlarla çalışma düzeyinde bir "
 "meta-analizi kullanın."
 
-#: psychopdaROC/options/metaAnalysis.title
-msgid "Meta-analysis limitation"
-msgstr "Meta-analiz kısıtı"
-
 #: psychopdaROC/results/metaAnalysisTable.title
 msgid "Meta-Analysis Results"
 msgstr "Meta-Analiz Sonuçları"
-
-#: psychopdaROC/results/metaAnalysisWarning.title
-msgid "Meta-Analysis Warning"
-msgstr "Meta-Analiz Uyarısı"
 
 #: R/agreement.b.R
 #: R/psychopdaROC.b.R
@@ -45289,10 +45269,6 @@ msgstr ""
 msgid "The mean is the plain arithmetic mean of the pairwise coefficients."
 msgstr "Ortalama, ikili katsayıların basit aritmetik ortalamasıdır."
 
-#: R/psychopdaROC.b.R
-msgid "The meta-analysis forest plot could not be built: {msg}"
-msgstr "Meta-analiz orman grafiği oluşturulamadı: {msg}"
-
 #: R/agreement.b.R
 msgid ""
 "The method-of-moments estimate of the rater (systematic) variance is %1$.4g. "
@@ -50603,10 +50579,6 @@ msgstr ""
 msgid "Warnings"
 msgstr "Uyarılar"
 
-#: R/psychopdaROC.b.R
-msgid "Warnings:"
-msgstr "Uyarılar:"
-
 #: R/decisioncompare.b.R
 msgid ""
 "We compared the diagnostic performance of %1$s tests (%2$s) against the "
@@ -53507,3 +53479,55 @@ msgstr "Yüzdelik bootstrap"
 #: R/utils-native-notices.R
 msgid "{title}: {detail}"
 msgstr "{title}: {detail}"
+
+#: R/psychopdaROC.b.R
+msgid "To pool one test variable across independent cohorts held in the same data, select the cohort variable as the Group Variable."
+msgstr "Bir test değişkenini aynı verideki bağımsız kohortlar arasında havuzlamak için kohort değişkenini Grup Değişkeni olarak seçin."
+
+#: R/psychopdaROC.b.R
+msgid "{marker}: nothing was pooled, because fewer than two cohorts have an AUC strictly between 0 and 1 with a usable standard error."
+msgstr "{marker}: havuzlama yapılmadı, çünkü AUC değeri 0 ile 1 arasında (sınırlar hariç) olan ve kullanılabilir standart hatası bulunan kohort sayısı ikiden az."
+
+#: R/psychopdaROC.b.R
+msgid "{marker}: left out of the pool because the AUC is 0 or 1 or has no usable standard error: {cohorts}."
+msgstr "{marker}: AUC değeri 0 veya 1 olduğu ya da kullanılabilir standart hatası bulunmadığı için havuz dışında bırakılan kohortlar: {cohorts}."
+
+#: R/psychopdaROC.b.R
+msgid "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models."
+msgstr "Her test değişkeni, bağımsız kohortlar olarak kabul edilen grup değişkeni düzeyleri arasında havuzlanır. Kohort AUC değerleri, DeLong standart hatalarından elde edilen ters varyans ağırlıklarıyla logit ölçeğinde birleştirilir ve geri dönüştürülür; rastgele etkiler modeli, kohortlar arası varyans (tau-kare, logit ölçeğinde) için DerSimonian-Laird tahminini kullanır. Cochran Q, p-değeri ve I-kare kohortlar arası heterojenliği tanımlar ve her iki model için aynıdır."
+
+#: R/psychopdaROC.b.R
+msgid "Pooling assumes that no patient contributes to more than one cohort. Supply a Patient ID to have this checked."
+msgstr "Havuzlama, hiçbir hastanın birden fazla kohorta katkıda bulunmadığını varsayar. Bunun denetlenmesi için bir Hasta Kimliği belirtin."
+
+#: R/psychopdaROC.b.R
+msgid "Each patient contributes to one cohort only (checked with the Patient ID)."
+msgstr "Her hasta yalnızca bir kohorta katkıda bulunur (Hasta Kimliği ile denetlendi)."
+
+#: R/psychopdaROC.b.R
+msgid "Fewer than five cohorts were pooled. The between-cohort variance is then poorly estimated: the random-effects interval can be too narrow, I-squared is imprecise, and a non-significant Q does not show that the cohorts agree."
+msgstr "Beşten az kohort havuzlandı. Bu durumda kohortlar arası varyans iyi tahmin edilemez: rastgele etkiler aralığı fazla dar olabilir, I-kare kesin değildir ve anlamlı olmayan bir Q, kohortların uyumlu olduğunu göstermez."
+
+#: R/psychopdaROC.b.R
+msgid "Cohort"
+msgstr "Kohort"
+
+#: psychopdaROC/results/metaAnalysisTable.columns.title
+msgid "Cohorts"
+msgstr "Kohort sayısı"
+
+#: psychopdaROC/options/metaAnalysis.title
+msgid "Pool AUC across cohorts (group variable levels)"
+msgstr "AUC değerini kohortlar arasında havuzla (grup değişkeni düzeyleri)"
+
+#: psychopdaROC/options/metaAnalysisMethod.title
+msgid "Pooling model"
+msgstr "Havuzlama modeli"
+
+#: psychopdaROC/options/forestPlot.title
+msgid "Forest plot of cohort and pooled AUCs"
+msgstr "Kohort ve havuzlanmış AUC değerleri için orman grafiği"
+
+#: psychopdaROC/ui.label
+msgid "Pooling Across Cohorts"
+msgstr "Kohortlar Arasında Havuzlama"

@@ -3565,7 +3565,7 @@
             "<p>Calculation steps:</p>": [
                 ""
             ],
-            "<p>Dot plots aren't available in combined plot mode. Please uncheck 'Combine plots' to view individual dot plots.</p>": [
+            "Dot plots aren't available in combined plot mode. Please uncheck 'Combine plots' to view individual dot plots.": [
                 ""
             ],
             "<p>Elastic Net blends the L1 (LASSO) and L2 (Ridge) penalties, here with a mixing weight of alpha = %.2f. The L1 part can shrink coefficients exactly to zero, so some variable selection still happens, while the L2 part keeps correlated predictors together instead of letting the model pick one of them arbitrarily.</p>": [
@@ -9031,9 +9031,6 @@
             "DOR (diagnostic odds ratio)": [
                 ""
             ],
-            "Dot Plot Note": [
-                ""
-            ],
             "Duplicate Model Names": [
                 ""
             ],
@@ -12235,13 +12232,7 @@
             "LCA Sample Size": [
                 ""
             ],
-            "Legacy forest plot (inactive)": [
-                ""
-            ],
             "Legacy heterogeneity test (inactive)": [
-                ""
-            ],
-            "Legacy meta-analysis method (inactive)": [
                 ""
             ],
             "Legacy override (inactive)": [
@@ -12964,13 +12955,7 @@
             "Meta-analysis is unavailable: markers from the same cohort are not independent studies. No pooled AUC, interval, heterogeneity statistic or forest plot is computed. Use paired DeLong comparisons for these markers, or a study-level meta-analysis with independent cohorts.": [
                 ""
             ],
-            "Meta-analysis limitation": [
-                ""
-            ],
             "Meta-Analysis Results": [
-                ""
-            ],
-            "Meta-Analysis Warning": [
                 ""
             ],
             "Method": [
@@ -21190,9 +21175,6 @@
             "The mean is the plain arithmetic mean of the pairwise coefficients.": [
                 ""
             ],
-            "The meta-analysis forest plot could not be built: {msg}": [
-                ""
-            ],
             "The method-of-moments estimate of the rater (systematic) variance is %1$.4g. A variance cannot be negative, so it was truncated to 0: these data carry no evidence of a systematic offset between raters, which is not the same as showing the offset is exactly zero. The systematic and random shares are left empty because a share taken from a truncated component is 0%% and 100%% by construction rather than by measurement. What is measured here is the residual (random) variance, %2$.4g.": [
                 ""
             ],
@@ -23140,9 +23122,6 @@
             "Warnings": [
                 ""
             ],
-            "Warnings:": [
-                ""
-            ],
             "We compared the diagnostic performance of %1$s tests (%2$s) against the reference standard using diagnostic accuracy analysis. The dataset contained %3$d selected rows. %4$s Standalone estimates used available reference/test pairs, and paired comparisons used common determinate rows. Performance metrics included sensitivity, specificity, positive and negative predictive values, likelihood ratios, and overall accuracy. %5$s": [
                 ""
             ],
@@ -24212,6 +24191,45 @@
                 ""
             ],
             "{title}: {detail}": [
+                ""
+            ],
+            "To pool one test variable across independent cohorts held in the same data, select the cohort variable as the Group Variable.": [
+                ""
+            ],
+            "{marker}: nothing was pooled, because fewer than two cohorts have an AUC strictly between 0 and 1 with a usable standard error.": [
+                ""
+            ],
+            "{marker}: left out of the pool because the AUC is 0 or 1 or has no usable standard error: {cohorts}.": [
+                ""
+            ],
+            "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.": [
+                ""
+            ],
+            "Pooling assumes that no patient contributes to more than one cohort. Supply a Patient ID to have this checked.": [
+                ""
+            ],
+            "Each patient contributes to one cohort only (checked with the Patient ID).": [
+                ""
+            ],
+            "Fewer than five cohorts were pooled. The between-cohort variance is then poorly estimated: the random-effects interval can be too narrow, I-squared is imprecise, and a non-significant Q does not show that the cohorts agree.": [
+                ""
+            ],
+            "Cohort": [
+                ""
+            ],
+            "Cohorts": [
+                ""
+            ],
+            "Pool AUC across cohorts (group variable levels)": [
+                ""
+            ],
+            "Pooling model": [
+                ""
+            ],
+            "Forest plot of cohort and pooled AUCs": [
+                ""
+            ],
+            "Pooling Across Cohorts": [
                 ""
             ]
         }

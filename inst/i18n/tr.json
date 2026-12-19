@@ -3565,8 +3565,8 @@
             "<p>Calculation steps:</p>": [
                 "<p>Hesaplama adımları:</p>"
             ],
-            "<p>Dot plots aren't available in combined plot mode. Please uncheck 'Combine plots' to view individual dot plots.</p>": [
-                "<p>Nokta grafikleri birleştirilmiş grafik modunda kullanılamaz. Bireysel nokta grafiklerini görüntülemek için lütfen 'Grafikleri birleştir' işaretini kaldırın.</p>"
+            "Dot plots aren't available in combined plot mode. Please uncheck 'Combine plots' to view individual dot plots.": [
+                "Nokta grafikleri birleştirilmiş grafik modunda kullanılamaz. Bireysel nokta grafiklerini görüntülemek için lütfen 'Grafikleri birleştir' işaretini kaldırın."
             ],
             "<p>Elastic Net blends the L1 (LASSO) and L2 (Ridge) penalties, here with a mixing weight of alpha = %.2f. The L1 part can shrink coefficients exactly to zero, so some variable selection still happens, while the L2 part keeps correlated predictors together instead of letting the model pick one of them arbitrarily.</p>": [
                 "<p>Elastic Net, burada alfa = %.2f karışım ağırlığı ile L1 (LASSO) ve L2 (Ridge) cezalarını harmanlar. L1 kısmı katsayıları tam olarak sıfıra daraltabilir, böylece bir miktar değişken seçimi devam eder; L2 kısmı ise modelin bunlardan birini rastgele seçmesine izin vermek yerine korelasyonlu tahmin edicileri bir arada tutar.</p>"
@@ -9031,9 +9031,6 @@
             "DOR (diagnostic odds ratio)": [
                 "DOR (tanısal odds oranı)"
             ],
-            "Dot Plot Note": [
-                "Nokta Grafiği Notu"
-            ],
             "Duplicate Model Names": [
                 "Yinelenen Model Adları"
             ],
@@ -12235,14 +12232,8 @@
             "LCA Sample Size": [
                 "Örtük Sınıf Analizi Örneklem Büyüklüğü"
             ],
-            "Legacy forest plot (inactive)": [
-                "Eski orman grafiği (etkin değil)"
-            ],
             "Legacy heterogeneity test (inactive)": [
                 "Eski heterojenlik testi (etkin değil)"
-            ],
-            "Legacy meta-analysis method (inactive)": [
-                "Eski meta-analiz yöntemi (etkin değil)"
             ],
             "Legacy override (inactive)": [
                 "Eski geçersiz kılma seçeneği (etkin değil)"
@@ -12964,14 +12955,8 @@
             "Meta-analysis is unavailable: markers from the same cohort are not independent studies. No pooled AUC, interval, heterogeneity statistic or forest plot is computed. Use paired DeLong comparisons for these markers, or a study-level meta-analysis with independent cohorts.": [
                 "Meta-analiz kullanılamaz: aynı kohorttan gelen belirteçler bağımsız çalışmalar değildir. Birleştirilmiş AUC, aralık, heterojenlik istatistiği veya orman grafiği hesaplanmaz. Bu belirteçler için eşleştirilmiş DeLong karşılaştırmalarını veya bağımsız kohortlarla çalışma düzeyinde bir meta-analizi kullanın."
             ],
-            "Meta-analysis limitation": [
-                "Meta-analiz kısıtı"
-            ],
             "Meta-Analysis Results": [
                 "Meta-Analiz Sonuçları"
-            ],
-            "Meta-Analysis Warning": [
-                "Meta-Analiz Uyarısı"
             ],
             "Method": [
                 "Yöntem"
@@ -21190,9 +21175,6 @@
             "The mean is the plain arithmetic mean of the pairwise coefficients.": [
                 "Ortalama, ikili katsayıların basit aritmetik ortalamasıdır."
             ],
-            "The meta-analysis forest plot could not be built: {msg}": [
-                "Meta-analiz orman grafiği oluşturulamadı: {msg}"
-            ],
             "The method-of-moments estimate of the rater (systematic) variance is %1$.4g. A variance cannot be negative, so it was truncated to 0: these data carry no evidence of a systematic offset between raters, which is not the same as showing the offset is exactly zero. The systematic and random shares are left empty because a share taken from a truncated component is 0%% and 100%% by construction rather than by measurement. What is measured here is the residual (random) variance, %2$.4g.": [
                 "Değerlendirici (sistematik) varyansı için momentler yöntemi tahmini %1$.4g olarak bulundu. Bir varyans negatif olamayacağından 0'a kırpıldı: bu veriler değerlendiriciler arasında sistematik bir kaymaya dair kanıt taşımaz; bu, kaymanın tam olarak sıfır olduğunu göstermekle aynı şey değildir. Sistematik ve rastgele paylar boş bırakılmıştır, çünkü kırpılmış bir bileşenden alınan pay ölçümle değil, yapısı gereği %%0 ve %%100'dür. Burada ölçülen, artık (rastgele) varyanstır: %2$.4g."
             ],
@@ -23140,9 +23122,6 @@
             "Warnings": [
                 "Uyarılar"
             ],
-            "Warnings:": [
-                "Uyarılar:"
-            ],
             "We compared the diagnostic performance of %1$s tests (%2$s) against the reference standard using diagnostic accuracy analysis. The dataset contained %3$d selected rows. %4$s Standalone estimates used available reference/test pairs, and paired comparisons used common determinate rows. Performance metrics included sensitivity, specificity, positive and negative predictive values, likelihood ratios, and overall accuracy. %5$s": [
                 "Tanısal doğruluk analiziyle %1$s testin (%2$s) tanısal performansını referans standartla karşılaştırdık. Veri seti %3$d seçili satır içeriyordu. %4$s Tek başına tahminlerde kullanılabilir referans/test çiftleri, eşleştirilmiş karşılaştırmalarda ise ortak belirli satırlar kullanıldı. Performans ölçütleri duyarlılık, özgüllük, pozitif ve negatif öngörü değerleri, olabilirlik oranları ve genel doğruluğu içeriyordu. %5$s"
             ],
@@ -24213,6 +24192,45 @@
             ],
             "{title}: {detail}": [
                 "{title}: {detail}"
+            ],
+            "To pool one test variable across independent cohorts held in the same data, select the cohort variable as the Group Variable.": [
+                "Bir test değişkenini aynı verideki bağımsız kohortlar arasında havuzlamak için kohort değişkenini Grup Değişkeni olarak seçin."
+            ],
+            "{marker}: nothing was pooled, because fewer than two cohorts have an AUC strictly between 0 and 1 with a usable standard error.": [
+                "{marker}: havuzlama yapılmadı, çünkü AUC değeri 0 ile 1 arasında (sınırlar hariç) olan ve kullanılabilir standart hatası bulunan kohort sayısı ikiden az."
+            ],
+            "{marker}: left out of the pool because the AUC is 0 or 1 or has no usable standard error: {cohorts}.": [
+                "{marker}: AUC değeri 0 veya 1 olduğu ya da kullanılabilir standart hatası bulunmadığı için havuz dışında bırakılan kohortlar: {cohorts}."
+            ],
+            "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.": [
+                "Her test değişkeni, bağımsız kohortlar olarak kabul edilen grup değişkeni düzeyleri arasında havuzlanır. Kohort AUC değerleri, DeLong standart hatalarından elde edilen ters varyans ağırlıklarıyla logit ölçeğinde birleştirilir ve geri dönüştürülür; rastgele etkiler modeli, kohortlar arası varyans (tau-kare, logit ölçeğinde) için DerSimonian-Laird tahminini kullanır. Cochran Q, p-değeri ve I-kare kohortlar arası heterojenliği tanımlar ve her iki model için aynıdır."
+            ],
+            "Pooling assumes that no patient contributes to more than one cohort. Supply a Patient ID to have this checked.": [
+                "Havuzlama, hiçbir hastanın birden fazla kohorta katkıda bulunmadığını varsayar. Bunun denetlenmesi için bir Hasta Kimliği belirtin."
+            ],
+            "Each patient contributes to one cohort only (checked with the Patient ID).": [
+                "Her hasta yalnızca bir kohorta katkıda bulunur (Hasta Kimliği ile denetlendi)."
+            ],
+            "Fewer than five cohorts were pooled. The between-cohort variance is then poorly estimated: the random-effects interval can be too narrow, I-squared is imprecise, and a non-significant Q does not show that the cohorts agree.": [
+                "Beşten az kohort havuzlandı. Bu durumda kohortlar arası varyans iyi tahmin edilemez: rastgele etkiler aralığı fazla dar olabilir, I-kare kesin değildir ve anlamlı olmayan bir Q, kohortların uyumlu olduğunu göstermez."
+            ],
+            "Cohort": [
+                "Kohort"
+            ],
+            "Cohorts": [
+                "Kohort sayısı"
+            ],
+            "Pool AUC across cohorts (group variable levels)": [
+                "AUC değerini kohortlar arasında havuzla (grup değişkeni düzeyleri)"
+            ],
+            "Pooling model": [
+                "Havuzlama modeli"
+            ],
+            "Forest plot of cohort and pooled AUCs": [
+                "Kohort ve havuzlanmış AUC değerleri için orman grafiği"
+            ],
+            "Pooling Across Cohorts": [
+                "Kohortlar Arasında Havuzlama"
             ]
         }
     }

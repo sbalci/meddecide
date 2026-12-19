@@ -1,5 +1,20 @@
 # meddecide 1.2.0 (2026-12-05)
 
+## New
+
+- **Advanced ROC Analysis: pooling across cohorts.** When the data hold several independent
+  cohorts (sites, studies, validation sets) and the cohort variable is selected as the Group
+  Variable, the new "Pooling Across Cohorts" box pools the AUC of each test variable over the
+  cohorts. The table gives a fixed-effect and a DerSimonian-Laird random-effects estimate with
+  95% limits, the number of cohorts, Cochran's Q, I² and τ², and an optional forest plot shows
+  each cohort beside the pooled value. Pooling is done on the logit scale with the DeLong
+  standard error of each cohort.
+  - A cohort whose AUC is exactly 0 or 1 is left out and named in a table note. With fewer than
+    two usable cohorts nothing is pooled.
+  - With fewer than five cohorts a note cautions that I² and τ² are imprecise.
+  - Several test variables measured on the same patients are still never pooled with each
+    other: they are not independent.
+
 ## Module metadata and polish
 
 - **Analysis descriptions.** Updated analysis descriptions across all 15 `meddecide` and `Power`
