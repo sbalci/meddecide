@@ -1099,16 +1099,6 @@
         `pages`="252-258", 
         `doi`="10.1093/ajcp/93.2.252", 
         `url`="https://doi.org/10.1093/ajcp/93.2.252"), 
-    `Schuetz2012`=list(
-        `type`="article", 
-        `author`="Schuetz, G. M., Schlattmann, P., & Dewey, M.", 
-        `year`=2012, 
-        `title`="Use of 3x2 tables with an intention to diagnose approach to assess clinical performance of diagnostic tests: meta-analytical evaluation of coronary CT angiography studies", 
-        `publisher`="BMJ", 
-        `volume`=345, 
-        `pages`="e6717", 
-        `doi`="10.1136/bmj.e6717", 
-        `url`="https://doi.org/10.1136/bmj.e6717"), 
     `woolf1955`=list(
         `type`="article", 
         `author`="Woolf, B.", 

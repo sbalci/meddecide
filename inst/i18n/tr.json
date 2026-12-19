@@ -187,6 +187,12 @@
             "{marker}: in these data the proportion of {positive} cases rises as the values rise, the opposite direction to the Classification Direction you selected. IDI and NRI compare fitted logistic risks, which do not depend on the selected direction, so this marker enters with the risk model the data support.": [
                 "{marker}: bu verilerde {positive} olguların oranı değerler arttıkça artıyor; bu, seçtiğiniz Sınıflandırma Yönünün tersidir. IDI ve NRI, seçilen yöne bağlı olmayan uyarlanmış lojistik riskleri karşılaştırır; bu nedenle bu belirteç analize verilerin desteklediği risk modeliyle girer."
             ],
+            "{marker}: left out of the pool because the AUC is 0 or 1 or has no usable standard error: {cohorts}.": [
+                "{marker}: AUC değeri 0 veya 1 olduğu ya da kullanılabilir standart hatası bulunmadığı için havuz dışında bırakılan kohortlar: {cohorts}."
+            ],
+            "{marker}: nothing was pooled, because fewer than two cohorts have an AUC strictly between 0 and 1 with a usable standard error.": [
+                "{marker}: havuzlama yapılmadı, çünkü AUC değeri 0 ile 1 arasında (sınırlar hariç) olan ve kullanılabilir standart hatası bulunan kohort sayısı ikiden az."
+            ],
             "{metric} ({a} vs {b})": [
                 "{metric} ({a} ile {b})"
             ],
@@ -469,6 +475,9 @@
             "{tag1}{tag2} 0.80 to 1.00{tag3}": [
                 ""
             ],
+            "{tag1}{tag2}0.60:{tag3} {tag4}Poor{tag5} - unreliable for this category, requires intervention": [
+                "{tag1}{tag2}0.60:{tag3} {tag4}Zayıf{tag5} - bu kategori için güvenilir değil, müdahale gerektirir"
+            ],
             "{tag1}0.00 to {tag2} 0.20{tag3}": [
                 ""
             ],
@@ -484,14 +493,23 @@
             "{tag1}0.60 to {tag2} 0.80{tag3}": [
                 ""
             ],
+            "{tag1}0.60 to {tag2}0.75:{tag3} {tag4}Fair{tag5} - category needs attention, consider additional training": [
+                "{tag1}0.60 - {tag2}0.75:{tag3} {tag4}Orta{tag5} - kategori dikkat gerektiriyor, ek eğitim düşünün"
+            ],
             "{tag1}0.667 ≤ α {tag2} 0.80{tag3}": [
                 ""
             ],
             "{tag1}0.70 to {tag2} 0.90{tag3}": [
                 ""
             ],
+            "{tag1}0.75 to {tag2}0.90:{tag3} {tag4}Good{tag5} - acceptable agreement, monitor for improvement": [
+                "{tag1}0.75 - {tag2}0.90:{tag3} {tag4}İyi{tag5} - kabul edilebilir uyum, iyileşme için izleyin"
+            ],
             "{tag1}0.90 to {tag2} 0.95{tag3}": [
                 ""
+            ],
+            "{tag1}0.90 to 1.00:{tag2} {tag3}Excellent{tag4} - category has strong agreement between raters": [
+                "{tag1}0.90 - 1.00:{tag2} {tag3}Mükemmel{tag4} - kategoride değerlendiriciler arasında güçlü uyum var"
             ],
             "{tag1}0.95 to {tag2} 0.99{tag3}": [
                 ""
@@ -556,14 +574,23 @@
             "{tag1}Acceptable Limit:{tag2} 5 mm (clinical decision threshold)": [
                 ""
             ],
+            "{tag1}Acceptable Limit:{tag2} User-defined threshold for maximum allowable difference in original measurement units": [
+                "{tag1}Kabul Edilebilir Sınır:{tag2} İzin verilen en büyük fark için, özgün ölçüm birimlerinde kullanıcının belirlediği eşik"
+            ],
             "{tag1}Accuracy{tag2} - How close measurements are to perfect agreement (bias correction factor C{tag3}b{tag4})": [
                 ""
             ],
             "{tag1}Action:{tag2} Consider collapsing G1+G2 vs. G3, or develop clearer G2 criteria.": [
                 ""
             ],
+            "{tag1}Action:{tag2} Review criteria for negative vs. low-grade with Rater 2, focus training on borderline cases.": [
+                "{tag1}Eylem:{tag2} Negatif ile düşük derece ayrımının ölçütlerini Değerlendirici 2 ile gözden geçirin, eğitimi sınırda olgulara odaklayın."
+            ],
             "{tag1}Action:{tag2} Review diagnostic criteria, consider reference set recalibration": [
                 ""
+            ],
+            "{tag1}Action:{tag2} The low G2 agreement indicates intermediate grade is ambiguous. Consider collapsing into G1+G2 vs. G3, or developing clearer G2 criteria.": [
+                "{tag1}Eylem:{tag2} Düşük G2 uyumu ara derecenin belirsiz olduğunu gösterir. G1+G2 ve G3 olarak birleştirmeyi veya daha açık G2 ölçütleri geliştirmeyi düşünün."
             ],
             "{tag1}Advantage:{tag2} Less sensitive to exact grade disagreement (G1 vs. G2) than kappa; focuses on ordinal progression": [
                 ""
@@ -733,6 +760,9 @@
             "{tag1}Box Plot{tag2}": [
                 ""
             ],
+            "{tag1}Calculation:{tag2} The estimate is the requested empirical quantile of the absolute paired differences. Its interval is distribution-free: its limits are order statistics of the absolute differences, chosen from the binomial distribution so the interval covers the true quantile with at least the requested confidence, without assuming any distribution or resampling. Neither calculation adjusts for case mix or models heteroscedasticity.": [
+                "{tag1}Hesaplama:{tag2} Tahmin, eşleştirilmiş mutlak farkların istenen ampirik kantilidir. Aralığı dağılımdan bağımsızdır: sınırları mutlak farkların sıra istatistikleridir ve aralık gerçek kantili en az istenen güvenle kapsayacak biçimde binom dağılımından seçilir; herhangi bir dağılım varsayılmaz ve yeniden örnekleme yapılmaz. Hesaplamaların hiçbiri olgu bileşimine göre düzeltme yapmaz veya değişen varyansı modellemez."
+            ],
             "{tag1}Case selection:{tag2} High-correlation difficult cases become core teaching material": [
                 ""
             ],
@@ -784,6 +814,9 @@
             "{tag1}Cell Annotations:{tag2} Shows counts and/or percentages for each cell": [
                 ""
             ],
+            "{tag1}Cell Color:{tag2} The share of all cases that fall in the cell, on a fixed 0-100% scale shared by every panel. Color encodes frequency, on or off the diagonal, not agreement; what few and many cases look like depends on the scheme (see Choosing Color Schemes below)": [
+                "{tag1}Hücre Rengi:{tag2} Tüm olgulardan hücreye düşenlerin payı; her panelde ortak, sabit bir %0-100 ölçeğinde. Renk, köşegende ya da dışında, uyumu değil sıklığı kodlar; az ve çok olgunun nasıl göründüğü şemaya bağlıdır (aşağıda Renk Şeması Seçimi bölümüne bakın)"
+            ],
             "{tag1}Cell counts{tag2} - Mitotic figures per 10 HPF": [
                 ""
             ],
@@ -822,6 +855,9 @@
             ],
             "{tag1}Clinical Impact:{tag2} Low PSA would be concerning (missed cancers), but here PSA is excellent.": [
                 ""
+            ],
+            "{tag1}Clinical Impact:{tag2} This is acceptable since 2+ cases undergo reflex FISH anyway. The important reliability is distinguishing clear negative (0) from clear positive (3+).": [
+                "{tag1}Klinik Etki:{tag2} 2+ olgulara zaten refleks FISH yapıldığı için bu kabul edilebilir. Önemli olan güvenilirlik, açık negatifi (0) açık pozitiften (3+) ayırmaktır."
             ],
             "{tag1}Clinical importance:{tag2} Reliable staging determines antiviral treatment eligibility": [
                 ""
@@ -1099,6 +1135,9 @@
             "{tag1}Efficiency gain:{tag2} AI provides objective, reproducible measurements with human-level correlation": [
                 ""
             ],
+            "{tag1}Empirical coverage target:{tag2} Selects which quantile of the observed absolute differences is reported (typically 90% or 95%)": [
+                "{tag1}Ampirik kapsama hedefi:{tag2} Gözlenen mutlak farkların hangi kantilinin bildirileceğini belirler (genellikle %90 veya %95)"
+            ],
             "{tag1}Essential for method comparison and validation:{tag2}": [
                 ""
             ],
@@ -1348,6 +1387,9 @@
             "{tag1}Interpretation:{tag2} Both pathologists recognize severity trajectory; category-specific calibration may still be needed": [
                 ""
             ],
+            "{tag1}Interpretation:{tag2} Excellent agreement on clinically critical categories (0 = no treatment, 3+ = treatment), but poor agreement on equivocal 2+ which requires FISH testing.": [
+                "{tag1}Yorum:{tag2} Klinik açıdan kritik kategorilerde (0 = tedavi yok, 3+ = tedavi) mükemmel uyum, ancak FISH testi gerektiren şüpheli 2+ için zayıf uyum."
+            ],
             "{tag1}Interpretation:{tag2} Low intra-rater reliability suggests measurement unreliability; low inter-rater\n                            reliability suggests raters disagree on criteria": [
                 ""
             ],
@@ -1356,6 +1398,15 @@
             ],
             "{tag1}Interpretation:{tag2} Path F's bimodal distribution suggests inconsistent counting\n                        methodology (perhaps using different field sizes or magnifications for different cases).\n                        Requires investigation and retraining.": [
                 ""
+            ],
+            "{tag1}Interpretation:{tag2} Pathologists are very reliable at identifying cancer but have some inconsistency in benign diagnoses. May benefit from training on benign mimics.": [
+                "{tag1}Yorum:{tag2} Patologlar kanseri tanımada çok güvenilir, ancak benign tanılarda bir miktar tutarsızlık var. Benign taklitçiler konusunda eğitim yararlı olabilir."
+            ],
+            "{tag1}Interpretation:{tag2} Rater 2 is systematically more aggressive, calling low-grade dysplasia when Rater 1 calls negative. Classic over-diagnosis pattern.": [
+                "{tag1}Yorum:{tag2} Değerlendirici 2 sistematik olarak daha agresif; Değerlendirici 1 negatif dediğinde düşük dereceli displazi diyor. Klasik aşırı tanı örüntüsü."
+            ],
+            "{tag1}Interpretation:{tag2} Raters agree on extreme grades but have difficulty with intermediate grade 2. The G2 category is ambiguous and problematic.": [
+                "{tag1}Yorum:{tag2} Değerlendiriciler uç derecelerde uyuşuyor, ancak ara derece 2'de zorlanıyor. G2 kategorisi belirsiz ve sorunlu."
             ],
             "{tag1}Interpretation:{tag2} Scorer 2 systematically over-estimates by ~10% (needs recalibration).\n                        Scorer 3 avoids extreme values (central tendency bias). Violin plots would additionally show\n                        if distributions are unimodal or have multiple peaks.": [
                 ""
@@ -1594,6 +1645,9 @@
             "{tag1}Multiple raters (3+){tag2} - Generalizes seamlessly beyond 2 raters without modification": [
                 ""
             ],
+            "{tag1}Negative Specific Agreement (NSA):{tag2} Agreement on negative cases - proportion of cases rated negative by one rater that are also rated negative by another": [
+                "{tag1}Negatif Özgül Uyum (NSA):{tag2} Negatif olgulardaki uyum - bir değerlendiricinin negatif dediği olgulardan diğerinin de negatif dediklerinin oranı"
+            ],
             "{tag1}Negative Specific Agreement:{tag2} 0.95 (excellent)": [
                 ""
             ],
@@ -1785,6 +1839,9 @@
             ],
             "{tag1}Pilot studies:{tag2} 20 cases minimum, but interpret cautiously": [
                 ""
+            ],
+            "{tag1}Positive Specific Agreement (PSA):{tag2} Agreement on positive cases - proportion of cases rated positive by one rater that are also rated positive by another": [
+                "{tag1}Pozitif Özgül Uyum (PSA):{tag2} Pozitif olgulardaki uyum - bir değerlendiricinin pozitif dediği olgulardan diğerinin de pozitif dediklerinin oranı"
             ],
             "{tag1}Post-training:{tag2} 30% benign, 20% atypical, 25% DCIS, 25% invasive": [
                 ""
@@ -2206,6 +2263,9 @@
             "{tag1}Scope:{tag2} A compares raters with each other, not with a reference standard, so it says nothing about which rater is right": [
                 ""
             ],
+            "{tag1}Scope:{tag2} A descriptive comparison with a prespecified limit; formal validation requires a study design, estimand and decision rule appropriate to the intended use": [
+                "{tag1}Kapsam:{tag2} Önceden belirlenmiş bir sınırla betimsel bir karşılaştırma; resmi geçerleme, kullanım amacına uygun bir çalışma tasarımı, tahmin hedefi ve karar kuralı gerektirir"
+            ],
             "{tag1}Scope:{tag2} Correlation describes shared ordering only; a proportional or constant offset leaves it high, so it does not address absolute agreement or calibration and does not on its own answer whether the algorithm is fit for any particular use": [
                 ""
             ],
@@ -2247,6 +2307,9 @@
             ],
             "{tag1}Special property:{tag2} Squared weights equal the intraclass correlation coefficient under certain conditions": [
                 ""
+            ],
+            "{tag1}Specific Agreement Indices{tag2} measure agreement for individual categories rather than overall agreement across all categories. For binary data, this includes:": [
+                "{tag1}Özgül Uyum İndeksleri{tag2}, tüm kategorilerdeki genel uyum yerine tek tek kategoriler için uyumu ölçer. İkili veride bunlar şunlardır:"
             ],
             "{tag1}Specific Agreement Values:{tag2}": [
                 ""
@@ -2524,6 +2587,9 @@
             "{tag1}When kappa is low{tag2} - the contingency table reveals {tag3}where{tag4} disagreements occur": [
                 ""
             ],
+            "{tag1}When PSA ≠ NSA:{tag2} the gap mainly reflects prevalence, not rater bias. PSA = 2a/(2a+b+c) and NSA = 2d/(2d+b+c) share the same disagreements (b and c), so when positives are rare NSA is high and PSA low even if neither rater favors either call.": [
+                "{tag1}PSA ≠ NSA olduğunda:{tag2} fark, değerlendirici yanlılığını değil esas olarak prevalansı yansıtır. PSA = 2a/(2a+b+c) ve NSA = 2d/(2d+b+c) aynı uyumsuzlukları (b ve c) paylaşır; bu nedenle pozitifler seyrekse, hiçbir değerlendirici bir kararı diğerine yeğlemese bile NSA yüksek, PSA düşük olur."
+            ],
             "{tag1}When to prefer them:{tag2} bootstrap intervals make no normal-approximation\n                    assumption, which helps for bounded, skewed statistics such as a kappa near 1. They are not\n                    automatically better than the analytical intervals: with few cases or a rare category a resample\n                    can miss a category, and the interval can be too narrow. Read any dropped-resample note under the\n                    table, and report which interval method you used (the CI Method column says).": [
                 ""
             ],
@@ -2611,6 +2677,9 @@
             "{tests} had identical observed balanced accuracy. {first} appears first only because it was selected first; this descriptive tie is not a clinical recommendation.": [
                 "{tests} aynı gözlenen dengeli doğruluğa sahipti. {first} yalnızca önce seçildiği için ilk sırada görünüyor; bu betimsel eşitlik bir klinik öneri değildir."
             ],
+            "{title}: {detail}": [
+                "{title}: {detail}"
+            ],
             "{unstable} of {starts} attempted starts failed, reached the iteration limit, or returned an invalid likelihood ({failed} fitting failures; {nonconverged} unfinished fits). The selected fit is the best converged solution when one was available, but this pattern indicates an unstable likelihood surface. Do not report the estimates without additional model checks.": [
                 "Denenen {starts} başlangıçtan {unstable} tanesi başarısız oldu, yineleme sınırına ulaştı veya geçersiz bir olabilirlik döndürdü ({failed} uyum hatası; {nonconverged} tamamlanmamış uyum). Seçilen uyum, mevcut olduğunda en iyi yakınsayan çözümdür, ancak bu patern kararsız bir olabilirlik yüzeyine işaret eder. Ek model kontrolleri yapmadan tahminleri bildirmeyin."
             ],
@@ -2619,6 +2688,9 @@
             ],
             "{used} of {total} cases have both a test and a reference value; any further exclusions are listed below. Consider investigating patterns of missingness.": [
                 "{total} olgudan {used} tanesinde hem test hem de referans değeri var; diğer dışlamalar aşağıda listelenmiştir. Eksik veri örüntülerini incelemeyi düşünün."
+            ],
+            "{used} random start(s) used of {allowed} allowed; {failed} failed; {nonconverged} did not converge; best log-likelihood {loglik}": [
+                "izin verilen {allowed} rastgele başlangıçtan {used} tanesi kullanıldı; {failed} başarısız; {nonconverged} yakınsamadı; en iyi log-olabilirlik {loglik}"
             ],
             "{value} (default setting)": [
                 "{value} (varsayılan ayar)"
@@ -3565,9 +3637,6 @@
             "<p>Calculation steps:</p>": [
                 "<p>Hesaplama adımları:</p>"
             ],
-            "Dot plots aren't available in combined plot mode. Please uncheck 'Combine plots' to view individual dot plots.": [
-                "Nokta grafikleri birleştirilmiş grafik modunda kullanılamaz. Bireysel nokta grafiklerini görüntülemek için lütfen 'Grafikleri birleştir' işaretini kaldırın."
-            ],
             "<p>Elastic Net blends the L1 (LASSO) and L2 (Ridge) penalties, here with a mixing weight of alpha = %.2f. The L1 part can shrink coefficients exactly to zero, so some variable selection still happens, while the L2 part keeps correlated predictors together instead of letting the model pick one of them arbitrarily.</p>": [
                 "<p>Elastic Net, burada alfa = %.2f karışım ağırlığı ile L1 (LASSO) ve L2 (Ridge) cezalarını harmanlar. L1 kısmı katsayıları tam olarak sıfıra daraltabilir, böylece bir miktar değişken seçimi devam eder; L2 kısmı ise modelin bunlardan birini rastgele seçmesine izin vermek yerine korelasyonlu tahmin edicileri bir arada tutar.</p>"
             ],
@@ -3812,7 +3881,7 @@
                 "1 - Özgüllük (Yanlış Pozitif Oranı)"
             ],
             "1 category": [
-                ""
+                "1 kategori"
             ],
             "1 predictor (%1$s, AUC=%2$s)": [
                 "1 öngörücü (%1$s, AUC=%2$s)"
@@ -4441,6 +4510,9 @@
             "Active Illustrative Example": [
                 "Aktif Açıklayıcı Örnek"
             ],
+            "Actual values must be binary (0 or 1)": [
+                "Gerçek değerler ikili olmalıdır (0 veya 1)"
+            ],
             "Add a new column to the dataset containing the test combination pattern (e.g., \"+/+\", \"+/-\", \"-/-\") for each case with every selected test observed, including cases without a reference-standard result.": [
                 "Veri setine, seçilen tüm testleri gözlemlenmiş her olgu için (referans standart sonucu olmayan olgular dahil) test kombinasyon paternini içeren yeni bir sütun ekleyin (ör. \"+/+\", \"+/-\", \"-/-\")."
             ],
@@ -4726,6 +4798,9 @@
             "All %d valid cases": [
                 "Tüm %d geçerli olgu"
             ],
+            "All bootstrap replicates failed; no confidence interval or p-value can be computed.": [
+                "Tüm bootstrap tekrarları başarısız oldu; güven aralığı veya p-değeri hesaplanamıyor."
+            ],
             "All cases by same raters (fixed panel)": [
                 ""
             ],
@@ -4749,6 +4824,9 @@
             ],
             "All four frequencies for cut-off \"{cutoff}\" are zero.": [
                 "\"{cutoff}\" kesim değeri için dört frekansın tümü sıfırdır."
+            ],
+            "All input vectors must have the same length": [
+                "Tüm girdi vektörleri aynı uzunlukta olmalıdır"
             ],
             "All inputs must use the same currency and the calculation assumes one test per person, treatment after a positive model decision, and treat-all without testing.": [
                 "Tüm girdiler aynı para birimini kullanmalıdır ve hesaplama kişi başına bir test, pozitif model kararından sonra tedavi ve test yapılmadan herkese tedavi uygulandığını varsayar."
@@ -4905,6 +4983,9 @@
             ],
             "Among the tests evaluated, %s had the highest observed balanced accuracy; this is a descriptive ranking only and not evidence of superiority or a clinical recommendation.": [
                 "Değerlendirilen testler arasında en yüksek gözlenen dengeli doğruluk %s testindeydi; bu yalnızca betimsel bir sıralamadır, üstünlüğün kanıtı ya da bir klinik öneri değildir."
+            ],
+            "An {tag1}Agreement Heatmap{tag2} is a visual confusion matrix that displays how two raters' classifications correspond using color-coded cells. The diagonal cells show perfect agreement (both raters assigned the same category), while off-diagonal cells reveal disagreements and show which specific category confusions occur most frequently.": [
+                "{tag1}Uyum Isı Haritası{tag2}, iki değerlendiricinin sınıflandırmalarının nasıl örtüştüğünü renk kodlu hücrelerle gösteren görsel bir karışıklık matrisidir. Köşegen hücreler tam uyumu gösterir (iki değerlendirici de aynı kategoriyi atamıştır); köşegen dışı hücreler ise uyumsuzlukları ortaya koyar ve hangi kategori karışıklıklarının en sık görüldüğünü gösterir."
             ],
             "An apparent AUC of 1.000 means the selected predictors separate the two classes completely in this dataset. Sensitivity, specificity, accuracy, precision and F1 of 1.000 describe the rows the model was fitted to, not future patients, and the confidence interval collapses to a single point rather than indicating precision. Complete separation also makes the coefficients themselves unstable. Enable bootstrap validation for an optimism-corrected estimate, and treat external validation as mandatory before any clinical use.": [
                 "1.000 görünürde EAA, seçilen tahmin edicilerin bu veri setinde iki sınıfı tamamen ayırdığı anlamına gelir. 1.000 duyarlılık, özgüllük, doğruluk, kesinlik ve F1, gelecekteki hastaları değil, modelin uyarlandığı satırları tanımlar ve güven aralığı kesinliği belirtmek yerine tek bir noktaya çöker. Tam ayrım katsayıların kendisini de kararsız hale getirir. İyimserlik düzeltmeli bir tahmin için bootstrap doğrulamasını etkinleştirin ve herhangi bir klinik kullanımdan önce harici doğrulamayı zorunlu olarak ele alın."
@@ -5478,6 +5559,9 @@
             ],
             "Automatic (0.01 to 0.99)": [
                 "Otomatik (0.01 ila 0.99)"
+            ],
+            "automatic numerical restart occurred": [
+                "otomatik sayısal yeniden başlatma gerçekleşti"
             ],
             "Automatically detect class imbalance and recommend PRC when appropriate": [
                 "Sınıf dengesizliğini otomatik olarak tespit et ve uygun olduğunda PRC öner"
@@ -6055,6 +6139,9 @@
             "Box plot (median + IQR)": [
                 "Kutu Grafiği (Medyan + Çeyrekler Açıklığı)"
             ],
+            "Box plots showing median, IQR, and outliers for each rater": [
+                "Her değerlendirici için ortanca, IQR ve aykırı değerleri gösteren kutu grafikleri"
+            ],
             "Breast Imaging + Tissue Sampling (Illustrative)": [
                 "Meme Görüntüleme + Doku Örneklemesi (Açıklayıcı)"
             ],
@@ -6453,6 +6540,9 @@
             ],
             "Change": [
                 "Değişim"
+            ],
+            "Character/Other": [
+                "Karakter/Diğer"
             ],
             "Characteristic": [
                 ""
@@ -7039,6 +7129,12 @@
             "Cluster Homogeneity Test Results": [
                 "Küme Homojenlik Testi Sonuçları"
             ],
+            "Cluster IDs cannot be aligned to reader rows.": [
+                "Küme kimlikleri değerlendirici satırlarıyla eşleştirilemiyor."
+            ],
+            "Cluster IDs must be complete.": [
+                "Küme kimlikleri eksiksiz olmalıdır."
+            ],
             "Cluster performance rankings": [
                 "Küme performans sıralamaları"
             ],
@@ -7171,11 +7267,17 @@
             "Cohen's/Fleiss' kappa was not computed: at least one selected variable is a continuous measurement, so there is no category for the raters to agree on. Use ICC, Lin's CCC, Bland-Altman limits of agreement, TDI or Krippendorff's alpha instead. If these numbers are category codes rather than measurements, change the variables to Nominal or Ordinal - or wrap them in factor() when calling from R - and kappa will be computed.": [
                 "Cohen/Fleiss kappası hesaplanmadı: seçilen değişkenlerden en az biri sürekli bir ölçümdür, bu nedenle değerlendiricilerin üzerinde uyuşabileceği bir kategori yoktur. Bunun yerine ICC, Lin'in CCC katsayısı, Bland-Altman uyum sınırları, TDI veya Krippendorff alfası kullanın. Bu sayılar ölçüm değil de kategori kodlarıysa, değişkenleri Nominal veya Ordinal olarak değiştirin - ya da R'den çağırırken factor() içine alın - ve kappa hesaplanacaktır."
             ],
+            "Cohort": [
+                "Kohort"
+            ],
             "Cohort role": [
                 "Kohort rolü"
             ],
             "Cohort role (declared, not verified)": [
                 "Kohort rolü (beyan edilen, doğrulanmamış)"
+            ],
+            "Cohorts": [
+                "Kohort sayısı"
             ],
             "Collinearity": [
                 "Eş doğrusallık"
@@ -7753,6 +7855,9 @@
             "Consider adding the Precision-Recall curve (PRC), which shows precision (PPV) directly; it complements the ROC curve rather than replacing it.": [
                 "Kesinliği (PÖD) doğrudan gösteren Duyarlılık-Duyarlık eğrisini (PRC) eklemeyi düşünün; bu eğri ROC eğrisinin yerini almaz, onu tamamlar."
             ],
+            "Consider Bland-Altman instead of kappa": [
+                "Kappa yerine Bland-Altman düşünün"
+            ],
             "Consider class imbalance in interpretation": [
                 "Yorumlamada sınıf dengesizliğini göz önünde bulundurun"
             ],
@@ -7795,6 +7900,9 @@
             "consistent correlation": [
                 "tutarlı korelasyon"
             ],
+            "Constant bootstrap distribution; CI unavailable": [
+                "Sabit bootstrap dağılımı; GA kullanılamıyor"
+            ],
             "Constant Predictor: %s": [
                 "Sabit Öngörücü: %s"
             ],
@@ -7803,6 +7911,9 @@
             ],
             "Constant test in latent model": [
                 "Gizli modelde sabit test"
+            ],
+            "Constant variables detected: {variables}": [
+                "Sabit değişkenler saptandı: {variables}"
             ],
             "Constraints Not Met: %s": [
                 "Kısıtlamalar Karşılanmadı: %s"
@@ -7857,6 +7968,9 @@
             ],
             "Continuous/Numeric Data": [
                 ""
+            ],
+            "Convert to factor for kappa analysis": [
+                "Kappa analizi için faktöre dönüştürün"
             ],
             "Convex Hull AUC": [
                 "Dışbükey Örtü EAA"
@@ -8140,6 +8254,9 @@
             "Cut point for continuous predictors": [
                 "Sürekli tahmin ediciler için kesim noktası"
             ],
+            "Cut score is required when using manual cutpoint method.": [
+                "Elle kesim noktası yöntemi kullanılırken kesim puanı gereklidir."
+            ],
             "Cut score must be a valid finite number.": [
                 "Kesim puanı geçerli, sonlu bir sayı olmalıdır."
             ],
@@ -8242,14 +8359,26 @@
             "Data can be used with confidence": [
                 ""
             ],
+            "Data contains no observations": [
+                "Veride gözlem yok"
+            ],
             "Data contains no rows": [
                 "Veri satır içermiyor"
+            ],
+            "Data contains no variables": [
+                "Veride değişken yok"
             ],
             "Data dimensions do not match": [
                 "Veri boyutları eşleşmiyor"
             ],
+            "Data is NULL": [
+                "Veri NULL"
+            ],
             "Data must contain at least two columns (different measures).": [
                 "Veriler en az iki sütun içermelidir (farklı ölçümler)."
+            ],
+            "Data must contain at least two columns.": [
+                "Veri en az iki sütun içermelidir."
             ],
             "Data must contain at least two rows (observations).": [
                 "Veriler en az iki satır içermelidir (gözlemler)."
@@ -8463,6 +8592,9 @@
             ],
             "DeLong's standard error is 0 or undefined here, so its interval would have zero width; the interval and the standard error are left blank.": [
                 "DeLong standart hatası burada 0 veya tanımsızdır, dolayısıyla aralığının genişliği sıfır olurdu; aralık ve standart hata boş bırakıldı."
+            ],
+            "DeLong's test requires at least 2 test variables.": [
+                "DeLong testi en az 2 test değişkeni gerektirir."
             ],
             "DeLong's test uses the validated pROC package implementation. Reference: DeLong ER, DeLong DM, Clarke-Pearson DL (1988). Comparing the areas under two or more correlated ROC curves: a nonparametric approach. Biometrics 44(3):837-845.": [
                 "DeLong testi, pROC paketinin doğrulanmış uygulamasını kullanır. Kaynak: DeLong ER, DeLong DM, Clarke-Pearson DL (1988). Comparing the areas under two or more correlated ROC curves: a nonparametric approach. Biometrics 44(3):837-845."
@@ -8812,6 +8944,12 @@
             "Disagreement variance": [
                 "Uyuşmazlık varyansı"
             ],
+            "Disagreements are weighted by the squared distance, penalizing larger disagreements more heavily.": [
+                "Uyumsuzluklar uzaklığın karesiyle ağırlıklandırılır; büyük uyumsuzluklar daha ağır cezalandırılır."
+            ],
+            "Disagreements are weighted proportionally to their distance on the ordinal scale.": [
+                "Uyumsuzluklar, sıralı ölçekteki uzaklıklarıyla orantılı olarak ağırlıklandırılır."
+            ],
             "Disagreements did not run one way more often than the other. This does NOT mean the two raters used the categories at the same rates - a shift in one category can be cancelled by a shift in another and still return p = 1 here. Inspect the marginal frequency distributions directly, or run the Bhapkar test.": [
                 "Uyuşmazlıklar bir yönde diğer yöne göre daha sık ortaya çıkmadı. Bu, iki değerlendiricinin kategorileri aynı oranlarda kullandığı anlamına GELMEZ - bir kategorideki kayma başka bir kategorideki kaymayla dengelenebilir ve burada yine de p = 1 sonucunu verebilir. Marjinal frekans dağılımlarını doğrudan inceleyin veya Bhapkar testini çalıştırın."
             ],
@@ -9031,6 +9169,9 @@
             "DOR (diagnostic odds ratio)": [
                 "DOR (tanısal odds oranı)"
             ],
+            "Dot plots aren't available in combined plot mode. Please uncheck 'Combine plots' to view individual dot plots.": [
+                "Nokta grafikleri birleştirilmiş grafik modunda kullanılamaz. Bireysel nokta grafiklerini görüntülemek için lütfen 'Grafikleri birleştir' işaretini kaldırın."
+            ],
             "Duplicate Model Names": [
                 "Yinelenen Model Adları"
             ],
@@ -9106,6 +9247,9 @@
             "Each one-vs-one pair is oriented by the outcome's level order: the later level of the pair is read as the case. For a nominal (unordered) outcome that order is arbitrary, so the pairwise AUCs depend on how the levels happen to be ordered; order the levels in Data > Setup when the classes have a natural order.": [
                 "Her bire-karşı-bir çift, sonlanımın düzey sırasına göre yönlendirilir: çiftin sonraki düzeyi olgu olarak okunur. Nominal (sırasız) bir sonlanım için bu sıra keyfidir, dolayısıyla ikili AUC değerleri düzeylerin tesadüfen nasıl sıralandığına bağlıdır; sınıfların doğal bir sırası olduğunda düzeyleri Veri > Ayarlar bölümünde sıralayın."
             ],
+            "Each patient contributes to one cohort only (checked with the Patient ID).": [
+                "Her hasta yalnızca bir kohorta katkıda bulunur (Hasta Kimliği ile denetlendi)."
+            ],
             "Each penalized-EM resample starts from the full-sample solution and two standard starting values, followed by penalized-likelihood refinement. The main fit uses a larger search, so local-optimum uncertainty may remain. Percentile intervals can be too narrow with weak identification, boundaries or small samples; nominal coverage is not guaranteed.": [
                 "Her cezalandırılmış EM yeniden örneklemi, tam örneklem çözümünden ve iki standart başlangıç değerinden başlar; ardından cezalandırılmış olabilirlik iyileştirmesi yapılır. Ana uyum daha geniş bir arama kullandığından yerel optimum belirsizliği kalabilir. Yüzdelik aralıklar zayıf tanımlanabilirlik, sınır değerleri veya küçük örneklemlerde fazla dar olabilir; nominal kapsama garanti edilmez."
             ],
@@ -9174,6 +9318,9 @@
             ],
             "Each test slot must contain a different variable. Remove the duplicate selection(s): {duplicates}.": [
                 "Her test alanı farklı bir değişken içermelidir. Yinelenen seçimleri kaldırın: {duplicates}."
+            ],
+            "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.": [
+                "Her test değişkeni, bağımsız kohortlar olarak kabul edilen grup değişkeni düzeyleri arasında havuzlanır. Kohort AUC değerleri, DeLong standart hatalarından elde edilen ters varyans ağırlıklarıyla logit ölçeğinde birleştirilir ve geri dönüştürülür; rastgele etkiler modeli, kohortlar arası varyans (tau-kare, logit ölçeğinde) için DerSimonian-Laird tahminini kullanır. Cochran Q, p-değeri ve I-kare kohortlar arası heterojenliği tanımlar ve her iki model için aynıdır."
             ],
             "ECG": [
                 "EKG"
@@ -9273,6 +9420,9 @@
             ],
             "Enroll more subjects, add raters, or relax the significance level.": [
                 "Daha fazla denek alın, değerlendirici ekleyin veya anlamlılık düzeyini gevşetin."
+            ],
+            "Enter a numeric value in the 'Manual Cut Score' field": [
+                "'Elle girilen kesim puanı' alanına sayısal bir değer girin"
             ],
             "Enter at least one fixed score cutoff.": [
                 "En az bir sabit skor kesme noktası girin."
@@ -9540,6 +9690,9 @@
             ],
             "Every row must be a different patient. Several specimens, cores, blocks, lesions or lymph nodes from the same patient are correlated, and every confidence interval here treats the rows as independent, so with such data the intervals are too narrow. Use one result per patient, or a method that accounts for clustering.": [
                 "Her satır farklı bir hasta olmalıdır. Aynı hastadan alınan birden çok örnek, kor biyopsi, blok, lezyon veya lenf nodu birbiriyle korelasyonludur ve buradaki her güven aralığı satırları bağımsız kabul eder; bu nedenle bu tür verilerde aralıklar gereğinden dardır. Hasta başına tek bir sonuç ya da kümelenmeyi hesaba katan bir yöntem kullanın."
+            ],
+            "Every row must have a patient/cluster ID.": [
+                "Her satırda bir hasta/küme kimliği bulunmalıdır."
             ],
             "Every selected column is read as another rater of ONE variable, so this is the single-variable iota over your rater columns. For nominal (categorical) ratings it is numerically identical to Conger's exact kappa, which the Exact kappa (3+ raters) option also reports. The multivariate form of iota - several variables scored by the same raters - is not computed by this analysis.": [
                 "Seçilen her sütun TEK bir değişkenin ayrı bir değerlendiricisi olarak ele alınır; dolayısıyla bu, değerlendirici sütunlarınız üzerinden hesaplanan tek değişkenli iota'dır. Nominal (kategorik) değerlendirmeler için sayısal olarak Conger'in kesin kappasıyla aynıdır; bu değeri Kesin kappa (3+ değerlendirici) seçeneği de raporlar. Çok değişkenli iota biçimi - aynı değerlendiricilerin değerlendirdiği birden çok değişken - bu analizde hesaplanmaz."
@@ -10087,11 +10240,17 @@
             "Fewer than 50 bootstrap resamples gave a usable difference, so no p-value is reported.": [
                 "Kullanılabilir bir fark veren bootstrap yeniden örneklemi 50'den az olduğundan p değeri raporlanmadı."
             ],
+            "Fewer than five cohorts were pooled. The between-cohort variance is then poorly estimated: the random-effects interval can be too narrow, I-squared is imprecise, and a non-significant Q does not show that the cohorts agree.": [
+                "Beşten az kohort havuzlandı. Bu durumda kohortlar arası varyans iyi tahmin edilemez: rastgele etkiler aralığı fazla dar olabilir, I-kare kesin değildir ve anlamlı olmayan bir Q, kohortların uyumlu olduğunu göstermez."
+            ],
             "fewer than two categories carry a discordant case, or they cannot be separated": [
                 "uyumsuz olgu içeren kategori sayısı ikiden az ya da bu kategoriler birbirinden ayrılamıyor"
             ],
             "Fewer than two institutions have rated cases, so there is nothing to compare across institutions. Check the cluster variable and the missing ratings.": [
                 "Değerlendirilmiş olgusu olan kurum sayısı ikiden az; bu nedenle kurumlar arasında karşılaştırılacak bir şey yok. Küme değişkenini ve eksik değerlendirmeleri kontrol edin."
+            ],
+            "Fewer than two sampling units": [
+                "İkiden az örnekleme birimi"
             ],
             "Fewer, more flexible": [
                 ""
@@ -10416,6 +10575,9 @@
             ],
             "Forest Plot of Agreement by Subgroup": [
                 "Alt Gruba Göre Uyumun Orman Grafiği (Forest Plot)"
+            ],
+            "Forest plot of cohort and pooled AUCs": [
+                "Kohort ve havuzlanmış AUC değerleri için orman grafiği"
             ],
             "Formula": [
                 ""
@@ -11152,6 +11314,9 @@
             "IDI/NRI need two tests: put at least two in Test Variables, or one there and a different test in Reference Test for IDI/NRI.": [
                 "IDI/NRI için iki test gerekir: Test Değişkenlerine en az iki test ya da buraya bir test ve IDI/NRI için Referans Test alanına farklı bir test ekleyin."
             ],
+            "If {tag1}TDI > Acceptable Limit{tag2}: the {tag3}observed criterion is not met{tag4} at the selected empirical coverage target": [
+                "{tag1}TDI > Kabul Edilebilir Sınır{tag2} ise: seçilen ampirik kapsama hedefinde {tag3}gözlenen ölçüt karşılanmamıştır{tag4}"
+            ],
             "If 220 participants include 110 reference-positive and 110 reference-negative observations, with TP=90 and TN=80, then FN=20 and FP=30.": [
                 "220 katılımcı 110 referans-pozitif ve 110 referans-negatif gözlem içeriyorsa ve GP=90, GN=80 ise YN=20 ve YP=30 olur."
             ],
@@ -11166,6 +11331,9 @@
             ],
             "If that reading looks reversed for a marker, first check Positive class: is %s the level that means the condition is present? Only if it is, change Direction: the AUC becomes 1 minus the value shown, and the cutoff, sensitivity and specificity are re-estimated.": [
                 "Bu okuma bir belirteç için ters görünüyorsa, önce Pozitif sınıf ayarını kontrol edin: %s, durumun var olduğunu gösteren düzey mi? Yalnızca öyleyse Yön ayarını değiştirin: AUC, 1 eksi gösterilen değer olur ve kesme noktası, duyarlılık ve özgüllük yeniden tahmin edilir."
+            ],
+            "If the {tag1}upper confidence bound of the empirical TDI <= Acceptable Limit{tag2}: the observed criterion is met for this sample and case mix. This is descriptive evidence, not proof that the methods are interchangeable": [
+                "{tag1}Ampirik TDI'nin üst güven sınırı <= Kabul Edilebilir Sınır{tag2} ise: gözlenen ölçüt bu örneklem ve olgu bileşimi için karşılanmıştır. Bu betimsel bir kanıttır, yöntemlerin birbirinin yerine kullanılabileceğinin kanıtı değildir"
             ],
             "If the outcome has more than two levels, choose the level that represents positive cases; the other levels are combined as negatives.": [
                 "Sonlanımın ikiden fazla düzeyi varsa, pozitif olguları temsil eden düzeyi seçin; diğer düzeyler negatif olarak birleştirilir."
@@ -11530,6 +11698,9 @@
             "Insufficient data: {n} cases found": [
                 "Yetersiz veri: {n} olgu bulundu"
             ],
+            "Insufficient observations: found {n} but need at least {min}": [
+                "Yetersiz gözlem: {n} bulundu, en az {min} gerekli"
+            ],
             "Insufficient Outcome Variable Levels": [
                 "Yetersiz Sonuç Değişkeni Düzeyleri"
             ],
@@ -11731,6 +11902,9 @@
             "Intuitive for non-statisticians to understand": [
                 ""
             ],
+            "Invalid bootstrap settings.": [
+                "Geçersiz bootstrap ayarları."
+            ],
             "Invalid cut-off inputs": [
                 "Geçersiz kesim değeri girdileri"
             ],
@@ -11748,6 +11922,9 @@
             ],
             "Invalid Prevalence Value": [
                 "Geçersiz Prevalans Değeri"
+            ],
+            "Invalid prevalence, population size or utility threshold.": [
+                "Geçersiz prevalans, popülasyon büyüklüğü veya yararlılık eşiği."
             ],
             "Invalid Probabilities: {model}": [
                 "Geçersiz Olasılıklar: {model}"
@@ -12400,6 +12577,9 @@
             "Lin's concordance correlation coefficient (CCC)": [
                 "Lin'in uyum korelasyon katsayısı (CCC)"
             ],
+            "Linear (Equal) Weights": [
+                "Doğrusal (Eşit) Ağırlıklar"
+            ],
             "Linear association only": [
                 ""
             ],
@@ -12457,6 +12637,12 @@
             "Logistic (retained terms)": [
                 "Lojistik (tutulan terimler)"
             ],
+            "Logistic calibration showed separation or non-convergence in the original fit or {failed} of {total} bootstrap replicates; IDI and its interval may be unstable.": [
+                "Lojistik kalibrasyon, özgün uyumda veya {total} bootstrap tekrarının {failed} tanesinde ayrışma ya da yakınsamama gösterdi; IDI ve aralığı kararsız olabilir."
+            ],
+            "Logistic calibration showed separation or non-convergence in the original fit or {failed} of {total} bootstrap replicates; NRI and its interval may be unstable.": [
+                "Lojistik kalibrasyon, özgün uyumda veya {total} bootstrap tekrarının {failed} tanesinde ayrışma ya da yakınsamama gösterdi; NRI ve aralığı kararsız olabilir."
+            ],
             "Logit": [
                 "Logit"
             ],
@@ -12489,6 +12675,9 @@
             ],
             "Low linear correlation": [
                 "Düşük doğrusal korelasyon"
+            ],
+            "Low number of bootstrap iterations may produce unreliable results": [
+                "Az sayıda bootstrap yinelemesi güvenilir olmayan sonuçlar verebilir"
             ],
             "Low Per-Class Count": [
                 "Düşük Sınıf Başına Sayı"
@@ -12693,6 +12882,9 @@
             ],
             "Manuscript-Ready Report": [
                 "Makaleye Hazır Rapor"
+            ],
+            "Many bootstrap samples failed - results may be unreliable": [
+                "Birçok bootstrap örneği başarısız oldu - sonuçlar güvenilir olmayabilir"
             ],
             "Marginal": [
                 ""
@@ -13209,6 +13401,9 @@
             ],
             "Missing reference": [
                 "Eksik referans"
+            ],
+            "Missing required variables: {variables}": [
+                "Gerekli değişkenler eksik: {variables}"
             ],
             "Missing result": [
                 "Eksik sonuç"
@@ -14188,6 +14383,9 @@
             "No eligible paired cases": [
                 "Uygun eşleştirilmiş olgu yok"
             ],
+            "No events or non-events found in data": [
+                "Veride olay veya olay dışı gözlem bulunamadı"
+            ],
             "No evidence against conditional independence (descriptive)": [
                 "Koşullu bağımsızlığa karşı kanıt yok (betimsel)"
             ],
@@ -14472,6 +14670,9 @@
             ],
             "Nominal (unordered categories)": [
                 "Nominal (sırasız kategoriler)"
+            ],
+            "Nominal (unordered factor)": [
+                "Nominal (sırasız faktör)"
             ],
             "Nominal categories (no order)": [
                 ""
@@ -14950,6 +15151,12 @@
             "Numerator": [
                 "Pay"
             ],
+            "Numeric (category codes)": [
+                "Sayısal (kategori kodları)"
+            ],
+            "Numeric (continuous)": [
+                "Sayısal (sürekli)"
+            ],
             "Numeric or ordered ratings with approximately equal steps; not for nominal categories": [
                 ""
             ],
@@ -15193,6 +15400,9 @@
             "Only {positive} reference-positive and {negative} reference-negative observations are available. Estimates will be imprecise; inspect confidence intervals and justify sample size for the intended precision. This warning is not a clinical adequacy threshold.": [
                 "Yalnızca {positive} referans pozitif ve {negative} referans negatif gözlem mevcuttur. Tahminler kesin olmayacaktır; güven aralıklarını inceleyin ve amaçlanan kesinlik için örneklem büyüklüğünü gerekçelendirin. Bu uyarı klinik bir yeterlilik eşiği değildir."
             ],
+            "Only {valid} of {total} bootstrap replicates succeeded - results may be unreliable": [
+                "{total} bootstrap tekrarından yalnızca {valid} tanesi başarılı oldu - sonuçlar güvenilir olmayabilir"
+            ],
             "Only %1$d paired observations. Each limit of agreement is itself an estimate and carries a 95%% interval of about +/-%2$.3g here, which is wide relative to the limits themselves. Bland & Altman recommend roughly 100 pairs before quoting limits of agreement as a specification.": [
                 "Yalnızca %1$d eşleştirilmiş gözlem var. Her uyum sınırı da kendi başına bir tahmindir ve burada yaklaşık +/-%2$.3g büyüklüğünde bir %%95 aralık taşır; bu, sınırların kendisine göre geniştir. Bland & Altman, uyum sınırlarını bir spesifikasyon olarak sunmadan önce kabaca 100 çift önerir."
             ],
@@ -15366,6 +15576,9 @@
             ],
             "Ordinal (ordered categories)": [
                 "Sıralı (sıralı kategoriler)"
+            ],
+            "Ordinal (ordered factor)": [
+                "Sıralı (sıralı faktör)"
             ],
             "Ordinal (whole-number codes)": [
                 "Sıralı (tam sayı kodları)"
@@ -16111,6 +16324,9 @@
             "percentile": [
                 "yüzdelik"
             ],
+            "Percentile bootstrap": [
+                "Yüzdelik bootstrap"
+            ],
             "Percentile intervals resample whole cases or patient clusters that are pairwise complete for each rater pair. Inference concerns fixed readers and specimen-weighted agreement. Any undefined draw or a constant distribution suppresses the interval; counts and reasons are shown. These intervals are exploratory; simulations found undercoverage even with 60 clusters. Rare categories and few clusters limit inference. Other agreement outputs do not automatically use this cluster correction.": [
                 "Yüzdelik aralıklar, her değerlendirici çifti için çiftler halinde eksiksiz olan tüm olguları veya hasta kümelerini yeniden örnekler. Çıkarım sabit okuyuculara ve örnek ağırlıklı uyuma ilişkindir. Tanımsız herhangi bir çekim veya sabit dağılım aralığı gizler; sayımlar ve nedenler gösterilir. Bu aralıklar keşifseldir; simülasyonlar 60 kümede bile yetersiz kapsama bulmuştur. Nadir kategoriler ve az sayıda küme çıkarımı sınırlar. Diğer uyum çıktıları bu küme düzeltmesini otomatik olarak kullanmaz."
             ],
@@ -16243,6 +16459,9 @@
             "Plurality consensus (most frequent reference label), %d cases": [
                 "Göreli çoğunluk uzlaşısı (en sık referans etiketi), %d olgu"
             ],
+            "Point estimate is undefined": [
+                "Nokta kestirimi tanımsız"
+            ],
             "Point estimate only: the 95% confidence interval for Youden's index ({lower} to {upper}) includes 0, so discrimination above chance is not established in this sample.": [
                 "Yalnızca nokta tahmini: Youden indeksi için %95 güven aralığı ({lower} ila {upper}) 0'ı içermektedir; bu nedenle bu örneklemde şansın üzerinde ayırt edicilik kanıtlanmamıştır."
             ],
@@ -16270,8 +16489,20 @@
             "Pointwise percentile-bootstrap intervals from {reps} replications at the {level}% level, drawn for every model and any clinical rule.": [
                 "Her model ve herhangi bir klinik kural için çizilen, %{level} düzeyinde {reps} tekrarlamadan elde edilen noktasal yüzdelik bootstrap aralıkları."
             ],
+            "Pool AUC across cohorts (group variable levels)": [
+                "AUC değerini kohortlar arasında havuzla (grup değişkeni düzeyleri)"
+            ],
             "Pooled AUC": [
                 "Havuzlanmış EAA"
+            ],
+            "Pooling Across Cohorts": [
+                "Kohortlar Arasında Havuzlama"
+            ],
+            "Pooling assumes that no patient contributes to more than one cohort. Supply a Patient ID to have this checked.": [
+                "Havuzlama, hiçbir hastanın birden fazla kohorta katkıda bulunmadığını varsayar. Bunun denetlenmesi için bir Hasta Kimliği belirtin."
+            ],
+            "Pooling model": [
+                "Havuzlama modeli"
             ],
             "Poor": [
                 "Zayıf"
@@ -16864,6 +17095,9 @@
             "Predictive values vs. prevalence": [
                 "Öngörü değerleri ve prevalans"
             ],
+            "Predictive Values vs. Prevalence: {variable}": [
+                "Öngörü Değerleri ve Prevalans: {variable}"
+            ],
             "Predictor": [
                 "Öngörücü"
             ],
@@ -17077,6 +17311,9 @@
             "Probability Transformation Through Testing": [
                 "Test Boyunca Olasılık Dönüşümü"
             ],
+            "pROC package is required for DeLong's test": [
+                "DeLong testi için pROC paketi gereklidir"
+            ],
             "Procedure Notes": [
                 "İşlem Notları"
             ],
@@ -17145,6 +17382,9 @@
             ],
             "Proportion of diseased patients correctly identified by %s": [
                 "%s tarafından doğru tanımlanan, hastalığı olan hastaların oranı"
+            ],
+            "Proportion of each category assigned by each rater": [
+                "Her değerlendiricinin atadığı her kategorinin oranı"
             ],
             "Proportion of exact agreement": [
                 "Birebir uyum oranı"
@@ -17425,6 +17665,9 @@
             "Range Type": [
                 "Aralık Türü"
             ],
+            "Range: {min} to {max}": [
+                "Aralık: {min} - {max}"
+            ],
             "Rank": [
                 "Sıra"
             ],
@@ -17511,6 +17754,12 @@
             ],
             "Rater Profile Plots visualize the {tag1}distribution of ratings{tag2} for each individual rater.\n                        Unlike agreement statistics that focus on concordance between raters, profile plots reveal\n                        {tag3}rating patterns and systematic differences{tag4} in how raters use the rating scale.": [
                 ""
+            ],
+            "Rater Profile: Category Distribution": [
+                "Değerlendirici Profili: Kategori Dağılımı"
+            ],
+            "Rater Profile: Rating Distribution": [
+                "Değerlendirici Profili: Puan Dağılımı"
             ],
             "Rater Similarity Heatmap with Clusters": [
                 "Kümelerle Değerlendirici Benzerlik Isı Haritası"
@@ -17748,6 +17997,9 @@
             ],
             "Reference rater variable": [
                 "Referans değerlendirici değişkeni"
+            ],
+            "Reference ref must be one of the markers (1 to {n})": [
+                "Referans ref, belirteçlerden biri olmalıdır (1 - {n})"
             ],
             "Reference Result": [
                 "Referans Sonucu"
@@ -18541,6 +18793,9 @@
             "Scores driven by true case differences (desirable)": [
                 "Puanlar gerçek olgu farklılıklarınca belirleniyor (istenen durum)"
             ],
+            "Scores must be numeric.": [
+                "Puanlar sayısal olmalıdır."
+            ],
             "Scoring method": [
                 "Puanlama yöntemi"
             ],
@@ -18658,6 +18913,9 @@
             "Select at least 2 rater variables for Condition B.": [
                 "Koşul B için en az 2 değerlendirici değişkeni seçin."
             ],
+            "Select bootstrap intervals when a patient/cluster ID is supplied.": [
+                "Hasta/küme kimliği verildiğinde bootstrap aralıklarını seçin."
+            ],
             "Select different levels for positive and negative outcomes.": [
                 "Pozitif ve negatif sonuçlar için farklı düzeyler seçin."
             ],
@@ -18675,6 +18933,9 @@
             ],
             "Select from available statistical approaches:": [
                 "Mevcut istatistiksel yaklaşımlardan seçin:"
+            ],
+            "Select multiple test variables for comparison": [
+                "Karşılaştırma için birden çok test değişkeni seçin"
             ],
             "Select one metric, or use the plot-specific default metric set. The bar chart defaults to sensitivity, specificity, PPV, NPV, and accuracy; the heatmap also includes prevalence and balanced accuracy. In these two plots Youden's J, LR+, LR- and the diagnostic OR are drawn only when selected on their own. The forest plot's default set is sensitivity, specificity, PPV, NPV, accuracy, LR+, LR- and diagnostic OR, and it supports each of them alone; selecting prevalence, balanced accuracy or Youden's J (whose 95% confidence interval is in the combination table) produces an explanatory notice rather than silently showing other statistics. The decision-space plot has fixed sensitivity and specificity axes and is unaffected.": [
                 "Bir metrik seçin veya grafiğe özgü varsayılan metrik setini kullanın. Çubuk grafik varsayılan olarak duyarlılık, özgüllük, PPV, NPV ve doğruluğu gösterir; ısı haritası ayrıca prevalans ve dengeli doğruluğu içerir. Bu iki grafikte Youden J, LR+, LR- ve tanısal OR yalnızca tek başına seçildiklerinde çizilir. Orman grafiğinin varsayılan seti duyarlılık, özgüllük, PPV, NPV, doğruluk, LR+, LR- ve tanısal OR'dir ve her birini tek başına da destekler; prevalans, dengeli doğruluk veya Youden J (Youden J'nin %95 güven aralığı kombinasyon tablosunda yer alır) seçildiğinde, sessizce diğer istatistikleri göstermek yerine açıklayıcı bir bildirim üretilir. Karar uzayı grafiği sabit duyarlılık ve özgüllük eksenlerine sahiptir ve etkilenmez."
@@ -18883,6 +19144,9 @@
             "Sensitivity and Specificity vs. Threshold": [
                 "Eşiğe Göre Duyarlılık ve Özgüllük"
             ],
+            "Sensitivity and Specificity vs. Threshold: {variable}": [
+                "Eşiğe Göre Duyarlılık ve Özgüllük: {variable}"
+            ],
             "Sensitivity and Specificity vs. Threshold: Combined": [
                 "Duyarlılık ve Özgüllük - Eşik: Birleşik"
             ],
@@ -19028,7 +19292,7 @@
                 "Kurulum Talimatları"
             ],
             "Setup Progress": [
-                ""
+                "Kurulum durumu"
             ],
             "Several cut-points tie for the best %1$s (%2$s): %3$s. The cut-point shown, %4$s, is computed from them and is not one of them; its %1$s is %5$s. Choose 'All tied cutpoints' in Tie Breaking Method to list each one.": [
                 "Birden fazla kesim noktası en iyi %1$s (%2$s) değeri için eşittir: %3$s. Gösterilen kesim noktası %4$s, bunlardan hesaplanmıştır ve bunlardan biri değildir; %1$s değeri %5$s olur. Her birini listelemek için Eşitlikleri Çözme Yönteminde 'Tüm eşit kesim noktaları' seçeneğini seçin."
@@ -19315,6 +19579,9 @@
             "Small Sample Size": [
                 "Küçük Örneklem Büyüklüğü"
             ],
+            "Small sample size (n < 30): Results may have limited statistical power": [
+                "Küçük örneklem (n < 30): Sonuçların istatistiksel gücü sınırlı olabilir"
+            ],
             "Small sample size (n = {n}).": [
                 "Küçük örneklem büyüklüğü (n = {n})."
             ],
@@ -19545,6 +19812,9 @@
             ],
             "Sputum microscopy": [
                 "Balgam mikroskopisi"
+            ],
+            "Squared (Quadratic) Weights": [
+                "Karesel (Kuadratik) Ağırlıklar"
             ],
             "Squared weights (severity weighted)": [
                 "Karesel Ağırlıklar (Şiddet Ağırlıklı)"
@@ -19923,6 +20193,9 @@
             ],
             "Suggestion:": [
                 "Öneri:"
+            ],
+            "Suitable for weighted kappa": [
+                "Ağırlıklı kappa için uygun"
             ],
             "Sullivan-type (Sullivan et al. 2004), B = smallest contribution": [
                 "Sullivan tipi (Sullivan ve ark. 2004), B = en küçük katkı"
@@ -21265,6 +21538,9 @@
             "The number needed to diagnose is not shown: Youden's index and its whole confidence interval are at or below 0.": [
                 "Tanı için gereken sayı gösterilmiyor: Youden indeksi ve güven aralığının tamamı 0 veya altındadır."
             ],
+            "The number of rows in data must match the length of classVar": [
+                "Verideki satır sayısı classVar uzunluğuyla eşleşmelidir"
+            ],
             "The number of subjects is below 25. For a binary outcome, the goodness-of-fit interval this calculation assumes was found close to its stated coverage from about 25 subjects when the rarer category makes up at least about a fifth of the ratings (Donner and Eliasziw; Altaye, Donner and Klar); for three to five categories no such figure was given, and the expected cell counts are the guide (Rotondi and Donner). Below 25 subjects it has not been shown to hold, so read the bound with caution.": [
                 "Olgu sayısı 25'in altında. İkili bir sonuç için, bu hesaplamanın varsaydığı uyum iyiliği aralığının, daha nadir kategori değerlendirmelerin en az yaklaşık beşte birini oluşturduğunda yaklaşık 25 olgudan itibaren belirtilen kapsama oranına yakın olduğu bulunmuştur (Donner ve Eliasziw; Altaye, Donner ve Klar); üç ila beş kategori için böyle bir değer verilmemiştir ve yol gösterici olan beklenen hücre sayılarıdır (Rotondi ve Donner). 25 olgunun altında bunun geçerli olduğu gösterilmemiştir; bu nedenle sınırı dikkatle okuyun."
             ],
@@ -21934,6 +22210,9 @@
             "This analysis evaluates diagnostic test performance by comparing test results to a gold standard (reference). It calculates key diagnostic accuracy measures including sensitivity, specificity, predictive values, and likelihood ratios.": [
                 "Bu analiz, test sonuçlarını bir altın standartla (referans) karşılaştırarak tanısal test performansını değerlendirir. Duyarlılık, özgüllük, öngörü değerleri ve olabilirlik oranları dahil olmak üzere temel tanısal doğruluk ölçütlerini hesaplar."
             ],
+            "This analysis reports an {tag1}empirical Total Deviation Index (TDI){tag2}: the selected quantile (for example, the 90th percentile) of the observed absolute differences between two methods. It is an unconditional summary of the sampled case mix in the original measurement units. It does not model how variability changes with magnitude and is not, by itself, an equivalence or regulatory test.": [
+                "Bu analiz {tag1}ampirik Toplam Sapma İndeksi (TDI){tag2} bildirir: iki yöntem arasında gözlenen mutlak farkların seçilen kantili (örneğin 90. persentil). Örneklenen olgu bileşiminin özgün ölçüm birimlerinde koşulsuz bir özetidir. Değişkenliğin büyüklükle nasıl değiştiğini modellemez ve tek başına bir eşdeğerlik ya da düzenleyici test değildir."
+            ],
             "This analysis resamples the data by the bootstrap and shrinks the result towards the prior AUC. It does not run MCMC and it does not produce a Bayesian posterior: the interval shown is a bootstrap percentile interval, not a credible interval. The Bootstrap Evidence Ratio is a resampling frequency - the number of bootstrap resamples whose AUC exceeded 0.5, divided by one plus the number that did not - and is not a Bayes factor, because no marginal likelihood is computed. Do not read it against Bayes factor evidence thresholds. For genuine Bayesian inference use dedicated software such as Stan or JAGS.": [
                 "Bu analiz, verileri bootstrap ile yeniden örnekler ve sonucu önsel AUC'ye doğru daraltır. MCMC çalıştırmaz ve Bayesçi sonsal dağılım üretmez: gösterilen aralık bir bootstrap yüzdelik aralığıdır, Bayesçi güvenilirlik aralığı değildir. Bootstrap Kanıt Oranı bir yeniden örnekleme sıklığıdır: AUC'si 0.5'i aşan bootstrap örneklemlerinin sayısının, aşmayanların sayısına bir eklenerek elde edilen sayıya bölünmesidir. Marjinal olabilirlik hesaplanmadığından Bayes faktörü değildir. Bunu Bayes faktörü kanıt eşiklerine göre yorumlamayın. Bayesçi çıkarım için Stan veya JAGS gibi özel yazılımlar kullanın."
             ],
@@ -22216,6 +22495,9 @@
             "Thresholds for table (probabilities 0-1, comma-separated)": [
                 "Tablo için eşikler (0-1 arası olasılıklar, virgülle ayrılmış)"
             ],
+            "Thresholds must be between 0 and 1": [
+                "Eşikler 0 ile 1 arasında olmalıdır"
+            ],
             "Thyroid Cytology Agreement (Bethesda)": [
                 ""
             ],
@@ -22285,11 +22567,17 @@
             "To get started:": [
                 "Başlamak için:"
             ],
+            "To pool one test variable across independent cohorts held in the same data, select the cohort variable as the Group Variable.": [
+                "Bir test değişkenini aynı verideki bağımsız kohortlar arasında havuzlamak için kohort değişkenini Grup Değişkeni olarak seçin."
+            ],
             "To report negative specific agreement, every category other than '%1$s' was collapsed into a single negative category. NSA therefore describes agreement on 'not %2$s' as a whole, not on any individual category; tick 'all categories' to see each one separately.": [
                 "Negatif özgül uyumu raporlamak için '%1$s' dışındaki her kategori tek bir negatif kategoride birleştirildi. Bu nedenle NSA, tek tek herhangi bir kategorideki uyumu değil, bir bütün olarak '%2$s değil' üzerindeki uyumu tanımlar; her birini ayrı ayrı görmek için 'Tüm kategoriler için tahminler' seçeneğini işaretleyin."
             ],
             "To specificity": [
                 "Bitiş özgüllüğü"
+            ],
+            "To test whether one rater calls positive more often than the other, compare b with c: use the bias index of PABAK or McNemar's test (Bhapkar's test for more than two categories).": [
+                "Bir değerlendiricinin diğerinden daha sık pozitif deyip demediğini sınamak için b ile c'yi karşılaştırın: PABAK'ın yanlılık indeksini veya McNemar testini (ikiden fazla kategori için Bhapkar testini) kullanın."
             ],
             "Too few complete cases (%s). Need at least 10.": [
                 "Çok az eksiksiz olgu (%s). En az 10 gerekli."
@@ -22443,6 +22731,9 @@
             ],
             "Treat None Net Benefit": [
                 "Hiç Kimseyi Tedavi Etme Net Faydası"
+            ],
+            "Treated as categories; set the variable to Nominal/Ordinal, or wrap it in factor(), to make that explicit": [
+                "Kategori olarak ele alındı; bunu açıkça belirtmek için değişkeni Nominal/Ordinal yapın veya factor() içine alın"
             ],
             "Treatment threshold from": [
                 ""
@@ -22624,6 +22915,9 @@
             "Undefined because the Model 2 value is 0.": [
                 "Model 2 değeri 0 olduğundan tanımsız."
             ],
+            "Undefined bootstrap draws; CI unavailable": [
+                "Tanımsız bootstrap çekimleri; GA kullanılamıyor"
+            ],
             "Undefined draws": [
                 ""
             ],
@@ -22804,11 +23098,17 @@
             "Use known disease prevalence from population data instead of study prevalence. Enable this when your study sample may not represent the target population.": [
                 "Çalışma prevalansı yerine popülasyon verilerinden bilinen hastalık prevalansını kullanın. Çalışma örnekleminiz hedef popülasyonu temsil etmeyebileceğinde bunu etkinleştirin."
             ],
+            "Use linear weights when each step on your ordinal scale represents equal incremental difference (e.g., Likert scales with equal intervals).": [
+                "Sıralı ölçeğinizdeki her adım eşit bir artışı temsil ediyorsa doğrusal ağırlıkları kullanın (ör. eşit aralıklı Likert ölçekleri)."
+            ],
             "Use lowest category": [
                 "En düşük kategoriyi kullan"
             ],
             "Use model-based probabilities and assess their calibration separately in the target population; min-max scaling does not create calibrated risks.": [
                 "Model tabanlı olasılıkları kullanın ve bunların kalibrasyonunu hedef popülasyonda ayrıca değerlendirin; min-maks ölçeklendirmesi kalibre edilmiş riskler oluşturmaz."
+            ],
+            "Use squared weights when larger disagreements are disproportionately more serious than small ones (e.g., clinical severity scales, diagnostic accuracy).": [
+                "Büyük uyumsuzluklar küçüklere göre orantısız biçimde daha ciddiyse karesel ağırlıkları kullanın (ör. klinik şiddet ölçekleri, tanısal doğruluk)."
             ],
             "Use the Euclidean or Manhattan metric to cluster continuous ratings by how close the values are.": [
                 "Sürekli değerlendirmeleri değerlerin birbirine ne kadar yakın olduğuna göre kümelemek için Öklid veya Manhattan metriğini kullanın."
@@ -22818,6 +23118,9 @@
             ],
             "Use Together With": [
                 ""
+            ],
+            "Use unweighted kappa or convert to ordinal": [
+                "Ağırlıksız kappa kullanın veya sıralıya dönüştürün"
             ],
             "Use when rater assignment is not random": [
                 ""
@@ -22957,6 +23260,12 @@
             "Variables Must Be Distinct": [
                 "Değişkenler Farklı Olmalıdır"
             ],
+            "Variables with >50% missing data: {variables}": [
+                "Verisinin %50'den fazlası eksik olan değişkenler: {variables}"
+            ],
+            "Variables with potential outliers: {variables}": [
+                "Olası aykırı değer içeren değişkenler: {variables}"
+            ],
             "Variance": [
                 "Varyans"
             ],
@@ -23076,6 +23385,9 @@
             ],
             "Violin plots better than box plots for detecting bimodality and distribution shape": [
                 ""
+            ],
+            "Violin plots showing full distribution shape for each rater": [
+                "Her değerlendirici için dağılımın tüm biçimini gösteren keman grafikleri"
             ],
             "Viridis": [
                 "Viridis"
@@ -23554,6 +23866,9 @@
             "When to Use This Test": [
                 "Bu test ne zaman kullanılır?"
             ],
+            "where i and j are category positions, k is number of categories": [
+                "burada i ve j kategori konumları, k ise kategori sayısıdır"
+            ],
             "Where several cutoffs tie on this criterion (ties are found exactly from the counts), this module reports the one closest to the top-left corner and then the smallest cutoff; a notice lists the alternatives.": [
                 "Birden fazla kesme noktası bu ölçütte eşit olduğunda (eşitlikler sayımlardan tam olarak belirlenir), bu modül önce sol üst köşeye en yakın olanı, ardından en küçük kesme noktasını raporlar; bir bildirim alternatifleri listeler."
             ],
@@ -23725,6 +24040,9 @@
             "Wrong level specified for positive class. No observations found.": [
                 "Pozitif sınıf için yanlış düzey belirtildi. Hiçbir gözlem bulunamadı."
             ],
+            "Wrong positive class level specified.": [
+                "Yanlış pozitif sınıf düzeyi belirtildi."
+            ],
             "Yes": [
                 "Evet"
             ],
@@ -23745,6 +24063,9 @@
             ],
             "Youden index": [
                 "Youden indeksi"
+            ],
+            "Youden Index (Sens + Spec - 1)": [
+                "Youden İndeksi (Duy + Özg - 1)"
             ],
             "Youden Index (Sensitivity + Specificity - 1)": [
                 "Youden İndeksi (Duyarlılık + Özgüllük - 1)"
@@ -23910,327 +24231,6 @@
             ],
             "τ² Between-Study Variance": [
                 "τ² Çalışmalar Arası Varyans"
-            ],
-            "Linear (Equal) Weights": [
-                "Doğrusal (Eşit) Ağırlıklar"
-            ],
-            "Disagreements are weighted proportionally to their distance on the ordinal scale.": [
-                "Uyumsuzluklar, sıralı ölçekteki uzaklıklarıyla orantılı olarak ağırlıklandırılır."
-            ],
-            "where i and j are category positions, k is number of categories": [
-                "burada i ve j kategori konumları, k ise kategori sayısıdır"
-            ],
-            "Use linear weights when each step on your ordinal scale represents equal incremental difference (e.g., Likert scales with equal intervals).": [
-                "Sıralı ölçeğinizdeki her adım eşit bir artışı temsil ediyorsa doğrusal ağırlıkları kullanın (ör. eşit aralıklı Likert ölçekleri)."
-            ],
-            "Squared (Quadratic) Weights": [
-                "Karesel (Kuadratik) Ağırlıklar"
-            ],
-            "Disagreements are weighted by the squared distance, penalizing larger disagreements more heavily.": [
-                "Uyumsuzluklar uzaklığın karesiyle ağırlıklandırılır; büyük uyumsuzluklar daha ağır cezalandırılır."
-            ],
-            "Use squared weights when larger disagreements are disproportionately more serious than small ones (e.g., clinical severity scales, diagnostic accuracy).": [
-                "Büyük uyumsuzluklar küçüklere göre orantısız biçimde daha ciddiyse karesel ağırlıkları kullanın (ör. klinik şiddet ölçekleri, tanısal doğruluk)."
-            ],
-            "This analysis reports an {tag1}empirical Total Deviation Index (TDI){tag2}: the selected quantile (for example, the 90th percentile) of the observed absolute differences between two methods. It is an unconditional summary of the sampled case mix in the original measurement units. It does not model how variability changes with magnitude and is not, by itself, an equivalence or regulatory test.": [
-                "Bu analiz {tag1}ampirik Toplam Sapma İndeksi (TDI){tag2} bildirir: iki yöntem arasında gözlenen mutlak farkların seçilen kantili (örneğin 90. persentil). Örneklenen olgu bileşiminin özgün ölçüm birimlerinde koşulsuz bir özetidir. Değişkenliğin büyüklükle nasıl değiştiğini modellemez ve tek başına bir eşdeğerlik ya da düzenleyici test değildir."
-            ],
-            "{tag1}Empirical coverage target:{tag2} Selects which quantile of the observed absolute differences is reported (typically 90% or 95%)": [
-                "{tag1}Ampirik kapsama hedefi:{tag2} Gözlenen mutlak farkların hangi kantilinin bildirileceğini belirler (genellikle %90 veya %95)"
-            ],
-            "{tag1}Acceptable Limit:{tag2} User-defined threshold for maximum allowable difference in original measurement units": [
-                "{tag1}Kabul Edilebilir Sınır:{tag2} İzin verilen en büyük fark için, özgün ölçüm birimlerinde kullanıcının belirlediği eşik"
-            ],
-            "{tag1}Scope:{tag2} A descriptive comparison with a prespecified limit; formal validation requires a study design, estimand and decision rule appropriate to the intended use": [
-                "{tag1}Kapsam:{tag2} Önceden belirlenmiş bir sınırla betimsel bir karşılaştırma; resmi geçerleme, kullanım amacına uygun bir çalışma tasarımı, tahmin hedefi ve karar kuralı gerektirir"
-            ],
-            "If the {tag1}upper confidence bound of the empirical TDI <= Acceptable Limit{tag2}: the observed criterion is met for this sample and case mix. This is descriptive evidence, not proof that the methods are interchangeable": [
-                "{tag1}Ampirik TDI'nin üst güven sınırı <= Kabul Edilebilir Sınır{tag2} ise: gözlenen ölçüt bu örneklem ve olgu bileşimi için karşılanmıştır. Bu betimsel bir kanıttır, yöntemlerin birbirinin yerine kullanılabileceğinin kanıtı değildir"
-            ],
-            "If {tag1}TDI > Acceptable Limit{tag2}: the {tag3}observed criterion is not met{tag4} at the selected empirical coverage target": [
-                "{tag1}TDI > Kabul Edilebilir Sınır{tag2} ise: seçilen ampirik kapsama hedefinde {tag3}gözlenen ölçüt karşılanmamıştır{tag4}"
-            ],
-            "{tag1}Calculation:{tag2} The estimate is the requested empirical quantile of the absolute paired differences. Its interval is distribution-free: its limits are order statistics of the absolute differences, chosen from the binomial distribution so the interval covers the true quantile with at least the requested confidence, without assuming any distribution or resampling. Neither calculation adjusts for case mix or models heteroscedasticity.": [
-                "{tag1}Hesaplama:{tag2} Tahmin, eşleştirilmiş mutlak farkların istenen ampirik kantilidir. Aralığı dağılımdan bağımsızdır: sınırları mutlak farkların sıra istatistikleridir ve aralık gerçek kantili en az istenen güvenle kapsayacak biçimde binom dağılımından seçilir; herhangi bir dağılım varsayılmaz ve yeniden örnekleme yapılmaz. Hesaplamaların hiçbiri olgu bileşimine göre düzeltme yapmaz veya değişen varyansı modellemez."
-            ],
-            "{tag1}Specific Agreement Indices{tag2} measure agreement for individual categories rather than overall agreement across all categories. For binary data, this includes:": [
-                "{tag1}Özgül Uyum İndeksleri{tag2}, tüm kategorilerdeki genel uyum yerine tek tek kategoriler için uyumu ölçer. İkili veride bunlar şunlardır:"
-            ],
-            "{tag1}Positive Specific Agreement (PSA):{tag2} Agreement on positive cases - proportion of cases rated positive by one rater that are also rated positive by another": [
-                "{tag1}Pozitif Özgül Uyum (PSA):{tag2} Pozitif olgulardaki uyum - bir değerlendiricinin pozitif dediği olgulardan diğerinin de pozitif dediklerinin oranı"
-            ],
-            "{tag1}Negative Specific Agreement (NSA):{tag2} Agreement on negative cases - proportion of cases rated negative by one rater that are also rated negative by another": [
-                "{tag1}Negatif Özgül Uyum (NSA):{tag2} Negatif olgulardaki uyum - bir değerlendiricinin negatif dediği olgulardan diğerinin de negatif dediklerinin oranı"
-            ],
-            "{tag1}0.90 to 1.00:{tag2} {tag3}Excellent{tag4} - category has strong agreement between raters": [
-                "{tag1}0.90 - 1.00:{tag2} {tag3}Mükemmel{tag4} - kategoride değerlendiriciler arasında güçlü uyum var"
-            ],
-            "{tag1}0.75 to {tag2}0.90:{tag3} {tag4}Good{tag5} - acceptable agreement, monitor for improvement": [
-                "{tag1}0.75 - {tag2}0.90:{tag3} {tag4}İyi{tag5} - kabul edilebilir uyum, iyileşme için izleyin"
-            ],
-            "{tag1}0.60 to {tag2}0.75:{tag3} {tag4}Fair{tag5} - category needs attention, consider additional training": [
-                "{tag1}0.60 - {tag2}0.75:{tag3} {tag4}Orta{tag5} - kategori dikkat gerektiriyor, ek eğitim düşünün"
-            ],
-            "{tag1}{tag2}0.60:{tag3} {tag4}Poor{tag5} - unreliable for this category, requires intervention": [
-                "{tag1}{tag2}0.60:{tag3} {tag4}Zayıf{tag5} - bu kategori için güvenilir değil, müdahale gerektirir"
-            ],
-            "{tag1}When PSA ≠ NSA:{tag2} the gap mainly reflects prevalence, not rater bias. PSA = 2a/(2a+b+c) and NSA = 2d/(2d+b+c) share the same disagreements (b and c), so when positives are rare NSA is high and PSA low even if neither rater favors either call.": [
-                "{tag1}PSA ≠ NSA olduğunda:{tag2} fark, değerlendirici yanlılığını değil esas olarak prevalansı yansıtır. PSA = 2a/(2a+b+c) ve NSA = 2d/(2d+b+c) aynı uyumsuzlukları (b ve c) paylaşır; bu nedenle pozitifler seyrekse, hiçbir değerlendirici bir kararı diğerine yeğlemese bile NSA yüksek, PSA düşük olur."
-            ],
-            "To test whether one rater calls positive more often than the other, compare b with c: use the bias index of PABAK or McNemar's test (Bhapkar's test for more than two categories).": [
-                "Bir değerlendiricinin diğerinden daha sık pozitif deyip demediğini sınamak için b ile c'yi karşılaştırın: PABAK'ın yanlılık indeksini veya McNemar testini (ikiden fazla kategori için Bhapkar testini) kullanın."
-            ],
-            "{tag1}Interpretation:{tag2} Pathologists are very reliable at identifying cancer but have some inconsistency in benign diagnoses. May benefit from training on benign mimics.": [
-                "{tag1}Yorum:{tag2} Patologlar kanseri tanımada çok güvenilir, ancak benign tanılarda bir miktar tutarsızlık var. Benign taklitçiler konusunda eğitim yararlı olabilir."
-            ],
-            "{tag1}Action:{tag2} The low G2 agreement indicates intermediate grade is ambiguous. Consider collapsing into G1+G2 vs. G3, or developing clearer G2 criteria.": [
-                "{tag1}Eylem:{tag2} Düşük G2 uyumu ara derecenin belirsiz olduğunu gösterir. G1+G2 ve G3 olarak birleştirmeyi veya daha açık G2 ölçütleri geliştirmeyi düşünün."
-            ],
-            "Cluster IDs cannot be aligned to reader rows.": [
-                "Küme kimlikleri değerlendirici satırlarıyla eşleştirilemiyor."
-            ],
-            "Every row must have a patient/cluster ID.": [
-                "Her satırda bir hasta/küme kimliği bulunmalıdır."
-            ],
-            "Select bootstrap intervals when a patient/cluster ID is supplied.": [
-                "Hasta/küme kimliği verildiğinde bootstrap aralıklarını seçin."
-            ],
-            "An {tag1}Agreement Heatmap{tag2} is a visual confusion matrix that displays how two raters' classifications correspond using color-coded cells. The diagonal cells show perfect agreement (both raters assigned the same category), while off-diagonal cells reveal disagreements and show which specific category confusions occur most frequently.": [
-                "{tag1}Uyum Isı Haritası{tag2}, iki değerlendiricinin sınıflandırmalarının nasıl örtüştüğünü renk kodlu hücrelerle gösteren görsel bir karışıklık matrisidir. Köşegen hücreler tam uyumu gösterir (iki değerlendirici de aynı kategoriyi atamıştır); köşegen dışı hücreler ise uyumsuzlukları ortaya koyar ve hangi kategori karışıklıklarının en sık görüldüğünü gösterir."
-            ],
-            "{tag1}Cell Color:{tag2} The share of all cases that fall in the cell, on a fixed 0-100% scale shared by every panel. Color encodes frequency, on or off the diagonal, not agreement; what few and many cases look like depends on the scheme (see Choosing Color Schemes below)": [
-                "{tag1}Hücre Rengi:{tag2} Tüm olgulardan hücreye düşenlerin payı; her panelde ortak, sabit bir %0-100 ölçeğinde. Renk, köşegende ya da dışında, uyumu değil sıklığı kodlar; az ve çok olgunun nasıl göründüğü şemaya bağlıdır (aşağıda Renk Şeması Seçimi bölümüne bakın)"
-            ],
-            "{tag1}Interpretation:{tag2} Raters agree on extreme grades but have difficulty with intermediate grade 2. The G2 category is ambiguous and problematic.": [
-                "{tag1}Yorum:{tag2} Değerlendiriciler uç derecelerde uyuşuyor, ancak ara derece 2'de zorlanıyor. G2 kategorisi belirsiz ve sorunlu."
-            ],
-            "{tag1}Interpretation:{tag2} Rater 2 is systematically more aggressive, calling low-grade dysplasia when Rater 1 calls negative. Classic over-diagnosis pattern.": [
-                "{tag1}Yorum:{tag2} Değerlendirici 2 sistematik olarak daha agresif; Değerlendirici 1 negatif dediğinde düşük dereceli displazi diyor. Klasik aşırı tanı örüntüsü."
-            ],
-            "{tag1}Action:{tag2} Review criteria for negative vs. low-grade with Rater 2, focus training on borderline cases.": [
-                "{tag1}Eylem:{tag2} Negatif ile düşük derece ayrımının ölçütlerini Değerlendirici 2 ile gözden geçirin, eğitimi sınırda olgulara odaklayın."
-            ],
-            "{tag1}Interpretation:{tag2} Excellent agreement on clinically critical categories (0 = no treatment, 3+ = treatment), but poor agreement on equivocal 2+ which requires FISH testing.": [
-                "{tag1}Yorum:{tag2} Klinik açıdan kritik kategorilerde (0 = tedavi yok, 3+ = tedavi) mükemmel uyum, ancak FISH testi gerektiren şüpheli 2+ için zayıf uyum."
-            ],
-            "{tag1}Clinical Impact:{tag2} This is acceptable since 2+ cases undergo reflex FISH anyway. The important reliability is distinguishing clear negative (0) from clear positive (3+).": [
-                "{tag1}Klinik Etki:{tag2} 2+ olgulara zaten refleks FISH yapıldığı için bu kabul edilebilir. Önemli olan güvenilirlik, açık negatifi (0) açık pozitiften (3+) ayırmaktır."
-            ],
-            "Rater Profile: Category Distribution": [
-                "Değerlendirici Profili: Kategori Dağılımı"
-            ],
-            "Proportion of each category assigned by each rater": [
-                "Her değerlendiricinin atadığı her kategorinin oranı"
-            ],
-            "Rater Profile: Rating Distribution": [
-                "Değerlendirici Profili: Puan Dağılımı"
-            ],
-            "Violin plots showing full distribution shape for each rater": [
-                "Her değerlendirici için dağılımın tüm biçimini gösteren keman grafikleri"
-            ],
-            "Box plots showing median, IQR, and outliers for each rater": [
-                "Her değerlendirici için ortanca, IQR ve aykırı değerleri gösteren kutu grafikleri"
-            ],
-            "Ordinal (ordered factor)": [
-                "Sıralı (sıralı faktör)"
-            ],
-            "Suitable for weighted kappa": [
-                "Ağırlıklı kappa için uygun"
-            ],
-            "Nominal (unordered factor)": [
-                "Nominal (sırasız faktör)"
-            ],
-            "Use unweighted kappa or convert to ordinal": [
-                "Ağırlıksız kappa kullanın veya sıralıya dönüştürün"
-            ],
-            "Range: {min} to {max}": [
-                "Aralık: {min} - {max}"
-            ],
-            "Numeric (continuous)": [
-                "Sayısal (sürekli)"
-            ],
-            "Consider Bland-Altman instead of kappa": [
-                "Kappa yerine Bland-Altman düşünün"
-            ],
-            "Numeric (category codes)": [
-                "Sayısal (kategori kodları)"
-            ],
-            "Treated as categories; set the variable to Nominal/Ordinal, or wrap it in factor(), to make that explicit": [
-                "Kategori olarak ele alındı; bunu açıkça belirtmek için değişkeni Nominal/Ordinal yapın veya factor() içine alın"
-            ],
-            "Character/Other": [
-                "Karakter/Diğer"
-            ],
-            "Convert to factor for kappa analysis": [
-                "Kappa analizi için faktöre dönüştürün"
-            ],
-            "Data is NULL": [
-                "Veri NULL"
-            ],
-            "Data contains no observations": [
-                "Veride gözlem yok"
-            ],
-            "Data contains no variables": [
-                "Veride değişken yok"
-            ],
-            "Insufficient observations: found {n} but need at least {min}": [
-                "Yetersiz gözlem: {n} bulundu, en az {min} gerekli"
-            ],
-            "Missing required variables: {variables}": [
-                "Gerekli değişkenler eksik: {variables}"
-            ],
-            "Variables with >50% missing data: {variables}": [
-                "Verisinin %50'den fazlası eksik olan değişkenler: {variables}"
-            ],
-            "Constant variables detected: {variables}": [
-                "Sabit değişkenler saptandı: {variables}"
-            ],
-            "Variables with potential outliers: {variables}": [
-                "Olası aykırı değer içeren değişkenler: {variables}"
-            ],
-            "Small sample size (n < 30): Results may have limited statistical power": [
-                "Küçük örneklem (n < 30): Sonuçların istatistiksel gücü sınırlı olabilir"
-            ],
-            "Scores must be numeric.": [
-                "Puanlar sayısal olmalıdır."
-            ],
-            "Cluster IDs must be complete.": [
-                "Küme kimlikleri eksiksiz olmalıdır."
-            ],
-            "Invalid bootstrap settings.": [
-                "Geçersiz bootstrap ayarları."
-            ],
-            "Invalid prevalence, population size or utility threshold.": [
-                "Geçersiz prevalans, popülasyon büyüklüğü veya yararlılık eşiği."
-            ],
-            "{used} random start(s) used of {allowed} allowed; {failed} failed; {nonconverged} did not converge; best log-likelihood {loglik}": [
-                "izin verilen {allowed} rastgele başlangıçtan {used} tanesi kullanıldı; {failed} başarısız; {nonconverged} yakınsamadı; en iyi log-olabilirlik {loglik}"
-            ],
-            "automatic numerical restart occurred": [
-                "otomatik sayısal yeniden başlatma gerçekleşti"
-            ],
-            "All input vectors must have the same length": [
-                "Tüm girdi vektörleri aynı uzunlukta olmalıdır"
-            ],
-            "Actual values must be binary (0 or 1)": [
-                "Gerçek değerler ikili olmalıdır (0 veya 1)"
-            ],
-            "Thresholds must be between 0 and 1": [
-                "Eşikler 0 ile 1 arasında olmalıdır"
-            ],
-            "All bootstrap replicates failed; no confidence interval or p-value can be computed.": [
-                "Tüm bootstrap tekrarları başarısız oldu; güven aralığı veya p-değeri hesaplanamıyor."
-            ],
-            "Many bootstrap samples failed - results may be unreliable": [
-                "Birçok bootstrap örneği başarısız oldu - sonuçlar güvenilir olmayabilir"
-            ],
-            "Logistic calibration showed separation or non-convergence in the original fit or {failed} of {total} bootstrap replicates; NRI and its interval may be unstable.": [
-                "Lojistik kalibrasyon, özgün uyumda veya {total} bootstrap tekrarının {failed} tanesinde ayrışma ya da yakınsamama gösterdi; NRI ve aralığı kararsız olabilir."
-            ],
-            "Low number of bootstrap iterations may produce unreliable results": [
-                "Az sayıda bootstrap yinelemesi güvenilir olmayan sonuçlar verebilir"
-            ],
-            "No events or non-events found in data": [
-                "Veride olay veya olay dışı gözlem bulunamadı"
-            ],
-            "Only {valid} of {total} bootstrap replicates succeeded - results may be unreliable": [
-                "{total} bootstrap tekrarından yalnızca {valid} tanesi başarılı oldu - sonuçlar güvenilir olmayabilir"
-            ],
-            "Logistic calibration showed separation or non-convergence in the original fit or {failed} of {total} bootstrap replicates; IDI and its interval may be unstable.": [
-                "Lojistik kalibrasyon, özgün uyumda veya {total} bootstrap tekrarının {failed} tanesinde ayrışma ya da yakınsamama gösterdi; IDI ve aralığı kararsız olabilir."
-            ],
-            "Youden Index (Sens + Spec - 1)": [
-                "Youden İndeksi (Duy + Özg - 1)"
-            ],
-            "Cut score is required when using manual cutpoint method.": [
-                "Elle kesim noktası yöntemi kullanılırken kesim puanı gereklidir."
-            ],
-            "Enter a numeric value in the 'Manual Cut Score' field": [
-                "'Elle girilen kesim puanı' alanına sayısal bir değer girin"
-            ],
-            "Sensitivity and Specificity vs. Threshold: {variable}": [
-                "Eşiğe Göre Duyarlılık ve Özgüllük: {variable}"
-            ],
-            "Predictive Values vs. Prevalence: {variable}": [
-                "Öngörü Değerleri ve Prevalans: {variable}"
-            ],
-            "DeLong's test requires at least 2 test variables.": [
-                "DeLong testi en az 2 test değişkeni gerektirir."
-            ],
-            "Select multiple test variables for comparison": [
-                "Karşılaştırma için birden çok test değişkeni seçin"
-            ],
-            "pROC package is required for DeLong's test": [
-                "DeLong testi için pROC paketi gereklidir"
-            ],
-            "The number of rows in data must match the length of classVar": [
-                "Verideki satır sayısı classVar uzunluğuyla eşleşmelidir"
-            ],
-            "Wrong positive class level specified.": [
-                "Yanlış pozitif sınıf düzeyi belirtildi."
-            ],
-            "Data must contain at least two columns.": [
-                "Veri en az iki sütun içermelidir."
-            ],
-            "Reference ref must be one of the markers (1 to {n})": [
-                "Referans ref, belirteçlerden biri olmalıdır (1 - {n})"
-            ],
-            "Fewer than two sampling units": [
-                "İkiden az örnekleme birimi"
-            ],
-            "Point estimate is undefined": [
-                "Nokta kestirimi tanımsız"
-            ],
-            "Undefined bootstrap draws; CI unavailable": [
-                "Tanımsız bootstrap çekimleri; GA kullanılamıyor"
-            ],
-            "Constant bootstrap distribution; CI unavailable": [
-                "Sabit bootstrap dağılımı; GA kullanılamıyor"
-            ],
-            "Percentile bootstrap": [
-                "Yüzdelik bootstrap"
-            ],
-            "{title}: {detail}": [
-                "{title}: {detail}"
-            ],
-            "To pool one test variable across independent cohorts held in the same data, select the cohort variable as the Group Variable.": [
-                "Bir test değişkenini aynı verideki bağımsız kohortlar arasında havuzlamak için kohort değişkenini Grup Değişkeni olarak seçin."
-            ],
-            "{marker}: nothing was pooled, because fewer than two cohorts have an AUC strictly between 0 and 1 with a usable standard error.": [
-                "{marker}: havuzlama yapılmadı, çünkü AUC değeri 0 ile 1 arasında (sınırlar hariç) olan ve kullanılabilir standart hatası bulunan kohort sayısı ikiden az."
-            ],
-            "{marker}: left out of the pool because the AUC is 0 or 1 or has no usable standard error: {cohorts}.": [
-                "{marker}: AUC değeri 0 veya 1 olduğu ya da kullanılabilir standart hatası bulunmadığı için havuz dışında bırakılan kohortlar: {cohorts}."
-            ],
-            "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.": [
-                "Her test değişkeni, bağımsız kohortlar olarak kabul edilen grup değişkeni düzeyleri arasında havuzlanır. Kohort AUC değerleri, DeLong standart hatalarından elde edilen ters varyans ağırlıklarıyla logit ölçeğinde birleştirilir ve geri dönüştürülür; rastgele etkiler modeli, kohortlar arası varyans (tau-kare, logit ölçeğinde) için DerSimonian-Laird tahminini kullanır. Cochran Q, p-değeri ve I-kare kohortlar arası heterojenliği tanımlar ve her iki model için aynıdır."
-            ],
-            "Pooling assumes that no patient contributes to more than one cohort. Supply a Patient ID to have this checked.": [
-                "Havuzlama, hiçbir hastanın birden fazla kohorta katkıda bulunmadığını varsayar. Bunun denetlenmesi için bir Hasta Kimliği belirtin."
-            ],
-            "Each patient contributes to one cohort only (checked with the Patient ID).": [
-                "Her hasta yalnızca bir kohorta katkıda bulunur (Hasta Kimliği ile denetlendi)."
-            ],
-            "Fewer than five cohorts were pooled. The between-cohort variance is then poorly estimated: the random-effects interval can be too narrow, I-squared is imprecise, and a non-significant Q does not show that the cohorts agree.": [
-                "Beşten az kohort havuzlandı. Bu durumda kohortlar arası varyans iyi tahmin edilemez: rastgele etkiler aralığı fazla dar olabilir, I-kare kesin değildir ve anlamlı olmayan bir Q, kohortların uyumlu olduğunu göstermez."
-            ],
-            "Cohort": [
-                "Kohort"
-            ],
-            "Cohorts": [
-                "Kohort sayısı"
-            ],
-            "Pool AUC across cohorts (group variable levels)": [
-                "AUC değerini kohortlar arasında havuzla (grup değişkeni düzeyleri)"
-            ],
-            "Pooling model": [
-                "Havuzlama modeli"
-            ],
-            "Forest plot of cohort and pooled AUCs": [
-                "Kohort ve havuzlanmış AUC değerleri için orman grafiği"
-            ],
-            "Pooling Across Cohorts": [
-                "Kohortlar Arasında Havuzlama"
             ]
         }
     }
