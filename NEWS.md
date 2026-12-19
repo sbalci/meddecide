@@ -7,6 +7,37 @@
 - **Ribbon icon.** Declared the `meddecide` and `Power` ribbon icon mappings in `jamovi/0000.yaml`
   and removed the duplicate icon file.
 
+## Warnings and notes
+
+- **One presentation in every analysis.** Errors, warnings and notes now appear as jamovi notice
+  banners at the top of the results in all 15 analyses, most severe first. Thirteen analyses
+  used their own "Important Information" or "Notes" panel before; those panels are gone, and
+  each message is one line of plain text.
+- **Sample size calculators for kappa** (confidence interval, fixed sample size, power): the
+  warnings are banners. The required sample size sentence and the method statement stay in
+  their panel, because they need a highlighted figure and several paragraphs.
+- **Compare Medical Decision Tests**: summary and report sentences that sent the reader to the
+  "Important Information panel" now point to the notices above the results.
+
+## Translation
+
+- **Interrater Reliability**: the explanation panels for the total deviation index, specific
+  agreement and the agreement heatmap are translated as whole sentences. They were split in the
+  middle, so part of each sentence stayed in English. The weighted kappa guide, the level
+  information table, the rater profile plot titles and the cluster errors of specific agreement
+  are translated too.
+- **Advanced ROC Analysis**: cautions about the IDI and NRI bootstrap (failed replicates, separation in the
+  logistic calibration) appear in the selected language in the table notes, as do the titles of
+  the criterion and prevalence plots, the names of the optimization metrics and the DeLong test
+  messages.
+- **Clinical ROC Analysis**: the data check that stops an analysis with no usable rows reports its
+  reasons in the selected language. Three frozen-model evaluation messages were missing from the
+  translated set.
+- **Analysis Without Gold Standard**: the latent class line of the diagnostics log is translated.
+- References in explanation panels are shown as published and are not translated.
+- Wording: "Color encodes frequency" and "neither rater favors either call" follow the American
+  spelling used elsewhere, and the level information table no longer starts a cell with a space.
+
 # meddecide 1.1.9 (2026-12-01)
 
 ## Analysis corrections
