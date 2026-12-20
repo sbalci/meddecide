@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -233,11 +234,11 @@ correction.</p>
 </h2>
 <p><code>scoringSystem = TRUE</code> converts penalized log-odds
 coefficients into rounded integer points
-(<code>scoringMethod = "max_scaled"</code> by default;
-<code>"beta10"</code>, <code>"schneeweiss"</code> [smallest-contribution
-units], or <code>"compare"</code> are also available). Continuous
-predictors are binarized at their sample median (or manual cutpoints via
-<code>scoreCutMethod = "manual"</code>).</p>
+(<code>scoringMethod = "maxscaled"</code> by default;
+<code>"beta10"</code>, <code>"smallest"</code> [Schneeweiss
+smallest-contribution units], or <code>"compare"</code> are also
+available). Continuous predictors are binarized at their sample median
+(or manual cutpoints via <code>scoreCutMethod = "manual"</code>).</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lassologistic.html">lassologistic</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">df</span>,</span>
@@ -301,7 +302,7 @@ validation and calibration check.</li>
 predictors are strongly correlated, LASSO may select one predictor
 arbitrarily over another — making individual variable selection unstable
 even when overall risk predictions remain stable. Consider Elastic Net
-(<code>penalty = "elastic"</code>,
+(<code>penalty = "elasticnet"</code>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0 &lt; \alpha &lt; 1</annotation></semantics></math>)
 or Ridge (<code>penalty = "ridge"</code>) when correlated predictors
 should share weight.</li>

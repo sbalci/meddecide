@@ -147,7 +147,6 @@ A results object containing:
 |                                 |     |     |     |     |          |
 |---------------------------------|-----|-----|-----|-----|----------|
 | `results$instructions`          |     |     |     |     | a html   |
-| `results$notices`               |     |     |     |     | a html   |
 | `results$testParamsTable`       |     |     |     |     | a table  |
 | `results$cotestResultsTable`    |     |     |     |     | a table  |
 | `results$dependenceInfo`        |     |     |     |     | a html   |

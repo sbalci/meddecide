@@ -2654,8 +2654,8 @@ msgstr ""
 #: R/agreement.b.R
 msgid ""
 "{tag1}Kappa (2-5 categories){tag2}: kappaSize power calculation for the "
-"common-marginal (intraclass) kappa (Donner & Eliasziw 1987; Rotondi & Donner "
-"2012)"
+"common-marginal (intraclass) kappa (Donner & Eliasziw 1992; Altaye et al. "
+"2001; Rotondi & Donner 2012)"
 msgstr ""
 
 #: R/agreement.b.R
@@ -5394,6 +5394,12 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
+"%1$d of %2$d cases excluded due to missing values (%3$.1f%%). Analysis based "
+"on %4$d complete cases."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
 "%1$d of %2$d cases had fewer than two ratings and have no agreement level, "
 "so the percentages above add up to less than 100%%."
 msgstr ""
@@ -6129,6 +6135,14 @@ msgid ""
 msgstr ""
 
 #: R/kappaSizeCI.b.R
+msgid ""
+"• Holding the category proportions at their anticipated values (the "
+"published calculation, and kappaSize's) would need {fixed}; re-estimating "
+"them at each value of κ, as the analysis of the study should, needs {n}, "
+"raised to the minimum {floor} reported above"
+msgstr ""
+
+#: R/kappaSizeCI.b.R
 msgid "• Lower confidence limit (κL): {kappaL}"
 msgstr ""
 
@@ -6228,7 +6242,7 @@ msgid ""
 "inherit;'><strong>Illustrative Summary:</strong> Using a %1$s with %2$s, the "
 "combined test achieves %3$s sensitivity (detects %4$s of every 100 diseased "
 "individuals) and %5$s specificity (correctly rules out %6$s of every 100 "
-"healthy individuals). At your specified disease prevalence of %7$.1f%%, a "
+"healthy individuals). At your specified disease prevalence of %7$s, a "
 "positive result indicates a %8$s chance the person truly has the disease "
 "(PPV), while a negative result indicates a %9$s chance the person is truly "
 "disease-free (NPV). %10$s %11$s <em>These combined figures assume the two "
@@ -9672,6 +9686,13 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
+msgid ""
+"all cases are discordant in one direction, making the Bhapkar denominator "
+"zero (statistic diverges to infinity); refer to the Stuart-Maxwell test for "
+"a finite marginal homogeneity statistic"
+msgstr ""
+
+#: R/agreement.b.R
 msgid "All cases by same raters (fixed panel)"
 msgstr ""
 
@@ -10066,8 +10087,9 @@ msgstr ""
 #: R/decisioncalculator.b.R
 msgid ""
 "An imperfect reference standard can bias every estimated measure; document "
-"its limitations and consider latent-class or discrepant-resolution methods "
-"where appropriate."
+"its limitations and consider latent-class, composite-reference, or "
+"sensitivity-analysis methods where appropriate. Avoid discrepant resolution, "
+"which can severely inflate estimated sensitivity and specificity."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -10644,6 +10666,12 @@ msgid ""
 "finite non-null standard error for its table (most often a category unused "
 "there), and the null-hypothesis standard error describes the spread of kappa "
 "only at kappa = 0, so no interval is built from it."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"At least one marker is constant within the compared cases, so Cohen's d is "
+"undefined"
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -11664,10 +11692,6 @@ msgid "Bootstrap CI"
 msgstr ""
 
 #: R/decisioncurve.b.R
-msgid "Bootstrap CI Calculation Error"
-msgstr ""
-
-#: R/decisioncurve.b.R
 msgid ""
 "Bootstrap CI calculation error: predictions and outcomes have different "
 "lengths ({n1} vs {n2})."
@@ -11754,6 +11778,13 @@ msgstr ""
 
 #: R/enhancedROC.b.R
 msgid "Bootstrap confidence intervals apply to the one-vs-rest strategy only."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Bootstrap confidence intervals are left blank for rows whose resamples had "
+"zero variance (for example, perfect agreement); a zero-width interval does "
+"not quantify sampling uncertainty."
 msgstr ""
 
 #: agreement/results/advancedGroup/bootstrapCITable.title
@@ -14878,6 +14909,12 @@ msgid "Constant bootstrap distribution; CI unavailable"
 msgstr ""
 
 #: R/enhancedROC.b.R
+msgid ""
+"Constant predicted risk: calibration slope is not estimable because "
+"predicted risks do not vary"
+msgstr ""
+
+#: R/enhancedROC.b.R
 msgid "Constant Predictor: %s"
 msgstr ""
 
@@ -17346,6 +17383,17 @@ msgstr ""
 msgid ""
 "Each test variable is pooled across the levels of the group variable, read "
 "as independent cohorts. Cohort AUCs are combined on the logit scale with "
+"inverse-variance weights from their DeLong (or Hanley-McNeil fallback) "
+"standard errors and back-transformed; the random-effects model uses the "
+"DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on "
+"the logit scale). Cochran's Q, its p-value and I-squared describe "
+"heterogeneity between cohorts and are the same for both models."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"Each test variable is pooled across the levels of the group variable, read "
+"as independent cohorts. Cohort AUCs are combined on the logit scale with "
 "inverse-variance weights from their DeLong standard errors and "
 "back-transformed; the random-effects model uses the DerSimonian-Laird "
 "estimate of the between-cohort variance (tau-squared, on the logit scale). "
@@ -18003,7 +18051,7 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
-msgid "Every row must have a patient/cluster ID."
+msgid "Every row participating in a rater pair must have a patient/cluster ID."
 msgstr ""
 
 #: R/agreement.b.R
@@ -18437,12 +18485,13 @@ msgstr ""
 #: psychopdaROC/options.description.main
 msgid ""
 "Exploratory Receiver Operating Characteristic (ROC) curve analysis with "
-"optimal cutpoint determination. Analyze independent rows or a prespecified "
-"mean or median per patient. Patient summaries require an ID and a consistent "
-"outcome within each patient; all calculations and resampling then use one "
-"summary per patient. Nominal coverage is not guaranteed in small or "
-"imbalanced samples. Cutpoints selected on these data report apparent "
-"performance and require validation in the intended setting."
+"optimal cutpoint determination and optional pooling of AUC across "
+"independent cohorts supplied via the group variable. Analyze independent "
+"rows or a prespecified mean or median per patient. Patient summaries require "
+"an ID and a consistent outcome within each patient; all calculations and "
+"resampling then use one summary per patient. Nominal coverage is not "
+"guaranteed in small or imbalanced samples. Cutpoints selected on these data "
+"report apparent performance and require validation in the intended setting."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -19593,9 +19642,10 @@ msgstr ""
 #: R/agreement.b.R
 msgid ""
 "Formula: kappaSize power calculation for the common-marginal (intraclass) "
-"kappa of Donner and colleagues (Donner & Eliasziw 1987; Donner & Rotondi "
-"2010; Rotondi & Donner 2012). Assumes the raters share the same marginal "
-"proportions. Two-sided test."
+"kappa of Donner and colleagues (Donner & Eliasziw 1992; Altaye, Donner & "
+"Klar 2001; Altaye, Donner & Eliasziw 2001; Donner & Rotondi 2010; Rotondi & "
+"Donner 2012). Assumes the raters share the same marginal proportions. "
+"Two-sided test."
 msgstr ""
 
 #: R/agreement.b.R
@@ -21242,6 +21292,13 @@ msgid ""
 "internally or externally validated. %3$s"
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid ""
+"Individual cohort intervals in the forest plot use the logit scale to match "
+"the pooling scale, so they can differ slightly from Wald intervals in the "
+"AUC table."
+msgstr ""
+
 #: agreement/options/raterProfileShowPoints.title
 msgid "Individual data points"
 msgstr ""
@@ -22467,6 +22524,12 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
+"Kendall's W is undefined when all raters give constant ratings (zero "
+"variance across cases)."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
 "Kendall's W ranks the ratings, so it needs a continuous variable or an "
 "ordinal one whose categories carry an order. One or more selected raters is "
 "a nominal (unordered) variable: change its measure type to Continuous or "
@@ -22813,6 +22876,10 @@ msgstr ""
 
 #: R/nogoldstandard.b.R
 msgid "LCA Sample Size"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Leaving out cohorts with AUC = 1 can bias the pooled estimate downward."
 msgstr ""
 
 #: psychopdaROC/options/heterogeneityTest.title
@@ -25358,6 +25425,10 @@ msgstr ""
 msgid "Negative (pooled with the other non-positive levels)"
 msgstr ""
 
+#: R/nogoldstandard.b.R
+msgid "Negative agreement with the rule:"
+msgstr ""
+
 #: R/decision.b.R
 #: R/decisioncompare.b.R
 msgid "Negative call / positive reference"
@@ -25536,6 +25607,10 @@ msgstr ""
 #: decision/results/nTable.columns.title
 #: decisioncalculator/results/nTable.columns.title
 msgid "Negative Tests"
+msgstr ""
+
+#: R/nogoldstandard.b.R
+msgid "Negative-response probabilities in the low-positive class:"
 msgstr ""
 
 #: nogoldstandard/results/test_metrics.columns.superTitle
@@ -26376,6 +26451,10 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
+msgid "No rater pair has at least 10 complete observations for Lin's CCC."
+msgstr ""
+
+#: R/agreement.b.R
 msgid ""
 "No rater pair has at least 3 commonly rated cases with variation in both "
 "raters, so no correlation could be computed."
@@ -26599,6 +26678,12 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid "No test is ranked on the cases common to all tests."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"No test variable had at least two cohorts with an AUC strictly between 0 and "
+"1 and a usable standard error, so nothing was pooled."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -26945,9 +27030,17 @@ msgstr ""
 msgid "Not estimable (0/0): no patient tests positive at this cutoff."
 msgstr ""
 
+#: R/agreement.b.R
+msgid "Not estimable (constant resamples)"
+msgstr ""
+
 #: R/decision.b.R
 #: R/decisioncompare.b.R
 msgid "Not estimable (denominator 0), not drawn: %s"
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid "Not estimable (zero variance)"
 msgstr ""
 
 #: R/decisioncalculator.b.R
@@ -26992,6 +27085,10 @@ msgstr ""
 msgid "Not estimable: no patient tests positive at this cutoff."
 msgstr ""
 
+#: R/enhancedROC.b.R
+msgid "Not estimable: predicted risks do not vary, so no calibration slope exists."
+msgstr ""
+
 #: R/decision.b.R
 msgid ""
 "Not estimable: sensitivity or specificity could not be computed, or the "
@@ -27011,9 +27108,7 @@ msgid ""
 msgstr ""
 
 #: R/enhancedROC.b.R
-msgid ""
-"Not estimable: the recalibration fit did not converge or the predicted risks "
-"separate the outcomes."
+msgid "Not estimable: the recalibration fit did not converge."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -27092,6 +27187,10 @@ msgstr ""
 msgid "not reported - fixed at 100% by construction"
 msgstr ""
 
+#: R/nogoldstandard.b.R
+msgid "not reported - specificity and PPV are fixed at 100% by construction"
+msgstr ""
+
 #: R/agreement.b.R
 #: R/decision.b.R
 #: R/decisioncompare.b.R
@@ -27168,30 +27267,11 @@ msgid ""
 "kappaSizeFixedN it is the agreement you anticipate observing."
 msgstr ""
 
-#: R/agreement.b.R
-msgid ""
-"Note: %1$d of %2$d cases excluded due to missing values (%3$.1f%%). Analysis "
-"based on %4$d complete cases."
-msgstr ""
-
 #: R/psychopdaROC.b.R
 msgid ""
 "Note: %d row(s) with a missing value in the classification variable or in "
 "any of the compared test variables were excluded from the DeLong test, so "
 "all curves are estimated on the same patients."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
-"Note: Small sample size (n=%d). Test may have limited power to detect bias. "
-"Results should be interpreted cautiously."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
-"Note: Small sample size (n=%d). Test may have limited power. Results should "
-"be interpreted cautiously. Recommend n >= 30 for reliable chi-square "
-"approximation."
 msgstr ""
 
 #: R/agreement.b.R
@@ -35195,6 +35275,19 @@ msgstr ""
 msgid "Small sample size (n = {n})."
 msgstr ""
 
+#: R/agreement.b.R
+msgid ""
+"Small sample size (n=%d). Test may have limited power to detect bias. "
+"Results should be interpreted cautiously."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Small sample size (n=%d). Test may have limited power. Results should be "
+"interpreted cautiously. Recommend n >= 30 for reliable chi-square "
+"approximation."
+msgstr ""
+
 #: R/decision.b.R
 msgid "Small sample size: n = {n} (< 50 cases)"
 msgstr ""
@@ -36203,7 +36296,11 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
-msgid "Substantial rater bias detected; PABAK may be more appropriate"
+msgid ""
+"Substantial rater bias detected: unequal rater margins inflate Cohen's kappa "
+"while PABAK hides both prevalence and bias. Investigate systematic threshold "
+"differences (e.g., marginal homogeneity tests) and report PI and BI "
+"alongside kappa rather than substituting PABAK."
 msgstr ""
 
 #: R/agreement.b.R
@@ -36617,12 +36714,26 @@ msgstr ""
 msgid "Test 1 (required)"
 msgstr ""
 
+#: R/sequentialtests.b.R
+msgid ""
+"Test 1 has low overall discrimination (Sensitivity=%.1f%%, "
+"Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are "
+"suitable for the intended illustrative comparison."
+msgstr ""
+
+#: R/sequentialtests.b.R
+msgid ""
+"Test 1 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, "
+"Specificity=%.1f%%), so a positive result does not raise disease "
+"probability. Check whether the test coding or values are reversed."
+msgstr ""
+
 #: R/decisioncombine.b.R
 msgid "Test 1 is required. Select at least one test variable."
 msgstr ""
 
 #: R/sequentialtests.b.R
-msgid "Test 1 Low Performance"
+msgid "Test 1 Low Discrimination"
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -36636,13 +36747,6 @@ msgstr ""
 
 #: decisioncombine/results/individualTest1.title
 msgid "Test 1 Performance"
-msgstr ""
-
-#: R/sequentialtests.b.R
-msgid ""
-"Test 1 performance is unusually low (Sensitivity=%.1f%%, "
-"Specificity=%.1f%%). Verify whether these assumptions are suitable for the "
-"intended illustrative comparison."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -36684,6 +36788,10 @@ msgid ""
 msgstr ""
 
 #: R/sequentialtests.b.R
+msgid "Test 1 Uninformative or Inverted"
+msgstr ""
+
+#: R/sequentialtests.b.R
 msgid "Test 1: {name}"
 msgstr ""
 
@@ -36718,7 +36826,21 @@ msgid "Test 2 (required for comparison)"
 msgstr ""
 
 #: R/sequentialtests.b.R
-msgid "Test 2 Low Performance"
+msgid ""
+"Test 2 has low overall discrimination (Sensitivity=%.1f%%, "
+"Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are "
+"suitable for the intended illustrative comparison."
+msgstr ""
+
+#: R/sequentialtests.b.R
+msgid ""
+"Test 2 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, "
+"Specificity=%.1f%%), so a positive result does not raise disease "
+"probability. Check whether the test coding or values are reversed."
+msgstr ""
+
+#: R/sequentialtests.b.R
+msgid "Test 2 Low Discrimination"
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -36732,13 +36854,6 @@ msgstr ""
 
 #: decisioncombine/results/individualTest2.title
 msgid "Test 2 Performance"
-msgstr ""
-
-#: R/sequentialtests.b.R
-msgid ""
-"Test 2 performance is unusually low (Sensitivity=%.1f%%, "
-"Specificity=%.1f%%). Verify whether these assumptions are suitable for the "
-"intended illustrative comparison."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -36781,6 +36896,10 @@ msgstr ""
 msgid ""
 "Test 2 specificity is at least 99%% (%.2f%%). Verify that this estimate "
 "applies to the intended population and setting."
+msgstr ""
+
+#: R/sequentialtests.b.R
+msgid "Test 2 Uninformative or Inverted"
 msgstr ""
 
 #: R/sequentialtests.b.R
@@ -41227,10 +41346,6 @@ msgid "Threshold Range Shortened"
 msgstr ""
 
 #: R/decisioncurve.b.R
-msgid "Threshold Range Too Narrow"
-msgstr ""
-
-#: R/decisioncurve.b.R
 msgid "Threshold range: {lo}% to {hi}%."
 msgstr ""
 
@@ -43770,6 +43885,14 @@ msgid ""
 "categories), in the confidence-interval approach of Rotondi and Donner "
 "implemented in the kappaSize package; for two raters with equal marginal "
 "frequencies this kappa coincides with Cohen's kappa."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"With three or more raters and three to five categories, the published "
+"formula treats expected proportions as known and can achieve less power than "
+"stated when proportions are re-estimated. Confirm the sample size in "
+"kappaSizePower or by simulation."
 msgstr ""
 
 #: R/kappaSizePower.b.R

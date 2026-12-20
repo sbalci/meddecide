@@ -2,8 +2,16 @@
 
 ## Overview
 
-The `meddecide` package provides comprehensive tools for medical
-decision-making, including:
+This syntax overview illustrates core `meddecide` workflows using
+hypothetical pseudocode datasets (`cancer_biomarker`, `diagnostic_data`,
+`pathology_data`, etc.) that are not bundled with the package. For all
+15 analyses (including `enhancedROC`, `decisioncompare`,
+`decisioncombine`, `cotest`, `sequentialtests`, `nogoldstandard`,
+`decisioncurve`, and `lassologistic`) and runnable code, see [Using
+meddecide in
+R](https://www.serdarbalci.com/meddecide/articles/16-use-in-r.md).
+
+Core areas illustrated below:
 
 - **ROC Analysis**: Receiver Operating Characteristic curve analysis
   with optimal cutpoint determination
@@ -56,10 +64,11 @@ An ROC curve plots sensitivity (true positive rate) against
 area under the curve (AUC) summarizes rank discrimination. The following
 labels are informal conventions, not clinical acceptance thresholds:
 
-- AUC = 0.5: No discrimination (diagonal line)
-- AUC = 0.7-0.8: Acceptable discrimination
-- AUC = 0.8-0.9: Excellent discrimination
-- AUC \> 0.9: Outstanding discrimination
+- AUC = 0.50: No discrimination (diagonal line)
+- AUC 0.50 to \< 0.70: Poor discrimination
+- AUC 0.70 to \< 0.80: Acceptable discrimination
+- AUC 0.80 to \< 0.90: Excellent discrimination
+- AUC \>= 0.90: Outstanding discrimination
 
 ### Optimal Cutpoint Methods
 
@@ -337,7 +346,7 @@ classifying the same subjects.
 ### Weighted Kappa for Ordinal Data
 
 \
-`# For ordinal categories (e.g., grades 1-5)`\
+`# For ordinal categories (e.g., ordered grades 1-5; set ordered = TRUE in R)`\
 `weighted_kappa`` ``<-`` `[`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `  data ``=`` ``pathology_data``,`\
 `  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"pathologist1"``, ``"pathologist2"``)``,`\

@@ -2892,11 +2892,8 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
-msgid ""
-"{tag1}Kappa (2-5 categories){tag2}: kappaSize power calculation for the "
-"common-marginal (intraclass) kappa (Donner & Eliasziw 1987; Rotondi & Donner "
-"2012)"
-msgstr ""
+msgid "{tag1}Kappa (2-5 categories){tag2}: kappaSize power calculation for the common-marginal (intraclass) kappa (Donner & Eliasziw 1992; Altaye et al. 2001; Rotondi & Donner 2012)"
+msgstr "{tag1}Kappa (2-5 kategori){tag2}: ortak marjinal (sınıf içi) kappa için kappaSize güç hesabı (Donner & Eliasziw 1992; Altaye ve ark. 2001; Rotondi & Donner 2012)"
 
 #: R/agreement.b.R
 msgid ""
@@ -5777,6 +5774,10 @@ msgstr ""
 "olguyu kullanır.%6$s"
 
 #: R/agreement.b.R
+msgid "%1$d of %2$d cases excluded due to missing values (%3$.1f%%). Analysis based on %4$d complete cases."
+msgstr "Eksik değerler nedeniyle %2$d olgunun %1$d tanesi hariç tutuldu (%%%3$.1f). Analiz %4$d tam olguya dayanmaktadır."
+
+#: R/agreement.b.R
 msgid ""
 "%1$d of %2$d cases had fewer than two ratings and have no agreement level, "
 "so the percentages above add up to less than 100%%."
@@ -6754,6 +6755,10 @@ msgstr ""
 "kestirmek {n} olgu gerektirir ve bildirilen değer budur"
 
 #: R/kappaSizeCI.b.R
+msgid "• Holding the category proportions at their anticipated values (the published calculation, and kappaSize's) would need {fixed}; re-estimating them at each value of κ, as the analysis of the study should, needs {n}, raised to the minimum {floor} reported above"
+msgstr "• Kategori oranlarını öngörülen değerlerinde sabit tutmak (yayımlanmış hesap ve kappaSize hesabı) {fixed} gerektirirdi; çalışmanın analizinin yapması gerektiği gibi her κ değerinde yeniden tahmin etmek {n} gerektirir ve yukarıda bildirilen en küçük {floor} değerine yükseltilmiştir"
+
+#: R/kappaSizeCI.b.R
 msgid "• Lower confidence limit (κL): {kappaL}"
 msgstr "• Alt güven sınırı (κL): {kappaL}"
 
@@ -6894,37 +6899,8 @@ msgstr ""
 "koşullu bağımlılık varsa {direction} ve PÖD ile NÖD buna göre kayar.</div>"
 
 #: R/sequentialtests.b.R
-msgid ""
-"<div style='background-color: rgba(33, 149, 188, "
-"0.1);padding:15px;border-left:4px solid "
-"#0077be;font-size:1.05em;line-height:1.6; color: "
-"inherit;'><strong>Illustrative Summary:</strong> Using a %1$s with %2$s, the "
-"combined test achieves %3$s sensitivity (detects %4$s of every 100 diseased "
-"individuals) and %5$s specificity (correctly rules out %6$s of every 100 "
-"healthy individuals). At your specified disease prevalence of %7$.1f%%, a "
-"positive result indicates a %8$s chance the person truly has the disease "
-"(PPV), while a negative result indicates a %9$s chance the person is truly "
-"disease-free (NPV). %10$s %11$s <em>These combined figures assume the two "
-"tests are conditionally independent given disease status, and they treat the "
-"sensitivity, specificity and prevalence you entered as exact, so they carry "
-"no confidence interval. If the two tests are positively dependent in both "
-"disease-status groups (for example, because they measure related biology), "
-"%12$s.</em></div>"
-msgstr ""
-"<div style='background-color: rgba(33, 149, 188, "
-"0.1);padding:15px;border-left:4px solid "
-"#0077be;font-size:1.05em;line-height:1.6; color: inherit;'><strong>Örnek "
-"Özet:</strong> %1$s (%2$s) kullanıldığında birleşik test %3$s duyarlılığa "
-"(hastalığı olan her 100 kişiden %4$s kişiyi saptar) ve %5$s özgüllüğe "
-"(sağlıklı her 100 kişiden %6$s kişiyi doğru biçimde dışlar) ulaşır. "
-"Belirttiğiniz %%%7$.1f hastalık prevalansında pozitif bir sonuç, kişinin "
-"gerçekten hasta olma olasılığının %8$s olduğunu (PÖD), negatif bir sonuç ise "
-"kişinin gerçekten hastalıksız olma olasılığının %9$s olduğunu (NÖD) "
-"gösterir. %10$s %11$s <em>Bu birleşik değerler, iki testin hastalık durumu "
-"verildiğinde koşullu olarak bağımsız olduğunu varsayar ve girdiğiniz "
-"duyarlılık, özgüllük ve prevalansı kesin kabul eder; bu nedenle güven "
-"aralığı taşımaz. İki test her iki hastalık durumu grubunda pozitif yönde "
-"bağımlıysa (örneğin ilişkili biyolojiyi ölçtükleri için), %12$s.</em></div>"
+msgid "<div style='background-color: rgba(33, 149, 188, 0.1);padding:15px;border-left:4px solid #0077be;font-size:1.05em;line-height:1.6; color: inherit;'><strong>Illustrative Summary:</strong> Using a %1$s with %2$s, the combined test achieves %3$s sensitivity (detects %4$s of every 100 diseased individuals) and %5$s specificity (correctly rules out %6$s of every 100 healthy individuals). At your specified disease prevalence of %7$s, a positive result indicates a %8$s chance the person truly has the disease (PPV), while a negative result indicates a %9$s chance the person is truly disease-free (NPV). %10$s %11$s <em>These combined figures assume the two tests are conditionally independent given disease status, and they treat the sensitivity, specificity and prevalence you entered as exact, so they carry no confidence interval. If the two tests are positively dependent in both disease-status groups (for example, because they measure related biology), %12$s.</em></div>"
+msgstr "<div style='background-color: rgba(33, 149, 188, 0.1);padding:15px;border-left:4px solid #0077be;font-size:1.05em;line-height:1.6; color: inherit;'><strong>Örnek Özet:</strong> %2$s ile %1$s kullanıldığında, birleşik test %3$s duyarlılığa (her 100 hasta bireyden %4$s tanesini saptar) ve %5$s özgüllüğe (her 100 sağlıklı bireyden %6$s tanesini doğru şekilde dışlar) ulaşır. Belirttiğiniz %7$s hastalık prevalansında, pozitif bir sonuç kişinin gerçekten hasta olma olasılığının %8$s olduğunu (PPD), negatif bir sonuç ise gerçekten hastalıksız olma olasılığının %9$s olduğunu (NPD) gösterir. %10$s %11$s <em>Bu birleşik değerler, iki testin hastalık durumuna göre koşullu bağımsız olduğunu varsayar ve girdiğiniz duyarlılık, özgüllük ve prevalansı kesin kabul eder; bu nedenle güven aralığı içermezler. İki test her iki hastalık durumu grubunda pozitif bağımlıysa (örneğin ilişkili biyolojik süreçleri ölçtükleri için), %12$s.</em></div>"
 
 #: R/decision.b.R
 msgid ""
@@ -11402,6 +11378,10 @@ msgstr ""
 "hesaplanamıyor."
 
 #: R/agreement.b.R
+msgid "all cases are discordant in one direction, making the Bhapkar denominator zero (statistic diverges to infinity); refer to the Stuart-Maxwell test for a finite marginal homogeneity statistic"
+msgstr "tüm olgular tek yönde uyumsuz olduğundan Bhapkar paydası sıfır olmaktadır (istatistik sonsuza ıraksar); sonlu bir marjinal homojenlik istatistiği için Stuart-Maxwell testine başvurun"
+
+#: R/agreement.b.R
 msgid "All cases by same raters (fixed panel)"
 msgstr ""
 
@@ -11907,14 +11887,8 @@ msgstr ""
 "10000)."
 
 #: R/decisioncalculator.b.R
-msgid ""
-"An imperfect reference standard can bias every estimated measure; document "
-"its limitations and consider latent-class or discrepant-resolution methods "
-"where appropriate."
-msgstr ""
-"Kusursuz olmayan bir referans standart tahmin edilen her ölçütü yanlı hale "
-"getirebilir; kısıtlılıklarını belgeleyin ve uygun olduğunda örtük sınıf veya "
-"uyumsuzluk çözme yöntemlerini düşünün."
+msgid "An imperfect reference standard can bias every estimated measure; document its limitations and consider latent-class, composite-reference, or sensitivity-analysis methods where appropriate. Avoid discrepant resolution, which can severely inflate estimated sensitivity and specificity."
+msgstr "Kusurlu bir referans standart tahmin edilen her ölçütü yanlı hale getirebilir; sınırlılıklarını belgelendirin ve uygun olduğunda gizli sınıf, bileşik referans veya duyarlılık analizi yöntemlerini değerlendirin. Tahmin edilen duyarlılık ve özgüllüğü ciddi biçimde şişirebilen uyuşmazlık çözümleme (discrepant resolution) yönteminden kaçının."
 
 #: R/decisioncompare.b.R
 msgid ""
@@ -12566,6 +12540,10 @@ msgstr ""
 "kullanılmayan bir kategori nedeniyle); sıfır hipotezi altındaki standart "
 "hata kappanın yayılımını yalnızca kappa = 0 iken tanımladığından, ondan "
 "aralık oluşturulmaz."
+
+#: R/psychopdaROC.b.R
+msgid "At least one marker is constant within the compared cases, so Cohen's d is undefined"
+msgstr "Karşılaştırılan olgular içinde en az bir belirteç sabit olduğu için Cohen'in d değeri tanımsızdır"
 
 #: R/psychopdaROC.b.R
 msgid ""
@@ -13803,10 +13781,6 @@ msgid "Bootstrap CI"
 msgstr "Bootstrap GA"
 
 #: R/decisioncurve.b.R
-msgid "Bootstrap CI Calculation Error"
-msgstr "Bootstrap GA Hesaplama Hatası"
-
-#: R/decisioncurve.b.R
 msgid ""
 "Bootstrap CI calculation error: predictions and outcomes have different "
 "lengths ({n1} vs {n2})."
@@ -13911,6 +13885,10 @@ msgid "Bootstrap confidence intervals apply to the one-vs-rest strategy only."
 msgstr ""
 "Bootstrap güven aralıkları yalnızca bire-karşı-diğerleri stratejisi için "
 "geçerlidir."
+
+#: R/agreement.b.R
+msgid "Bootstrap confidence intervals are left blank for rows whose resamples had zero variance (for example, perfect agreement); a zero-width interval does not quantify sampling uncertainty."
+msgstr "Yeniden örneklemleri sıfır varyansa sahip satırlarda (örneğin tam uyum) önyükleme güven aralıkları boş bırakılır; sıfır genişlikli bir aralık örnekleme belirsizliğini ölçmez."
 
 #: agreement/results/advancedGroup/bootstrapCITable.title
 msgid "Bootstrap Confidence Intervals for Agreement Metrics"
@@ -17451,6 +17429,10 @@ msgid "Constant bootstrap distribution; CI unavailable"
 msgstr "Sabit bootstrap dağılımı; GA kullanılamıyor"
 
 #: R/enhancedROC.b.R
+msgid "Constant predicted risk: calibration slope is not estimable because predicted risks do not vary"
+msgstr "Sabit öngörülen risk: öngörülen riskler değişmediği için kalibrasyon eğimi tahmin edilemez"
+
+#: R/enhancedROC.b.R
 msgid "Constant Predictor: %s"
 msgstr "Sabit Öngörücü: %s"
 
@@ -20424,6 +20406,10 @@ msgstr ""
 "kaldırın: {duplicates}."
 
 #: R/psychopdaROC.b.R
+msgid "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong (or Hanley-McNeil fallback) standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models."
+msgstr "Her test değişkeni, bağımsız kohortlar olarak yorumlanan grup değişkeninin düzeyleri boyunca birleştirilir. Kohort AUC değerleri, DeLong (veya Hanley-McNeil yedek) standart hatalarından elde edilen ters-varyans ağırlıklarıyla logit ölçeğinde birleştirilir ve geri dönüştürülür; rastgele etkiler modeli kohortlar arası varyansın (logit ölçeğinde tau-kare) DerSimonian-Laird tahminini kullanır. Cochran'ın Q değeri, p değeri ve I-kare kohortlar arası heterojenliği tanımlar ve her iki model için aynıdır."
+
+#: R/psychopdaROC.b.R
 msgid ""
 "Each test variable is pooled across the levels of the group variable, read "
 "as independent cohorts. Cohort AUCs are combined on the logit scale with "
@@ -21211,8 +21197,8 @@ msgstr ""
 "kümelenmeyi hesaba katan bir yöntem kullanın."
 
 #: R/agreement.b.R
-msgid "Every row must have a patient/cluster ID."
-msgstr "Her satırda bir hasta/küme kimliği bulunmalıdır."
+msgid "Every row participating in a rater pair must have a patient/cluster ID."
+msgstr "Bir değerlendirici çiftinde yer alan her satırın bir hasta/küme kimliği olmalıdır."
 
 #: R/agreement.b.R
 msgid ""
@@ -21720,15 +21706,8 @@ msgstr "Keşifsel İkili Model Karşılaştırması"
 
 #: package/analyses/psychopdaROC.description
 #: psychopdaROC/options.description.main
-msgid ""
-"Exploratory Receiver Operating Characteristic (ROC) curve analysis with "
-"optimal cutpoint determination. Analyze independent rows or a prespecified "
-"mean or median per patient. Patient summaries require an ID and a consistent "
-"outcome within each patient; all calculations and resampling then use one "
-"summary per patient. Nominal coverage is not guaranteed in small or "
-"imbalanced samples. Cutpoints selected on these data report apparent "
-"performance and require validation in the intended setting."
-msgstr ""
+msgid "Exploratory Receiver Operating Characteristic (ROC) curve analysis with optimal cutpoint determination and optional pooling of AUC across independent cohorts supplied via the group variable. Analyze independent rows or a prespecified mean or median per patient. Patient summaries require an ID and a consistent outcome within each patient; all calculations and resampling then use one summary per patient. Nominal coverage is not guaranteed in small or imbalanced samples. Cutpoints selected on these data report apparent performance and require validation in the intended setting."
+msgstr "Optimal kesim noktası belirleme ve grup değişkeni aracılığıyla sağlanan bağımsız kohortlar boyunca isteğe bağlı AUC birleştirme içeren keşifsel Alıcı İşletim Karakteristiği (ROC) eğrisi analizi. Bağımsız satırları veya hasta başına önceden belirlenmiş ortalama ya da medyanı analiz edin. Hasta özetleri bir kimlik (ID) ve her hasta içinde tutarlı bir sonuç gerektirir; tüm hesaplamalar ve yeniden örnekleme ardından hasta başına tek özet kullanır. Küçük veya dengesiz örneklemlerde nominal kapsama garanti edilmez. Bu veriler üzerinde seçilen kesim noktaları görünür performansı bildirir ve amaçlanan ortamda doğrulanmayı gerektirir."
 
 #: R/psychopdaROC.b.R
 msgid ""
@@ -23098,16 +23077,8 @@ msgid "Formula"
 msgstr ""
 
 #: R/agreement.b.R
-msgid ""
-"Formula: kappaSize power calculation for the common-marginal (intraclass) "
-"kappa of Donner and colleagues (Donner & Eliasziw 1987; Donner & Rotondi "
-"2010; Rotondi & Donner 2012). Assumes the raters share the same marginal "
-"proportions. Two-sided test."
-msgstr ""
-"Formül: Donner ve meslektaşlarının ortak marjinalli (sınıf-içi) kappası için "
-"kappaSize güç hesaplaması (Donner & Eliasziw 1987; Donner & Rotondi 2010; "
-"Rotondi & Donner 2012). Değerlendiricilerin aynı marjinal oranları "
-"paylaştığını varsayar. Çift taraflı test."
+msgid "Formula: kappaSize power calculation for the common-marginal (intraclass) kappa of Donner and colleagues (Donner & Eliasziw 1992; Altaye, Donner & Klar 2001; Altaye, Donner & Eliasziw 2001; Donner & Rotondi 2010; Rotondi & Donner 2012). Assumes the raters share the same marginal proportions. Two-sided test."
+msgstr "Formül: Donner ve arkadaşlarının (Donner & Eliasziw 1992; Altaye, Donner & Klar 2001; Altaye, Donner & Eliasziw 2001; Donner & Rotondi 2010; Rotondi & Donner 2012) ortak marjinal (sınıf içi) kappa için kappaSize güç hesabı. Değerlendiricilerin aynı marjinal oranları paylaştığını varsayar. İki yönlü test."
 
 #: R/agreement.b.R
 msgid ""
@@ -25028,6 +24999,10 @@ msgstr ""
 "bağlıdır. Bu AUC, iç veya dış doğrulaması yapılmamış örneklem içi bir "
 "kestirimdir. %3$s"
 
+#: R/psychopdaROC.b.R
+msgid "Individual cohort intervals in the forest plot use the logit scale to match the pooling scale, so they can differ slightly from Wald intervals in the AUC table."
+msgstr "Orman grafiğindeki tekil kohort aralıkları birleştirme ölçeğiyle uyumlu olması için logit ölçeğini kullanır; bu nedenle AUC tablosundaki Wald aralıklarından biraz farklı olabilir."
+
 #: agreement/options/raterProfileShowPoints.title
 msgid "Individual data points"
 msgstr "Bireysel veri noktaları"
@@ -26528,6 +26503,10 @@ msgid "Kendall's W (Concordance for Rankings)"
 msgstr "Kendall'ın W Katsayısı (Sıralamalar İçin Uyum)"
 
 #: R/agreement.b.R
+msgid "Kendall's W is undefined when all raters give constant ratings (zero variance across cases)."
+msgstr "Tüm değerlendiriciler sabit puan verdiğinde (olgular arasında sıfır varyans) Kendall's W tanımsızdır."
+
+#: R/agreement.b.R
 msgid ""
 "Kendall's W ranks the ratings, so it needs a continuous variable or an "
 "ordinal one whose categories carry an order. One or more selected raters is "
@@ -26955,6 +26934,10 @@ msgstr ""
 #: R/nogoldstandard.b.R
 msgid "LCA Sample Size"
 msgstr "Örtük Sınıf Analizi Örneklem Büyüklüğü"
+
+#: R/psychopdaROC.b.R
+msgid "Leaving out cohorts with AUC = 1 can bias the pooled estimate downward."
+msgstr "AUC = 1 olan kohortların dışarıda bırakılması birleştirilmiş tahmini aşağı yönlü yanlı yapabilir."
 
 #: psychopdaROC/options/heterogeneityTest.title
 msgid "Legacy heterogeneity test (inactive)"
@@ -29789,6 +29772,10 @@ msgstr "Negatif (durum yok)"
 msgid "Negative (pooled with the other non-positive levels)"
 msgstr "Negatif (pozitif olmayan diğer düzeylerle birleştirildi)"
 
+#: R/nogoldstandard.b.R
+msgid "Negative agreement with the rule:"
+msgstr "Kural ile negatif uyum:"
+
 #: R/decision.b.R
 #: R/decisioncompare.b.R
 msgid "Negative call / positive reference"
@@ -29994,6 +29981,10 @@ msgstr "Negatif özgül uyum (simetrik)"
 #: decisioncalculator/results/nTable.columns.title
 msgid "Negative Tests"
 msgstr "Negatif Testler"
+
+#: R/nogoldstandard.b.R
+msgid "Negative-response probabilities in the low-positive class:"
+msgstr "Düşük pozitif sınıfta negatif yanıt olasılıkları:"
 
 #: nogoldstandard/results/test_metrics.columns.superTitle
 msgid "Negative-Response Probability"
@@ -31046,6 +31037,10 @@ msgstr ""
 "analizi için her değerlendiricinin en az 2 zaman noktasına ihtiyacı vardır."
 
 #: R/agreement.b.R
+msgid "No rater pair has at least 10 complete observations for Lin's CCC."
+msgstr "Lin'in CCC değeri için en az 10 tam gözleme sahip hiçbir değerlendirici çifti yok."
+
+#: R/agreement.b.R
 msgid ""
 "No rater pair has at least 3 commonly rated cases with variation in both "
 "raters, so no correlation could be computed."
@@ -31338,6 +31333,10 @@ msgstr ""
 #: R/decisioncompare.b.R
 msgid "No test is ranked on the cases common to all tests."
 msgstr "Tüm testlerde ortak olan olgularda hiçbir test sıralanmadı."
+
+#: R/psychopdaROC.b.R
+msgid "No test variable had at least two cohorts with an AUC strictly between 0 and 1 and a usable standard error, so nothing was pooled."
+msgstr "Hiçbir test değişkeninde AUC değeri kesin olarak 0 ile 1 arasında ve kullanılabilir standart hataya sahip en az iki kohort bulunmadığından birleştirme yapılmadı."
 
 #: R/decisioncompare.b.R
 msgid "No Test Variables"
@@ -31751,10 +31750,18 @@ msgstr ""
 "Tahmin edilemiyor (0/0): bu kesme noktasında hiçbir hasta pozitif test "
 "sonucu vermiyor."
 
+#: R/agreement.b.R
+msgid "Not estimable (constant resamples)"
+msgstr "Tahmin edilemez (sabit yeniden örneklemler)"
+
 #: R/decision.b.R
 #: R/decisioncompare.b.R
 msgid "Not estimable (denominator 0), not drawn: %s"
 msgstr "Tahmin edilemez (payda 0), çizilmedi: %s"
+
+#: R/psychopdaROC.b.R
+msgid "Not estimable (zero variance)"
+msgstr "Tahmin edilemez (sıfır varyans)"
 
 #: R/decisioncalculator.b.R
 msgid ""
@@ -31804,6 +31811,10 @@ msgstr ""
 "Tahmin edilemiyor: bu kesme noktasında hiçbir hasta pozitif test sonucu "
 "vermiyor."
 
+#: R/enhancedROC.b.R
+msgid "Not estimable: predicted risks do not vary, so no calibration slope exists."
+msgstr "Tahmin edilemez: öngörülen riskler değişmediği için kalibrasyon eğimi yoktur."
+
 #: R/decision.b.R
 msgid ""
 "Not estimable: sensitivity or specificity could not be computed, or the "
@@ -31829,12 +31840,8 @@ msgstr ""
 "riskler sonlanımları ayırıyor; bu nedenle sonlu bir eğim yoktur."
 
 #: R/enhancedROC.b.R
-msgid ""
-"Not estimable: the recalibration fit did not converge or the predicted risks "
-"separate the outcomes."
-msgstr ""
-"Tahmin edilemedi: yeniden kalibrasyon uyumu yakınsamadı veya öngörülen "
-"riskler sonuçları tam olarak ayırıyor."
+msgid "Not estimable: the recalibration fit did not converge."
+msgstr "Tahmin edilemez: yeniden kalibrasyon uyumu yakınsamadı."
 
 #: R/decisioncompare.b.R
 msgid "Not estimable: the test was never negative, so LR- is 0/0."
@@ -31929,6 +31936,10 @@ msgstr "bildirilmedi"
 msgid "not reported - fixed at 100% by construction"
 msgstr "bildirilmedi - yapı gereği %100'e sabitlendi"
 
+#: R/nogoldstandard.b.R
+msgid "not reported - specificity and PPV are fixed at 100% by construction"
+msgstr "raporlanmadı - özgüllük ve PPD yapı gereği %100 olarak sabitlenmiştir"
+
 #: R/agreement.b.R
 #: R/decision.b.R
 #: R/decisioncompare.b.R
@@ -32016,14 +32027,6 @@ msgstr ""
 "Burada κ₀ sıfır hipotezi değeridir; kappaSizeCI ve kappaSizeFixedN'de ise "
 "gözlemlemeyi beklediğiniz uyum düzeyidir."
 
-#: R/agreement.b.R
-msgid ""
-"Note: %1$d of %2$d cases excluded due to missing values (%3$.1f%%). Analysis "
-"based on %4$d complete cases."
-msgstr ""
-"Not: %1$d olgu (toplam %2$d olgudan, %%%3$.1f) eksik değerler nedeniyle "
-"dışlandı. Analiz %4$d eksiksiz olguya dayanmaktadır."
-
 #: R/psychopdaROC.b.R
 msgid ""
 "Note: %d row(s) with a missing value in the classification variable or in "
@@ -32033,23 +32036,6 @@ msgstr ""
 "Not: Sınıflandırma değişkeninde veya karşılaştırılan test değişkenlerinden "
 "herhangi birinde eksik değer bulunan %d satır DeLong testinden çıkarıldı; "
 "böylece tüm eğriler aynı hastalar üzerinden kestirilir."
-
-#: R/agreement.b.R
-msgid ""
-"Note: Small sample size (n=%d). Test may have limited power to detect bias. "
-"Results should be interpreted cautiously."
-msgstr ""
-"Not: Küçük örneklem büyüklüğü (n=%d). Testin yanlılığı tespit etme gücü "
-"sınırlı olabilir. Sonuçlar dikkatle yorumlanmalıdır."
-
-#: R/agreement.b.R
-msgid ""
-"Note: Small sample size (n=%d). Test may have limited power. Results should "
-"be interpreted cautiously. Recommend n >= 30 for reliable chi-square "
-"approximation."
-msgstr ""
-"Not: Küçük örneklem büyüklüğü (n=%d). Testin gücü sınırlı olabilir. Sonuçlar "
-"dikkatle yorumlanmalıdır. Güvenilir ki-kare yaklaşımı için n >= 30 önerilir."
 
 #: R/agreement.b.R
 msgid ""
@@ -41443,6 +41429,14 @@ msgstr "Küçük örneklem (n < 30): Sonuçların istatistiksel gücü sınırl�
 msgid "Small sample size (n = {n})."
 msgstr "Küçük örneklem büyüklüğü (n = {n})."
 
+#: R/agreement.b.R
+msgid "Small sample size (n=%d). Test may have limited power to detect bias. Results should be interpreted cautiously."
+msgstr "Küçük örneklem büyüklüğü (n=%d). Testin yanlılığı saptama gücü sınırlı olabilir. Sonuçlar dikkatle yorumlanmalıdır."
+
+#: R/agreement.b.R
+msgid "Small sample size (n=%d). Test may have limited power. Results should be interpreted cautiously. Recommend n >= 30 for reliable chi-square approximation."
+msgstr "Küçük örneklem büyüklüğü (n=%d). Testin gücü sınırlı olabilir. Sonuçlar dikkatle yorumlanmalıdır. Güvenilir ki-kare yaklaşımı için n >= 30 önerilir."
+
 #: R/decision.b.R
 msgid "Small sample size: n = {n} (< 50 cases)"
 msgstr "Küçük örneklem büyüklüğü: n = {n} (< 50 olgu)"
@@ -42595,8 +42589,8 @@ msgstr ""
 "yalnızca bir prevalans etkisi değildir"
 
 #: R/agreement.b.R
-msgid "Substantial rater bias detected; PABAK may be more appropriate"
-msgstr "Belirgin değerlendirici yanlılığı tespit edildi; PABAK daha uygun olabilir"
+msgid "Substantial rater bias detected: unequal rater margins inflate Cohen's kappa while PABAK hides both prevalence and bias. Investigate systematic threshold differences (e.g., marginal homogeneity tests) and report PI and BI alongside kappa rather than substituting PABAK."
+msgstr "Önemli değerlendirici yanlılığı saptandı: eşit olmayan değerlendirici marjinalleri Cohen'in kappa değerini şişirirken PABAK hem prevalansı hem yanlılığı gizler. Sistematik eşik farklılıklarını araştırın (örneğin marjinal homojenlik testleri) ve PABAK'ı kappa yerine kullanmak yerine PI ve BI değerlerini kappa ile birlikte raporlayın."
 
 #: R/agreement.b.R
 msgid "Substantial rater bias; calibration needed"
@@ -43044,13 +43038,21 @@ msgstr "Test 1 (Zorunlu)"
 msgid "Test 1 (required)"
 msgstr "Test 1 (Zorunlu)"
 
+#: R/sequentialtests.b.R
+msgid "Test 1 has low overall discrimination (Sensitivity=%.1f%%, Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are suitable for the intended illustrative comparison."
+msgstr "Test 1 düşük genel ayırt etme gücüne sahip (Duyarlılık=%%%.1f, Özgüllük=%%%.1f, Youden J=%.2f). Bu varsayımların amaçlanan örnek karşılaştırmaya uygun olup olmadığını doğrulayın."
+
+#: R/sequentialtests.b.R
+msgid "Test 1 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, Specificity=%.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed."
+msgstr "Test 1 için duyarlılık + özgüllük <= %%100 (Duyarlılık=%%%.1f, Özgüllük=%%%.1f); bu nedenle pozitif bir sonuç hastalık olasılığını artırmaz. Test kodlamasının veya değerlerinin ters çevrilip çevrilmediğini kontrol edin."
+
 #: R/decisioncombine.b.R
 msgid "Test 1 is required. Select at least one test variable."
 msgstr "Test 1 zorunludur. En az bir test değişkeni seçin."
 
 #: R/sequentialtests.b.R
-msgid "Test 1 Low Performance"
-msgstr "Test 1 Düşük Performans"
+msgid "Test 1 Low Discrimination"
+msgstr "Test 1 Düşük Ayırt Etme"
 
 #: R/decisioncompare.b.R
 #: decisioncompare/options/test1Negative.title
@@ -43064,16 +43066,6 @@ msgstr "Test 1 Parametreleri"
 #: decisioncombine/results/individualTest1.title
 msgid "Test 1 Performance"
 msgstr "Test 1 Performansı"
-
-#: R/sequentialtests.b.R
-msgid ""
-"Test 1 performance is unusually low (Sensitivity=%.1f%%, "
-"Specificity=%.1f%%). Verify whether these assumptions are suitable for the "
-"intended illustrative comparison."
-msgstr ""
-"Test 1 performansı alışılmadık derecede düşük (Duyarlılık=%%%.1f, "
-"Özgüllük=%%%.1f). Bu varsayımların amaçlanan açıklayıcı karşılaştırma için "
-"uygun olup olmadığını doğrulayın."
 
 #: R/decisioncompare.b.R
 #: decisioncombine/options/test1Positive.title
@@ -43118,6 +43110,10 @@ msgstr ""
 "için geçerli olduğunu doğrulayın."
 
 #: R/sequentialtests.b.R
+msgid "Test 1 Uninformative or Inverted"
+msgstr "Test 1 Bilgi Vermeyen veya Tersine Dönmüş"
+
+#: R/sequentialtests.b.R
 msgid "Test 1: {name}"
 msgstr "Test 1: {name}"
 
@@ -43152,8 +43148,16 @@ msgid "Test 2 (required for comparison)"
 msgstr "Test 2 (Karşılaştırma İçin Zorunlu)"
 
 #: R/sequentialtests.b.R
-msgid "Test 2 Low Performance"
-msgstr "Test 2 Düşük Performans"
+msgid "Test 2 has low overall discrimination (Sensitivity=%.1f%%, Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are suitable for the intended illustrative comparison."
+msgstr "Test 2 düşük genel ayırt etme gücüne sahip (Duyarlılık=%%%.1f, Özgüllük=%%%.1f, Youden J=%.2f). Bu varsayımların amaçlanan örnek karşılaştırmaya uygun olup olmadığını doğrulayın."
+
+#: R/sequentialtests.b.R
+msgid "Test 2 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, Specificity=%.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed."
+msgstr "Test 2 için duyarlılık + özgüllük <= %%100 (Duyarlılık=%%%.1f, Özgüllük=%%%.1f); bu nedenle pozitif bir sonuç hastalık olasılığını artırmaz. Test kodlamasının veya değerlerinin ters çevrilip çevrilmediğini kontrol edin."
+
+#: R/sequentialtests.b.R
+msgid "Test 2 Low Discrimination"
+msgstr "Test 2 Düşük Ayırt Etme"
 
 #: R/decisioncompare.b.R
 #: decisioncompare/options/test2Negative.title
@@ -43167,16 +43171,6 @@ msgstr "Test 2 Parametreleri"
 #: decisioncombine/results/individualTest2.title
 msgid "Test 2 Performance"
 msgstr "Test 2 Performansı"
-
-#: R/sequentialtests.b.R
-msgid ""
-"Test 2 performance is unusually low (Sensitivity=%.1f%%, "
-"Specificity=%.1f%%). Verify whether these assumptions are suitable for the "
-"intended illustrative comparison."
-msgstr ""
-"Test 2 performansı alışılmadık derecede düşük (Duyarlılık=%%%.1f, "
-"Özgüllük=%%%.1f). Bu varsayımların amaçlanan açıklayıcı karşılaştırma için "
-"uygun olup olmadığını doğrulayın."
 
 #: R/decisioncompare.b.R
 #: decisioncombine/options/test2Positive.title
@@ -43223,6 +43217,10 @@ msgid ""
 msgstr ""
 "Test 2 özgüllüğü en az %%99 (%.2f%%). Bu tahminin hedef popülasyon ve ortam "
 "için geçerli olduğunu doğrulayın."
+
+#: R/sequentialtests.b.R
+msgid "Test 2 Uninformative or Inverted"
+msgstr "Test 2 Bilgi Vermeyen veya Tersine Dönmüş"
 
 #: R/sequentialtests.b.R
 msgid "Test 2: {name}"
@@ -49431,10 +49429,6 @@ msgid "Threshold Range Shortened"
 msgstr "Eşik Aralığı Kısaltıldı"
 
 #: R/decisioncurve.b.R
-msgid "Threshold Range Too Narrow"
-msgstr "Eşik Aralığı Çok Dar"
-
-#: R/decisioncurve.b.R
 msgid "Threshold range: {lo}% to {hi}%."
 msgstr "Eşik aralığı: %{lo} ila %{hi}."
 
@@ -52397,6 +52391,10 @@ msgstr ""
 "modellerine, kappaSize paketinde uygulanan Rotondi ve Donner güven aralığı "
 "yaklaşımı içinde dayanır; marjinal sıklıkları eşit iki değerlendirici için "
 "bu kappa Cohen'in kappasıyla örtüşür."
+
+#: R/agreement.b.R
+msgid "With three or more raters and three to five categories, the published formula treats expected proportions as known and can achieve less power than stated when proportions are re-estimated. Confirm the sample size in kappaSizePower or by simulation."
+msgstr "Üç veya daha fazla değerlendirici ve üç ila beş kategori ile yayımlanmış formül beklenen oranları biliniyormuş gibi ele alır ve oranlar yeniden tahmin edildiğinde belirtilenden daha düşük güce ulaşabilir. Örneklem büyüklüğünü kappaSizePower içinde veya simülasyonla doğrulayın."
 
 #: R/kappaSizePower.b.R
 msgid ""

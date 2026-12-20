@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -92,7 +93,7 @@
 confidence limits under the common-correlation model</h3>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/07-kappasizeci-comprehensive.Rmd" class="external-link"><code>vignettes/07-kappasizeci-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>07-kappasizeci-comprehensive.Rmd</code></div>
@@ -251,13 +252,15 @@ often, but not always, the limit nearer <code>kappa0</code>: the model
 is asymmetric. For example, with <code>kappa0 = 0.75</code>,
 <code>kappaL = 0.60</code> and <code>kappaU = 0.85</code>, the lower
 limit drives the required N even though the upper limit is closer. With
-<code>kappa0 = 0.60</code> and <code>kappaL = 0.55</code>, the required
-sample size is 1,625 for every <code>kappaU</code> from 0.65 all the way
-to 0.99 — widening the upper limit buys nothing. In one-sided mode
-<code>kappaU</code> is not used at all.</p>
+two raters, <code>props = "0.20, 0.80"</code>,
+<code>alpha = 0.05</code>, <code>kappa0 = 0.60</code> and
+<code>kappaL = 0.55</code>, the required sample size is 1,624 for every
+<code>kappaU</code> from 0.65 all the way to 0.99 — widening the upper
+limit buys nothing. In one-sided mode <code>kappaU</code> is not used at
+all.</p>
 <p>Because the requirement grows roughly as one over the square of the
 governing distance, tightening the binding limit is expensive: distances
-of 0.20, 0.05 and 0.01 need about 118, 1,625 and 38,203 subjects
+of 0.20, 0.05 and 0.01 need about 118, 1,624 and 38,193 subjects
 respectively. An interval narrow enough to be unsizeable is refused with
 an explanation rather than left to compute indefinitely.</p>
 </div>

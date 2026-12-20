@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -106,7 +107,9 @@
 Operating Characteristic (ROC) curve analysis with optimal cutpoint
 determination using the <code>cutpointr</code> framework. It supports 12
 cutpoint optimization methods, 16 optimization metrics, subgroup
-analysis, DeLong’s test for comparing ROC curves, IDI/NRI
+analysis, pooling AUC across independent cohorts (fixed-effect and
+DerSimonian–Laird random-effects models with heterogeneity statistics
+and forest plots), DeLong’s test for comparing ROC curves, IDI/NRI
 reclassification indices, effect size and power analysis, bootstrap ROC
 with prior weighting, clinical utility analysis, and fixed
 sensitivity/specificity analysis.</p>
@@ -606,7 +609,7 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span>, <span class="va">combined_score</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span>, <span class="va">combined_score</span><span class="op">)</span>,</span>
 <span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -626,7 +629,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -642,7 +645,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"mi_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"MI"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_MI"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">troponin</span>, <span class="va">creatinine</span>, <span class="va">bnp</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">troponin</span>, <span class="va">creatinine</span>, <span class="va">bnp</span><span class="op">)</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -707,7 +710,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  legendPosition <span class="op">=</span> <span class="st">"bottom"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -722,7 +725,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  directLabel <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -871,7 +874,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_Disease"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span><span class="op">)</span>,</span>
 <span>  subGroup <span class="op">=</span> <span class="st">"site"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1045,7 +1048,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
 <span>  calculateIDI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  idiNriBootRuns <span class="op">=</span> <span class="fl">100</span></span>
@@ -1060,7 +1063,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
 <span>  calculateNRI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  nriThresholds <span class="op">=</span> <span class="st">"0.3,0.7"</span></span>
@@ -1075,7 +1078,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
 <span>  calculateNRI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  nriThresholds <span class="op">=</span> <span class="st">""</span></span>
@@ -1090,7 +1093,7 @@ AUCs when the markers have different missing values.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
 <span>  compareClassifiers <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1159,7 +1162,6 @@ AUCs when the markers have different missing values.</p>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  powerAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  powerAnalysisType <span class="op">=</span> <span class="st">"sample_size"</span>,</span>
-<span>  correlationROCs <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -1242,46 +1244,99 @@ AUCs when the markers have different missing values.</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="within-cohort-meta-analysis-retired">15. Within-Cohort Meta-Analysis (Retired)<a class="anchor" aria-label="anchor" href="#within-cohort-meta-analysis-retired"></a>
+<h3 id="pooling-auc-across-independent-cohorts">15. Pooling AUC Across Independent Cohorts<a class="anchor" aria-label="anchor" href="#pooling-auc-across-independent-cohorts"></a>
 </h3>
 <p>Pooling multiple markers measured on the <strong>same
 patients</strong> as if they were independent studies is statistically
-invalid because the AUCs are correlated. The legacy
-<code>metaAnalysis</code>, <code>metaAnalysisMethod</code>,
-<code>heterogeneityTest</code>, <code>forestPlot</code>, and
-<code>overrideMetaAnalysisWarning</code> options are retained as hidden
-arguments for backward compatibility with saved <code>.omv</code> files
-and R scripts, but no pooled AUC, heterogeneity test, or pooled forest
-plot is emitted. Use <code>delongTest = TRUE</code> (Section 4) or
+invalid because the AUCs are correlated. When no Group Variable
+(<code>subGroup</code>) is supplied, <code>metaAnalysis = TRUE</code>
+refuses to pool and raises a strong warning notice explaining why; use
+<code>delongTest = TRUE</code> (Section 4) or
 <code>compareClassifiers = TRUE</code> (Section 11) to compare multiple
 markers on the same cohort.</p>
+<p>When the data hold several <strong>independent cohorts</strong>
+(sites, studies, or validation sets) identified by the Group Variable
+(<code>subGroup</code>), <code>metaAnalysis = TRUE</code> pools the AUC
+of each test variable separately across those cohorts:</p>
+<ul>
+<li>
+<strong>Scale and weights:</strong> Cohort AUCs are transformed to
+the logit scale and combined with inverse-variance weights from each
+cohort’s DeLong standard error (or Hanley–McNeil fallback if DeLong
+fails), then back-transformed to <code>[0, 1]</code>.</li>
+<li>
+<strong>Models (<code>metaAnalysisMethod</code>):</strong> Choose
+<code>"fixed"</code>, <code>"random"</code> (DerSimonian–Laird
+between-cohort variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>
+on the logit scale), or <code>"both"</code> (default). The table reports
+the number of pooled cohorts (<code>k</code>), pooled AUC, 95%
+confidence limits, Cochran’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+p-value,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>I</mi><mn>2</mn></msup><annotation encoding="application/x-tex">I^2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>.</li>
+<li>
+<strong>Independence check:</strong> Supply <code>patientID</code>
+so the analysis verifies that no patient contributes to more than one
+cohort.</li>
+<li>
+<strong>Excluded cohorts and small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>:</strong>
+Any cohort with AUC exactly 0 or 1 or no usable standard error is left
+out and named in a table note (leaving out AUC = 1 cohorts can bias the
+pooled estimate downward). Fewer than two usable cohorts yields no pool;
+fewer than five cohorts adds a caution that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>I</mi><mn>2</mn></msup><annotation encoding="application/x-tex">I^2</annotation></semantics></math>
+are imprecise and a non-significant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+does not demonstrate agreement across cohorts.</li>
+<li>
+<strong>Forest plot (<code>forestPlot = TRUE</code>):</strong> Draws
+each included cohort (with logit-scale 95% limits matching the pooling
+scale) alongside the pooled estimate(s).</li>
+<li>
+<strong>Legacy compatibility:</strong> Only
+<code>heterogeneityTest</code> and
+<code>overrideMetaAnalysisWarning</code> remain hidden deprecated
+options for saved <code>.omv</code> files;
+<code>overrideMetaAnalysisWarning</code> never overrides the refusal for
+within-cohort marker pooling.</li>
+</ul>
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"dca_test_data"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span></span>
+<span><span class="va">dca_test_data</span><span class="op">$</span><span class="va">cardiac_event</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">dca_test_data</span><span class="op">$</span><span class="va">cardiac_event</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">dca_test_data</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="st">"troponin"</span>,</span>
+<span>  classVar <span class="op">=</span> <span class="st">"cardiac_event"</span>,</span>
+<span>  positiveClass <span class="op">=</span> <span class="st">"Yes"</span>,</span>
+<span>  negativeClass <span class="op">=</span> <span class="st">"No"</span>,</span>
+<span>  subGroup <span class="op">=</span> <span class="st">"hospital"</span>,</span>
+<span>  patientID <span class="op">=</span> <span class="st">"patient_id"</span>,</span>
+<span>  metaAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  metaAnalysisMethod <span class="op">=</span> <span class="st">"both"</span>,</span>
+<span>  forestPlot <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
 <h3 id="guidance-level-clinicalmode">16. Guidance Level (<code>clinicalMode</code>)<a class="anchor" aria-label="anchor" href="#guidance-level-clinicalmode"></a>
 </h3>
 <p><code>clinicalMode</code> only changes which explanatory notes appear
-in the Procedure Notes panel; it does not change any statistic. To
-tailor the cut-point to a clinical goal, choose the <code>method</code>
-and <code>metric</code> (sections above), or report performance at a
-fixed sensitivity or specificity
-(<code>fixedSensSpecAnalysis</code>).</p>
+in the procedure notes panel; it does not change any statistic. Enable
+<code>showExplanations = TRUE</code> (<em>Interpretation and procedure
+notes</em>) for <code>clinicalMode</code> to display guidance. To tailor
+the cut-point to a clinical goal, choose the <code>method</code> and
+<code>metric</code> (sections above), or report performance at a fixed
+sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="basic-default">Basic (default)<a class="anchor" aria-label="anchor" href="#basic-default"></a>
-</h4>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
-<span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
-<span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
-<span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
-<span>  clinicalMode <span class="op">=</span> <span class="st">"basic"</span>,</span>
-<span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level4">
-<h4 id="advanced-mode">Advanced mode<a class="anchor" aria-label="anchor" href="#advanced-mode"></a>
 </h4>
 <div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1290,12 +1345,13 @@ fixed sensitivity or specificity
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
-<span>  clinicalMode <span class="op">=</span> <span class="st">"advanced"</span>,</span>
+<span>  showExplanations <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  clinicalMode <span class="op">=</span> <span class="st">"basic"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="comprehensive-mode">Comprehensive mode<a class="anchor" aria-label="anchor" href="#comprehensive-mode"></a>
+<h4 id="advanced-mode">Advanced mode<a class="anchor" aria-label="anchor" href="#advanced-mode"></a>
 </h4>
 <div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1304,6 +1360,22 @@ fixed sensitivity or specificity
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
+<span>  showExplanations <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  clinicalMode <span class="op">=</span> <span class="st">"advanced"</span>,</span>
+<span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="comprehensive-mode">Comprehensive mode<a class="anchor" aria-label="anchor" href="#comprehensive-mode"></a>
+</h4>
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
+<span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
+<span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
+<span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
+<span>  showExplanations <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  clinicalMode <span class="op">=</span> <span class="st">"comprehensive"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1316,7 +1388,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="perfect-separation-auc1-0">Perfect separation (AUC=1.0)<a class="anchor" aria-label="anchor" href="#perfect-separation-auc1-0"></a>
 </h4>
-<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">perfect_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_perfect.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1331,7 +1403,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="no-discrimination-auc0-5">No discrimination (AUC~0.5)<a class="anchor" aria-label="anchor" href="#no-discrimination-auc0-5"></a>
 </h4>
-<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">poor_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_poor.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1346,7 +1418,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="moderate-overlap-auc0-70">Moderate overlap (AUC~0.70)<a class="anchor" aria-label="anchor" href="#moderate-overlap-auc0-70"></a>
 </h4>
-<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">overlap_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_overlap.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1361,7 +1433,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="small-sample-n30">Small sample (n=30)<a class="anchor" aria-label="anchor" href="#small-sample-n30"></a>
 </h4>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">small_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_small.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1376,7 +1448,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="extreme-imbalance-2-event-rate">Extreme imbalance (2% event rate)<a class="anchor" aria-label="anchor" href="#extreme-imbalance-2-event-rate"></a>
 </h4>
-<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">imbalanced_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_imbalanced.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1391,7 +1463,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="constant-predictor-zero-variance">Constant predictor (zero variance)<a class="anchor" aria-label="anchor" href="#constant-predictor-zero-variance"></a>
 </h4>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">constant_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_constant.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1406,7 +1478,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="missing-data">Missing data<a class="anchor" aria-label="anchor" href="#missing-data"></a>
 </h4>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">missing_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_missing.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1414,14 +1486,14 @@ fixed sensitivity or specificity
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">test_a</span>, <span class="va">test_b</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">test_a</span>, <span class="va">test_b</span><span class="op">)</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="rare-disease-5-prevalence">Rare disease (5% prevalence)<a class="anchor" aria-label="anchor" href="#rare-disease-5-prevalence"></a>
 </h4>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">rare_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"rare_disease"</span>,</span>
@@ -1434,13 +1506,13 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="large-dataset-n500">Large dataset (n=500)<a class="anchor" aria-label="anchor" href="#large-dataset-n500"></a>
 </h4>
-<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">large_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_Disease"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span><span class="op">)</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -1452,7 +1524,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="compare-baseline-vs-follow-up-markers">Compare baseline vs follow-up markers<a class="anchor" aria-label="anchor" href="#compare-baseline-vs-follow-up-markers"></a>
 </h4>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">timedep_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_timedep.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1460,7 +1532,7 @@ fixed sensitivity or specificity
 <span>  classVar <span class="op">=</span> <span class="st">"outcome"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Event"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_Event"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">baseline_marker</span>, <span class="va">followup_marker</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">baseline_marker</span>, <span class="va">followup_marker</span><span class="op">)</span>,</span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -1469,7 +1541,7 @@ fixed sensitivity or specificity
 <div class="section level4">
 <h4 id="disease-spectrum-data">Disease spectrum data<a class="anchor" aria-label="anchor" href="#disease-spectrum-data"></a>
 </h4>
-<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">spectrum_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_spectrum.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1487,13 +1559,13 @@ fixed sensitivity or specificity
 <h3 id="comprehensive-publication-ready-scenario">19. Comprehensive Publication-Ready Scenario<a class="anchor" aria-label="anchor" href="#comprehensive-publication-ready-scenario"></a>
 </h3>
 <p>Full research-grade analysis combining multiple features.</p>
-<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span>, <span class="va">combined_score</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span>, <span class="va">combined_score</span><span class="op">)</span>,</span>
 <span>  clinicalMode <span class="op">=</span> <span class="st">"comprehensive"</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"maximize_metric"</span>,</span>
 <span>  metric <span class="op">=</span> <span class="st">"youden"</span>,</span>

@@ -141,7 +141,6 @@ A results object containing:
 
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
-| `results$notices` |  |  |  |  | a preformatted |
 | `results$instructions` |  |  |  |  | a html |
 | `results$agreement_stats` |  |  |  |  | a table |
 | `results$clinical_summary` |  |  |  |  | a html |

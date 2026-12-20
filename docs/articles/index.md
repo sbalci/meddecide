@@ -4,6 +4,8 @@
 
 - [Introduction to
   meddecide](https://www.serdarbalci.com/meddecide/articles/01-introduction.md):
+- [Glossary
+  (Clinician-Friendly)](https://www.serdarbalci.com/meddecide/articles/00-glossary.md):
 - [Use meddecide in
   R](https://www.serdarbalci.com/meddecide/articles/16-use-in-r.md):
 - [meddecide: Medical Decision Making in
@@ -30,9 +32,8 @@
   Evaluation](https://www.serdarbalci.com/meddecide/articles/13-diagnostic-tests.md):
 - [Comparing and Combining Diagnostic
   Tests](https://www.serdarbalci.com/meddecide/articles/14-decision-compare-combine.md):
-- [Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical
-  Decision
-  Making](https://www.serdarbalci.com/meddecide/articles/34-cotest-analysis.md):
+- [Co-Testing Analysis of Two Diagnostic
+  Tests](https://www.serdarbalci.com/meddecide/articles/34-cotest-analysis.md):
 - [Sequential Testing Analysis: A Comprehensive
   Guide](https://www.serdarbalci.com/meddecide/articles/36-sequential-testing-comprehensive.md):
 - [Analyzing Diagnostic Tests without a Gold

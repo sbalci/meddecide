@@ -54,7 +54,7 @@ lists the options demonstrated in all nine workbooks.
 
 \
 [`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"remotes"``)`\
-`remotes``::`[`install_github`](https://rdrr.io/pkg/remotes/man/install_github.html)`(``"sbalci/meddecide"``)`\
+`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"sbalci/meddecide"``)`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`meddecide`](https://github.com/sbalci/ClinicoPathJamoviModule/)`)`
 
 ## Where to start

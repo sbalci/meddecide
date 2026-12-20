@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -50,7 +51,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -90,9 +91,9 @@
       <h1>Interobserver reliability beyond a single kappa</h1>
             <h3 data-toc-skip class="subtitle">All-pairs Cohen’s kappa
 and per-category bottlenecks (YSRB-style cytology)</h3>
-                        <h4 data-toc-skip class="author">ClinicoPath</h4>
+                        <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/meddecide-32-ysrb-interobserver.Rmd" class="external-link"><code>vignettes/meddecide-32-ysrb-interobserver.Rmd</code></a></small>
       <div class="d-none name"><code>meddecide-32-ysrb-interobserver.Rmd</code></div>
@@ -506,7 +507,7 @@ do not read six raw p-values as if they were one.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## R version 4.6.0 (2026-04-24)</span></span>
 <span><span class="co">## Platform: aarch64-apple-darwin23</span></span>
-<span><span class="co">## Running under: macOS 27.2.1</span></span>
+<span><span class="co">## Running under: macOS 27.3</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Matrix products: default</span></span>
 <span><span class="co">## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib </span></span>
@@ -522,7 +523,7 @@ do not read six raw p-values as if they were one.</p>
 <span><span class="co">## [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## other attached packages:</span></span>
-<span><span class="co">## [1] meddecide_1.1.7</span></span>
+<span><span class="co">## [1] meddecide_1.2.0</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## loaded via a namespace (and not attached):</span></span>
 <span><span class="co">##   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      </span></span>
@@ -563,7 +564,7 @@ do not read six raw p-values as if they were one.</p>
 <span><span class="co">## [106] hardhat_1.4.3           jmvcore_2.7.38          timeDate_4052.112      </span></span>
 <span><span class="co">## [109] stringi_1.8.9           yaml_2.3.12             boot_1.3-32            </span></span>
 <span><span class="co">## [112] evaluate_1.0.5          codetools_0.2-20        officer_0.7.6          </span></span>
-<span><span class="co">## [115] gdtools_0.5.1           irrCAC_1.4              tibble_3.3.1           </span></span>
+<span><span class="co">## [115] irrCAC_1.4              gdtools_0.5.1           tibble_3.3.1           </span></span>
 <span><span class="co">## [118] cli_3.6.6               rpart_4.1.27            Rdpack_2.6.6           </span></span>
 <span><span class="co">## [121] DescTools_0.99.60       systemfonts_1.3.2       jquerylib_0.1.4        </span></span>
 <span><span class="co">## [124] Rcpp_1.1.2              readxl_1.5.0.1          globals_0.19.1         </span></span>
@@ -572,7 +573,8 @@ do not read six raw p-values as if they were one.</p>
 <span><span class="co">## [133] listenv_1.0.0           glmnet_5.0              mvtnorm_1.4-2          </span></span>
 <span><span class="co">## [136] lmerTest_3.2-1          ipred_0.9-16            scales_1.4.0           </span></span>
 <span><span class="co">## [139] prodlim_2026.03.11      e1071_1.7-17            purrr_1.2.2            </span></span>
-<span><span class="co">## [142] flextable_0.10.1        rlang_1.3.0             poLCA_1.6.0.2</span></span></code></pre>
+<span><span class="co">## [142] fANCOVA_0.6-1           flextable_0.10.1        rlang_1.3.0            </span></span>
+<span><span class="co">## [145] poLCA_1.6.0.2</span></span></code></pre>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -1,4 +1,13 @@
-# meddecide Glossary (Clinician-Friendly)
+---
+title: "Glossary (Clinician-Friendly)"
+author: "meddecide"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Glossary (Clinician-Friendly)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
 
 - Sensitivity: Among patients with disease, the percent correctly identified as positive.
 - Specificity: Among patients without disease, the percent correctly identified as negative.

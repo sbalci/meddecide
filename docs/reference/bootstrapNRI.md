@@ -12,7 +12,8 @@ bootstrapNRI(
   direction = ">=",
   thresholds = NULL,
   n_boot = 1000,
-  conf_level = 0.95
+  conf_level = 0.95,
+  translate = function(text) text
 )
 ```
 
@@ -45,6 +46,11 @@ bootstrapNRI(
 - conf_level:
 
   Confidence level (default 0.95)
+
+- translate:
+
+  Function applied to each warning and error message; an analysis passes
+  its translator.
 
 ## Value
 

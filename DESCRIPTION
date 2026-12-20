@@ -2,7 +2,7 @@ Type: Package
 Package: meddecide
 Title: Medical Decision and Reliability Analysis for 'jamovi'
 Version: 1.2.0
-Date: 2026-12-05
+Date: 2026-12-20
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -14,8 +14,10 @@ Description: Medical decision analysis for clinicians and pathologists,
  comparison and combination of tests, co-testing and sequential testing, and
  analysis without a gold standard (latent class models). Receiver operating
  characteristic (ROC) analysis with optimal cut-points, partial area under the
- curve, DeLong comparisons, net reclassification and integrated discrimination
- improvement, calibration and frozen-model validation. Decision curve analysis
+ curve, DeLong comparisons, pooling AUC across independent cohorts with
+ fixed- and random-effects models and forest plots, net reclassification
+ and integrated discrimination improvement, calibration and frozen-model
+ validation. Decision curve analysis
  and LASSO logistic prediction models. Interrater reliability (Cohen's,
  Fleiss' and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, intraclass
  correlation, specific agreement), and sample-size and power calculators for

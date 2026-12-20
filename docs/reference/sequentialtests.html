@@ -27,7 +27,7 @@ applicable to the intended population before interpreting results."></head><body
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,6 +41,7 @@ applicable to the intended population before interpreting results."></head><body
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -55,7 +56,7 @@ applicable to the intended population before interpreting results."></head><body
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -213,7 +214,7 @@ plots.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$plain_summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$individual_tests_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$population_flow_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$cost_analysis_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$explanation_text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$formulas_text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot_flow_diagram</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_performance</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_probability</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_population_flow</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_sensitivity_analysis</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$clinical_guidance</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$plain_summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$individual_tests_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$population_flow_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$cost_analysis_table</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$explanation_text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$formulas_text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot_flow_diagram</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_performance</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_probability</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_population_flow</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot_sensitivity_analysis</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$clinical_guidance</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
 <p><code>results$summary_table$asDF</code></p>
 <p><code>as.data.frame(results$summary_table)</code></p>
     </div>
@@ -229,14 +230,27 @@ plots.</p></dd>
 <span class="r-in"><span>    show_cost_analysis <span class="op">=</span> <span class="cn">TRUE</span>, test1_cost <span class="op">=</span> <span class="fl">10</span>, test2_cost <span class="op">=</span> <span class="fl">150</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  SEQUENTIAL TESTING ANALYSIS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Test Order</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Test order does not change the combined sensitivity, specificity, PPV or NPV of this strategy. It changes how many second tests are performed: about 365 per 1,000 people in this order, about 98 if the two tests were swapped. Which order costs less also depends on which test is then given to everyone; the Cost Analysis shows the current order.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Analysis Complete</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Sequential testing analysis completed: Serial Testing (Test positives) strategy with prevalence 10.0%, combined sensitivity 76.0%, combined specificity 99.4%.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Test Order: Test order does not change the combined sensitivity,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  specificity, PPV or NPV of this strategy. It changes how many second</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  tests are performed: about 365 per 1,000 people in this order, about</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  98 if the two tests were swapped. Which order costs less also depends</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  on which test is then given to everyone; the Cost Analysis shows the</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  current order.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Independence Assumption</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Combined metrics assume conditional independence between tests. If tests have positive conditional dependence in both disease-status groups (for example, similar biology or technology), the combined specificity above is too high and the combined sensitivity too low. Dependence among people with the disease alone biases the combined sensitivity but not the specificity, and dependence among people without it the reverse; PPV and NPV move with either.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Analysis Complete: Sequential testing analysis completed: Serial</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Testing (Test positives) strategy with prevalence 10.0%, combined</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  sensitivity 76.0%, combined specificity 99.4%.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Independence Assumption: Combined metrics assume conditional</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  independence between tests. If tests have positive conditional</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  dependence in both disease-status groups (for example, similar biology</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  or technology), the combined specificity above is too high and the</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  combined sensitivity too low. Dependence among people with the disease</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  alone biases the combined sensitivity but not the specificity, and</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  dependence among people without it the reverse; PPV and NPV move with</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  either.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Summary of Testing Strategy                                                                                                                                                                                 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Testing Strategy                   Disease Prevalence    First Test        Second Test          Combined Sensitivity    Combined Specificity    Combined PPV    Combined NPV    Number Needed to Screen   </span>

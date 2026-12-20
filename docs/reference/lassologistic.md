@@ -223,7 +223,6 @@ A results object containing:
 |                              |     |     |     |     |           |
 |------------------------------|-----|-----|-----|-----|-----------|
 | `results$todo`               |     |     |     |     | a html    |
-| `results$notices`            |     |     |     |     | a html    |
 | `results$suitabilityReport`  |     |     |     |     | a table   |
 | `results$modelSummary`       |     |     |     |     | a table   |
 | `results$coefficients`       |     |     |     |     | a table   |

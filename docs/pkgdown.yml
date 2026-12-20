@@ -2,6 +2,7 @@ pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  00-glossary: 00-glossary.html
   01-introduction: 01-introduction.html
   02-comprehensive-guide: 02-comprehensive-guide.html
   03-agreement-analysis: 03-agreement-analysis.html
@@ -24,7 +25,7 @@ articles:
   meddecide-agreement-comprehensive: meddecide-agreement-comprehensive.html
   meddecide-enhancedroc-comprehensive: meddecide-enhancedroc-comprehensive.html
   meddecide-psychopdaroc-comprehensive: meddecide-psychopdaroc-comprehensive.html
-last_built: 2026-11-29T20:18Z
+last_built: 2026-12-20T16:03Z
 urls:
   reference: https://www.serdarbalci.com/meddecide/reference
   article: https://www.serdarbalci.com/meddecide/articles

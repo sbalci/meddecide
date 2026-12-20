@@ -95,8 +95,6 @@ COVID-19 screening, assuming they are independent.
 `#> `\
 `#>  CO-TESTING ANALYSIS`\
 `#> `\
-`#> character(0)`\
-`#> `\
 `#>  Test Parameters                                                         `\
 `#>  ─────────────────────────────────────────────────────────────────────── `\
 `#>    Test      Sensitivity    Specificity    Positive LR    Negative LR    `\
@@ -247,8 +245,6 @@ Now let’s consider the same tests but account for potential dependence
 [`print`](https://rdrr.io/r/base/print.html)`(``covid_dependent``)`\
 `#> `\
 `#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#> character(0)`\
 `#> `\
 `#>  Test Parameters                                                         `\
 `#>  ─────────────────────────────────────────────────────────────────────── `\
@@ -427,8 +423,6 @@ population.
 `#> `\
 `#>  CO-TESTING ANALYSIS`\
 `#> `\
-`#> character(0)`\
-`#> `\
 `#>  Test Parameters                                                         `\
 `#>  ─────────────────────────────────────────────────────────────────────── `\
 `#>    Test      Sensitivity    Specificity    Positive LR    Negative LR    `\
@@ -602,8 +596,6 @@ Evaluating chest pain patients using troponin and CK-MB.
 [`print`](https://rdrr.io/r/base/print.html)`(``cardiac_biomarkers``)`\
 `#> `\
 `#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#> character(0)`\
 `#> `\
 `#>  Test Parameters                                                         `\
 `#>  ─────────────────────────────────────────────────────────────────────── `\
@@ -815,8 +807,6 @@ too when paired observations or the study design support them.
 `#> `\
 `#>  CO-TESTING ANALYSIS`\
 `#> `\
-`#> character(0)`\
-`#> `\
 `#>  Test Parameters                                                        `\
 `#>  ────────────────────────────────────────────────────────────────────── `\
 `#>    Test      Sensitivity    Specificity    Positive LR    Negative LR   `\
@@ -951,8 +941,6 @@ too when paired observations or the study design support them.
 `#> `\
 `#>  CO-TESTING ANALYSIS`\
 `#> `\
-`#> character(0)`\
-`#> `\
 `#>  Test Parameters                                                        `\
 `#>  ────────────────────────────────────────────────────────────────────── `\
 `#>    Test      Sensitivity    Specificity    Positive LR    Negative LR   `\
@@ -1085,8 +1073,6 @@ too when paired observations or the study design support them.
 `#>  High Dependence (ρ = 0.3 ):`\
 `#> `\
 `#>  CO-TESTING ANALYSIS`\
-`#> `\
-`#> character(0)`\
 `#> `\
 `#>  Test Parameters                                                        `\
 `#>  ────────────────────────────────────────────────────────────────────── `\

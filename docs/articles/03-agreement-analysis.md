@@ -16,7 +16,7 @@ with three or more, Fleiss’ kappa.
 
 ## Explore the jamovi workbooks
 
-Open **☰ \> Open \> Data Library** and select a meddecide workbook.
+Open **File → Open → Data Library → meddecide** and select a workbook.
 
 - **Histopathology Diagnostic and Agreement Examples** uses `Rater A`
   and `Rater B` on a shared ordered scale. In the saved **Interrater

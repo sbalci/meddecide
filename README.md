@@ -42,7 +42,7 @@ titles are given as they appear in jamovi.
 | meddecide (Decision) | **Analysis Without Gold Standard** | `nogoldstandard` | Two-class latent model or fixed-prior penalized EM (at least three tests); reference rules describe agreement. Dependence diagnostics cannot establish conditional independence. |
 | meddecide (Decision Curve Analysis) | **Decision Curve Analysis** | `decisioncurve` | Net benefit of risk models and clinical rules across threshold probabilities against treat all and treat none, interventions avoided, bootstrap intervals (pointwise or simultaneous). |
 | meddecide (ROC) | **Clinical ROC Analysis** | `enhancedROC` | ROC curves, AUC with DeLong intervals, cut-points (Youden’s index, closest to top left, clinical presets), calibration and Brier score, frozen-model validation. |
-| meddecide (ROC) | **Advanced ROC Analysis** | `psychopdaROC` | Cut-point methods from `cutpointr`, threshold tables, confusion matrices, partial AUC, DeLong comparison of markers, NRI and IDI, bootstrap intervals. |
+| meddecide (ROC) | **Advanced ROC Analysis** | `psychopdaROC` | Cut-point methods from `cutpointr`, threshold tables, confusion matrices, partial AUC, pooling AUC across independent cohorts (fixed/DerSimonian–Laird random effects and forest plots), DeLong comparison of markers, NRI and IDI, bootstrap intervals. |
 | meddecide (Agreement) | **Interrater Reliability** | `agreement` | Cohen’s, weighted and Fleiss’ kappa, Krippendorff’s alpha, Gwet’s AC1/AC2, ICC, Lin’s CCC, Bland–Altman, specific (positive/negative) agreement, rater clustering and more. |
 | meddecide (Prediction Models) | **LASSO Logistic** | `lassologistic` | Penalized logistic regression (LASSO, ridge or elastic net) with cross-validated λ and a data-suitability check. |
 | Power (Power Analysis by meddecide) | **Confidence Interval Approach for the Number of Subjects Required** | `kappaSizeCI` | Subjects needed so that the expected kappa confidence interval stays within the lower and upper limits you set. |
@@ -53,8 +53,8 @@ Release checks distinguish regression tests, independent numerical
 comparisons, native jamovi behavior, and clinical validation. A passing
 comparison supports the methods and cases checked; it does not establish
 correctness of every option or clinical validity in a new population.
-See the [1.1.9 release
-review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.9_20261201.md).
+See the [1.2.0 release
+review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.2.0_20261220.md).
 
 ------------------------------------------------------------------------
 

@@ -112,7 +112,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
 `                    ``imaging_score``, ``genetic_risk_score``)``,`\
 `  analysisType ``=`` ``"comparative"``,`\
 `  pairwiseComparisons ``=`` ``TRUE``,`\
@@ -128,7 +128,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``)``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``)``,`\
 `  analysisType ``=`` ``"comparative"``,`\
 `  comparisonMethod ``=`` ``"bootstrap"``,`\
 `  bootstrapSamples ``=`` ``100``,`\
@@ -145,7 +145,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``, ``novel_marker2``,`\
 `                    ``imaging_score``, ``genetic_risk_score``)``,`\
 `  analysisType ``=`` ``"comprehensive"``,`\
 `  comprehensive_output ``=`` ``TRUE``,`\
@@ -249,7 +249,7 @@ test.
 `  outcome ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"Cancer"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``established_marker``, ``novel_marker1``)``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``established_marker``, ``novel_marker1``)``,`\
 `  analysisType ``=`` ``"comparative"``,`\
 `  rocCurve ``=`` ``TRUE``,`\
 `  customCutoffs ``=`` ``NULL`\
@@ -392,7 +392,7 @@ needed.
 `  outcome ``=`` ``"disease"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``ordinal_score``, ``rounded_lab``, ``composite_score``)``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``ordinal_score``, ``rounded_lab``, ``composite_score``)``,`\
 `  customCutoffs ``=`` ``NULL`\
 `)`
 
@@ -446,7 +446,7 @@ needed.
 `  outcome ``=`` ``"rare_disease"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``screening_marker``, ``confirmatory_marker``)``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``screening_marker``, ``confirmatory_marker``)``,`\
 `  detectImbalance ``=`` ``TRUE``,`\
 `  imbalanceThreshold ``=`` ``3.0``,`\
 `  showImbalanceWarning ``=`` ``TRUE``,`\
@@ -522,7 +522,7 @@ needed.
 `  outcome ``=`` ``"disease_status"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``biomarker1``, ``biomarker2``, ``clinical_risk_score``)``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker1``, ``biomarker2``, ``clinical_risk_score``)``,`\
 `  clinicalPresets ``=`` ``"research_comprehensive"``,`\
 `  customCutoffs ``=`` ``NULL`\
 `)`
@@ -555,7 +555,7 @@ needed.
 `  outcome ``=`` ``"outcome"``,`\
 `  positiveClass ``=`` ``"Event"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``predicted_prob``, ``risk_score``)``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``predicted_prob``, ``risk_score``)``,`\
 `  calibrationAnalysis ``=`` ``TRUE``,`\
 `  calibrationPlot ``=`` ``TRUE``,`\
 `  brierScore ``=`` ``TRUE``,`\
@@ -605,7 +605,7 @@ needed.
 `  outcome ``=`` ``"disease_severity"``,`\
 `  positiveClass ``=`` ``"Severe"``,`\
 `  validationNegative ``=`` ``NULL``,`\
-`  predictors ``=`` ``vars``(``biomarker_A``, ``biomarker_B``, ``imaging_severity_score``)``,`\
+`  predictors ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker_A``, ``biomarker_B``, ``imaging_severity_score``)``,`\
 `  multiClassROC ``=`` ``TRUE``,`\
 `  multiClassStrategy ``=`` ``"ovr"``,`\
 `  multiClassAveraging ``=`` ``"macro"``,`\

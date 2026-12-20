@@ -270,7 +270,6 @@ A results object containing:
 
 |                                 |     |     |     |     |          |
 |---------------------------------|-----|-----|-----|-----|----------|
-| `results$notices`               |     |     |     |     | a html   |
 | `results$levelMapping`          |     |     |     |     | a table  |
 | `results$goldFrequency`         |     |     |     |     | a table  |
 | `results$originalCrossTab`      |     |     |     |     | a table  |
@@ -338,25 +337,19 @@ decisioncompare(
 #> 
 #>  COMPARE MEDICAL DECISION TESTS
 #> 
-#>  <div style='margin: 10px 0;'><div style='background-color: rgba(202,
-#>  138, 4, 0.12); border-left: 4px solid #fde047; padding: 12px; margin:
-#>  8px 0; border-radius: 4px;'>Warning: Available-Case Missing-Data
-#>  Handling
-#>  <span style='color: inherit;'>Missing values were retained for
+#>  Available-Case Missing-Data Handling: Missing values were retained for
 #>  transparent, test-specific handling (Rater 1=1). Each standalone test
 #>  uses rows observed for that test and the reference standard; paired
 #>  comparisons use rows observed for both tests and the reference
 #>  standard. Missing stratifier values affect only subgroup results.
 #>  Report this handling and assess whether missingness could bias
-#>  accuracy estimates (STARD 2015).<div style='background-color: rgba(37,
-#>  99, 235, 0.08); border-left: 4px solid #93c5fd; padding: 12px; margin:
-#>  8px 0; border-radius: 4px;'>Note: Missing Results Excluded Per Test
-#>  <span style='color: inherit;'>Rater 1: 1 of 250 rows lacked this test
-#>  result or the reference result and were excluded only from analyses
-#>  requiring those values.<div style='background-color: rgba(37, 99, 235,
-#>  0.08); border-left: 4px solid #93c5fd; padding: 12px; margin: 8px 0;
-#>  border-radius: 4px;'>Note: Analysis Completed Successfully
-#>  <span style='color: inherit;'>2 diagnostic tests compared among 250
+#>  accuracy estimates (STARD 2015).
+#> 
+#>  Missing Results Excluded Per Test: Rater 1: 1 of 250 rows lacked this
+#>  test result or the reference result and were excluded only from
+#>  analyses requiring those values.
+#> 
+#>  Analysis Completed Successfully: 2 diagnostic tests compared among 250
 #>  selected rows. Per-test available determinate denominators: New Test
 #>  n=250; Rater 1 n=249. Paired comparisons use only rows determinate for
 #>  both tests and the reference standard.

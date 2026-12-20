@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -90,7 +91,7 @@
       <h1>Complete Guide to kappaSizePower: Power Analysis for Inter-rater Agreement Studies</h1>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/09-kappasizepower-comprehensive.Rmd" class="external-link"><code>vignettes/09-kappasizepower-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>09-kappasizepower-comprehensive.Rmd</code></div>
@@ -187,13 +188,13 @@ approximation gives 241 subjects. The confidence-limit planners in the
 same workbook use <code>0.60</code> as the anticipated kappa. The power
 calculation uses it as the alternative and requires a separate null
 value.</p>
-<p>Check the Notes for sparse agreement patterns and simulation results.
-When the internal binary-design simulation detects a material shortfall,
-the published approximation remains the headline and the
-simulation-based estimate is reported in the notes. For designs with
-three to five categories and three or more raters, simulate the planned
-analysis to check whether the published N achieves the desired
-power.</p>
+<p>Check the notice banners above the results for sparse agreement
+patterns and simulation warnings. When the internal binary-design
+simulation detects a material shortfall, the published approximation
+remains the headline and the simulated sample size is reported in the
+warning banner and the Notes summary sentence. For designs with three to
+five categories and three or more raters, simulate the planned analysis
+to check whether the published N achieves the desired power.</p>
 </div>
 </div>
 <div class="section level2">

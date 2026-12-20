@@ -61,10 +61,11 @@ published approximation gives 241 subjects. The confidence-limit planners in
 the same workbook use `0.60` as the anticipated kappa. The power calculation
 uses it as the alternative and requires a separate null value.
 
-Check the Notes for sparse agreement patterns and simulation results. When
-the internal binary-design simulation detects a material shortfall, the published
-approximation remains the headline and the simulation-based estimate is reported
-in the notes. For designs with three to five categories and three or more raters,
+Check the notice banners above the results for sparse agreement patterns and
+simulation warnings. When the internal binary-design simulation detects a
+material shortfall, the published approximation remains the headline and the
+simulated sample size is reported in the warning banner and the Notes summary
+sentence. For designs with three to five categories and three or more raters,
 simulate the planned analysis to check whether the published N achieves the desired power.
 
 # Theoretical Background

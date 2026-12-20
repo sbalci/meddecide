@@ -176,7 +176,6 @@ A results object containing:
 
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
-| `results$notices` |  |  |  |  | a preformatted |
 | `results$welcome` |  |  |  |  | a html |
 | `results$summary` |  |  |  |  | a html |
 | `results$about` |  |  |  |  | a html |

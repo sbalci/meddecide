@@ -1497,11 +1497,11 @@ agreement(
 #>    z                12.98160   
 #>    p-value         < .0000001   
 #>  ───────────────────────────── 
-#>    Note. Note: 1 of 250
-#>    cases excluded due to
-#>    missing values (0.4%).
-#>    Analysis based on 249
-#>    complete cases.
+#>    Note. 1 of 250 cases
+#>    excluded due to missing
+#>    values (0.4%). Analysis
+#>    based on 249 complete
+#>    cases.
 #>    Note. Read as category
 #>    codes, not
 #>    measurements: Rater 1,

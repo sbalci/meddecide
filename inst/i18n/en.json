@@ -1417,7 +1417,7 @@
             "{tag1}It is not a test of marginal homogeneity.{tag2} It does not test whether\n                        the two raters used each category at the same overall rate: opposing shifts in\n                        different categories cancel out and the test returns p = 1. Use the\n                        {tag3}Bhapkar{tag4} or {tag5}Stuart-Maxwell{tag6} test in this section for\n                        that hypothesis.": [
                 ""
             ],
-            "{tag1}Kappa (2-5 categories){tag2}: kappaSize power calculation for the common-marginal (intraclass) kappa (Donner & Eliasziw 1987; Rotondi & Donner 2012)": [
+            "{tag1}Kappa (2-5 categories){tag2}: kappaSize power calculation for the common-marginal (intraclass) kappa (Donner & Eliasziw 1992; Altaye et al. 2001; Rotondi & Donner 2012)": [
                 ""
             ],
             "{tag1}Kappa limitation:{tag2} Prevalence effect causes kappa to underestimate actual agreement": [
@@ -2779,6 +2779,9 @@
             "%1$d of %2$d cases (%3$.1f%%) were excluded%4$s; the analysis uses the remaining %5$d cases.%6$s": [
                 ""
             ],
+            "%1$d of %2$d cases excluded due to missing values (%3$.1f%%). Analysis based on %4$d complete cases.": [
+                ""
+            ],
             "%1$d of %2$d cases had fewer than two ratings and have no agreement level, so the percentages above add up to less than 100%%.": [
                 ""
             ],
@@ -3163,6 +3166,9 @@
             "• Holding the category proportions at their anticipated values (the published calculation, and kappaSize's) would need {fixed}; re-estimating them at each value of κ, as the analysis of the study should, needs {n}, and that is the figure reported": [
                 ""
             ],
+            "• Holding the category proportions at their anticipated values (the published calculation, and kappaSize's) would need {fixed}; re-estimating them at each value of κ, as the analysis of the study should, needs {n}, raised to the minimum {floor} reported above": [
+                ""
+            ],
             "• Lower confidence limit (κL): {kappaL}": [
                 ""
             ],
@@ -3196,7 +3202,7 @@
             "<div style='background-color: rgba(138, 155, 172, 0.06);padding:10px;border-radius:6px;margin-top:8px; color: inherit;'><strong>Assumption:</strong> Combined metrics assume conditional independence between tests. With positive conditional dependence in both disease-status groups, {direction}, and PPV and NPV shift accordingly.</div>": [
                 ""
             ],
-            "<div style='background-color: rgba(33, 149, 188, 0.1);padding:15px;border-left:4px solid #0077be;font-size:1.05em;line-height:1.6; color: inherit;'><strong>Illustrative Summary:</strong> Using a %1$s with %2$s, the combined test achieves %3$s sensitivity (detects %4$s of every 100 diseased individuals) and %5$s specificity (correctly rules out %6$s of every 100 healthy individuals). At your specified disease prevalence of %7$.1f%%, a positive result indicates a %8$s chance the person truly has the disease (PPV), while a negative result indicates a %9$s chance the person is truly disease-free (NPV). %10$s %11$s <em>These combined figures assume the two tests are conditionally independent given disease status, and they treat the sensitivity, specificity and prevalence you entered as exact, so they carry no confidence interval. If the two tests are positively dependent in both disease-status groups (for example, because they measure related biology), %12$s.</em></div>": [
+            "<div style='background-color: rgba(33, 149, 188, 0.1);padding:15px;border-left:4px solid #0077be;font-size:1.05em;line-height:1.6; color: inherit;'><strong>Illustrative Summary:</strong> Using a %1$s with %2$s, the combined test achieves %3$s sensitivity (detects %4$s of every 100 diseased individuals) and %5$s specificity (correctly rules out %6$s of every 100 healthy individuals). At your specified disease prevalence of %7$s, a positive result indicates a %8$s chance the person truly has the disease (PPV), while a negative result indicates a %9$s chance the person is truly disease-free (NPV). %10$s %11$s <em>These combined figures assume the two tests are conditionally independent given disease status, and they treat the sensitivity, specificity and prevalence you entered as exact, so they carry no confidence interval. If the two tests are positively dependent in both disease-status groups (for example, because they measure related biology), %12$s.</em></div>": [
                 ""
             ],
             "<div style='margin: 15px; padding: 15px; border-left: 5px solid #4CAF50; background-color: rgba(114, 184, 33, 0.1); color: inherit;'><h3 style='color: inherit; margin-top: 0;'>Clinical Summary</h3><p style='font-size: 16px;'><strong>Analysis:</strong> Diagnostic test performance evaluation comparing {testname} against the reference standard {goldname}.</p><p><strong>Sample:</strong> {sample}. Predictive values below are computed at a disease prevalence of {prev}.</p><p><strong>Test Performance:</strong> By the conventional rule of thumb for the area under the ROC curve (Hosmer, Lemeshow and Sturdivant 2013), the test shows <strong>{quality}</strong> discrimination (equivalent AUC {auc}), with sensitivity of <strong>{sens}</strong> (<em>{sensnote}</em>) and specificity of <strong>{spec}</strong> (<em>{specnote}</em>).</p><p><strong>Discrimination Profile:</strong> {profile}.</p><p><strong>Likelihood Ratios:</strong> Positive LR: {lrpos} (<em>{lrposnote}</em>), Negative LR: {lrneg} (<em>{lrnegnote}</em>). Likelihood-ratio bands are a rule of thumb (Jaeschke, Guyatt and Sackett 1994).</p><p><strong>Key Findings:</strong> Predictive values are post-test probabilities. After a positive result the probability of disease is the positive predictive value (PPV {ppv}). After a negative result the probability of disease is <strong>{postneg}</strong>, and the probability of being disease-free is the negative predictive value (NPV {npv}).</p></div>": [
@@ -4801,6 +4807,9 @@
             "All bootstrap replicates failed; no confidence interval or p-value can be computed.": [
                 ""
             ],
+            "all cases are discordant in one direction, making the Bhapkar denominator zero (statistic diverges to infinity); refer to the Stuart-Maxwell test for a finite marginal homogeneity statistic": [
+                ""
+            ],
             "All cases by same raters (fixed panel)": [
                 ""
             ],
@@ -5011,7 +5020,7 @@
             "An illustrative population of %1$.0f at %2$.2f%% prevalence contains only %3$.2f expected people with disease, so the population-flow counts are fractional. Increase the population size (for example to 10000) for readable whole-person counts.": [
                 ""
             ],
-            "An imperfect reference standard can bias every estimated measure; document its limitations and consider latent-class or discrepant-resolution methods where appropriate.": [
+            "An imperfect reference standard can bias every estimated measure; document its limitations and consider latent-class, composite-reference, or sensitivity-analysis methods where appropriate. Avoid discrepant resolution, which can severely inflate estimated sensitivity and specificity.": [
                 ""
             ],
             "An original-data cross-tabulation would exceed 10,000 cells. The original-data display was omitted; diagnostic estimates and comparisons are unaffected.": [
@@ -5351,6 +5360,9 @@
                 ""
             ],
             "At least one institution has no confidence interval: vcd::Kappa returned no finite non-null standard error for its table (most often a category unused there), and the null-hypothesis standard error describes the spread of kappa only at kappa = 0, so no interval is built from it.": [
+                ""
+            ],
+            "At least one marker is constant within the compared cases, so Cohen's d is undefined": [
                 ""
             ],
             "At least one marker separates the two classes completely in this sample (AUC 1.000). The empirical variance may be zero; the AUC summary withholds the interval and p-value rather than presenting degenerate inference as precision. Complete separation in a sample this size is far more often label leakage, an outcome-derived predictor, or overfitting than a genuinely perfect test. Validate externally before drawing any conclusion.": [
@@ -5932,9 +5944,6 @@
             "Bootstrap CI": [
                 ""
             ],
-            "Bootstrap CI Calculation Error": [
-                ""
-            ],
             "Bootstrap CI calculation error: predictions and outcomes have different lengths ({n1} vs {n2}).": [
                 ""
             ],
@@ -5984,6 +5993,9 @@
                 ""
             ],
             "Bootstrap confidence intervals apply to the one-vs-rest strategy only.": [
+                ""
+            ],
+            "Bootstrap confidence intervals are left blank for rows whose resamples had zero variance (for example, perfect agreement); a zero-width interval does not quantify sampling uncertainty.": [
                 ""
             ],
             "Bootstrap Confidence Intervals for Agreement Metrics": [
@@ -7903,6 +7915,9 @@
             "Constant bootstrap distribution; CI unavailable": [
                 ""
             ],
+            "Constant predicted risk: calibration slope is not estimable because predicted risks do not vary": [
+                ""
+            ],
             "Constant Predictor: %s": [
                 ""
             ],
@@ -9319,6 +9334,9 @@
             "Each test slot must contain a different variable. Remove the duplicate selection(s): {duplicates}.": [
                 ""
             ],
+            "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong (or Hanley-McNeil fallback) standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.": [
+                ""
+            ],
             "Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.": [
                 ""
             ],
@@ -9691,7 +9709,7 @@
             "Every row must be a different patient. Several specimens, cores, blocks, lesions or lymph nodes from the same patient are correlated, and every confidence interval here treats the rows as independent, so with such data the intervals are too narrow. Use one result per patient, or a method that accounts for clustering.": [
                 ""
             ],
-            "Every row must have a patient/cluster ID.": [
+            "Every row participating in a rater pair must have a patient/cluster ID.": [
                 ""
             ],
             "Every selected column is read as another rater of ONE variable, so this is the single-variable iota over your rater columns. For nominal (categorical) ratings it is numerically identical to Conger's exact kappa, which the Exact kappa (3+ raters) option also reports. The multivariate form of iota - several variables scored by the same raters - is not computed by this analysis.": [
@@ -9937,7 +9955,7 @@
             "Exploratory Pairwise Model Comparison": [
                 ""
             ],
-            "Exploratory Receiver Operating Characteristic (ROC) curve analysis with optimal cutpoint determination. Analyze independent rows or a prespecified mean or median per patient. Patient summaries require an ID and a consistent outcome within each patient; all calculations and resampling then use one summary per patient. Nominal coverage is not guaranteed in small or imbalanced samples. Cutpoints selected on these data report apparent performance and require validation in the intended setting.": [
+            "Exploratory Receiver Operating Characteristic (ROC) curve analysis with optimal cutpoint determination and optional pooling of AUC across independent cohorts supplied via the group variable. Analyze independent rows or a prespecified mean or median per patient. Patient summaries require an ID and a consistent outcome within each patient; all calculations and resampling then use one summary per patient. Nominal coverage is not guaranteed in small or imbalanced samples. Cutpoints selected on these data report apparent performance and require validation in the intended setting.": [
                 ""
             ],
             "Exploratory ROC analysis: analysis units must be independent; selected cutpoints need validation. Nominal interval coverage is not guaranteed in small or imbalanced samples.": [
@@ -10582,7 +10600,7 @@
             "Formula": [
                 ""
             ],
-            "Formula: kappaSize power calculation for the common-marginal (intraclass) kappa of Donner and colleagues (Donner & Eliasziw 1987; Donner & Rotondi 2010; Rotondi & Donner 2012). Assumes the raters share the same marginal proportions. Two-sided test.": [
+            "Formula: kappaSize power calculation for the common-marginal (intraclass) kappa of Donner and colleagues (Donner & Eliasziw 1992; Altaye, Donner & Klar 2001; Altaye, Donner & Eliasziw 2001; Donner & Rotondi 2010; Rotondi & Donner 2012). Assumes the raters share the same marginal proportions. Two-sided test.": [
                 ""
             ],
             "Formula: Walter, Eliasziw & Donner (1998). Assumes {raters} raters. Two-sided test.": [
@@ -11557,6 +11575,9 @@
             "indicating %1$s discrimination in this sample: the marker ranks a randomly chosen case from the positive class ahead of a randomly chosen case from the negative class about %2$.0f%% of the time (ties count one half), in the classification direction in use. AUC is a ranking property of pairs, computed over all cutpoints; it does not depend on which cutpoint was selected, and it does not describe how reliably any single cutpoint classifies an individual patient, which also depends on the cutpoint and on disease prevalence. This AUC is an in-sample estimate that has not been internally or externally validated. %3$s": [
                 ""
             ],
+            "Individual cohort intervals in the forest plot use the logit scale to match the pooling scale, so they can differ slightly from Wald intervals in the AUC table.": [
+                ""
+            ],
             "Individual data points": [
                 ""
             ],
@@ -12214,6 +12235,9 @@
             "Kendall's W (Concordance for Rankings)": [
                 ""
             ],
+            "Kendall's W is undefined when all raters give constant ratings (zero variance across cases).": [
+                ""
+            ],
             "Kendall's W ranks the ratings, so it needs a continuous variable or an ordinal one whose categories carry an order. One or more selected raters is a nominal (unordered) variable: change its measure type to Continuous or Ordinal if the categories really are ordered, otherwise use Fleiss' kappa or Krippendorff's alpha for nominal agreement.": [
                 ""
             ],
@@ -12407,6 +12431,9 @@
                 ""
             ],
             "LCA Sample Size": [
+                ""
+            ],
+            "Leaving out cohorts with AUC = 1 can bias the pooled estimate downward.": [
                 ""
             ],
             "Legacy heterogeneity test (inactive)": [
@@ -13945,6 +13972,9 @@
             "Negative (pooled with the other non-positive levels)": [
                 ""
             ],
+            "Negative agreement with the rule:": [
+                ""
+            ],
             "Negative call / positive reference": [
                 ""
             ],
@@ -14048,6 +14078,9 @@
                 ""
             ],
             "Negative Tests": [
+                ""
+            ],
+            "Negative-response probabilities in the low-positive class:": [
                 ""
             ],
             "Negative-Response Probability": [
@@ -14506,6 +14539,9 @@
             "No rater has multiple time points. Each rater needs at least 2 time points for test-retest analysis.": [
                 ""
             ],
+            "No rater pair has at least 10 complete observations for Lin's CCC.": [
+                ""
+            ],
             "No rater pair has at least 3 commonly rated cases with variation in both raters, so no correlation could be computed.": [
                 ""
             ],
@@ -14624,6 +14660,9 @@
                 ""
             ],
             "No test is ranked on the cases common to all tests.": [
+                ""
+            ],
+            "No test variable had at least two cohorts with an AUC strictly between 0 and 1 and a usable standard error, so nothing was pooled.": [
                 ""
             ],
             "No Test Variables": [
@@ -14827,7 +14866,13 @@
             "Not estimable (0/0): no patient tests positive at this cutoff.": [
                 ""
             ],
+            "Not estimable (constant resamples)": [
+                ""
+            ],
             "Not estimable (denominator 0), not drawn: %s": [
+                ""
+            ],
+            "Not estimable (zero variance)": [
                 ""
             ],
             "Not estimable for this table: a denominator is zero or the quantity is undefined.": [
@@ -14857,6 +14902,9 @@
             "Not estimable: no patient tests positive at this cutoff.": [
                 ""
             ],
+            "Not estimable: predicted risks do not vary, so no calibration slope exists.": [
+                ""
+            ],
             "Not estimable: sensitivity or specificity could not be computed, or the false-positive count is zero and no continuity-corrected value would be valid": [
                 ""
             ],
@@ -14866,7 +14914,7 @@
             "Not estimable: the recalibration fit did not converge or the predicted risks separate the outcomes, so no finite slope exists.": [
                 ""
             ],
-            "Not estimable: the recalibration fit did not converge or the predicted risks separate the outcomes.": [
+            "Not estimable: the recalibration fit did not converge.": [
                 ""
             ],
             "Not estimable: the test was never negative, so LR- is 0/0.": [
@@ -14914,6 +14962,9 @@
             "not reported - fixed at 100% by construction": [
                 ""
             ],
+            "not reported - specificity and PPV are fixed at 100% by construction": [
+                ""
+            ],
             "Not requested": [
                 ""
             ],
@@ -14959,16 +15010,7 @@
             "Note that κ₀ here is the null hypothesis value, whereas in kappaSizeCI and kappaSizeFixedN it is the agreement you anticipate observing.": [
                 ""
             ],
-            "Note: %1$d of %2$d cases excluded due to missing values (%3$.1f%%). Analysis based on %4$d complete cases.": [
-                ""
-            ],
             "Note: %d row(s) with a missing value in the classification variable or in any of the compared test variables were excluded from the DeLong test, so all curves are estimated on the same patients.": [
-                ""
-            ],
-            "Note: Small sample size (n=%d). Test may have limited power to detect bias. Results should be interpreted cautiously.": [
-                ""
-            ],
-            "Note: Small sample size (n=%d). Test may have limited power. Results should be interpreted cautiously. Recommend n >= 30 for reliable chi-square approximation.": [
                 ""
             ],
             "Note: these band boundaries are more lenient than McBride's (2005) published CCC scale, and they are\n                        context-dependent. A CCC does not establish that two methods can be used in place of one another - that\n                        requires a prespecified acceptable difference, assessed with the Total Deviation Index or Bland-Altman limits.": [
@@ -19585,6 +19627,12 @@
             "Small sample size (n = {n}).": [
                 ""
             ],
+            "Small sample size (n=%d). Test may have limited power to detect bias. Results should be interpreted cautiously.": [
+                ""
+            ],
+            "Small sample size (n=%d). Test may have limited power. Results should be interpreted cautiously. Recommend n >= 30 for reliable chi-square approximation.": [
+                ""
+            ],
             "Small sample size: n = {n} (< 50 cases)": [
                 ""
             ],
@@ -20185,7 +20233,7 @@
             "Substantial rater bias and high prevalence imbalance: the raters' category totals differ, so low kappa is not only a prevalence effect": [
                 ""
             ],
-            "Substantial rater bias detected; PABAK may be more appropriate": [
+            "Substantial rater bias detected: unequal rater margins inflate Cohen's kappa while PABAK hides both prevalence and bias. Investigate systematic threshold differences (e.g., marginal homogeneity tests) and report PI and BI alongside kappa rather than substituting PABAK.": [
                 ""
             ],
             "Substantial rater bias; calibration needed": [
@@ -20434,10 +20482,16 @@
             "Test 1 (required)": [
                 ""
             ],
+            "Test 1 has low overall discrimination (Sensitivity=%.1f%%, Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
+                ""
+            ],
+            "Test 1 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, Specificity=%.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed.": [
+                ""
+            ],
             "Test 1 is required. Select at least one test variable.": [
                 ""
             ],
-            "Test 1 Low Performance": [
+            "Test 1 Low Discrimination": [
                 ""
             ],
             "Test 1 negative level": [
@@ -20447,9 +20501,6 @@
                 ""
             ],
             "Test 1 Performance": [
-                ""
-            ],
-            "Test 1 performance is unusually low (Sensitivity=%.1f%%, Specificity=%.1f%%). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
                 ""
             ],
             "Test 1 positive level": [
@@ -20473,6 +20524,9 @@
             "Test 1 specificity is at least 99%% (%.2f%%). Verify that this estimate applies to the intended population and setting.": [
                 ""
             ],
+            "Test 1 Uninformative or Inverted": [
+                ""
+            ],
             "Test 1: {name}": [
                 ""
             ],
@@ -20494,7 +20548,13 @@
             "Test 2 (required for comparison)": [
                 ""
             ],
-            "Test 2 Low Performance": [
+            "Test 2 has low overall discrimination (Sensitivity=%.1f%%, Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
+                ""
+            ],
+            "Test 2 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, Specificity=%.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed.": [
+                ""
+            ],
+            "Test 2 Low Discrimination": [
                 ""
             ],
             "Test 2 negative level": [
@@ -20504,9 +20564,6 @@
                 ""
             ],
             "Test 2 Performance": [
-                ""
-            ],
-            "Test 2 performance is unusually low (Sensitivity=%.1f%%, Specificity=%.1f%%). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
                 ""
             ],
             "Test 2 positive level": [
@@ -20531,6 +20588,9 @@
                 ""
             ],
             "Test 2 specificity is at least 99%% (%.2f%%). Verify that this estimate applies to the intended population and setting.": [
+                ""
+            ],
+            "Test 2 Uninformative or Inverted": [
                 ""
             ],
             "Test 2: {name}": [
@@ -22474,9 +22534,6 @@
             "Threshold Range Shortened": [
                 ""
             ],
-            "Threshold Range Too Narrow": [
-                ""
-            ],
             "Threshold range: {lo}% to {hi}%.": [
                 ""
             ],
@@ -23957,6 +24014,9 @@
                 ""
             ],
             "With the sample size already fixed, this reports the expected lower bound of the one-sided {level} goodness-of-fit confidence interval for the intraclass (Fleiss-type) kappa of the common-correlation model, on the models of Donner and Eliasziw (two raters, binary outcome), Altaye, Donner and Klar (binary outcome, more raters) and Altaye, Donner and Eliasziw (three to five categories), in the confidence-interval approach of Rotondi and Donner implemented in the kappaSize package; for two raters with equal marginal frequencies this kappa coincides with Cohen's kappa.": [
+                ""
+            ],
+            "With three or more raters and three to five categories, the published formula treats expected proportions as known and can achieve less power than stated when proportions are re-estimated. Confirm the sample size in kappaSizePower or by simulation.": [
                 ""
             ],
             "With three or more raters and three to five categories, this sample size can fall well short of power {power}; confirm it by simulating the intended analysis.": [

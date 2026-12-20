@@ -17,7 +17,7 @@ separately, and this analysis does not handle censoring."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,6 +31,7 @@ separately, and this analysis does not handle censoring."></head><body>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -45,7 +46,7 @@ separately, and this analysis does not handle censoring."></head><body>
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -146,8 +147,9 @@ separately, and this analysis does not handle censoring.</p>
 
 
 <dt id="arg-outcome">outcome<a class="anchor" aria-label="anchor" href="#arg-outcome"></a></dt>
-<dd><p>Binary outcome variable (0/1 or FALSE/TRUE). This represents
-the condition or event you want to predict.</p></dd>
+<dd><p>Binary factor outcome: the condition or event the models
+predict. Choose the level that is the event under Positive Outcome
+(outcomePositive); it is never taken from the order of the levels.</p></dd>
 
 
 <dt id="arg-outcomepositive">outcomePositive<a class="anchor" aria-label="anchor" href="#arg-outcomepositive"></a></dt>
@@ -404,7 +406,7 @@ model to default strategies.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$instructions</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$procedureNotes</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$resultsTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$benefitRangeTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$clinicalImpactTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$comparisonTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$weightedAUCTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$dcaPlot</code></td><td></td><td></td><td></td><td></td><td>Net-benefit curves with optional bootstrap ribbons, pointwise or a simultaneous sup-t band, for every model and any clinical rule</td></tr><tr><td><code>results$clinicalImpactPlot</code></td><td></td><td></td><td></td><td></td><td>Projected true and false positives for the selected population size</td></tr><tr><td><code>results$interventionsAvoidedPlot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$summaryText</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$costBenefitTable</code></td><td></td><td></td><td></td><td></td><td>Simple monetary payoff projection under explicit assumptions; not an ICER, QALY or formal health-economic analysis</td></tr><tr><td><code>results$decisionConsequencesTable</code></td><td></td><td></td><td></td><td></td><td>Detailed consequences at selected thresholds</td></tr><tr><td><code>results$modelComparisonEnhanced</code></td><td></td><td></td><td></td><td></td><td>Exploratory case-resampling comparison of the unweighted mean net-benefit difference over the threshold grid points</td></tr><tr><td><code>results$resourceUtilizationTable</code></td><td></td><td></td><td></td><td></td><td>Resource utilization projected to the selected population size</td></tr><tr><td><code>results$relativeUtilityPlot</code></td><td></td><td></td><td></td><td></td><td>Relative utility compared to default strategies</td></tr><tr><td><code>results$standardizedNetBenefitPlot</code></td><td></td><td></td><td></td><td></td><td>Dimensionless net benefit divided by outcome prevalence; not net benefit per 100 patients</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$instructions</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$procedureNotes</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$resultsTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$benefitRangeTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$clinicalImpactTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$comparisonTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$weightedAUCTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$dcaPlot</code></td><td></td><td></td><td></td><td></td><td>Net-benefit curves with optional bootstrap ribbons, pointwise or a simultaneous sup-t band, for every model and any clinical rule</td></tr><tr><td><code>results$clinicalImpactPlot</code></td><td></td><td></td><td></td><td></td><td>Projected true and false positives for the selected population size</td></tr><tr><td><code>results$interventionsAvoidedPlot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$summaryText</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$costBenefitTable</code></td><td></td><td></td><td></td><td></td><td>Simple monetary payoff projection under explicit assumptions; not an ICER, QALY or formal health-economic analysis</td></tr><tr><td><code>results$decisionConsequencesTable</code></td><td></td><td></td><td></td><td></td><td>Detailed consequences at selected thresholds</td></tr><tr><td><code>results$modelComparisonEnhanced</code></td><td></td><td></td><td></td><td></td><td>Exploratory case-resampling comparison of the unweighted mean net-benefit difference over the threshold grid points</td></tr><tr><td><code>results$resourceUtilizationTable</code></td><td></td><td></td><td></td><td></td><td>Resource utilization projected to the selected population size</td></tr><tr><td><code>results$relativeUtilityPlot</code></td><td></td><td></td><td></td><td></td><td>Relative utility compared to default strategies</td></tr><tr><td><code>results$standardizedNetBenefitPlot</code></td><td></td><td></td><td></td><td></td><td>Dimensionless net benefit divided by outcome prevalence; not net benefit per 100 patients</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
 <p><code>results$resultsTable$asDF</code></p>
 <p><code>as.data.frame(results$resultsTable)</code></p>
     </div>
@@ -424,6 +426,20 @@ model to default strategies.</p></dd>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  DECISION CURVE ANALYSIS</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Net Benefit Is Not Optimism-Corrected: This analysis cannot tell</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  whether the predicted risks, or a clinical rule, were developed on</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  these same rows, and it applies no optimism correction. If they were -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  including a cutpoint, a score, or a regression developed here - the</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  net benefit is apparent and optimistically biased, and the model can</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  appear to beat treat-all when it does not. Predictions from an</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  external dataset or from cross-validation avoid this; report which was</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  used.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Analysis Complete: Decision curve analysis completed: 2 model(s)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  evaluated using 800 complete cases. Outcome prevalence: 13.6%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  (109/800). Threshold range: 5.0% to 50.0%. Review the decision curves</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  below.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Decision Curve Analysis Summary</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -452,25 +468,6 @@ model to default strategies.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  1 does not establish calibration; calibration must be assessed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  separately in the target population. This binary analysis does not</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  account for censoring.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin: 10px 0;'&gt;&lt;div style='background-color: rgba(202,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  138, 4, 0.12); border-left: 4px solid #fde047; padding: 12px; margin:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8px 0; border-radius: 4px;'&gt;Warning: Net Benefit Is Not</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Optimism-Corrected</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;This analysis cannot tell whether the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  predicted risks, or a clinical rule, were developed on these same</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rows, and it applies no optimism correction. If they were - including</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  a cutpoint, a score, or a regression developed here - the net benefit</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  is apparent and optimistically biased, and the model can appear to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  beat treat-all when it does not. Predictions from an external dataset</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  or from cross-validation avoid this; report which was used.&lt;div</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  style='background-color: rgba(37, 99, 235, 0.08); border-left: 4px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #93c5fd; padding: 12px; margin: 8px 0; border-radius:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4px;'&gt;Note: Analysis Complete</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;span style='color: inherit;'&gt;Decision curve analysis completed: 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  model(s) evaluated using 800 complete cases. Outcome prevalence: 13.6%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  (109&amp;#x2F;800). Threshold range: 5.0% to 50.0%. Review the decision</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  curves and the range of benefit below.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Net Benefit at Selected Thresholds                                                     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────── </span>

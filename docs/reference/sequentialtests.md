@@ -123,22 +123,21 @@ sequentialtests(
 
 A results object containing:
 
-|                                     |     |     |     |     |                |
-|-------------------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`                   |     |     |     |     | a preformatted |
-| `results$plain_summary`             |     |     |     |     | a html         |
-| `results$summary_table`             |     |     |     |     | a table        |
-| `results$individual_tests_table`    |     |     |     |     | a table        |
-| `results$population_flow_table`     |     |     |     |     | a table        |
-| `results$cost_analysis_table`       |     |     |     |     | a table        |
-| `results$explanation_text`          |     |     |     |     | a html         |
-| `results$formulas_text`             |     |     |     |     | a html         |
-| `results$plot_flow_diagram`         |     |     |     |     | an image       |
-| `results$plot_performance`          |     |     |     |     | an image       |
-| `results$plot_probability`          |     |     |     |     | an image       |
-| `results$plot_population_flow`      |     |     |     |     | an image       |
-| `results$plot_sensitivity_analysis` |     |     |     |     | an image       |
-| `results$clinical_guidance`         |     |     |     |     | a html         |
+|                                     |     |     |     |     |          |
+|-------------------------------------|-----|-----|-----|-----|----------|
+| `results$plain_summary`             |     |     |     |     | a html   |
+| `results$summary_table`             |     |     |     |     | a table  |
+| `results$individual_tests_table`    |     |     |     |     | a table  |
+| `results$population_flow_table`     |     |     |     |     | a table  |
+| `results$cost_analysis_table`       |     |     |     |     | a table  |
+| `results$explanation_text`          |     |     |     |     | a html   |
+| `results$formulas_text`             |     |     |     |     | a html   |
+| `results$plot_flow_diagram`         |     |     |     |     | an image |
+| `results$plot_performance`          |     |     |     |     | an image |
+| `results$plot_probability`          |     |     |     |     | an image |
+| `results$plot_population_flow`      |     |     |     |     | an image |
+| `results$plot_sensitivity_analysis` |     |     |     |     | an image |
+| `results$clinical_guidance`         |     |     |     |     | a html   |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
@@ -160,14 +159,27 @@ sequentialtests(
     show_cost_analysis = TRUE, test1_cost = 10, test2_cost = 150)
 #> 
 #>  SEQUENTIAL TESTING ANALYSIS
-#> Test Order
-#> Test order does not change the combined sensitivity, specificity, PPV or NPV of this strategy. It changes how many second tests are performed: about 365 per 1,000 people in this order, about 98 if the two tests were swapped. Which order costs less also depends on which test is then given to everyone; the Cost Analysis shows the current order.
 #> 
-#> Analysis Complete
-#> Sequential testing analysis completed: Serial Testing (Test positives) strategy with prevalence 10.0%, combined sensitivity 76.0%, combined specificity 99.4%.
+#>  Test Order: Test order does not change the combined sensitivity,
+#>  specificity, PPV or NPV of this strategy. It changes how many second
+#>  tests are performed: about 365 per 1,000 people in this order, about
+#>  98 if the two tests were swapped. Which order costs less also depends
+#>  on which test is then given to everyone; the Cost Analysis shows the
+#>  current order.
 #> 
-#> Independence Assumption
-#> Combined metrics assume conditional independence between tests. If tests have positive conditional dependence in both disease-status groups (for example, similar biology or technology), the combined specificity above is too high and the combined sensitivity too low. Dependence among people with the disease alone biases the combined sensitivity but not the specificity, and dependence among people without it the reverse; PPV and NPV move with either.
+#>  Analysis Complete: Sequential testing analysis completed: Serial
+#>  Testing (Test positives) strategy with prevalence 10.0%, combined
+#>  sensitivity 76.0%, combined specificity 99.4%.
+#> 
+#>  Independence Assumption: Combined metrics assume conditional
+#>  independence between tests. If tests have positive conditional
+#>  dependence in both disease-status groups (for example, similar biology
+#>  or technology), the combined specificity above is too high and the
+#>  combined sensitivity too low. Dependence among people with the disease
+#>  alone biases the combined sensitivity but not the specificity, and
+#>  dependence among people without it the reverse; PPV and NPV move with
+#>  either.
+#> 
 #>  Summary of Testing Strategy                                                                                                                                                                                 
 #>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
 #>    Testing Strategy                   Disease Prevalence    First Test        Second Test          Combined Sensitivity    Combined Specificity    Combined PPV    Combined NPV    Number Needed to Screen   

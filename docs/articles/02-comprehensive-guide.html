@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -50,7 +51,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Diagnostic tests &amp; decision</h6></li>
     <li><a class="dropdown-item" href="../articles/13-diagnostic-tests.html">Diagnostic Test Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/14-decision-compare-combine.html">Comparing and Combining Diagnostic Tests</a></li>
-    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis: Combining Diagnostic Tests for Better Clinical Decision Making</a></li>
+    <li><a class="dropdown-item" href="../articles/34-cotest-analysis.html">Co-Testing Analysis of Two Diagnostic Tests</a></li>
     <li><a class="dropdown-item" href="../articles/36-sequential-testing-comprehensive.html">Sequential Testing Analysis: A Comprehensive Guide</a></li>
     <li><a class="dropdown-item" href="../articles/12-nogoldstandard.html">Analyzing Diagnostic Tests without a Gold Standard</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -90,7 +91,7 @@
       <h1>meddecide: Medical Decision Making in R</h1>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/02-comprehensive-guide.Rmd" class="external-link"><code>vignettes/02-comprehensive-guide.Rmd</code></a></small>
       <div class="d-none name"><code>02-comprehensive-guide.Rmd</code></div>
@@ -101,8 +102,16 @@
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>The <code>meddecide</code> package provides comprehensive tools for
-medical decision-making, including:</p>
+<p>This syntax overview illustrates core <code>meddecide</code>
+workflows using hypothetical pseudocode datasets
+(<code>cancer_biomarker</code>, <code>diagnostic_data</code>,
+<code>pathology_data</code>, etc.) that are not bundled with the
+package. For all 15 analyses (including <code>enhancedROC</code>,
+<code>decisioncompare</code>, <code>decisioncombine</code>,
+<code>cotest</code>, <code>sequentialtests</code>,
+<code>nogoldstandard</code>, <code>decisioncurve</code>, and
+<code>lassologistic</code>) and runnable code, see <a href="16-use-in-r.html">Using meddecide in R</a>.</p>
+<p>Core areas illustrated below:</p>
 <ul>
 <li>
 <strong>ROC Analysis</strong>: Receiver Operating Characteristic
@@ -160,10 +169,11 @@ runnable example.</p>
 area under the curve (AUC) summarizes rank discrimination. The following
 labels are informal conventions, not clinical acceptance thresholds:</p>
 <ul>
-<li>AUC = 0.5: No discrimination (diagonal line)</li>
-<li>AUC = 0.7-0.8: Acceptable discrimination</li>
-<li>AUC = 0.8-0.9: Excellent discrimination</li>
-<li>AUC &gt; 0.9: Outstanding discrimination</li>
+<li>AUC = 0.50: No discrimination (diagonal line)</li>
+<li>AUC 0.50 to &lt; 0.70: Poor discrimination</li>
+<li>AUC 0.70 to &lt; 0.80: Acceptable discrimination</li>
+<li>AUC 0.80 to &lt; 0.90: Excellent discrimination</li>
+<li>AUC &gt;= 0.90: Outstanding discrimination</li>
 </ul>
 </div>
 <div class="section level3">
@@ -473,7 +483,7 @@ clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interp
 <h3 id="weighted-kappa-for-ordinal-data">Weighted Kappa for Ordinal Data<a class="anchor" aria-label="anchor" href="#weighted-kappa-for-ordinal-data"></a>
 </h3>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># For ordinal categories (e.g., grades 1-5)</span></span>
+<code class="sourceCode R"><span><span class="co"># For ordinal categories (e.g., ordered grades 1-5; set ordered = TRUE in R)</span></span>
 <span><span class="va">weighted_kappa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pathology_data</span>,</span>
 <span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pathologist1"</span>, <span class="st">"pathologist2"</span><span class="op">)</span>,</span>

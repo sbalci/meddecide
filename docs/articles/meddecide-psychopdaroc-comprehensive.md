@@ -7,9 +7,11 @@
 The **psychopdaROC** module provides advanced Receiver Operating
 Characteristic (ROC) curve analysis with optimal cutpoint determination
 using the `cutpointr` framework. It supports 12 cutpoint optimization
-methods, 16 optimization metrics, subgroup analysis, DeLong’s test for
-comparing ROC curves, IDI/NRI reclassification indices, effect size and
-power analysis, bootstrap ROC with prior weighting, clinical utility
+methods, 16 optimization metrics, subgroup analysis, pooling AUC across
+independent cohorts (fixed-effect and DerSimonian–Laird random-effects
+models with heterogeneity statistics and forest plots), DeLong’s test
+for comparing ROC curves, IDI/NRI reclassification indices, effect size
+and power analysis, bootstrap ROC with prior weighting, clinical utility
 analysis, and fixed sensitivity/specificity analysis.
 
 All examples below use the test datasets in the `data-raw/non-rda/`
@@ -359,7 +361,7 @@ cutpoint reproducible.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
 `  plotROC ``=`` ``TRUE``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -379,7 +381,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
 `  delongTest ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -394,7 +396,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"mi_status"``,`\
 `  positiveClass ``=`` ``"MI"``,`\
 `  negativeClass ``=`` ``"No_MI"``,`\
-`  dependentVars ``=`` ``vars``(``troponin``, ``creatinine``, ``bnp``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``troponin``, ``creatinine``, ``bnp``)``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  delongTest ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -454,7 +456,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  legendPosition ``=`` ``"bottom"``,`\
 `  refVar ``=`` ``NULL`\
@@ -468,7 +470,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  directLabel ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -605,7 +607,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"disease_status"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"No_Disease"``,`\
-`  dependentVars ``=`` ``vars``(``biomarker1``, ``biomarker2``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker1``, ``biomarker2``)``,`\
 `  subGroup ``=`` ``"site"``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -766,7 +768,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
 `  calculateIDI ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL``,`\
 `  idiNriBootRuns ``=`` ``100`\
@@ -780,7 +782,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
 `  calculateNRI ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL``,`\
 `  nriThresholds ``=`` ``"0.3,0.7"`\
@@ -794,7 +796,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
 `  calculateNRI ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL``,`\
 `  nriThresholds ``=`` ``""`\
@@ -808,7 +810,7 @@ AUCs when the markers have different missing values.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``)``,`\
 `  compareClassifiers ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -872,7 +874,6 @@ AUCs when the markers have different missing values.
 `  dependentVars ``=`` ``"biomarker"``,`\
 `  powerAnalysis ``=`` ``TRUE``,`\
 `  powerAnalysisType ``=`` ``"sample_size"``,`\
-`  correlationROCs ``=`` ``0.5``,`\
 `  refVar ``=`` ``NULL`\
 `)`
 
@@ -948,26 +949,73 @@ AUCs when the markers have different missing values.
 
 ------------------------------------------------------------------------
 
-### 15. Within-Cohort Meta-Analysis (Retired)
+### 15. Pooling AUC Across Independent Cohorts
 
 Pooling multiple markers measured on the **same patients** as if they
 were independent studies is statistically invalid because the AUCs are
-correlated. The legacy `metaAnalysis`, `metaAnalysisMethod`,
-`heterogeneityTest`, `forestPlot`, and `overrideMetaAnalysisWarning`
-options are retained as hidden arguments for backward compatibility with
-saved `.omv` files and R scripts, but no pooled AUC, heterogeneity test,
-or pooled forest plot is emitted. Use `delongTest = TRUE` (Section 4) or
+correlated. When no Group Variable (`subGroup`) is supplied,
+`metaAnalysis = TRUE` refuses to pool and raises a strong warning notice
+explaining why; use `delongTest = TRUE` (Section 4) or
 `compareClassifiers = TRUE` (Section 11) to compare multiple markers on
 the same cohort.
+
+When the data hold several **independent cohorts** (sites, studies, or
+validation sets) identified by the Group Variable (`subGroup`),
+`metaAnalysis = TRUE` pools the AUC of each test variable separately
+across those cohorts:
+
+- **Scale and weights:** Cohort AUCs are transformed to the logit scale
+  and combined with inverse-variance weights from each cohort’s DeLong
+  standard error (or Hanley–McNeil fallback if DeLong fails), then
+  back-transformed to `[0, 1]`.
+- **Models (`metaAnalysisMethod`):** Choose `"fixed"`, `"random"`
+  (DerSimonian–Laird between-cohort variance $`\tau^2`$ on the logit
+  scale), or `"both"` (default). The table reports the number of pooled
+  cohorts (`k`), pooled AUC, 95% confidence limits, Cochran’s $`Q`$,
+  $`Q`$ p-value, $`I^2`$, and $`\tau^2`$.
+- **Independence check:** Supply `patientID` so the analysis verifies
+  that no patient contributes to more than one cohort.
+- **Excluded cohorts and small $`k`$:** Any cohort with AUC exactly 0 or
+  1 or no usable standard error is left out and named in a table note
+  (leaving out AUC = 1 cohorts can bias the pooled estimate downward).
+  Fewer than two usable cohorts yields no pool; fewer than five cohorts
+  adds a caution that $`\tau^2`$ and $`I^2`$ are imprecise and a
+  non-significant $`Q`$ does not demonstrate agreement across cohorts.
+- **Forest plot (`forestPlot = TRUE`):** Draws each included cohort
+  (with logit-scale 95% limits matching the pooling scale) alongside the
+  pooled estimate(s).
+- **Legacy compatibility:** Only `heterogeneityTest` and
+  `overrideMetaAnalysisWarning` remain hidden deprecated options for
+  saved `.omv` files; `overrideMetaAnalysisWarning` never overrides the
+  refusal for within-cohort marker pooling.
+
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"dca_test_data"``, package ``=`` ``"meddecide"``)`\
+`dca_test_data``$``cardiac_event`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``dca_test_data``$``cardiac_event``)`\
+\
+[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  data ``=`` ``dca_test_data``,`\
+`  dependentVars ``=`` ``"troponin"``,`\
+`  classVar ``=`` ``"cardiac_event"``,`\
+`  positiveClass ``=`` ``"Yes"``,`\
+`  negativeClass ``=`` ``"No"``,`\
+`  subGroup ``=`` ``"hospital"``,`\
+`  patientID ``=`` ``"patient_id"``,`\
+`  metaAnalysis ``=`` ``TRUE``,`\
+`  metaAnalysisMethod ``=`` ``"both"``,`\
+`  forestPlot ``=`` ``TRUE`\
+`)`
 
 ------------------------------------------------------------------------
 
 ### 16. Guidance Level (`clinicalMode`)
 
 `clinicalMode` only changes which explanatory notes appear in the
-Procedure Notes panel; it does not change any statistic. To tailor the
-cut-point to a clinical goal, choose the `method` and `metric` (sections
-above), or report performance at a fixed sensitivity or specificity
+procedure notes panel; it does not change any statistic. Enable
+`showExplanations = TRUE` (*Interpretation and procedure notes*) for
+`clinicalMode` to display guidance. To tailor the cut-point to a
+clinical goal, choose the `method` and `metric` (sections above), or
+report performance at a fixed sensitivity or specificity
 (`fixedSensSpecAnalysis`).
 
 #### Basic (default)
@@ -979,6 +1027,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"Healthy"``,`\
 `  dependentVars ``=`` ``"biomarker"``,`\
+`  showExplanations ``=`` ``TRUE``,`\
 `  clinicalMode ``=`` ``"basic"``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -992,6 +1041,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"Healthy"``,`\
 `  dependentVars ``=`` ``"biomarker"``,`\
+`  showExplanations ``=`` ``TRUE``,`\
 `  clinicalMode ``=`` ``"advanced"``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -1005,6 +1055,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"Healthy"``,`\
 `  dependentVars ``=`` ``"biomarker"``,`\
+`  showExplanations ``=`` ``TRUE``,`\
 `  clinicalMode ``=`` ``"comprehensive"``,`\
 `  refVar ``=`` ``NULL`\
 `)`
@@ -1107,7 +1158,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"Healthy"``,`\
-`  dependentVars ``=`` ``vars``(``test_a``, ``test_b``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``test_a``, ``test_b``)``,`\
 `  refVar ``=`` ``NULL`\
 `)`
 
@@ -1131,7 +1182,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  classVar ``=`` ``"disease_status"``,`\
 `  positiveClass ``=`` ``"Disease"``,`\
 `  negativeClass ``=`` ``"No_Disease"``,`\
-`  dependentVars ``=`` ``vars``(``biomarker1``, ``biomarker2``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``biomarker1``, ``biomarker2``)``,`\
 `  refVar ``=`` ``NULL`\
 `)`
 
@@ -1149,7 +1200,7 @@ above), or report performance at a fixed sensitivity or specificity
 `  classVar ``=`` ``"outcome"``,`\
 `  positiveClass ``=`` ``"Event"``,`\
 `  negativeClass ``=`` ``"No_Event"``,`\
-`  dependentVars ``=`` ``vars``(``baseline_marker``, ``followup_marker``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``baseline_marker``, ``followup_marker``)``,`\
 `  delongTest ``=`` ``TRUE``,`\
 `  combinePlots ``=`` ``TRUE``,`\
 `  refVar ``=`` ``NULL`\
@@ -1181,7 +1232,7 @@ Full research-grade analysis combining multiple features.
 `  classVar ``=`` ``"diagnosis"``,`\
 `  positiveClass ``=`` ``"Positive"``,`\
 `  negativeClass ``=`` ``"Negative"``,`\
-`  dependentVars ``=`` ``vars``(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
+`  dependentVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``marker1``, ``marker2``, ``marker3``, ``combined_score``)``,`\
 `  clinicalMode ``=`` ``"comprehensive"``,`\
 `  method ``=`` ``"maximize_metric"``,`\
 `  metric ``=`` ``"youden"``,`\

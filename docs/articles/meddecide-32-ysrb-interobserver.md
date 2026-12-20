@@ -201,7 +201,7 @@ p-values as if they were one.
 
     ## R version 4.6.0 (2026-04-24)
     ## Platform: aarch64-apple-darwin23
-    ## Running under: macOS 27.2.1
+    ## Running under: macOS 27.3
     ## 
     ## Matrix products: default
     ## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
@@ -217,7 +217,7 @@ p-values as if they were one.
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] meddecide_1.1.7
+    ## [1] meddecide_1.2.0
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      
@@ -258,7 +258,7 @@ p-values as if they were one.
     ## [106] hardhat_1.4.3           jmvcore_2.7.38          timeDate_4052.112      
     ## [109] stringi_1.8.9           yaml_2.3.12             boot_1.3-32            
     ## [112] evaluate_1.0.5          codetools_0.2-20        officer_0.7.6          
-    ## [115] gdtools_0.5.1           irrCAC_1.4              tibble_3.3.1           
+    ## [115] irrCAC_1.4              gdtools_0.5.1           tibble_3.3.1           
     ## [118] cli_3.6.6               rpart_4.1.27            Rdpack_2.6.6           
     ## [121] DescTools_0.99.60       systemfonts_1.3.2       jquerylib_0.1.4        
     ## [124] Rcpp_1.1.2              readxl_1.5.0.1          globals_0.19.1         
@@ -267,4 +267,5 @@ p-values as if they were one.
     ## [133] listenv_1.0.0           glmnet_5.0              mvtnorm_1.4-2          
     ## [136] lmerTest_3.2-1          ipred_0.9-16            scales_1.4.0           
     ## [139] prodlim_2026.03.11      e1071_1.7-17            purrr_1.2.2            
-    ## [142] flextable_0.10.1        rlang_1.3.0             poLCA_1.6.0.2
+    ## [142] fANCOVA_0.6-1           flextable_0.10.1        rlang_1.3.0            
+    ## [145] poLCA_1.6.0.2

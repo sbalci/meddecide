@@ -283,7 +283,7 @@ completely at random, the estimates can be biased.
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`\
 `#> R version 4.6.0 (2026-04-24)`\
 `#> Platform: aarch64-apple-darwin23`\
-`#> Running under: macOS 27.2.1`\
+`#> Running under: macOS 27.3`\
 `#> `\
 `#> Matrix products: default`\
 `#> BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib `\
@@ -299,7 +299,7 @@ completely at random, the estimates can be biased.
 `#> [1] stats     graphics  grDevices utils     datasets  methods   base     `\
 `#> `\
 `#> other attached packages:`\
-`#> [1] meddecide_1.1.9`\
+`#> [1] meddecide_1.2.0`\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
 `#>   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      `\

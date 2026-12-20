@@ -139,8 +139,8 @@ stability of the optimism correction.
 ## Optional integer clinical scoring system
 
 `scoringSystem = TRUE` converts penalized log-odds coefficients into
-rounded integer points (`scoringMethod = "max_scaled"` by default;
-`"beta10"`, `"schneeweiss"` \[smallest-contribution units\], or
+rounded integer points (`scoringMethod = "maxscaled"` by default;
+`"beta10"`, `"smallest"` \[Schneeweiss smallest-contribution units\], or
 `"compare"` are also available). Continuous predictors are binarized at
 their sample median (or manual cutpoints via
 `scoreCutMethod = "manual"`).
@@ -201,7 +201,7 @@ their sample median (or manual cutpoints via
     strongly correlated, LASSO may select one predictor arbitrarily over
     another — making individual variable selection unstable even when
     overall risk predictions remain stable. Consider Elastic Net
-    (`penalty = "elastic"`, $`0 < \alpha < 1`$) or Ridge
+    (`penalty = "elasticnet"`, $`0 < \alpha < 1`$) or Ridge
     (`penalty = "ridge"`) when correlated predictors should share
     weight.
 4.  **Independent patients only:** The analysis assumes independent

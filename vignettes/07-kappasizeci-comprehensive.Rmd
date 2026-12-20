@@ -99,13 +99,13 @@ The interval [kappaL, kappaU] defines the expected precision requirement. The ca
 sizes on whichever limit requires more subjects under the goodness-of-fit model, not on the
 full width. This is often, but not always, the limit nearer `kappa0`: the model is asymmetric.
 For example, with `kappa0 = 0.75`, `kappaL = 0.60` and `kappaU = 0.85`, the lower limit drives
-the required N even though the upper limit is closer. With `kappa0 = 0.60` and
-`kappaL = 0.55`, the required sample size is 1,625 for every
+the required N even though the upper limit is closer. With two raters, `props = "0.20, 0.80"`,
+`alpha = 0.05`, `kappa0 = 0.60` and `kappaL = 0.55`, the required sample size is 1,624 for every
 `kappaU` from 0.65 all the way to 0.99 — widening the upper limit buys nothing. In one-sided mode
 `kappaU` is not used at all.
 
 Because the requirement grows roughly as one over the square of the governing distance,
-tightening the binding limit is expensive: distances of 0.20, 0.05 and 0.01 need about 118, 1,625 and 38,203
+tightening the binding limit is expensive: distances of 0.20, 0.05 and 0.01 need about 118, 1,624 and 38,193
 subjects respectively. An interval narrow enough to be unsizeable is refused with an explanation
 rather than left to compute indefinitely.
 

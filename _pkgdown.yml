@@ -7,6 +7,7 @@ articles:
     navbar: Getting started
     contents:
       - 01-introduction
+      - 00-glossary
       - 16-use-in-r
       - 02-comprehensive-guide
       - 17-methods-and-interpretation

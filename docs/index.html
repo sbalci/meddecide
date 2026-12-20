@@ -11,8 +11,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Medical Decision and Reliability Analysis for jamovi">
-<meta name="description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
-<meta property="og:description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
+<meta name="description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
+<meta property="og:description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -170,7 +171,7 @@
 <td align="left">meddecide (ROC)</td>
 <td align="left"><strong>Advanced ROC Analysis</strong></td>
 <td align="left"><code>psychopdaROC</code></td>
-<td align="left">Cut-point methods from <code>cutpointr</code>, threshold tables, confusion matrices, partial AUC, DeLong comparison of markers, NRI and IDI, bootstrap intervals.</td>
+<td align="left">Cut-point methods from <code>cutpointr</code>, threshold tables, confusion matrices, partial AUC, pooling AUC across independent cohorts (fixed/DerSimonian–Laird random effects and forest plots), DeLong comparison of markers, NRI and IDI, bootstrap intervals.</td>
 </tr>
 <tr>
 <td align="left">meddecide (Agreement)</td>
@@ -204,7 +205,7 @@
 </tr>
 </tbody>
 </table>
-<p>Release checks distinguish regression tests, independent numerical comparisons, native jamovi behavior, and clinical validation. A passing comparison supports the methods and cases checked; it does not establish correctness of every option or clinical validity in a new population. See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.1.9_20261201.md" class="external-link">1.1.9 release review</a>.</p>
+<p>Release checks distinguish regression tests, independent numerical comparisons, native jamovi behavior, and clinical validation. A passing comparison supports the methods and cases checked; it does not establish correctness of every option or clinical validity in a new population. See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.2.0_20261220.md" class="external-link">1.2.0 release review</a>.</p>
 <hr>
 </div>
 <div class="section level2">

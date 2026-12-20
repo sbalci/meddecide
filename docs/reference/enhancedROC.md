@@ -665,7 +665,6 @@ A results object containing:
 
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
-| `results$results$notices` |  |  |  |  | a html |
 | `results$results$instructions` |  |  |  |  | a html |
 | `results$results$outcomeCoding` |  |  |  |  | Outcome levels with their counts and the role each plays in the analysis |
 | `results$results$imbalanceMetrics` |  |  |  |  | a table |
@@ -725,26 +724,21 @@ enhancedROC(
 #> 
 #>  CLINICAL ROC ANALYSIS RESULTS
 #> 
-#>  ANALYSIS RESULTS
+#>  Limited Diagnostic Performance: ndka: Limited diagnostic performance
+#>  for ndka: AUC=0.612. • AUC below 0.7 indicates limited discriminative
+#>  ability. • Check data quality and the coding of the outcome and the
+#>  marker. • These bands are a rough teaching scale, not a clinical
+#>  standard; other authors label the same ranges differently (Hosmer,
+#>  Lemeshow & Sturdivant 2013 call 0.7-0.8 acceptable, 0.8-0.9 excellent
+#>  and 0.9 or more outstanding).
 #> 
-#>  <div style='margin: 10px 0;'><div style='background-color: rgba(234,
-#>  88, 12, 0.10); border-left: 4px solid #fdba74; padding: 12px; margin:
-#>  8px 0; border-radius: 4px;'>Important: Limited Diagnostic Performance:
-#>  ndka
-#>  <span style='color: inherit;'>Limited diagnostic performance for ndka:
-#>  AUC=0.612. • AUC below 0.7 indicates limited discriminative ability. •
-#>  Check data quality and the coding of the outcome and the marker. •
-#>  These bands are a rough teaching scale, not a clinical standard; other
-#>  authors label the same ranges differently (Hosmer, Lemeshow &amp;
-#>  Sturdivant 2013 call 0.7-0.8 acceptable, 0.8-0.9 excellent and 0.9 or
-#>  more outstanding).<div style='background-color: rgba(37, 99, 235,
-#>  0.08); border-left: 4px solid #93c5fd; padding: 12px; margin: 8px 0;
-#>  border-radius: 4px;'>Note: Analysis Finished with Warnings
-#>  <span style='color: inherit;'>ROC analysis finished with at least one
-#>  important warning above. • Analyzed 2 predictors (best: s100b,
+#>  Analysis Finished with Warnings: ROC analysis finished with at least
+#>  one important warning above. • Analyzed 2 predictors (best: s100b,
 #>  AUC=0.731) with n=113 observations. • Read the warnings above before
 #>  using the AUC values, confidence intervals and cutoffs in the tables
 #>  below.
+#> 
+#>  ANALYSIS RESULTS
 #> 
 #>  Outcome Coding: Which Level Is Positive                 
 #>  ─────────────────────────────────────────────────────── 

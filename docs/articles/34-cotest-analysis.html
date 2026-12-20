@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -90,7 +91,7 @@
       <h1>Co-Testing Analysis of Two Diagnostic Tests</h1>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/34-cotest-analysis.Rmd" class="external-link"><code>vignettes/34-cotest-analysis.Rmd</code></a></small>
       <div class="d-none name"><code>34-cotest-analysis.Rmd</code></div>
@@ -204,8 +205,6 @@ for COVID-19 screening, assuming they are independent.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">covid_independent</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  CO-TESTING ANALYSIS</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; character(0)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Test Parameters                                                         </span></span>
 <span><span class="co">#&gt;  ─────────────────────────────────────────────────────────────────────── </span></span>
@@ -366,8 +365,6 @@ dependence (e.g., both tests may be affected by viral load).</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">covid_dependent</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  CO-TESTING ANALYSIS</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; character(0)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Test Parameters                                                         </span></span>
 <span><span class="co">#&gt;  ─────────────────────────────────────────────────────────────────────── </span></span>
@@ -546,8 +543,6 @@ high-risk population.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  CO-TESTING ANALYSIS</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; character(0)</span></span>
-<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Test Parameters                                                         </span></span>
 <span><span class="co">#&gt;  ─────────────────────────────────────────────────────────────────────── </span></span>
 <span><span class="co">#&gt;    Test      Sensitivity    Specificity    Positive LR    Negative LR    </span></span>
@@ -721,8 +716,6 @@ result under the assumptions entered above.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">cardiac_biomarkers</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  CO-TESTING ANALYSIS</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; character(0)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Test Parameters                                                         </span></span>
 <span><span class="co">#&gt;  ─────────────────────────────────────────────────────────────────────── </span></span>
@@ -946,8 +939,6 @@ them.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  CO-TESTING ANALYSIS</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; character(0)</span></span>
-<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Test Parameters                                                        </span></span>
 <span><span class="co">#&gt;  ────────────────────────────────────────────────────────────────────── </span></span>
 <span><span class="co">#&gt;    Test      Sensitivity    Specificity    Positive LR    Negative LR   </span></span>
@@ -1082,8 +1073,6 @@ them.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  CO-TESTING ANALYSIS</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; character(0)</span></span>
-<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Test Parameters                                                        </span></span>
 <span><span class="co">#&gt;  ────────────────────────────────────────────────────────────────────── </span></span>
 <span><span class="co">#&gt;    Test      Sensitivity    Specificity    Positive LR    Negative LR   </span></span>
@@ -1216,8 +1205,6 @@ them.</p>
 <span><span class="co">#&gt;  High Dependence (ρ = 0.3 ):</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  CO-TESTING ANALYSIS</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; character(0)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Test Parameters                                                        </span></span>
 <span><span class="co">#&gt;  ────────────────────────────────────────────────────────────────────── </span></span>

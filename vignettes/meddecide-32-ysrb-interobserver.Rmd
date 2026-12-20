@@ -1,7 +1,7 @@
 ---
 title: "Interobserver reliability beyond a single kappa"
 subtitle: "All-pairs Cohen's kappa and per-category bottlenecks (YSRB-style cytology)"
-author: "ClinicoPath"
+author: "meddecide"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >

@@ -75,7 +75,6 @@ A results object containing:
 
 |                        |     |     |     |     |                |
 |------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`      |     |     |     |     | a html         |
 | `results$text1`        |     |     |     |     | a preformatted |
 | `results$text_summary` |     |     |     |     | a preformatted |
 | `results$text2`        |     |     |     |     | a preformatted |
@@ -96,8 +95,6 @@ kappaSizeFixedN(
     n = 100)
 #> 
 #>  LOWEST EXPECTED KAPPA FOR A FIXED SAMPLE SIZE
-#> 
-#> character(0)
 #> A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.610.
 #>  <div style='margin:6px 0; padding:8px 10px; border-left:3px solid
 #>  #3c8dbc; background-color: rgba(72, 138, 188, 0.06); color:

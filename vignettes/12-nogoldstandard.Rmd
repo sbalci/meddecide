@@ -1,13 +1,8 @@
 ---
 title: "Analyzing Diagnostic Tests without a Gold Standard"
-author: "ClinicoPath Development Team"
+author: "meddecide"
 date: "`r Sys.Date()`"
-output:
-  html_document:
-    toc: true
-    toc_depth: 3
-    toc_float: true
-    theme: united
+output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Analyzing Diagnostic Tests without a Gold Standard}
   %\VignetteEngine{knitr::rmarkdown}

@@ -300,4 +300,4 @@ expected true-positive classification, rounded up.
 
 ------------------------------------------------------------------------
 
-*Generated with `meddecide` version 1.1.9.*
+*Generated with `meddecide` version 1.2.0.*

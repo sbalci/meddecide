@@ -1,4 +1,4 @@
-# meddecide 1.2.0 (2026-12-05)
+# meddecide 1.2.0 (2026-12-20)
 
 ## New
 
@@ -8,17 +8,121 @@
   cohorts. The table gives a fixed-effect and a DerSimonian-Laird random-effects estimate with
   95% limits, the number of cohorts, Cochran's Q, I² and τ², and an optional forest plot shows
   each cohort beside the pooled value. Pooling is done on the logit scale with the DeLong
-  standard error of each cohort.
-  - A cohort whose AUC is exactly 0 or 1 is left out and named in a table note. With fewer than
-    two usable cohorts nothing is pooled.
+  standard error of each cohort (or the Hanley-McNeil fallback if DeLong fails).
+  - A cohort whose AUC is exactly 0 or 1, or that has no usable standard error, is left out
+    and named in a table note (leaving out AUC = 1 cohorts can bias the pooled estimate
+    downward). With fewer than two usable cohorts nothing is pooled, and the pooling method
+    and independence notes are omitted.
+  - Supply a Patient ID to verify that no patient contributes to more than one cohort.
   - With fewer than five cohorts a note cautions that I² and τ² are imprecise.
   - Several test variables measured on the same patients are still never pooled with each
     other: they are not independent.
 
+## Statistical and reliability corrections
+
+- **Interrater Reliability (`agreement`):**
+  - Paired agreement comparison with three or more raters now treats non-finite Fleiss' kappa
+    values (`-Inf`/`Inf`, for example when one condition places every case in one category)
+    as not estimable instead of reporting infinite differences and false significance. Two-rater
+    weighted bootstrap comparisons hold the full-sample ordinal scale fixed across resamples.
+  - Lin's concordance correlation coefficient preserves its exact bias correction factor
+    (`C_b`) and finite Lin asymptotic confidence interval when Pearson's *r* equals 0, rather
+    than dropping the interval with an "identical values" explanation.
+  - Bhapkar's marginal homogeneity test distinguishes unidirectional discordance (zero
+    denominator, infinite statistic) from sparse tables and directs users to Stuart-Maxwell.
+    Category counts in Bhapkar and Stuart-Maxwell now coerce factors cleanly to character.
+  - Kendall's W exits cleanly with a notice when all raters give constant ratings instead of
+    crashing on `p = NaN`.
+  - Fleiss' and Conger's kappa lower confidence limit is clamped to −1.
+  - High-bias PABAK guidance no longer advises substituting PABAK for Cohen's kappa; it
+    explains that unequal rater margins inflate kappa while PABAK hides both prevalence and bias.
+  - Bootstrap confidence intervals are left blank ("Not estimable (constant resamples)") when
+    all resamples are identical (for example, perfect agreement) instead of reporting a
+    zero-width "BCa" interval.
+  - The embedded agreement sample-size calculator now cites Donner & Eliasziw (1992) and Altaye
+    et al. (2001) instead of the 1987 ICC paper, removes the undisclosed `2 * raters` floor,
+    avoids contradictory rounding on sparse-cell warnings, and adds a power-shortfall caution
+    for three or more raters and three to five categories.
+  - Specific agreement cluster ID validation checks only rows participating in at least one
+    valid rater pair, and explicit-`NA` factor cleanup covers `specificCluster` and
+    `predictionRater`.
+  - Latent-model confidence intervals check Hessian positive-definiteness before taking a
+    square root, preventing raw `NaNs produced` warnings.
+  - Updated `clearWith` for `bootstrapCIExplanation` (`confLevel`) and `weightedKappaGuide`
+    (`vars`), removed duplicate `"Note: "` prefixes in table footnotes, and passed `ratings`
+    to `.guardICCResult()` in subgroup, hierarchical, and bootstrap fits.
+- **LASSO Logistic (`lassologistic`):**
+  - Guarded `.init()` against duplicating fixed-row tables (`performance`,
+    `scoringPerformance`, `methodComparison`, `validationTable`) when options outside
+    `clearWith` are toggled.
+  - Replaced logical `NA` values in numeric table cells with blank cells (`""`), added a
+    convergence check in `.calibrationSlope()`, and validated `patientID` against the
+    original explanatory variables before dropping constant predictors.
+- **Advanced ROC Analysis (`psychopdaROC`):**
+  - Extended `.blankNA()` to logical `NA` and wrapped `aucSummaryTable` rows so undefined
+    cells render blank instead of `"."` or `"NaN"`.
+  - Fixed numeric `subGroup` formatting collisions (such as `1e15 + 1` vs `1e15 + 2`) by
+    matching cohorts on native values and preserving factor level ordering.
+  - Forest plot rows now use unique internal row IDs so a cohort literally named
+    `"Fixed Effects"` or `"Random Effects"` never collides with pooled rows, and use
+    `coord_cartesian()` instead of hard axis clipping.
+  - Guarded `.psychopdaPoolAUC()` against zero/non-finite logit variances and non-positive
+    DerSimonian-Laird denominators, suppressed raw `pROC::var()` warnings on `AUC = 1`, and
+    guarded `.calculateEffectSizes()` against constant markers or fewer than two cases per class.
+  - Removed the redundant HTML `dotPlotMessage` and `metaAnalysisWarning` panels in favor
+    of native notice banners.
+- **Clinical ROC Analysis (`enhancedROC`):**
+  - Distinguished constant predicted risk from complete separation in calibration summary
+    and retained the finite offset-only `calibration_in_large` MLE whenever `0 < sum(y) < n`
+    (both in the main calibration summary and in frozen-model validation with extreme valid
+    probabilities below `1e-8`).
+  - Blanked unused `ici`, `e50`, `e90`, `emax`, `eo_ratio`, and multi-class one-vs-one
+    `weighted_auc` cells instead of writing `NA`, and suppressed raw `pROC::roc()`/`var()`
+    warnings on `AUC = 1`.
+- **Combine & Compare Medical Decision Tests (`decisioncombine`, `decisioncompare`):**
+  - Added `showPairedComparison` to `pairedComparisonTable`'s `clearWith` and safeguarded row
+    updates to prevent crashes when toggling paired comparisons.
+  - Added declarative visibility rules on individual test tables (`test1`/`test2`/`test3`) so
+    Test 3 tables hide cleanly when only two tests are selected, and replaced `NA` blanking
+    with `""`.
+  - In `decisioncompare`, guarded `n_analyzed == 0` under `excludeIndeterminate = FALSE` so
+    `opaTable` cells remain blank and `epirTable` never prints `"NaN%"`; added `pp`/`pprob`
+    to `epirTable1`–`3` `clearWith`; blanked Cochran's Q exact `df` and error-row cells; and
+    closed the radar plot polygon.
+- **Medical Decision, Calculator, Co-Testing & Sequential Testing:**
+  - Removed the unsound recommendation of discrepant-resolution methods from the
+    `decisioncalculator` assumptions panel.
+  - Aligned Fagan nomogram subtitle precision (`PercentAccuracy = 0.1`) in
+    `decisioncalculator` and `cotest` with the 1-decimal tables, and used 3 significant
+    figures for likelihood ratios in `decisioncalculator` summary prose.
+  - Replaced `decision`'s `NA_real_` blanking with `""`, added `pp`/`pprob` and
+    `maxCasesShow` to the relevant `clearWith` lists, cleared stale truncation footnotes, and
+    formatted `reportTemplate` sensitivity/specificity with `.fmtPct()`.
+  - Updated `sequentialtests` plausibility warnings to check `Se + Sp <= 1` (uninformative or
+    inverted) and `Se + Sp < 1.1` (low discrimination) instead of flagging valid
+    high-specificity confirmatory tests (`Se = 0.45, Sp = 0.99`); blanked `NA` table cells
+    and used adaptive prevalence formatting.
+- **Analysis Without Gold Standard (`nogoldstandard`):**
+  - Updated the plain-language summary to report specificity alongside sensitivity and
+    explicitly disclose `any_positive` degeneracy (specificity and PPV fixed at 100% by
+    construction).
+  - Allowed converged opposite-mode bootstrap replicates under `bayesian` penalized EM to
+    reach L2 label alignment instead of discarding them as fitting failures.
+  - Blanked `NA` cells in `model_fit` and used readable method labels in the welcome box.
+- **Decision Curve Analysis (`decisioncurve`):**
+  - Guarded `.init()` against duplicating rows on re-initialization, allowed constant
+    numeric/character binary decision rules when a positive level is selected, removed
+    duplicate `ERROR` banners immediately preceding `jmvcore::reject()`, and applied
+    `droplevels()` when listing outcome levels.
+- **Kappa Sample-Size Calculators (`kappaSizeCI`, `kappaSizeFixedN`):**
+  - Resolved contradictory explanation bullets in `kappaSizeCI` when `n_fixed < n_min < 11`.
+  - Added `private$.checkpoint()` and `on.exit(setTimeLimit(...))` in `kappaSizeFixedN`.
+
 ## Module metadata and polish
 
 - **Analysis descriptions.** Updated analysis descriptions across all 15 `meddecide` and `Power`
-  analyses for clarity and consistency.
+  analyses for clarity and consistency, and updated `DESCRIPTION`, `CITATION.cff`, and
+  `psychopdaROC` metadata for 1.2.0 cohort AUC pooling.
 - **Ribbon icon.** Declared the `meddecide` and `Power` ribbon icon mappings in `jamovi/0000.yaml`
   and removed the duplicate icon file.
 
@@ -26,8 +130,8 @@
 
 - **One presentation in every analysis.** Errors, warnings and notes now appear as jamovi notice
   banners at the top of the results in all 15 analyses, most severe first. Thirteen analyses
-  used their own "Important Information" or "Notes" panel before; those panels are gone, and
-  each message is one line of plain text.
+  used their own "Important Information" or "Notes" warning panel before; those warning panels
+  are gone, and each message is one line of plain text.
 - **Sample size calculators for kappa** (confidence interval, fixed sample size, power): the
   warnings are banners. The required sample size sentence and the method statement stay in
   their panel, because they need a highlighted figure and several paragraphs.

@@ -162,7 +162,6 @@ A results object containing:
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
 | `results$welcome` |  |  |  |  | a html |
-| `results$notices` |  |  |  |  | a html |
 | `results$combinationTable` |  |  |  |  | Counts and diagnostic performance metrics for each test combination pattern, each test alone and each combination strategy, including prevalence, balanced accuracy, Youden's J with its Agresti-Caffo 95 percent confidence interval, likelihood ratios, and diagnostic odds ratios |
 | `results$combinationTableCI` |  |  |  |  | Wilson score 95 percent confidence intervals for sensitivity, specificity, PPV, NPV and accuracy, shown as percentages to match the combination table above. Likelihood ratios and the diagnostic odds ratio are unbounded ratios rather than proportions, so they appear in their own table below. |
 | `results$combinationTableCIRatios` |  |  |  |  | Log-scale 95 percent confidence intervals for LR+, LR- and the diagnostic odds ratio. These are ratios on an unbounded scale, so they are reported separately from the proportions above rather than sharing a column with them. |

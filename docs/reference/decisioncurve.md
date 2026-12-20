@@ -66,8 +66,9 @@ decisioncurve(
 
 - outcome:
 
-  Binary outcome variable (0/1 or FALSE/TRUE). This represents the
-  condition or event you want to predict.
+  Binary factor outcome: the condition or event the models predict.
+  Choose the level that is the event under Positive Outcome
+  (outcomePositive); it is never taken from the order of the levels.
 
 - outcomePositive:
 
@@ -319,7 +320,6 @@ A results object containing:
 |----|----|----|----|----|----|
 | `results$instructions` |  |  |  |  | a html |
 | `results$procedureNotes` |  |  |  |  | a html |
-| `results$notices` |  |  |  |  | a html |
 | `results$resultsTable` |  |  |  |  | a table |
 | `results$benefitRangeTable` |  |  |  |  | a table |
 | `results$clinicalImpactTable` |  |  |  |  | a table |
@@ -361,6 +361,20 @@ decisioncurve(
 #> 
 #>  DECISION CURVE ANALYSIS
 #> 
+#>  Net Benefit Is Not Optimism-Corrected: This analysis cannot tell
+#>  whether the predicted risks, or a clinical rule, were developed on
+#>  these same rows, and it applies no optimism correction. If they were -
+#>  including a cutpoint, a score, or a regression developed here - the
+#>  net benefit is apparent and optimistically biased, and the model can
+#>  appear to beat treat-all when it does not. Predictions from an
+#>  external dataset or from cross-validation avoid this; report which was
+#>  used.
+#> 
+#>  Analysis Complete: Decision curve analysis completed: 2 model(s)
+#>  evaluated using 800 complete cases. Outcome prevalence: 13.6%
+#>  (109/800). Threshold range: 5.0% to 50.0%. Review the decision curves
+#>  below.
+#> 
 #>  Decision Curve Analysis Summary
 #> 
 #>  Outcome Variable: cardiac_event (Yes = positive)
@@ -388,25 +402,6 @@ decisioncurve(
 #>  1 does not establish calibration; calibration must be assessed
 #>  separately in the target population. This binary analysis does not
 #>  account for censoring.
-#> 
-#>  <div style='margin: 10px 0;'><div style='background-color: rgba(202,
-#>  138, 4, 0.12); border-left: 4px solid #fde047; padding: 12px; margin:
-#>  8px 0; border-radius: 4px;'>Warning: Net Benefit Is Not
-#>  Optimism-Corrected
-#>  <span style='color: inherit;'>This analysis cannot tell whether the
-#>  predicted risks, or a clinical rule, were developed on these same
-#>  rows, and it applies no optimism correction. If they were - including
-#>  a cutpoint, a score, or a regression developed here - the net benefit
-#>  is apparent and optimistically biased, and the model can appear to
-#>  beat treat-all when it does not. Predictions from an external dataset
-#>  or from cross-validation avoid this; report which was used.<div
-#>  style='background-color: rgba(37, 99, 235, 0.08); border-left: 4px
-#>  solid #93c5fd; padding: 12px; margin: 8px 0; border-radius:
-#>  4px;'>Note: Analysis Complete
-#>  <span style='color: inherit;'>Decision curve analysis completed: 2
-#>  model(s) evaluated using 800 complete cases. Outcome prevalence: 13.6%
-#>  (109&#x2F;800). Threshold range: 5.0% to 50.0%. Review the decision
-#>  curves and the range of benefit below.
 #> 
 #>  Net Benefit at Selected Thresholds                                                     
 #>  ────────────────────────────────────────────────────────────────────────────────────── 
