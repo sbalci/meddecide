@@ -2,7 +2,7 @@ Type: Package
 Package: meddecide
 Title: Medical Decision and Reliability Analysis for 'jamovi'
 Version: 1.2.0
-Date: 2026-12-20
+Date: 2026-12-05
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -66,7 +66,7 @@ Imports:
     withr,
     ordinal,
     fANCOVA
-Suggests: testthat, yaml
+Suggests: metafor, testthat, yaml
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)

@@ -33,6 +33,8 @@
 ^scripts$
 ^tests/testthat/_problems$
 ^tests/testthat/testthat-problems\.rds$
+README.Rmd
+Rplots.pdf
 
 # LLM / agent tooling and developer notes -- never part of the package tarball
 ^\.claude/
