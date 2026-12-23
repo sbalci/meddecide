@@ -324,6 +324,12 @@ msgstr ""
 msgid "{label} ({var} = {level})"
 msgstr ""
 
+#: R/agreement.b.R
+msgid ""
+"{label}. The raters gave the same rating to every case, so there is no "
+"residual variance and the F test is undefined."
+msgstr ""
+
 #: R/decision.b.R
 msgid "{level} (inferred: the only other level)"
 msgstr ""
@@ -1582,9 +1588,10 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Clinical Impact:{tag2} This is acceptable since 2+ cases undergo "
-"reflex FISH anyway. The important reliability is distinguishing clear "
-"negative (0) from clear positive (3+)."
+"{tag1}Clinical Impact:{tag2} Reflex ISH limits the harm of disagreement on "
+"2+. The boundary between 0 and 1+ still matters: HER2-low and HER2-ultralow "
+"breast cancers can be eligible for trastuzumab deruxtecan, so a slip at that "
+"boundary can change treatment."
 msgstr ""
 
 #: R/agreement.b.R
@@ -1678,17 +1685,17 @@ msgid ""
 "and digital\n"
 "                            platforms is good to excellent by the Koo {tag3} "
 "Li (2016) bands (ICC 0.78-0.91), and inter-rater\n"
-"                            reliability is good (ICC=0.82). An ICC is the "
-"share of the total variance that sits between\n"
-"                            cases, so a high value does not exclude a "
-"systematic offset between platforms: adding a constant\n"
-"                            to every WSI count leaves the between-case "
-"variance untouched and the ICC barely moves. The\n"
-"                            Bland-Altman Statistics table in this analysis "
-"is where such an offset shows up, as the Mean\n"
-"                            Difference, with the Lower and Upper limits of "
-"agreement giving the spread of individual\n"
-"                            case differences around it."
+"                            reliability is good (ICC=0.82). A high ICC does "
+"not exclude a systematic offset between platforms.\n"
+"                            ICC(2,1) measures absolute agreement, so a "
+"constant added to every WSI count lowers it, but\n"
+"                            the drop is small when cases differ widely, and "
+"the ICC does not show the direction or the\n"
+"                            size of the offset. The Bland-Altman Statistics "
+"table in this analysis does: the Mean\n"
+"                            Difference is the offset, and the Lower and "
+"Upper limits of agreement give the spread of\n"
+"                            individual case differences around it."
 msgstr ""
 
 #: R/agreement.b.R
@@ -1851,8 +1858,9 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Confidence Intervals:{tag2} Wilson score method (recommended for "
-"proportions)"
+"{tag1}Confidence Intervals:{tag2} the bootstrap is recommended; the Wilson "
+"interval is an approximation, because specific agreement is not a simple "
+"proportion of cases"
 msgstr ""
 
 #: R/agreement.b.R
@@ -2571,9 +2579,8 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Interpretation:{tag2} Excellent agreement on clinically critical "
-"categories (0 = no treatment, 3+ = treatment), but poor agreement on "
-"equivocal 2+ which requires FISH testing."
+"{tag1}Interpretation:{tag2} Excellent agreement at the two ends of the scale "
+"(0 and 3+), but poor agreement on 1+ and 2+."
 msgstr ""
 
 #: R/agreement.b.R
@@ -3305,11 +3312,11 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
-msgid "{tag1}Overall Kappa:{tag2} 0.82 (substantial agreement)"
+msgid "{tag1}Overall Kappa:{tag2} 0.73 (substantial agreement)"
 msgstr ""
 
 #: R/agreement.b.R
-msgid "{tag1}Overall Weighted Kappa:{tag2} 0.68 (moderate)"
+msgid "{tag1}Overall Weighted Kappa:{tag2} 0.83 (almost perfect)"
 msgstr ""
 
 #: R/agreement.b.R
@@ -3623,8 +3630,8 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Range restriction:{tag2} Limited measurement range can artificially "
-"inflate CCC"
+"{tag1}Range restriction:{tag2} A narrow measurement range lowers CCC even "
+"when the differences between methods stay just as small"
 msgstr ""
 
 #: R/agreement.b.R
@@ -3795,13 +3802,6 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Reference:{tag2} Ottl et al. (2025) used concordance F1 for HER2 "
-"scoring\n"
-"                    evaluation with multiple annotators."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
 "{tag1}Reference:{tag2} Pearson, K. (1895). Note on regression and "
 "inheritance in the case of two parents.\n"
 "                        {tag3}Proceedings of the Royal Society of "
@@ -3860,8 +3860,8 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Result: p {tag2} 0.001{tag3} - when these two disagree, B is almost "
-"always the\n"
+"{tag1}Result: p = 0.005{tag2} - when these two disagree, B is almost always "
+"the\n"
 "                        higher scorer. That is a directional difference "
 "worth a calibration session."
 msgstr ""
@@ -4898,9 +4898,9 @@ msgid ""
 "{tag1}What these ICCs cover:{tag2} how consistently each pathologist "
 "reproduced their own\n"
 "                            mitotic count across the two platforms, and how "
-"consistently the four ranked the same cases, in\n"
-"                            this one cohort. They carry no information about "
-"the size of any glass-to-WSI offset, nor about\n"
+"closely the four agreed on the same cases, in\n"
+"                            this one cohort. They do not show the size of "
+"any glass-to-WSI offset, nor the\n"
 "                            behavior at the mitotic-count thresholds that "
 "change grade - the Bland-Altman output and\n"
 "                            agreement measured at those thresholds are the "
@@ -5075,6 +5075,15 @@ msgid ""
 "is the signature of a reversed positive level. Check the level chosen as "
 "positive for {test} and for the reference standard before interpreting any "
 "of these results."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"{test} classifies worse than chance in this sample, beyond sampling "
+"variation: Youden's J = {youden} (Agresti-Caffo 95% CI {lower} to {upper}). "
+"Its sensitivity and specificity add up to less than 1, the signature of a "
+"reversed positive level. Check the level chosen as positive for {test} and "
+"for the reference before interpreting or ranking these results."
 msgstr ""
 
 #: R/decisioncombine.b.R
@@ -8263,7 +8272,9 @@ msgstr ""
 msgid ""
 "A blank rate is not estimable in that subgroup: its denominator is zero (no "
 "reference-positive cases for sensitivity, no reference-negative cases for "
-"specificity, no positive or no negative results for PPV or NPV)."
+"specificity, no positive or no negative results for PPV or NPV). PPV and NPV "
+"are also blank in a subgroup with only one reference class, where they would "
+"be 0 or 1 whatever the test does."
 msgstr ""
 
 #: R/decision.b.R
@@ -8277,6 +8288,13 @@ msgstr ""
 msgid ""
 "A blank row is not estimable: its denominator is zero (for example, no "
 "positive results for the positive predictive value and false discovery rate)."
+msgstr ""
+
+#: R/psychopdaROC.b.R
+msgid ""
+"A blank Youden-reference cell means that no finite cutoff classified better "
+"than chance in the selected direction, in the sample or at that limit of the "
+"bootstrap distribution."
 msgstr ""
 
 #: R/kappaSizeFixedN.b.R
@@ -10026,6 +10044,13 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
+"An average-rating ICC has no lower limit of -1. A value this low means that "
+"ratings of the same case differ more than ratings of different cases. Treat "
+"it as no reliability, and check whether one rater's scale is reversed."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
 "An empty cell means the quantity is undefined for that class, not zero: F1 "
 "is 2TP / (2TP + FP + FN), so it is undefined only when the class was neither "
 "predicted nor present in the references; otherwise its strict F1 is 0 so the "
@@ -10090,6 +10115,13 @@ msgid ""
 "its limitations and consider latent-class, composite-reference, or "
 "sensitivity-analysis methods where appropriate. Avoid discrepant resolution, "
 "which can severely inflate estimated sensitivity and specificity."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"An interval is left blank where every case gave the same difference from the "
+"colleagues, or only one case was read: there is no spread to estimate it "
+"from."
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -14872,12 +14904,20 @@ msgid ""
 "calculation assumes the stated prevalence), or planning a larger study."
 msgstr ""
 
+#: R/kappaSizeFixedN.b.R
+msgid "Consider enrolling more subjects."
+msgstr ""
+
 #: R/enhancedROC.b.R
 msgid "Consider how prevalence affects the positive predictive value."
 msgstr ""
 
 #: R/enhancedROC.b.R
 msgid "Consider likelihood ratios for clinical decision-making."
+msgstr ""
+
+#: R/kappaSizePower.b.R
+msgid "Consider planning a larger study."
 msgstr ""
 
 #: R/kappaSizeCI.b.R
@@ -14894,10 +14934,6 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Considerations"
-msgstr ""
-
-#: R/agreement.b.R
-msgid "consistent agreement"
 msgstr ""
 
 #: R/agreement.b.R
@@ -21774,6 +21810,19 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
+"Interpretation: %1$s (r = %2$.3f, one rater pair). Correlation measures "
+"linear association, not absolute agreement."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Interpretation: %1$s (rho = %2$.3f, one rater pair). The correlation shows "
+"whether the raters rank cases similarly, not whether they give the same "
+"rating."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
 "Interpretation: %1$s on the point estimate (Koo & Li, 2016). Koo & Li grade "
 "the confidence interval, and the %2$d%% interval runs from %3$.3f (%4$s) to "
 "%5$.3f (%6$s), so the data are consistent with anything in that range. "
@@ -22760,14 +22809,6 @@ msgstr ""
 msgid "LASSO (L1)"
 msgstr ""
 
-#: R/lassologistic.b.R
-msgid ""
-"LASSO coefficients are penalized (shrunken) and have no valid standard "
-"confidence intervals; they are omitted rather than shown as blanks. "
-"Bootstrap validation estimates optimism-corrected performance (AUC, Brier "
-"score, calibration slope), not coefficient uncertainty."
-msgstr ""
-
 #: package/analyses/lassologistic.menuTitle
 #: lassologistic/options.menuTitle
 msgid "LASSO Logistic"
@@ -22981,6 +23022,12 @@ msgid ""
 "raters{tag2}.\n"
 "                        It calculates the {tag3}average of all pairwise "
 "kappas{tag4} between raters."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Light's kappa is not estimable: every rating is the same category, so "
+"agreement expected by chance is already 100% and kappa is 0 divided by 0."
 msgstr ""
 
 #: R/agreement.b.R
@@ -26258,6 +26305,13 @@ msgstr ""
 msgid "No example"
 msgstr ""
 
+#: R/decisioncompare.b.R
+msgid ""
+"No false positive was observed, so the likelihood ratio for positive results "
+"is infinite in the observed counts; the value given was computed after "
+"adding 0.5 to every cell of the 2x2 table."
+msgstr ""
+
 #: R/decisioncalculator.b.R
 msgid "No finite limit: the interval is unbounded on this side."
 msgstr ""
@@ -26696,6 +26750,13 @@ msgstr ""
 
 #: R/enhancedROC.b.R
 msgid "No threshold separates the groups better than chance in the direction used."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"No true negative was observed, so the likelihood ratio for negative results "
+"is infinite in the observed counts; the value given was computed after "
+"adding 0.5 to every cell of the 2x2 table."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -28925,6 +28986,12 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
+msgid ""
+"PABAK uses q = %d, the number of categories defined on the rating scale; "
+"only one of them occurs in these data."
+msgstr ""
+
+#: R/agreement.b.R
 msgid "PABAK uses q = %d, the number of categories defined on the rating scale."
 msgstr ""
 
@@ -29216,10 +29283,6 @@ msgstr ""
 msgid "Partial confidence intervals with population prevalence"
 msgstr ""
 
-#: R/agreement.b.R
-msgid "Partially"
-msgstr ""
-
 #: R/enhancedROC.b.R
 msgid "Partition audit"
 msgstr ""
@@ -29499,6 +29562,14 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Penalized (CCC < 1 with bias)"
+msgstr ""
+
+#: R/lassologistic.b.R
+msgid ""
+"Penalized coefficients are shrunken toward zero and have no valid standard "
+"confidence intervals; they are omitted rather than shown as blanks. "
+"Bootstrap validation estimates optimism-corrected performance (AUC, Brier "
+"score, calibration slope), not coefficient uncertainty."
 msgstr ""
 
 #: R/nogoldstandard.b.R
@@ -30206,6 +30277,10 @@ msgstr ""
 #: nogoldstandard/options/test4Positive.title
 #: nogoldstandard/options/test5Positive.title
 msgid "Positive level"
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid "Positive Level May Be Inverted"
 msgstr ""
 
 #: R/nogoldstandard.b.R
@@ -31637,6 +31712,8 @@ msgid "Proportions cannot be empty"
 msgstr ""
 
 #: R/kappaSizeCI.b.R
+#: R/kappaSizeFixedN.b.R
+#: R/kappaSizePower.b.R
 msgid ""
 "Proportions must be fractions, not percentages: write 0.20, 0.80 rather than "
 "20, 80."
@@ -34472,6 +34549,13 @@ msgstr ""
 
 #: enhancedROC/results/results/cutoffAnalysisPlot.description
 msgid "Sensitivity and specificity across cutoff values"
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"Sensitivity and specificity add up to less than 100% in this sample: a "
+"positive result was more common among reference-negative than among "
+"reference-positive cases. Check which level is selected as positive"
 msgstr ""
 
 #: R/decision.b.R
@@ -39436,13 +39520,6 @@ msgid ""
 "planning."
 msgstr ""
 
-#: R/enhancedROC.b.R
-msgid ""
-"The predicted risks of %1$s take only %2$s distinct values, too few for "
-"Hosmer-Lemeshow grouping, which needs at least %3$s risk groups. This "
-"happens when the marker has very few distinct values or is heavily tied."
-msgstr ""
-
 #: R/agreement.b.R
 msgid "The prediction rater {name} must also be selected under Raters."
 msgstr ""
@@ -41115,8 +41192,8 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"This represents: Of all cases either rater called positive, what proportion "
-"did both raters agree were positive?"
+"This represents: of all the positive calls made by the two raters, what "
+"proportion were matched by a positive call from the other rater?"
 msgstr ""
 
 #: R/agreement.b.R
@@ -41410,6 +41487,13 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid "Tied Descriptive Ranking"
+msgstr ""
+
+#: R/enhancedROC.b.R
+msgid ""
+"Ties in the predicted risks of %1$s leave only %2$s risk group(s) for the "
+"Hosmer-Lemeshow test, which needs at least %3$s. This happens when the "
+"marker has very few distinct values or is heavily tied."
 msgstr ""
 
 #: agreement/results/maxwellREGroup/interIntraRaterIntraTable.columns.title
@@ -42606,10 +42690,6 @@ msgstr ""
 
 #: R/enhancedROC.b.R
 msgid "Values outside 0 to 1 are not probabilities"
-msgstr ""
-
-#: R/agreement.b.R
-msgid "variability in agreement"
 msgstr ""
 
 #: R/agreement.b.R

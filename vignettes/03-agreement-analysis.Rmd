@@ -118,6 +118,10 @@ Pick the ICC model from the study design (Shrout & Fleiss 1979; McGraw & Wong 19
 
 The `1` forms describe a single rating. The `k` forms describe the mean of the
 `k` ratings and apply when the intended workflow actually uses that mean.
+A `k` form can fall below −1 when raters contradict one another; check whether one
+rater's scale is reversed. The interval for `icc2k` is stepped up from the `icc21`
+interval with the Spearman–Brown formula.
+
 For measurements in the same units, inspect the Bland–Altman plot for the
 direction and size of their disagreements. Define acceptable differences in
 those units before looking at the plot. **Coverage for limits of agreement**

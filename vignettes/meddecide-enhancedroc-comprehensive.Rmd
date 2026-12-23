@@ -784,7 +784,8 @@ enhancedROC(
 
 When evaluating a **locked** risk model (with pre-specified cutoffs) on an
 independent cohort, enable `validationPanel = TRUE` and specify both
-`positiveClass` and `validationNegative`. You can also supply `siteID` for
+`positiveClass` and `validationNegative`, an explicit `direction`, and a
+`modelVersion` that names the locked model. The report is not run without them. You can also supply `siteID` for
 multi-site summaries, `impactCutoffs` for pre-locked thresholds,
 `prevalenceScenarios` for rare-disease workload projections, and
 `validationBootstrap = TRUE` for patient-level bootstrap confidence intervals.
@@ -808,7 +809,10 @@ enhancedROC(
   positiveClass = "Yes",
   validationNegative = "No",
   predictors = c("basic_model", "biomarker_model"),
+  direction = "higher",
   validationPanel = TRUE,
+  modelVersion = "teaching example v1",
+  predictionScale = "probability",
   siteID = "hospital",
   impactCutoffs = "0.10, 0.20",
   prevalenceScenarios = "0.001, 0.01, 0.05",

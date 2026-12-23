@@ -1,4 +1,4 @@
-# meddecide 1.2.0 (2026-12-20)
+# meddecide 1.2.0 (2026-12-23)
 
 ## New
 
@@ -117,6 +117,51 @@
 - **Kappa Sample-Size Calculators (`kappaSizeCI`, `kappaSizeFixedN`):**
   - Resolved contradictory explanation bullets in `kappaSizeCI` when `n_fixed < n_min < 11`.
   - Added `private$.checkpoint()` and `on.exit(setTimeLimit(...))` in `kappaSizeFixedN`.
+
+## Corrections from the final review (2026-12-23)
+
+- **Interrater Reliability (`agreement`):**
+  - The confidence interval of the average-rater ICC(2,k) was wrong, because the `irr` package
+    counts the number of raters twice. It is now stepped up from the ICC(2,1) interval. For the
+    Shrout and Fleiss (1979) example the interval changes from 0.039–0.929 to 0.071–0.927. The
+    ICC value itself was correct. **Recalculate any ICC(2,k) interval from an earlier version.**
+  - Kappa tables no longer print an interval of 0.000 to 0.000 when one rater used a single
+    category. The interval is blank.
+  - An average-rater ICC can fall below −1 when raters contradict one another. The value is
+    now shown with a note to check for a reversed scale; it used to be changed to −1.
+  - Krippendorff's alpha, Robinson's A and the grade-boundary table leave the interval blank
+    when there is no variation to estimate it from, instead of printing a zero-width interval.
+  - When every rating is the same category, Light's kappa, iota, PABAK and the Finn coefficient
+    say so in plain words. Mean Spearman and Pearson notes no longer describe "rater pairs" when
+    there is only one pair.
+  - Guide panels: corrected the effect of a narrow range on Lin's CCC, the effect of a constant
+    offset on the ICC, the HER2 example (HER2-low and HER2-ultralow), the worked examples for
+    specific agreement and directional discordance, and the comparisons of Light's, Fleiss' and
+    Krippendorff's coefficients. Replaced one reference and removed another that could not be
+    verified.
+- **Compare Medical Decision Tests (`decisioncompare`):**
+  - A warning appears when a test does worse than chance beyond sampling variation, which
+    usually means the wrong level was selected as positive.
+  - PPV and NPV are blank in a stratum that has only diseased or only disease-free patients.
+  - The copy-ready report states when a likelihood ratio needed a zero-cell correction.
+- **Advanced ROC Analysis (`psychopdaROC`):**
+  - A subgroup with too few cases stops the analysis with a message that names the subgroup. It
+    used to stop with "object 'groupName' not found".
+  - The bootstrap table leaves the Youden reference blank when no finite cutoff beats chance.
+- **Clinical ROC Analysis (`enhancedROC`):** the notice about a skipped Hosmer-Lemeshow test
+  gives the number of risk groups that remain after ties, and the screening sentence is left out
+  when the NPV cannot be calculated.
+- **Decision Curve Analysis (`decisioncurve`):** a rule that is negative for every patient is
+  accepted when its positive level is declared in the variable.
+- **Combine Medical Decision Tests (`decisioncombine`):** the decision tree plot axis no longer
+  shows a 120% mark.
+- **Kappa Sample-Size Calculators (`kappaSizeFixedN`, `kappaSizePower`):** proportions typed as
+  percentages get a message that shows the expected format, and enriching the case series is
+  suggested only when a category is rare.
+
+- **Labels that start with `<` (`agreement`, `decisioncompare`, `psychopdaROC`):** a category such as
+  `<LOD`, or a rater, test or marker whose name has a `<` before a letter, showed blank in some
+  tables and titles. It now appears with a space, as `< LOD`. Results are unchanged.
 
 ## Module metadata and polish
 

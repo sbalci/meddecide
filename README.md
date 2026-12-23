@@ -54,7 +54,7 @@ comparisons, native jamovi behavior, and clinical validation. A passing
 comparison supports the methods and cases checked; it does not establish
 correctness of every option or clinical validity in a new population.
 See the [1.2.0 release
-review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.2.0_20261220.md).
+review](https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.2.0_20261223.md).
 
 ------------------------------------------------------------------------
 

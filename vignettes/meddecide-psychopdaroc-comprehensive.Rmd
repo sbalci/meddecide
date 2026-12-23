@@ -1058,6 +1058,9 @@ each test variable separately across those cohorts:
   bias the pooled estimate downward). Fewer than two usable cohorts yields no pool; fewer
   than five cohorts adds a caution that $\tau^2$ and $I^2$ are imprecise and a
   non-significant $Q$ does not demonstrate agreement across cohorts.
+- **Every cohort needs both classes:** The analysis stops, and names the cohort, when one has
+  too few cases of either class. Filter that cohort out, or merge it with another where that is
+  clinically justified, and report what you did.
 - **Forest plot (`forestPlot = TRUE`):** Draws each included cohort (with logit-scale
   95% limits matching the pooling scale) alongside the pooled estimate(s).
 - **Legacy compatibility:** Only `heterogeneityTest` and `overrideMetaAnalysisWarning`

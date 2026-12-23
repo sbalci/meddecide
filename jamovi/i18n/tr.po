@@ -424,6 +424,14 @@ msgstr ""
 msgid "{label} ({var} = {level})"
 msgstr "{label} ({var} = {level})"
 
+#: R/agreement.b.R
+msgid ""
+"{label}. The raters gave the same rating to every case, so there is no "
+"residual variance and the F test is undefined."
+msgstr ""
+"{label}. Değerlendiriciler her olguya aynı puanı verdiğinden artık varyans "
+"yoktur ve F testi tanımsızdır."
+
 #: R/decision.b.R
 msgid "{level} (inferred: the only other level)"
 msgstr "{level} (çıkarımlandı: diğer tek düzey)"
@@ -1804,13 +1812,15 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Clinical Impact:{tag2} This is acceptable since 2+ cases undergo "
-"reflex FISH anyway. The important reliability is distinguishing clear "
-"negative (0) from clear positive (3+)."
+"{tag1}Clinical Impact:{tag2} Reflex ISH limits the harm of disagreement on "
+"2+. The boundary between 0 and 1+ still matters: HER2-low and HER2-ultralow "
+"breast cancers can be eligible for trastuzumab deruxtecan, so a slip at that "
+"boundary can change treatment."
 msgstr ""
-"{tag1}Klinik Etki:{tag2} 2+ olgulara zaten refleks FISH yapıldığı için bu "
-"kabul edilebilir. Önemli olan güvenilirlik, açık negatifi (0) açık "
-"pozitiften (3+) ayırmaktır."
+"{tag1}Klinik Etki:{tag2} Refleks ISH, 2+ üzerindeki uyumsuzluğun zararını "
+"sınırlar. 0 ile 1+ arasındaki sınır yine de önemlidir: HER2-düşük ve "
+"HER2-ultra düşük meme kanserleri trastuzumab derukstekan için uygun "
+"olabilir; bu nedenle bu sınırdaki bir kayma tedaviyi değiştirebilir."
 
 #: R/agreement.b.R
 msgid ""
@@ -1903,18 +1913,28 @@ msgid ""
 "and digital\n"
 "                            platforms is good to excellent by the Koo {tag3} "
 "Li (2016) bands (ICC 0.78-0.91), and inter-rater\n"
-"                            reliability is good (ICC=0.82). An ICC is the "
-"share of the total variance that sits between\n"
-"                            cases, so a high value does not exclude a "
-"systematic offset between platforms: adding a constant\n"
-"                            to every WSI count leaves the between-case "
-"variance untouched and the ICC barely moves. The\n"
-"                            Bland-Altman Statistics table in this analysis "
-"is where such an offset shows up, as the Mean\n"
-"                            Difference, with the Lower and Upper limits of "
-"agreement giving the spread of individual\n"
-"                            case differences around it."
+"                            reliability is good (ICC=0.82). A high ICC does "
+"not exclude a systematic offset between platforms.\n"
+"                            ICC(2,1) measures absolute agreement, so a "
+"constant added to every WSI count lowers it, but\n"
+"                            the drop is small when cases differ widely, and "
+"the ICC does not show the direction or the\n"
+"                            size of the offset. The Bland-Altman Statistics "
+"table in this analysis does: the Mean\n"
+"                            Difference is the offset, and the Lower and "
+"Upper limits of agreement give the spread of\n"
+"                            individual case differences around it."
 msgstr ""
+"{tag1}Klinik Yorum:{tag2} Cam ve dijital platformlar arasındaki bireysel "
+"tutarlılık Koo {tag3} Li (2016) bantlarına göre iyi ile mükemmel arasındadır "
+"(ICC 0.78-0.91) ve değerlendiriciler arası güvenilirlik iyidir (ICC=0.82). "
+"Yüksek bir ICC, platformlar arasında sistematik bir kaymayı dışlamaz. "
+"ICC(2,1) mutlak uyumu ölçer; dolayısıyla her WSI sayımına eklenen bir sabit "
+"onu düşürür, ancak olgular birbirinden çok farklı olduğunda bu düşüş "
+"küçüktür ve ICC kaymanın yönünü veya büyüklüğünü göstermez. Bu analizdeki "
+"Bland-Altman İstatistikleri tablosu bunu gösterir: Ortalama Fark kaymanın "
+"kendisidir; Alt ve Üst uyum sınırları ise bu fark etrafında tek tek olgu "
+"farklarının yayılımını verir."
 
 #: R/agreement.b.R
 msgid ""
@@ -2076,9 +2096,12 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Confidence Intervals:{tag2} Wilson score method (recommended for "
-"proportions)"
+"{tag1}Confidence Intervals:{tag2} the bootstrap is recommended; the Wilson "
+"interval is an approximation, because specific agreement is not a simple "
+"proportion of cases"
 msgstr ""
+"{tag1}Güven Aralıkları:{tag2} bootstrap önerilir; Wilson aralığı bir "
+"yaklaşımdır, çünkü özgül uyum olguların basit bir oranı değildir"
 
 #: R/agreement.b.R
 msgid "{tag1}Confusion matrix:{tag2} Shows specific disagreement patterns"
@@ -2800,13 +2823,11 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Interpretation:{tag2} Excellent agreement on clinically critical "
-"categories (0 = no treatment, 3+ = treatment), but poor agreement on "
-"equivocal 2+ which requires FISH testing."
+"{tag1}Interpretation:{tag2} Excellent agreement at the two ends of the scale "
+"(0 and 3+), but poor agreement on 1+ and 2+."
 msgstr ""
-"{tag1}Yorum:{tag2} Klinik açıdan kritik kategorilerde (0 = tedavi yok, 3+ = "
-"tedavi) mükemmel uyum, ancak FISH testi gerektiren şüpheli 2+ için zayıf "
-"uyum."
+"{tag1}Yorum:{tag2} Ölçeğin iki ucunda (0 ve 3+) mükemmel uyum, ancak 1+ ve "
+"2+ için zayıf uyum."
 
 #: R/agreement.b.R
 msgid ""
@@ -3551,12 +3572,12 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
-msgid "{tag1}Overall Kappa:{tag2} 0.82 (substantial agreement)"
-msgstr ""
+msgid "{tag1}Overall Kappa:{tag2} 0.73 (substantial agreement)"
+msgstr "{tag1}Genel Kappa:{tag2} 0.73 (önemli düzeyde uyum)"
 
 #: R/agreement.b.R
-msgid "{tag1}Overall Weighted Kappa:{tag2} 0.68 (moderate)"
-msgstr ""
+msgid "{tag1}Overall Weighted Kappa:{tag2} 0.83 (almost perfect)"
+msgstr "{tag1}Genel Ağırlıklı Kappa:{tag2} 0.83 (neredeyse mükemmel)"
 
 #: R/agreement.b.R
 msgid ""
@@ -3872,9 +3893,11 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Range restriction:{tag2} Limited measurement range can artificially "
-"inflate CCC"
+"{tag1}Range restriction:{tag2} A narrow measurement range lowers CCC even "
+"when the differences between methods stay just as small"
 msgstr ""
+"{tag1}Aralık kısıtlılığı:{tag2} Dar bir ölçüm aralığı, yöntemler arasındaki "
+"farklar aynı küçüklükte kalsa bile CCC değerini düşürür"
 
 #: R/agreement.b.R
 msgid ""
@@ -4044,13 +4067,6 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Reference:{tag2} Ottl et al. (2025) used concordance F1 for HER2 "
-"scoring\n"
-"                    evaluation with multiple annotators."
-msgstr ""
-
-#: R/agreement.b.R
-msgid ""
 "{tag1}Reference:{tag2} Pearson, K. (1895). Note on regression and "
 "inheritance in the case of two parents.\n"
 "                        {tag3}Proceedings of the Royal Society of "
@@ -4109,11 +4125,14 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"{tag1}Result: p {tag2} 0.001{tag3} - when these two disagree, B is almost "
-"always the\n"
+"{tag1}Result: p = 0.005{tag2} - when these two disagree, B is almost always "
+"the\n"
 "                        higher scorer. That is a directional difference "
 "worth a calibration session."
 msgstr ""
+"{tag1}Sonuç: p = 0.005{tag2} - bu iki değerlendirici anlaşamadığında daha "
+"yüksek puanı neredeyse her zaman B verir. Bu, bir kalibrasyon oturumuna "
+"değer yönlü bir farktır."
 
 #: R/agreement.b.R
 msgid ""
@@ -5152,14 +5171,20 @@ msgid ""
 "{tag1}What these ICCs cover:{tag2} how consistently each pathologist "
 "reproduced their own\n"
 "                            mitotic count across the two platforms, and how "
-"consistently the four ranked the same cases, in\n"
-"                            this one cohort. They carry no information about "
-"the size of any glass-to-WSI offset, nor about\n"
+"closely the four agreed on the same cases, in\n"
+"                            this one cohort. They do not show the size of "
+"any glass-to-WSI offset, nor the\n"
 "                            behavior at the mitotic-count thresholds that "
 "change grade - the Bland-Altman output and\n"
 "                            agreement measured at those thresholds are the "
 "parts of this analysis that address those."
 msgstr ""
+"{tag1}Bu ICC değerlerinin kapsamı:{tag2} bu tek kohortta her patoloğun iki "
+"platformda kendi mitoz sayımını ne kadar tutarlı yinelediği ve dört "
+"patoloğun aynı olgularda ne kadar yakın uyum gösterdiği. Cam ile WSI "
+"arasındaki herhangi bir kaymanın büyüklüğünü veya dereceyi değiştiren mitoz "
+"sayısı eşiklerindeki davranışı göstermezler - bunları bu analizde "
+"Bland-Altman çıktısı ve bu eşiklerde ölçülen uyum ele alır."
 
 #: R/agreement.b.R
 msgid "{tag1}What this analysis does:{tag2}"
@@ -5341,6 +5366,21 @@ msgstr ""
 "saymak daha iyi sonuç verirdi; bu, ters çevrilmiş bir pozitif düzeyin "
 "işaretidir. Bu sonuçlardan herhangi birini yorumlamadan önce {test} ve "
 "referans standart için pozitif olarak seçilen düzeyi kontrol edin."
+
+#: R/decisioncompare.b.R
+msgid ""
+"{test} classifies worse than chance in this sample, beyond sampling "
+"variation: Youden's J = {youden} (Agresti-Caffo 95% CI {lower} to {upper}). "
+"Its sensitivity and specificity add up to less than 1, the signature of a "
+"reversed positive level. Check the level chosen as positive for {test} and "
+"for the reference before interpreting or ranking these results."
+msgstr ""
+"{test} bu örneklemde, örnekleme değişkenliğinin ötesinde, şanstan daha kötü "
+"sınıflandırıyor: Youden J = {youden} (Agresti-Caffo %95 GA {lower} ila "
+"{upper}). Duyarlılık ve özgüllüğünün toplamı 1'den küçüktür; bu, ters "
+"çevrilmiş bir pozitif düzeyin işaretidir. Bu sonuçları yorumlamadan veya "
+"sıralamadan önce {test} ve referans için pozitif olarak seçilen düzeyi "
+"kontrol edin."
 
 #: R/decisioncombine.b.R
 msgid "{test} Has No Positive Results"
@@ -9609,11 +9649,15 @@ msgstr ""
 msgid ""
 "A blank rate is not estimable in that subgroup: its denominator is zero (no "
 "reference-positive cases for sensitivity, no reference-negative cases for "
-"specificity, no positive or no negative results for PPV or NPV)."
+"specificity, no positive or no negative results for PPV or NPV). PPV and NPV "
+"are also blank in a subgroup with only one reference class, where they would "
+"be 0 or 1 whatever the test does."
 msgstr ""
 "Boş bir oran o alt grupta tahmin edilemez: paydası sıfırdır (duyarlılık için "
 "referans-pozitif olgu, özgüllük için referans-negatif olgu, PPV veya NPV "
-"için pozitif ya da negatif sonuç yoktur)."
+"için pozitif ya da negatif sonuç yoktur). PPV ve NPV, yalnızca tek bir "
+"referans sınıfı bulunan alt grupta da boş bırakılır; orada test ne yaparsa "
+"yapsın 0 veya 1 olurlardı."
 
 #: R/decision.b.R
 msgid ""
@@ -9632,6 +9676,16 @@ msgid ""
 msgstr ""
 "Boş bir satır tahmin edilemez: paydası sıfırdır (örneğin pozitif öngörü "
 "değeri ve yanlış keşif oranı için hiç pozitif sonuç yoktur)."
+
+#: R/psychopdaROC.b.R
+msgid ""
+"A blank Youden-reference cell means that no finite cutoff classified better "
+"than chance in the selected direction, in the sample or at that limit of the "
+"bootstrap distribution."
+msgstr ""
+"Boş bir Youden referans hücresi, örneklemde veya bootstrap dağılımının o "
+"sınırında, seçilen yönde hiçbir sonlu kesim değerinin şanstan daha iyi "
+"sınıflandırmadığı anlamına gelir."
 
 #: R/kappaSizeFixedN.b.R
 msgid ""
@@ -10566,7 +10620,7 @@ msgstr "Kendall'ın W Katsayısı Hakkında"
 
 #: agreement/results/krippTableGroup/krippExplanation.title
 msgid "About Krippendorff's Alpha"
-msgstr "Krippendorff'un Alfasu Hakkında"
+msgstr "Krippendorff'un Alfası Hakkında"
 
 #: agreement/results/lightKappaTableGroup/lightKappaExplanation.title
 msgid "About Light's Kappa"
@@ -11327,7 +11381,7 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Agreement Level"
-msgstr ""
+msgstr "Uyum Düzeyi"
 
 #: R/agreement.b.R
 msgid "Agreement Metric"
@@ -11847,6 +11901,18 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
+"An average-rating ICC has no lower limit of -1. A value this low means that "
+"ratings of the same case differ more than ratings of different cases. Treat "
+"it as no reliability, and check whether one rater's scale is reversed."
+msgstr ""
+"Ortalama puan ICC değerinin -1 gibi bir alt sınırı yoktur. Bu kadar düşük "
+"bir değer, aynı olguya verilen puanların farklı olgulara verilen puanlardan "
+"daha çok farklılaştığı anlamına gelir. Bunu güvenilirlik yok şeklinde "
+"yorumlayın ve değerlendiricilerden birinin ölçeğinin ters olup olmadığını "
+"kontrol edin."
+
+#: R/agreement.b.R
+msgid ""
 "An empty cell means the quantity is undefined for that class, not zero: F1 "
 "is 2TP / (2TP + FP + FN), so it is undefined only when the class was neither "
 "predicted nor present in the references; otherwise its strict F1 is 0 so the "
@@ -11951,6 +12017,15 @@ msgstr ""
 "bileşik referans veya duyarlılık analizi yöntemlerini değerlendirin. Tahmin "
 "edilen duyarlılık ve özgüllüğü ciddi biçimde şişirebilen uyuşmazlık "
 "çözümleme (discrepant resolution) yönteminden kaçının."
+
+#: R/agreement.b.R
+msgid ""
+"An interval is left blank where every case gave the same difference from the "
+"colleagues, or only one case was read: there is no spread to estimate it "
+"from."
+msgstr ""
+"Her olgu meslektaşlardan aynı farkı verdiğinde veya yalnızca bir olgu "
+"okunduğunda aralık boş bırakılır: aralığı tahmin edecek bir yayılım yoktur."
 
 #: R/decisioncompare.b.R
 msgid ""
@@ -17460,6 +17535,10 @@ msgstr ""
 "(hesaplama belirtilen prevalansı varsayar) veya daha büyük bir çalışma "
 "planlamayı düşünün."
 
+#: R/kappaSizeFixedN.b.R
+msgid "Consider enrolling more subjects."
+msgstr "Daha fazla olgu almayı düşünün."
+
 #: R/enhancedROC.b.R
 msgid "Consider how prevalence affects the positive predictive value."
 msgstr "Prevalansın pozitif öngörü değerini nasıl etkilediğini göz önünde bulundurun."
@@ -17467,6 +17546,10 @@ msgstr "Prevalansın pozitif öngörü değerini nasıl etkilediğini göz önü
 #: R/enhancedROC.b.R
 msgid "Consider likelihood ratios for clinical decision-making."
 msgstr "Klinik karar verirken olabilirlik oranlarını göz önünde bulundurun."
+
+#: R/kappaSizePower.b.R
+msgid "Consider planning a larger study."
+msgstr "Daha büyük bir çalışma planlamayı düşünün."
 
 #: R/kappaSizeCI.b.R
 msgid ""
@@ -17487,10 +17570,6 @@ msgstr ""
 #: R/agreement.b.R
 msgid "Considerations"
 msgstr ""
-
-#: R/agreement.b.R
-msgid "consistent agreement"
-msgstr "tutarlı uyum"
 
 #: R/agreement.b.R
 msgid "consistent correlation"
@@ -22752,7 +22831,7 @@ msgstr "Saptanan pozitif başına işaretlenen"
 
 #: R/agreement.b.R
 msgid "Fleiss' Kappa"
-msgstr ""
+msgstr "Fleiss Kappa"
 
 #: agreement/options/ssMetric/fleiss.title
 msgid "Fleiss' Kappa (3+ raters)"
@@ -25681,6 +25760,24 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
+"Interpretation: %1$s (r = %2$.3f, one rater pair). Correlation measures "
+"linear association, not absolute agreement."
+msgstr ""
+"Yorum: %1$s (r = %2$.3f, tek değerlendirici çifti). Korelasyon doğrusal "
+"ilişkiyi ölçer, mutlak uyumu değil."
+
+#: R/agreement.b.R
+msgid ""
+"Interpretation: %1$s (rho = %2$.3f, one rater pair). The correlation shows "
+"whether the raters rank cases similarly, not whether they give the same "
+"rating."
+msgstr ""
+"Yorum: %1$s (rho = %2$.3f, tek değerlendirici çifti). Korelasyon, "
+"değerlendiricilerin olguları benzer şekilde sıralayıp sıralamadığını "
+"gösterir; aynı puanı verip vermediklerini göstermez."
+
+#: R/agreement.b.R
+msgid ""
 "Interpretation: %1$s on the point estimate (Koo & Li, 2016). Koo & Li grade "
 "the confidence interval, and the %2$d%% interval runs from %3$.3f (%4$s) to "
 "%5$.3f (%6$s), so the data are consistent with anything in that range. "
@@ -26736,7 +26833,7 @@ msgstr ""
 
 #: agreement/results/krippTableGroup.title
 msgid "Krippendorff's Alpha"
-msgstr "Krippendorff Alfasu"
+msgstr "Krippendorff Alfası"
 
 #: agreement/options/kripp.title
 msgid "Krippendorff's alpha"
@@ -26748,7 +26845,7 @@ msgstr "Krippendorff Alfası ({method})"
 
 #: agreement/ui[5][0].label
 msgid "Krippendorff's Alpha (Any Data Type)"
-msgstr "Krippendorff Alfasu (Her Tür Veri)"
+msgstr "Krippendorff Alfası (Her Tür Veri)"
 
 #: R/agreement.b.R
 msgid "Krippendorff's Alpha (Missing Data/Flexible)"
@@ -26816,7 +26913,7 @@ msgstr ""
 
 #: agreement/results/krippTableGroup/krippTable.title
 msgid "Krippendorff's Alpha Results"
-msgstr "Krippendorff Alfasu Sonuçları"
+msgstr "Krippendorff Alfası Sonuçları"
 
 #: R/agreement.b.R
 msgid "Krippendorff's Alpha vs Other Measures"
@@ -26912,18 +27009,6 @@ msgstr ""
 #: lassologistic/options/penalty/lasso.title
 msgid "LASSO (L1)"
 msgstr "LASSO (L1)"
-
-#: R/lassologistic.b.R
-msgid ""
-"LASSO coefficients are penalized (shrunken) and have no valid standard "
-"confidence intervals; they are omitted rather than shown as blanks. "
-"Bootstrap validation estimates optimism-corrected performance (AUC, Brier "
-"score, calibration slope), not coefficient uncertainty."
-msgstr ""
-"LASSO katsayıları cezalandırılmıştır (daraltılmıştır) ve geçerli standart "
-"güven aralıkları yoktur; boş olarak gösterilmek yerine atlanmıştır. "
-"Bootstrap doğrulaması katsayı belirsizliğini değil, iyimserlik düzeltmeli "
-"performansı (AUC, Brier skoru, kalibrasyon eğimi) tahmin eder."
 
 #: package/analyses/lassologistic.menuTitle
 #: lassologistic/options.menuTitle
@@ -27176,6 +27261,14 @@ msgid ""
 "                        It calculates the {tag3}average of all pairwise "
 "kappas{tag4} between raters."
 msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Light's kappa is not estimable: every rating is the same category, so "
+"agreement expected by chance is already 100% and kappa is 0 divided by 0."
+msgstr ""
+"Light kappası tahmin edilemez: tüm puanlar aynı kategoridedir; bu nedenle "
+"şansla beklenen uyum zaten %100 olur ve kappa 0 bölü 0 olur."
 
 #: R/agreement.b.R
 msgid ""
@@ -30924,6 +31017,16 @@ msgstr ""
 msgid "No example"
 msgstr "Örnek yok"
 
+#: R/decisioncompare.b.R
+msgid ""
+"No false positive was observed, so the likelihood ratio for positive results "
+"is infinite in the observed counts; the value given was computed after "
+"adding 0.5 to every cell of the 2x2 table."
+msgstr ""
+"Hiç yanlış pozitif gözlenmedi; bu nedenle pozitif sonuçlar için olabilirlik "
+"oranı gözlenen sayımlarda sonsuzdur; verilen değer, 2x2 tablonun her "
+"hücresine 0.5 eklendikten sonra hesaplanmıştır."
+
 #: R/decisioncalculator.b.R
 msgid "No finite limit: the interval is unbounded on this side."
 msgstr "Sonlu sınır yok: aralık bu tarafta sınırsızdır."
@@ -31487,6 +31590,16 @@ msgstr "Test yok: çok az sayıda bilgilendirici risk grubu kaldı."
 #: R/enhancedROC.b.R
 msgid "No threshold separates the groups better than chance in the direction used."
 msgstr "Kullanılan yönde hiçbir eşik grupları şanstan daha iyi ayıramıyor."
+
+#: R/decisioncompare.b.R
+msgid ""
+"No true negative was observed, so the likelihood ratio for negative results "
+"is infinite in the observed counts; the value given was computed after "
+"adding 0.5 to every cell of the 2x2 table."
+msgstr ""
+"Hiç gerçek negatif gözlenmedi; bu nedenle negatif sonuçlar için olabilirlik "
+"oranı gözlenen sayımlarda sonsuzdur; verilen değer, 2x2 tablonun her "
+"hücresine 0.5 eklendikten sonra hesaplanmıştır."
 
 #: R/psychopdaROC.b.R
 msgid ""
@@ -34201,6 +34314,14 @@ msgstr ""
 "kategoriden fazladır)."
 
 #: R/agreement.b.R
+msgid ""
+"PABAK uses q = %d, the number of categories defined on the rating scale; "
+"only one of them occurs in these data."
+msgstr ""
+"PABAK q = %d kullanır; bu, puanlama ölçeğinde tanımlı kategori sayısıdır; bu "
+"verilerde bunlardan yalnızca biri görülmektedir."
+
+#: R/agreement.b.R
 msgid "PABAK uses q = %d, the number of categories defined on the rating scale."
 msgstr ""
 "PABAK, değerlendirme ölçeğinde tanımlı kategori sayısı olan q = %d değerini "
@@ -34532,10 +34653,6 @@ msgstr "Kısmi EAA türü"
 msgid "Partial confidence intervals with population prevalence"
 msgstr "Toplum prevalansı ile kısmi güven aralıkları"
 
-#: R/agreement.b.R
-msgid "Partially"
-msgstr ""
-
 #: R/enhancedROC.b.R
 msgid "Partition audit"
 msgstr "Bölümleme denetimi"
@@ -34854,6 +34971,18 @@ msgstr "Cezalandırılmış"
 #: R/agreement.b.R
 msgid "Penalized (CCC < 1 with bias)"
 msgstr ""
+
+#: R/lassologistic.b.R
+msgid ""
+"Penalized coefficients are shrunken toward zero and have no valid standard "
+"confidence intervals; they are omitted rather than shown as blanks. "
+"Bootstrap validation estimates optimism-corrected performance (AUC, Brier "
+"score, calibration slope), not coefficient uncertainty."
+msgstr ""
+"Cezalandırılmış katsayılar sıfıra doğru daraltılmıştır ve geçerli standart "
+"güven aralıkları yoktur; boş olarak gösterilmek yerine atlanmıştır. "
+"Bootstrap doğrulaması katsayı belirsizliğini değil, iyimserlik düzeltmeli "
+"performansı (AUC, Brier skoru, kalibrasyon eğimi) tahmin eder."
 
 #: R/nogoldstandard.b.R
 #: nogoldstandard/options/method/bayesian.title
@@ -35672,6 +35801,10 @@ msgstr "Pozitif bağımsız birimler"
 #: nogoldstandard/options/test5Positive.title
 msgid "Positive level"
 msgstr "Pozitif düzey"
+
+#: R/decisioncompare.b.R
+msgid "Positive Level May Be Inverted"
+msgstr "Pozitif Düzey Ters Olabilir"
 
 #: R/nogoldstandard.b.R
 msgid "Positive level not selected"
@@ -37369,6 +37502,8 @@ msgid "Proportions cannot be empty"
 msgstr "Oranlar boş olamaz"
 
 #: R/kappaSizeCI.b.R
+#: R/kappaSizeFixedN.b.R
+#: R/kappaSizePower.b.R
 msgid ""
 "Proportions must be fractions, not percentages: write 0.20, 0.80 rather than "
 "20, 80."
@@ -40587,6 +40722,16 @@ msgstr "Duyarlılık ve Özgüllük"
 #: enhancedROC/results/results/cutoffAnalysisPlot.description
 msgid "Sensitivity and specificity across cutoff values"
 msgstr "Kesme değerleri boyunca duyarlılık ve özgüllük"
+
+#: R/decisioncompare.b.R
+msgid ""
+"Sensitivity and specificity add up to less than 100% in this sample: a "
+"positive result was more common among reference-negative than among "
+"reference-positive cases. Check which level is selected as positive"
+msgstr ""
+"Bu örneklemde duyarlılık ve özgüllüğün toplamı %100'den küçüktür: pozitif "
+"sonuç, referans-negatif olgularda referans-pozitif olgulardan daha sıktı. "
+"Hangi düzeyin pozitif olarak seçildiğini kontrol edin"
 
 #: R/decision.b.R
 msgid "sensitivity and specificity are both 0.80 or above in this sample"
@@ -46856,17 +47001,6 @@ msgid ""
 "planning."
 msgstr ""
 
-#: R/enhancedROC.b.R
-msgid ""
-"The predicted risks of %1$s take only %2$s distinct values, too few for "
-"Hosmer-Lemeshow grouping, which needs at least %3$s risk groups. This "
-"happens when the marker has very few distinct values or is heavily tied."
-msgstr ""
-"%1$s öngörülen riskleri yalnızca %2$s farklı değer alıyor; bu sayı en az "
-"%3$s risk grubu gerektiren Hosmer-Lemeshow gruplaması için yetersizdir. Bu "
-"durum belirtecin çok az farklı değere sahip olduğu veya yoğun bağlar "
-"içerdiği durumlarda görülür."
-
 #: R/agreement.b.R
 msgid "The prediction rater {name} must also be selected under Raters."
 msgstr "Tahmin değerlendiricisi {name}, Değerlendiriciler altında da seçilmelidir."
@@ -49298,9 +49432,11 @@ msgstr "Bu aralık modelin üstün olmadığı bir boşluk içeriyor; eğriyi ok
 
 #: R/agreement.b.R
 msgid ""
-"This represents: Of all cases either rater called positive, what proportion "
-"did both raters agree were positive?"
+"This represents: of all the positive calls made by the two raters, what "
+"proportion were matched by a positive call from the other rater?"
 msgstr ""
+"Bunun anlamı: iki değerlendiricinin verdiği tüm pozitif kararların ne "
+"kadarına diğer değerlendirici de pozitif kararla karşılık verdi?"
 
 #: R/agreement.b.R
 msgid ""
@@ -49681,6 +49817,17 @@ msgstr ""
 #: R/decisioncompare.b.R
 msgid "Tied Descriptive Ranking"
 msgstr "Eşit Betimsel Sıralama"
+
+#: R/enhancedROC.b.R
+msgid ""
+"Ties in the predicted risks of %1$s leave only %2$s risk group(s) for the "
+"Hosmer-Lemeshow test, which needs at least %3$s. This happens when the "
+"marker has very few distinct values or is heavily tied."
+msgstr ""
+"%1$s öngörülen risklerindeki bağlar, Hosmer-Lemeshow testi için yalnızca "
+"%2$s risk grubu bırakıyor; test en az %3$s grup gerektirir. Bu durum "
+"belirtecin çok az farklı değere sahip olduğu veya yoğun bağlar içerdiği "
+"durumlarda görülür."
 
 #: agreement/results/maxwellREGroup/interIntraRaterIntraTable.columns.title
 msgid "Time Points"
@@ -51028,10 +51175,6 @@ msgid "Values outside 0 to 1 are not probabilities"
 msgstr "0 ile 1 aralığı dışındaki değerler olasılık değildir"
 
 #: R/agreement.b.R
-msgid "variability in agreement"
-msgstr "uyumda değişkenlik"
-
-#: R/agreement.b.R
 msgid "variability in correlation"
 msgstr "korelasyonda değişkenlik"
 
@@ -51530,7 +51673,7 @@ msgstr "Yanlış pozitifin maliyetini yanlış negatifin maliyetiyle karşılaş
 
 #: R/agreement.b.R
 msgid "Weight"
-msgstr ""
+msgstr "Ağırlık"
 
 #: enhancedROC/results/results/multiClassAverage.columns.title
 msgid "Weighted AUC"

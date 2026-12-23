@@ -114,7 +114,15 @@ utils::globalVariables(c(
             v <- gsub("{", "(", v, fixed = TRUE)
             gsub("}", ")", v, fixed = TRUE)
         })
-        return(do.call(jmvcore::format, c(list(.format_string), values)))
+    }
+
+    # jmvcore::format() does not recognise a placeholder whose name contains an
+    # underscore: "{min_mean}" is left in the text as typed, with no warning. Fill those
+    # here (after the brace neutralising above, so a value cannot open a new placeholder).
+    for (nm in grep("_", names(values), fixed = TRUE, value = TRUE)) {
+        .format_string <- gsub(paste0("{", nm, "}"), paste(as.character(values[[nm]]), collapse = ", "),
+                               .format_string, fixed = TRUE)
+        values[[nm]] <- NULL
     }
 
     do.call(jmvcore::format, c(list(.format_string), values))
@@ -311,4 +319,25 @@ NULL
     x <- as.character(x)
     if (note) x <- chartr("[]", "()", x)
     gsub("<([A-Za-z/!?])", "< \\1", x)
+}
+# .rocLabel() for everything an analysis displays: each item title, column title and text cell under
+# `item`. Call it once from on.exit() in .run(), on self$results: labels then stay raw while the
+# analysis computes and matches on them. Only for analyses that put no markup in cells or titles.
+.safeResultLabels <- function(item) {
+    fix <- function(x, set) if (is.character(x) && length(x) == 1L && !is.na(x)) {
+        safe <- .rocLabel(x, note = FALSE)
+        if (!identical(safe, x)) set(safe)
+    }
+    fix(item$title, item$setTitle)
+    if (inherits(item, "Table")) {
+        for (col in item$columns) {
+            fix(col$title, col$setTitle)
+            fix(col$superTitle, col$setSuperTitle)
+            # Assigned, not setCell(): that would drop the cell's footnotes.
+            for (cell in col$cells) fix(cell$value, function(v) cell$value <- v)
+        }
+    } else if (inherits(item, "Group") || inherits(item, "Array")) {
+        for (child in item$items) .safeResultLabels(child)
+    }
+    invisible(NULL)
 }

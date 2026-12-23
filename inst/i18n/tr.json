@@ -166,6 +166,9 @@
             "{label} ({var} = {level})": [
                 "{label} ({var} = {level})"
             ],
+            "{label}. The raters gave the same rating to every case, so there is no residual variance and the F test is undefined.": [
+                "{label}. Değerlendiriciler her olguya aynı puanı verdiğinden artık varyans yoktur ve F testi tanımsızdır."
+            ],
             "{level} (inferred: the only other level)": [
                 "{level} (çıkarımlandı: diğer tek düzey)"
             ],
@@ -856,8 +859,8 @@
             "{tag1}Clinical Impact:{tag2} Low PSA would be concerning (missed cancers), but here PSA is excellent.": [
                 ""
             ],
-            "{tag1}Clinical Impact:{tag2} This is acceptable since 2+ cases undergo reflex FISH anyway. The important reliability is distinguishing clear negative (0) from clear positive (3+).": [
-                "{tag1}Klinik Etki:{tag2} 2+ olgulara zaten refleks FISH yapıldığı için bu kabul edilebilir. Önemli olan güvenilirlik, açık negatifi (0) açık pozitiften (3+) ayırmaktır."
+            "{tag1}Clinical Impact:{tag2} Reflex ISH limits the harm of disagreement on 2+. The boundary between 0 and 1+ still matters: HER2-low and HER2-ultralow breast cancers can be eligible for trastuzumab deruxtecan, so a slip at that boundary can change treatment.": [
+                "{tag1}Klinik Etki:{tag2} Refleks ISH, 2+ üzerindeki uyumsuzluğun zararını sınırlar. 0 ile 1+ arasındaki sınır yine de önemlidir: HER2-düşük ve HER2-ultra düşük meme kanserleri trastuzumab derukstekan için uygun olabilir; bu nedenle bu sınırdaki bir kayma tedaviyi değiştirebilir."
             ],
             "{tag1}Clinical importance:{tag2} Reliable staging determines antiviral treatment eligibility": [
                 ""
@@ -883,8 +886,8 @@
             "{tag1}Clinical Interpretation:{tag2} Individual consistency across the shift is substantial to\n                            almost perfect ({tag3} 0.76-0.91). The pooled inter-rater row mixes Hour 0 and Hour 8 reads, so it\n                            cannot show whether group agreement fell over the shift; for that, run the analysis once on the five\n                            Hour 0 columns and once on the five Hour 8 columns and compare the two kappas with their intervals.": [
                 ""
             ],
-            "{tag1}Clinical Interpretation:{tag2} Individual consistency between glass and digital\n                            platforms is good to excellent by the Koo {tag3} Li (2016) bands (ICC 0.78-0.91), and inter-rater\n                            reliability is good (ICC=0.82). An ICC is the share of the total variance that sits between\n                            cases, so a high value does not exclude a systematic offset between platforms: adding a constant\n                            to every WSI count leaves the between-case variance untouched and the ICC barely moves. The\n                            Bland-Altman Statistics table in this analysis is where such an offset shows up, as the Mean\n                            Difference, with the Lower and Upper limits of agreement giving the spread of individual\n                            case differences around it.": [
-                ""
+            "{tag1}Clinical Interpretation:{tag2} Individual consistency between glass and digital\n                            platforms is good to excellent by the Koo {tag3} Li (2016) bands (ICC 0.78-0.91), and inter-rater\n                            reliability is good (ICC=0.82). A high ICC does not exclude a systematic offset between platforms.\n                            ICC(2,1) measures absolute agreement, so a constant added to every WSI count lowers it, but\n                            the drop is small when cases differ widely, and the ICC does not show the direction or the\n                            size of the offset. The Bland-Altman Statistics table in this analysis does: the Mean\n                            Difference is the offset, and the Lower and Upper limits of agreement give the spread of\n                            individual case differences around it.": [
+                "{tag1}Klinik Yorum:{tag2} Cam ve dijital platformlar arasındaki bireysel tutarlılık Koo {tag3} Li (2016) bantlarına göre iyi ile mükemmel arasındadır (ICC 0.78-0.91) ve değerlendiriciler arası güvenilirlik iyidir (ICC=0.82). Yüksek bir ICC, platformlar arasında sistematik bir kaymayı dışlamaz. ICC(2,1) mutlak uyumu ölçer; dolayısıyla her WSI sayımına eklenen bir sabit onu düşürür, ancak olgular birbirinden çok farklı olduğunda bu düşüş küçüktür ve ICC kaymanın yönünü veya büyüklüğünü göstermez. Bu analizdeki Bland-Altman İstatistikleri tablosu bunu gösterir: Ortalama Fark kaymanın kendisidir; Alt ve Üst uyum sınırları ise bu fark etrafında tek tek olgu farklarının yayılımını verir."
             ],
             "{tag1}Clinical Interpretation:{tag2} Individual reproducibility is good to excellent\n                            (ICC 0.79-0.92) and inter-rater reliability is good (ICC=0.81). Each intra-rater ICC rests on 60\n                            cases read twice, and its precision is set by that case count, not by how many scorers took part;\n                            all four are point estimates carrying sampling error, so the ordering among scorers is not\n                            established by the point estimates alone.": [
                 ""
@@ -964,8 +967,8 @@
             "{tag1}Confidence intervals:{tag2} Calculated using Fisher's Z-transformation": [
                 ""
             ],
-            "{tag1}Confidence Intervals:{tag2} Wilson score method (recommended for proportions)": [
-                ""
+            "{tag1}Confidence Intervals:{tag2} the bootstrap is recommended; the Wilson interval is an approximation, because specific agreement is not a simple proportion of cases": [
+                "{tag1}Güven Aralıkları:{tag2} bootstrap önerilir; Wilson aralığı bir yaklaşımdır, çünkü özgül uyum olguların basit bir oranı değildir"
             ],
             "{tag1}Confusion matrix:{tag2} Shows specific disagreement patterns": [
                 ""
@@ -1387,8 +1390,8 @@
             "{tag1}Interpretation:{tag2} Both pathologists recognize severity trajectory; category-specific calibration may still be needed": [
                 ""
             ],
-            "{tag1}Interpretation:{tag2} Excellent agreement on clinically critical categories (0 = no treatment, 3+ = treatment), but poor agreement on equivocal 2+ which requires FISH testing.": [
-                "{tag1}Yorum:{tag2} Klinik açıdan kritik kategorilerde (0 = tedavi yok, 3+ = tedavi) mükemmel uyum, ancak FISH testi gerektiren şüpheli 2+ için zayıf uyum."
+            "{tag1}Interpretation:{tag2} Excellent agreement at the two ends of the scale (0 and 3+), but poor agreement on 1+ and 2+.": [
+                "{tag1}Yorum:{tag2} Ölçeğin iki ucunda (0 ve 3+) mükemmel uyum, ancak 1+ ve 2+ için zayıf uyum."
             ],
             "{tag1}Interpretation:{tag2} Low intra-rater reliability suggests measurement unreliability; low inter-rater\n                            reliability suggests raters disagree on criteria": [
                 ""
@@ -1759,11 +1762,11 @@
             "{tag1}Overall ICC(2,1) and ICC(2,k){tag2}: within-cluster absolute-agreement reliability of one rater and of the mean of the raters, from a linear mixed model; intraclass correlations, not kappas": [
                 ""
             ],
-            "{tag1}Overall Kappa:{tag2} 0.82 (substantial agreement)": [
-                ""
+            "{tag1}Overall Kappa:{tag2} 0.73 (substantial agreement)": [
+                "{tag1}Genel Kappa:{tag2} 0.73 (önemli düzeyde uyum)"
             ],
-            "{tag1}Overall Weighted Kappa:{tag2} 0.68 (moderate)": [
-                ""
+            "{tag1}Overall Weighted Kappa:{tag2} 0.83 (almost perfect)": [
+                "{tag1}Genel Ağırlıklı Kappa:{tag2} 0.83 (neredeyse mükemmel)"
             ],
             "{tag1}p {tag2} 0.05:{tag3} Significant shift - pathologist now uses {tag4}quiescent{tag5} more and {tag6}mild{tag7} less frequently": [
                 ""
@@ -1936,8 +1939,8 @@
             "{tag1}Random share = random disagreement / (systematic + random disagreement){tag2}, from 0 (all disagreement is systematic) to 1 (all of it is random).\n                        This table used to be labeled \"Maxwell's RE\"; Maxwell's (1977) random-error coefficient is a different statistic for dichotomous ratings and is not what is computed here.": [
                 ""
             ],
-            "{tag1}Range restriction:{tag2} Limited measurement range can artificially inflate CCC": [
-                ""
+            "{tag1}Range restriction:{tag2} A narrow measurement range lowers CCC even when the differences between methods stay just as small": [
+                "{tag1}Aralık kısıtlılığı:{tag2} Dar bir ölçüm aralığı, yöntemler arasındaki farklar aynı küçüklükte kalsa bile CCC değerini düşürür"
             ],
             "{tag1}Ranked data{tag2} - When raters rank cases from best to worst, or by priority": [
                 ""
@@ -2014,9 +2017,6 @@
             "{tag1}Reference:{tag2} Light, R. J. (1971). Measures of response agreement for qualitative data: Some generalizations and alternatives.\n                        {tag3}Psychological Bulletin{tag4}, 76(5), 365-377.": [
                 ""
             ],
-            "{tag1}Reference:{tag2} Ottl et al. (2025) used concordance F1 for HER2 scoring\n                    evaluation with multiple annotators.": [
-                ""
-            ],
             "{tag1}Reference:{tag2} Pearson, K. (1895). Note on regression and inheritance in the case of two parents.\n                        {tag3}Proceedings of the Royal Society of London{tag4}, 58, 240-242.": [
                 ""
             ],
@@ -2044,8 +2044,8 @@
             "{tag1}Requirements:{tag2}": [
                 ""
             ],
-            "{tag1}Result: p {tag2} 0.001{tag3} - when these two disagree, B is almost always the\n                        higher scorer. That is a directional difference worth a calibration session.": [
-                ""
+            "{tag1}Result: p = 0.005{tag2} - when these two disagree, B is almost always the\n                        higher scorer. That is a directional difference worth a calibration session.": [
+                "{tag1}Sonuç: p = 0.005{tag2} - bu iki değerlendirici anlaşamadığında daha yüksek puanı neredeyse her zaman B verir. Bu, bir kalibrasyon oturumuna değer yönlü bir farktır."
             ],
             "{tag1}Result:{tag2} If TDI = 3.8 mm and its upper bound is also below 5 mm → {tag3}observed criterion met{tag4}": [
                 ""
@@ -2560,8 +2560,8 @@
             "{tag1}What the numbers do and do not report:{tag2} the 3.2 mm is an average difference over\n                            200 cases and says nothing about how far a single case can be off - the Bland-Altman limits of\n                            agreement in this analysis carry that spread. Because C{tag3}b{tag4} is not the only shortfall,\n                            subtracting the average offset would leave the two measurements still disagreeing.": [
                 ""
             ],
-            "{tag1}What these ICCs cover:{tag2} how consistently each pathologist reproduced their own\n                            mitotic count across the two platforms, and how consistently the four ranked the same cases, in\n                            this one cohort. They carry no information about the size of any glass-to-WSI offset, nor about\n                            behavior at the mitotic-count thresholds that change grade - the Bland-Altman output and\n                            agreement measured at those thresholds are the parts of this analysis that address those.": [
-                ""
+            "{tag1}What these ICCs cover:{tag2} how consistently each pathologist reproduced their own\n                            mitotic count across the two platforms, and how closely the four agreed on the same cases, in\n                            this one cohort. They do not show the size of any glass-to-WSI offset, nor the\n                            behavior at the mitotic-count thresholds that change grade - the Bland-Altman output and\n                            agreement measured at those thresholds are the parts of this analysis that address those.": [
+                "{tag1}Bu ICC değerlerinin kapsamı:{tag2} bu tek kohortta her patoloğun iki platformda kendi mitoz sayımını ne kadar tutarlı yinelediği ve dört patoloğun aynı olgularda ne kadar yakın uyum gösterdiği. Cam ile WSI arasındaki herhangi bir kaymanın büyüklüğünü veya dereceyi değiştiren mitoz sayısı eşiklerindeki davranışı göstermezler - bunları bu analizde Bland-Altman çıktısı ve bu eşiklerde ölçülen uyum ele alır."
             ],
             "{tag1}What this analysis does:{tag2}": [
                 ""
@@ -2631,6 +2631,9 @@
             ],
             "{test} classifies worse than chance in this sample, beyond sampling variation: Youden's J = {youden} (Agresti-Caffo 95% CI {lower} to {upper}) on the {n} complete cases analyzed here. Its sensitivity and specificity add up to less than 1, so calling its other level positive would do better; this is the signature of a reversed positive level. Check the level chosen as positive for {test} and for the reference standard before interpreting any of these results.": [
                 "{test} bu örneklemde, örnekleme değişkenliğinin ötesinde, şanstan daha kötü sınıflandırıyor: burada analiz edilen {n} eksiksiz olguda Youden J = {youden} (Agresti-Caffo %95 GA {lower} ila {upper}). Duyarlılık ve özgüllüğünün toplamı 1'den küçüktür, dolayısıyla diğer düzeyini pozitif saymak daha iyi sonuç verirdi; bu, ters çevrilmiş bir pozitif düzeyin işaretidir. Bu sonuçlardan herhangi birini yorumlamadan önce {test} ve referans standart için pozitif olarak seçilen düzeyi kontrol edin."
+            ],
+            "{test} classifies worse than chance in this sample, beyond sampling variation: Youden's J = {youden} (Agresti-Caffo 95% CI {lower} to {upper}). Its sensitivity and specificity add up to less than 1, the signature of a reversed positive level. Check the level chosen as positive for {test} and for the reference before interpreting or ranking these results.": [
+                "{test} bu örneklemde, örnekleme değişkenliğinin ötesinde, şanstan daha kötü sınıflandırıyor: Youden J = {youden} (Agresti-Caffo %95 GA {lower} ila {upper}). Duyarlılık ve özgüllüğünün toplamı 1'den küçüktür; bu, ters çevrilmiş bir pozitif düzeyin işaretidir. Bu sonuçları yorumlamadan veya sıralamadan önce {test} ve referans için pozitif olarak seçilen düzeyi kontrol edin."
             ],
             "{test} Has No Positive Results": [
                 "{test} İçin Pozitif Sonuç Yok"
@@ -4072,14 +4075,17 @@
             "A blank likelihood ratio is not estimable from these counts: its denominator count is zero, so it would be infinite, and the continuity correction (0.5 added to every cell) would not keep it above 1. Read the sensitivity and specificity with their confidence intervals instead.": [
                 "Boş bir olabilirlik oranı bu sayımlardan tahmin edilemez: payda sayımı sıfır olduğundan sonsuz olurdu ve süreklilik düzeltmesi (her hücreye 0.5 eklenmesi) onu 1'in üzerinde tutmazdı. Bunun yerine duyarlılık ve özgüllüğü güven aralıklarıyla birlikte okuyun."
             ],
-            "A blank rate is not estimable in that subgroup: its denominator is zero (no reference-positive cases for sensitivity, no reference-negative cases for specificity, no positive or no negative results for PPV or NPV).": [
-                "Boş bir oran o alt grupta tahmin edilemez: paydası sıfırdır (duyarlılık için referans-pozitif olgu, özgüllük için referans-negatif olgu, PPV veya NPV için pozitif ya da negatif sonuç yoktur)."
+            "A blank rate is not estimable in that subgroup: its denominator is zero (no reference-positive cases for sensitivity, no reference-negative cases for specificity, no positive or no negative results for PPV or NPV). PPV and NPV are also blank in a subgroup with only one reference class, where they would be 0 or 1 whatever the test does.": [
+                "Boş bir oran o alt grupta tahmin edilemez: paydası sıfırdır (duyarlılık için referans-pozitif olgu, özgüllük için referans-negatif olgu, PPV veya NPV için pozitif ya da negatif sonuç yoktur). PPV ve NPV, yalnızca tek bir referans sınıfı bulunan alt grupta da boş bırakılır; orada test ne yaparsa yapsın 0 veya 1 olurlardı."
             ],
             "A blank ratio is not estimable from these counts: its denominator count is zero, so it would be infinite, and the continuity correction (0.5 added to every cell) would not keep it above 1.": [
                 "Boş bir oran bu sayımlardan tahmin edilemez: payda sayımı sıfır olduğundan sonsuz olurdu ve süreklilik düzeltmesi (her hücreye 0.5 eklenmesi) onu 1'in üzerinde tutmazdı."
             ],
             "A blank row is not estimable: its denominator is zero (for example, no positive results for the positive predictive value and false discovery rate).": [
                 "Boş bir satır tahmin edilemez: paydası sıfırdır (örneğin pozitif öngörü değeri ve yanlış keşif oranı için hiç pozitif sonuç yoktur)."
+            ],
+            "A blank Youden-reference cell means that no finite cutoff classified better than chance in the selected direction, in the sample or at that limit of the bootstrap distribution.": [
+                "Boş bir Youden referans hücresi, örneklemde veya bootstrap dağılımının o sınırında, seçilen yönde hiçbir sonlu kesim değerinin şanstan daha iyi sınıflandırmadığı anlamına gelir."
             ],
             "A bound at or below zero means this many subjects cannot rule out agreement no better than chance.": [
                 "Sıfır veya altında bir sınır, bu sayıda olgunun şansa bağlı uyumdan daha iyisini dışlayamayacağı anlamına gelir."
@@ -4388,7 +4394,7 @@
                 "Kendall'ın W Katsayısı Hakkında"
             ],
             "About Krippendorff's Alpha": [
-                "Krippendorff'un Alfasu Hakkında"
+                "Krippendorff'un Alfası Hakkında"
             ],
             "About Light's Kappa": [
                 "Light'ın Kappası Hakkında"
@@ -4748,7 +4754,7 @@
                 "Landis &amp; Koch ölçeğinde uyum önemli düzeyde veya daha yüksektir - bu ifade sayının büyüklüğünü etiketler, belirli bir kullanım hakkında bir hüküm değildir. Kappa şans düzeltmeli bir ölçüttür, dolayısıyla değerlendiricilerin eşleştiği olguların payı değildir: bu pay yukarıda gösterilen Uyum % değeridir ve üç veya daha fazla değerlendirici olduğunda bu sütun yalnızca HEPSİNİN eşleştiği olguları sayar; bu değer kappanın altında kalabilir."
             ],
             "Agreement Level": [
-                ""
+                "Uyum Düzeyi"
             ],
             "Agreement Metric": [
                 "Uyum Metriği"
@@ -4999,6 +5005,9 @@
             "An apparent AUC of 1.000 means the selected predictors separate the two classes completely in this dataset. Sensitivity, specificity, accuracy, precision and F1 of 1.000 describe the rows the model was fitted to, not future patients, and the confidence interval collapses to a single point rather than indicating precision. Complete separation also makes the coefficients themselves unstable. Enable bootstrap validation for an optimism-corrected estimate, and treat external validation as mandatory before any clinical use.": [
                 "1.000 görünürde EAA, seçilen tahmin edicilerin bu veri setinde iki sınıfı tamamen ayırdığı anlamına gelir. 1.000 duyarlılık, özgüllük, doğruluk, kesinlik ve F1, gelecekteki hastaları değil, modelin uyarlandığı satırları tanımlar ve güven aralığı kesinliği belirtmek yerine tek bir noktaya çöker. Tam ayrım katsayıların kendisini de kararsız hale getirir. İyimserlik düzeltmeli bir tahmin için bootstrap doğrulamasını etkinleştirin ve herhangi bir klinik kullanımdan önce harici doğrulamayı zorunlu olarak ele alın."
             ],
+            "An average-rating ICC has no lower limit of -1. A value this low means that ratings of the same case differ more than ratings of different cases. Treat it as no reliability, and check whether one rater's scale is reversed.": [
+                "Ortalama puan ICC değerinin -1 gibi bir alt sınırı yoktur. Bu kadar düşük bir değer, aynı olguya verilen puanların farklı olgulara verilen puanlardan daha çok farklılaştığı anlamına gelir. Bunu güvenilirlik yok şeklinde yorumlayın ve değerlendiricilerden birinin ölçeğinin ters olup olmadığını kontrol edin."
+            ],
             "An empty cell means the quantity is undefined for that class, not zero: F1 is 2TP / (2TP + FP + FN), so it is undefined only when the class was neither predicted nor present in the references; otherwise its strict F1 is 0 so the relative change has no base, or the two F1 columns rest on different case sets - concordance F1 uses every valid case, strict F1 only the cases with a resolved reference consensus - which leaves their ratio meaningless. Relative F1 Change is (concordance F1 - strict F1) / strict F1, a relative change; the accuracy rows above report an absolute gap in percentage points instead.": [
                 "Boş bir hücre, o sınıf için niceliğin sıfır olduğunu değil, tanımsız olduğunu gösterir: F1 skoru 2TP / (2TP + FP + FN) olduğundan, yalnızca sınıf ne tahmin edilmiş ne de referanslarda bulunuyorsa tanımsızdır; aksi halde ya katı F1 skoru 0'dır, bu yüzden göreli değişimin bir tabanı yoktur, ya da iki F1 sütunu farklı olgu kümelerine dayanır - uyum F1 skoru her geçerli olguyu, katı F1 skoru ise yalnızca kesinleşmiş bir referans uzlaşısı olan olguları kullanır - ve bu da oranlarını anlamsız kılar. Göreli F1 Değişimi, (uyum F1 - katı F1) / katı F1 olarak hesaplanan göreli bir değişimdir; yukarıdaki doğruluk satırları ise bunun yerine yüzde puan cinsinden mutlak bir farkı raporlar."
             ],
@@ -5022,6 +5031,9 @@
             ],
             "An imperfect reference standard can bias every estimated measure; document its limitations and consider latent-class, composite-reference, or sensitivity-analysis methods where appropriate. Avoid discrepant resolution, which can severely inflate estimated sensitivity and specificity.": [
                 "Kusurlu bir referans standart tahmin edilen her ölçütü yanlı hale getirebilir; sınırlılıklarını belgelendirin ve uygun olduğunda gizli sınıf, bileşik referans veya duyarlılık analizi yöntemlerini değerlendirin. Tahmin edilen duyarlılık ve özgüllüğü ciddi biçimde şişirebilen uyuşmazlık çözümleme (discrepant resolution) yönteminden kaçının."
+            ],
+            "An interval is left blank where every case gave the same difference from the colleagues, or only one case was read: there is no spread to estimate it from.": [
+                "Her olgu meslektaşlardan aynı farkı verdiğinde veya yalnızca bir olgu okunduğunda aralık boş bırakılır: aralığı tahmin edecek bir yayılım yoktur."
             ],
             "An original-data cross-tabulation would exceed 10,000 cells. The original-data display was omitted; diagnostic estimates and comparisons are unaffected.": [
                 "Özgün veriler için bir çapraz tablo 10.000 hücreyi aşacağından özgün veri gösterimi atlandı; tanısal tahminler ve karşılaştırmalar etkilenmez."
@@ -7891,11 +7903,17 @@
             "Consider enriching the case series so the rare finding is more common (the calculation assumes the stated prevalence), or planning a larger study.": [
                 "Nadir bulgunun daha sık görülmesi için olgu serisini zenginleştirmeyi (hesaplama belirtilen prevalansı varsayar) veya daha büyük bir çalışma planlamayı düşünün."
             ],
+            "Consider enrolling more subjects.": [
+                "Daha fazla olgu almayı düşünün."
+            ],
             "Consider how prevalence affects the positive predictive value.": [
                 "Prevalansın pozitif öngörü değerini nasıl etkilediğini göz önünde bulundurun."
             ],
             "Consider likelihood ratios for clinical decision-making.": [
                 "Klinik karar verirken olabilirlik oranlarını göz önünde bulundurun."
+            ],
+            "Consider planning a larger study.": [
+                "Daha büyük bir çalışma planlamayı düşünün."
             ],
             "Consider using fewer raters, or recruiting more subjects than the figure shown.": [
                 "Daha az değerlendirici kullanmayı veya gösterilen sayıdan daha fazla olgu almayı düşünün."
@@ -7905,9 +7923,6 @@
             ],
             "Considerations": [
                 ""
-            ],
-            "consistent agreement": [
-                "tutarlı uyum"
             ],
             "consistent correlation": [
                 "tutarlı korelasyon"
@@ -10442,7 +10457,7 @@
                 "Saptanan pozitif başına işaretlenen"
             ],
             "Fleiss' Kappa": [
-                ""
+                "Fleiss Kappa"
             ],
             "Fleiss' Kappa (3+ raters)": [
                 "Fleiss Kappası (3+ değerlendirici)"
@@ -11848,6 +11863,12 @@
             "Interpretation: %1$s (Mean ρ = %2$.3f). Pairwise correlations range from %3$.3f to %4$.3f, indicating %5$s among rater pairs. High positive correlations indicate raters rank cases similarly. The pairwise values are called consistent when they span less than 0.20; that cut-off is this module's display convention, not a published rule.": [
                 "Yorum: %1$s (Ortalama ρ = %2$.3f). İkili korelasyonlar %3$.3f ile %4$.3f arasında değişmektedir; bu, değerlendirici çiftleri arasında %5$s olduğunu gösterir. Yüksek pozitif korelasyonlar değerlendiricilerin olguları benzer şekilde sıraladığını gösterir. İkili değerlerin yayıldığı aralık 0.20'den küçük olduğunda bu değerler tutarlı olarak nitelendirilir; bu kesim noktası yayımlanmış bir kural değil, bu modülün gösterim kuralıdır."
             ],
+            "Interpretation: %1$s (r = %2$.3f, one rater pair). Correlation measures linear association, not absolute agreement.": [
+                "Yorum: %1$s (r = %2$.3f, tek değerlendirici çifti). Korelasyon doğrusal ilişkiyi ölçer, mutlak uyumu değil."
+            ],
+            "Interpretation: %1$s (rho = %2$.3f, one rater pair). The correlation shows whether the raters rank cases similarly, not whether they give the same rating.": [
+                "Yorum: %1$s (rho = %2$.3f, tek değerlendirici çifti). Korelasyon, değerlendiricilerin olguları benzer şekilde sıralayıp sıralamadığını gösterir; aynı puanı verip vermediklerini göstermez."
+            ],
             "Interpretation: %1$s on the point estimate (Koo & Li, 2016). Koo & Li grade the confidence interval, and the %2$d%% interval runs from %3$.3f (%4$s) to %5$.3f (%6$s), so the data are consistent with anything in that range. Consider using Bland-Altman plot for visual assessment of agreement.": [
                 "Yorum: nokta tahmini üzerinden %1$s (Koo & Li, 2016). Koo & Li sınıflandırmayı güven aralığı üzerinden yapar; %%%2$d aralığı %3$.3f (%4$s) ile %5$.3f (%6$s) arasında uzanır, dolayısıyla veriler bu aralıktaki her değerle bağdaşır. Uyumun görsel değerlendirmesi için Bland-Altman grafiğini kullanmayı düşünün."
             ],
@@ -12296,7 +12317,7 @@
                 ""
             ],
             "Krippendorff's Alpha": [
-                "Krippendorff Alfasu"
+                "Krippendorff Alfası"
             ],
             "Krippendorff's alpha": [
                 "Krippendorff alfası"
@@ -12305,7 +12326,7 @@
                 "Krippendorff Alfası ({method})"
             ],
             "Krippendorff's Alpha (Any Data Type)": [
-                "Krippendorff Alfasu (Her Tür Veri)"
+                "Krippendorff Alfası (Her Tür Veri)"
             ],
             "Krippendorff's Alpha (Missing Data/Flexible)": [
                 ""
@@ -12323,7 +12344,7 @@
                 "Krippendorff alfası burada tanımlı değildir: tüm değerlendirmeler aynı kategoridedir, dolayısıyla değerlendiricilerin üzerinde uyum ya da uyuşmazlık gösterebileceği bir değişkenlik yoktur. Bu mükemmel uyum değildir - seçilebilecek ikinci bir kategori hiçbir zaman mevcut olmamıştır."
             ],
             "Krippendorff's Alpha Results": [
-                "Krippendorff Alfasu Sonuçları"
+                "Krippendorff Alfası Sonuçları"
             ],
             "Krippendorff's Alpha vs Other Measures": [
                 ""
@@ -12372,9 +12393,6 @@
             ],
             "LASSO (L1)": [
                 "LASSO (L1)"
-            ],
-            "LASSO coefficients are penalized (shrunken) and have no valid standard confidence intervals; they are omitted rather than shown as blanks. Bootstrap validation estimates optimism-corrected performance (AUC, Brier score, calibration slope), not coefficient uncertainty.": [
-                "LASSO katsayıları cezalandırılmıştır (daraltılmıştır) ve geçerli standart güven aralıkları yoktur; boş olarak gösterilmek yerine atlanmıştır. Bootstrap doğrulaması katsayı belirsizliğini değil, iyimserlik düzeltmeli performansı (AUC, Brier skoru, kalibrasyon eğimi) tahmin eder."
             ],
             "LASSO Logistic": [
                 "LASSO Lojistik"
@@ -12501,6 +12519,9 @@
             ],
             "Light's kappa is an alternative agreement measure for {tag1}3 or more raters{tag2}.\n                        It calculates the {tag3}average of all pairwise kappas{tag4} between raters.": [
                 ""
+            ],
+            "Light's kappa is not estimable: every rating is the same category, so agreement expected by chance is already 100% and kappa is 0 divided by 0.": [
+                "Light kappası tahmin edilemez: tüm puanlar aynı kategoridedir; bu nedenle şansla beklenen uyum zaten %100 olur ve kappa 0 bölü 0 olur."
             ],
             "Light's kappa requires at least 3 raters. You have selected only 2 raters. Use Cohen's kappa instead.": [
                 "Light'ın kappası en az 3 değerlendirici gerektirir. Yalnızca 2 değerlendirici seçtiniz. Bunun yerine Cohen'in kappasını kullanın."
@@ -14440,6 +14461,9 @@
             "No example": [
                 "Örnek yok"
             ],
+            "No false positive was observed, so the likelihood ratio for positive results is infinite in the observed counts; the value given was computed after adding 0.5 to every cell of the 2x2 table.": [
+                "Hiç yanlış pozitif gözlenmedi; bu nedenle pozitif sonuçlar için olabilirlik oranı gözlenen sayımlarda sonsuzdur; verilen değer, 2x2 tablonun her hücresine 0.5 eklendikten sonra hesaplanmıştır."
+            ],
             "No finite limit: the interval is unbounded on this side.": [
                 "Sonlu sınır yok: aralık bu tarafta sınırsızdır."
             ],
@@ -14673,6 +14697,9 @@
             ],
             "No threshold separates the groups better than chance in the direction used.": [
                 "Kullanılan yönde hiçbir eşik grupları şanstan daha iyi ayıramıyor."
+            ],
+            "No true negative was observed, so the likelihood ratio for negative results is infinite in the observed counts; the value given was computed after adding 0.5 to every cell of the 2x2 table.": [
+                "Hiç gerçek negatif gözlenmedi; bu nedenle negatif sonuçlar için olabilirlik oranı gözlenen sayımlarda sonsuzdur; verilen değer, 2x2 tablonun her hücresine 0.5 eklendikten sonra hesaplanmıştır."
             ],
             "No usable cut-point exists for this marker in the classification direction currently selected: no threshold separates the groups better than chance. First check Positive Class: is %1$s the level that means the condition is present? Only if it is, check Classification Direction. The AUC and its confidence interval in the Area Under the ROC Curve table are unaffected.": [
                 "Seçili sınıflandırma yönünde bu belirteç için kullanılabilir bir kesim noktası yoktur: hiçbir eşik grupları şanstan daha iyi ayırmaz. Önce Pozitif Sınıfı kontrol edin: %1$s, durumun varlığını belirten düzey mi? Yalnızca öyleyse Sınıflandırma Yönünü kontrol edin. ROC Eğrisi Altında Kalan Alan tablosundaki AUC ve güven aralığı etkilenmez."
@@ -15910,6 +15937,9 @@
             "PABAK uses q = %1$d, the number of distinct categories observed across the two raters (which exceeds the %2$d categories declared on a single variable).": [
                 "PABAK, iki değerlendirici genelinde gözlenen farklı kategori sayısı olan q = %1$d değerini kullanır (bu sayı tek bir değişkende bildirilen %2$d kategoriden fazladır)."
             ],
+            "PABAK uses q = %d, the number of categories defined on the rating scale; only one of them occurs in these data.": [
+                "PABAK q = %d kullanır; bu, puanlama ölçeğinde tanımlı kategori sayısıdır; bu verilerde bunlardan yalnızca biri görülmektedir."
+            ],
             "PABAK uses q = %d, the number of categories defined on the rating scale.": [
                 "PABAK, değerlendirme ölçeğinde tanımlı kategori sayısı olan q = %d değerini kullanır."
             ],
@@ -16090,9 +16120,6 @@
             "Partial confidence intervals with population prevalence": [
                 "Toplum prevalansı ile kısmi güven aralıkları"
             ],
-            "Partially": [
-                ""
-            ],
             "Partition audit": [
                 "Bölümleme denetimi"
             ],
@@ -16266,6 +16293,9 @@
             ],
             "Penalized (CCC < 1 with bias)": [
                 ""
+            ],
+            "Penalized coefficients are shrunken toward zero and have no valid standard confidence intervals; they are omitted rather than shown as blanks. Bootstrap validation estimates optimism-corrected performance (AUC, Brier score, calibration slope), not coefficient uncertainty.": [
+                "Cezalandırılmış katsayılar sıfıra doğru daraltılmıştır ve geçerli standart güven aralıkları yoktur; boş olarak gösterilmek yerine atlanmıştır. Bootstrap doğrulaması katsayı belirsizliğini değil, iyimserlik düzeltmeli performansı (AUC, Brier skoru, kalibrasyon eğimi) tahmin eder."
             ],
             "Penalized EM (MAP-like; fixed priors; 3+ tests)": [
                 "Cezalandırılmış EM (MAP benzeri; sabit öncüller; 3+ test)"
@@ -16683,6 +16713,9 @@
             ],
             "Positive level": [
                 "Pozitif düzey"
+            ],
+            "Positive Level May Be Inverted": [
+                "Pozitif Düzey Ters Olabilir"
             ],
             "Positive level not selected": [
                 "Pozitif düzey seçilmedi"
@@ -19167,6 +19200,9 @@
             ],
             "Sensitivity and specificity across cutoff values": [
                 "Kesme değerleri boyunca duyarlılık ve özgüllük"
+            ],
+            "Sensitivity and specificity add up to less than 100% in this sample: a positive result was more common among reference-negative than among reference-positive cases. Check which level is selected as positive": [
+                "Bu örneklemde duyarlılık ve özgüllüğün toplamı %100'den küçüktür: pozitif sonuç, referans-negatif olgularda referans-pozitif olgulardan daha sıktı. Hangi düzeyin pozitif olarak seçildiğini kontrol edin"
             ],
             "sensitivity and specificity are both 0.80 or above in this sample": [
                 "bu örneklemde hem duyarlılık hem özgüllük 0.80 veya üzerindedir"
@@ -21739,9 +21775,6 @@
             "The power curve for '{var}' is unavailable for this degenerate configuration. Use a target AUC strictly between 0.5 and 1 for prospective planning.": [
                 ""
             ],
-            "The predicted risks of %1$s take only %2$s distinct values, too few for Hosmer-Lemeshow grouping, which needs at least %3$s risk groups. This happens when the marker has very few distinct values or is heavily tied.": [
-                "%1$s öngörülen riskleri yalnızca %2$s farklı değer alıyor; bu sayı en az %3$s risk grubu gerektiren Hosmer-Lemeshow gruplaması için yetersizdir. Bu durum belirtecin çok az farklı değere sahip olduğu veya yoğun bağlar içerdiği durumlarda görülür."
-            ],
             "The prediction rater {name} must also be selected under Raters.": [
                 "Tahmin değerlendiricisi {name}, Değerlendiriciler altında da seçilmelidir."
             ],
@@ -22429,8 +22462,8 @@
             "This range contains a gap where the model is not superior; read the curve.": [
                 "Bu aralık modelin üstün olmadığı bir boşluk içeriyor; eğriyi okuyun."
             ],
-            "This represents: Of all cases either rater called positive, what proportion did both raters agree were positive?": [
-                ""
+            "This represents: of all the positive calls made by the two raters, what proportion were matched by a positive call from the other rater?": [
+                "Bunun anlamı: iki değerlendiricinin verdiği tüm pozitif kararların ne kadarına diğer değerlendirici de pozitif kararla karşılık verdi?"
             ],
             "This row pools every rater × time-point column as though it were a separate rater: N Raters counts %1$d reads made by %2$d raters, not %1$d raters. Repeated reads by the same rater are correlated, which violates the independence assumption behind Fleiss' kappa and ICC(2,1) and generally makes inter-rater agreement look better than it is. Treat this as a descriptive summary over all reads; for a defensible inter-rater coefficient, restrict the analysis to one time point per rater.": [
                 "Bu satır, her değerlendirici × zaman noktası sütununu ayrı bir değerlendiriciymiş gibi birleştirir: Değerlendirici Sayısı %1$d okumayı sayar; bu okumalar %2$d değerlendirici tarafından yapılmıştır, %1$d değerlendirici söz konusu değildir. Aynı değerlendiricinin tekrarlanan okumaları birbiriyle koreledir; bu durum Fleiss kappası ve ICC(2,1)'in dayandığı bağımsızlık varsayımını ihlal eder ve genellikle değerlendiriciler-arası uyumu olduğundan daha iyi gösterir. Bunu tüm okumalar üzerinden betimleyici bir özet olarak değerlendirin; savunulabilir bir değerlendiriciler-arası katsayı için analizi her değerlendirici başına tek bir zaman noktasıyla sınırlayın."
@@ -22575,6 +22608,9 @@
             ],
             "Tied Descriptive Ranking": [
                 "Eşit Betimsel Sıralama"
+            ],
+            "Ties in the predicted risks of %1$s leave only %2$s risk group(s) for the Hosmer-Lemeshow test, which needs at least %3$s. This happens when the marker has very few distinct values or is heavily tied.": [
+                "%1$s öngörülen risklerindeki bağlar, Hosmer-Lemeshow testi için yalnızca %2$s risk grubu bırakıyor; test en az %3$s grup gerektirir. Bu durum belirtecin çok az farklı değere sahip olduğu veya yoğun bağlar içerdiği durumlarda görülür."
             ],
             "Time Points": [
                 "Zaman Noktaları"
@@ -23278,9 +23314,6 @@
             "Values outside 0 to 1 are not probabilities": [
                 "0 ile 1 aralığı dışındaki değerler olasılık değildir"
             ],
-            "variability in agreement": [
-                "uyumda değişkenlik"
-            ],
             "variability in correlation": [
                 "korelasyonda değişkenlik"
             ],
@@ -23516,7 +23549,7 @@
                 "Yanlış pozitifin maliyetini yanlış negatifin maliyetiyle karşılaştırın."
             ],
             "Weight": [
-                ""
+                "Ağırlık"
             ],
             "Weighted AUC": [
                 "Ağırlıklı EAA"

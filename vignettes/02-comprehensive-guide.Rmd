@@ -41,11 +41,7 @@ ROC (Receiver Operating Characteristic) analysis is fundamental in evaluating di
 ### Basic Usage
 
 ```r
-
-
-# Load example data
-data(cancer_biomarker)  # Hypothetical dataset
-
+# cancer_biomarker is a hypothetical data frame; replace it with your own
 # Basic ROC analysis
 roc_result <- psychopdaROC(
   data = cancer_biomarker,

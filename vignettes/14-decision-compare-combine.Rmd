@@ -113,6 +113,11 @@ cmp$diffTable$asDF
   within the corresponding reference-status group. Overall accuracy depends on
   the case mix. Read it alongside the class-specific differences.
 
+If the notice "Positive Level May Be Inverted" appears, a test did worse than chance beyond
+sampling variation (the whole 95% interval of its Youden's J is below 0). Check the levels chosen
+as positive for the test and for the reference before you read any other result. In stratified
+tables, PPV and NPV stay blank for a stratum that holds only diseased or only disease-free patients.
+
 ### Comparator (imperfect reference) mode
 
 When the benchmark is a **comparative method** or **expert consensus** rather
