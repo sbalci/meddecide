@@ -320,7 +320,6 @@ A results object containing:
 |----|----|----|----|----|----|
 | `results$instructions` |  |  |  |  | a html |
 | `results$procedureNotes` |  |  |  |  | a html |
-| `results$notices` |  |  |  |  | a html |
 | `results$resultsTable` |  |  |  |  | a table |
 | `results$benefitRangeTable` |  |  |  |  | a table |
 | `results$clinicalImpactTable` |  |  |  |  | a table |

@@ -231,34 +231,34 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] meddecide_1.1.9
+    ## [1] meddecide_1.2.0
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      
-    ##   [4] jsonlite_2.0.0          shape_1.4.6.1           magrittr_2.0.5         
-    ##   [7] nloptr_2.2.1            farver_2.1.2            rmarkdown_2.32         
-    ##  [10] fs_2.1.0                ragg_1.5.2              vctrs_0.7.3            
+    ##   [4] jsonlite_2.1.0          shape_1.4.6.1           magrittr_2.0.5         
+    ##   [7] nloptr_2.2.1            farver_2.1.2            rmarkdown_2.33         
+    ##  [10] fs_2.1.0                ragg_1.6.0              vctrs_0.7.4            
     ##  [13] minqa_1.2.8             irr_0.85                cutpointr_1.2.1        
     ##  [16] askpass_1.2.1           htmltools_0.5.9         forcats_1.0.1          
-    ##  [19] haven_2.5.5             cellranger_1.1.0        pROC_1.19.1            
+    ##  [19] haven_2.6.1             cellranger_1.1.0        pROC_1.19.1            
     ##  [22] caret_7.1-0             sass_0.5.0              parallelly_1.50.0      
     ##  [25] KernSmooth_2.23-27      bslib_0.12.0            desc_1.4.3             
     ##  [28] plyr_1.8.9              rootSolve_1.8.2.4       zoo_1.9-1              
     ##  [31] lubridate_1.9.5         cachem_1.1.0            uuid_1.2-2             
     ##  [34] lifecycle_1.0.5         iterators_1.0.14        pkgconfig_2.0.3        
     ##  [37] Matrix_1.7-6            R6_2.6.1                fastmap_1.2.0          
-    ##  [40] rbibutils_2.4.1         future_1.82.0           numDeriv_2016.8-1.1    
+    ##  [40] rbibutils_2.4.1         future_1.83.0           numDeriv_2016.8-1.1    
     ##  [43] digest_0.6.39           Exact_3.3               colorspace_2.1-4       
     ##  [46] textshaping_1.1.0       timechange_0.4.0        httr_1.4.9             
     ##  [49] compiler_4.6.2          proxy_0.4-29            fontquiver_0.2.1       
-    ##  [52] withr_3.0.3             pander_0.6.6            S7_1.0.0               
+    ##  [52] withr_3.0.3             pander_0.6.6            S7_1.0.1               
     ##  [55] DBI_1.4.0               BiasedUrn_2.0.12        MASS_7.3-66            
-    ##  [58] lava_1.11               openssl_2.6.0           scatterplot3d_0.3-45   
-    ##  [61] classInt_0.4-11         epiR_3.0.1              gld_2.6.8              
-    ##  [64] tools_4.6.2             units_1.0-1             lmtest_0.9-40          
+    ##  [58] lava_1.12               openssl_3.0.0           scatterplot3d_0.3-45   
+    ##  [61] classInt_0.4-11         epiR_3.0.3              gld_2.6.8              
+    ##  [64] tools_4.6.2             units_1.1-2             lmtest_0.9-40          
     ##  [67] otel_0.3.0              zip_3.0.2               future.apply_1.21.0    
     ##  [70] nnet_7.3-21             glue_1.8.1              nlme_3.1-171           
-    ##  [73] grid_4.6.2              sf_1.1-3                reshape2_1.4.5         
+    ##  [73] grid_4.6.2              sf_1.1-4                reshape2_1.4.5         
     ##  [76] generics_0.1.4          lpSolve_5.6.23          recipes_1.4.0          
     ##  [79] gtable_0.3.6            tzdb_0.5.0              class_7.3-24           
     ##  [82] tidyr_1.3.2             data.table_1.18.6.1     lmom_3.3               
@@ -266,19 +266,19 @@ sessionInfo()
     ##  [88] pillar_1.11.1           stringr_1.6.0           splines_4.6.2          
     ##  [91] dplyr_1.2.1             lattice_0.23-1          survival_3.8-12        
     ##  [94] tidyselect_1.2.1        fontLiberation_0.1.0    kappaSize_1.2          
-    ##  [97] knitr_1.52              reformulas_0.4.4        fontBitstreamVera_0.1.1
-    ## [100] stats4_4.6.2            xfun_0.63               expm_1.0-1             
+    ##  [97] knitr_1.53              reformulas_0.4.4        fontBitstreamVera_0.1.1
+    ## [100] stats4_4.6.2            xfun_0.64               expm_1.0-1             
     ## [103] hardhat_1.4.4           jmvcore_28.3            timeDate_4052.112      
     ## [106] stringi_1.8.9           yaml_2.3.12             boot_1.3-32            
     ## [109] evaluate_1.0.5          codetools_0.2-20        officer_0.7.9          
-    ## [112] gdtools_0.6.0           irrCAC_1.4              tibble_3.3.1           
+    ## [112] gdtools_0.6.1           irrCAC_1.4              tibble_3.3.1           
     ## [115] cli_3.6.6               rpart_4.1.27            DescTools_0.99.60      
-    ## [118] systemfonts_1.3.4       Rdpack_2.6.6            jquerylib_0.1.4        
-    ## [121] Rcpp_1.1.2              readxl_1.6.0            globals_0.20.0         
+    ## [118] systemfonts_1.3.6       Rdpack_2.6.6            jquerylib_0.1.4        
+    ## [121] Rcpp_1.1.2              readxl_1.6.0            globals_0.21.0         
     ## [124] parallel_4.6.2          pkgdown_2.2.1           gower_1.0.2            
-    ## [127] ggplot2_4.0.4           readr_2.2.0             lme4_2.1-0             
-    ## [130] listenv_1.1.0           glmnet_5.2              mvtnorm_1.5-0          
+    ## [127] ggplot2_4.0.5           readr_2.2.0             lme4_2.1-0             
+    ## [130] listenv_1.2.0           glmnet_5.2              mvtnorm_1.5-0          
     ## [133] lmerTest_3.2-1          ipred_0.9-16            scales_1.4.0           
-    ## [136] prodlim_2026.03.11      e1071_1.7-17            purrr_1.2.2            
+    ## [136] prodlim_2026.03.11      e1071_1.7-17            purrr_1.3.0            
     ## [139] fANCOVA_0.6-1           flextable_0.10.5        rlang_1.3.0            
     ## [142] poLCA_1.6.0.2

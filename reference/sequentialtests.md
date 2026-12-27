@@ -123,22 +123,21 @@ sequentialtests(
 
 A results object containing:
 
-|                                     |     |     |     |     |                |
-|-------------------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`                   |     |     |     |     | a preformatted |
-| `results$plain_summary`             |     |     |     |     | a html         |
-| `results$summary_table`             |     |     |     |     | a table        |
-| `results$individual_tests_table`    |     |     |     |     | a table        |
-| `results$population_flow_table`     |     |     |     |     | a table        |
-| `results$cost_analysis_table`       |     |     |     |     | a table        |
-| `results$explanation_text`          |     |     |     |     | a html         |
-| `results$formulas_text`             |     |     |     |     | a html         |
-| `results$plot_flow_diagram`         |     |     |     |     | an image       |
-| `results$plot_performance`          |     |     |     |     | an image       |
-| `results$plot_probability`          |     |     |     |     | an image       |
-| `results$plot_population_flow`      |     |     |     |     | an image       |
-| `results$plot_sensitivity_analysis` |     |     |     |     | an image       |
-| `results$clinical_guidance`         |     |     |     |     | a html         |
+|                                     |     |     |     |     |          |
+|-------------------------------------|-----|-----|-----|-----|----------|
+| `results$plain_summary`             |     |     |     |     | a html   |
+| `results$summary_table`             |     |     |     |     | a table  |
+| `results$individual_tests_table`    |     |     |     |     | a table  |
+| `results$population_flow_table`     |     |     |     |     | a table  |
+| `results$cost_analysis_table`       |     |     |     |     | a table  |
+| `results$explanation_text`          |     |     |     |     | a html   |
+| `results$formulas_text`             |     |     |     |     | a html   |
+| `results$plot_flow_diagram`         |     |     |     |     | an image |
+| `results$plot_performance`          |     |     |     |     | an image |
+| `results$plot_probability`          |     |     |     |     | an image |
+| `results$plot_population_flow`      |     |     |     |     | an image |
+| `results$plot_sensitivity_analysis` |     |     |     |     | an image |
+| `results$clinical_guidance`         |     |     |     |     | a html   |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For

@@ -8,16 +8,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/sbalci/meddecide/blob/HEAD/DESCRIPTION)
 
 Balci S (2026). *meddecide: Medical Decision and Reliability Analysis
-for 'jamovi'*. R package version 1.1.9,
+for 'jamovi'*. R package version 1.2.0,
 <https://github.com/sbalci/ClinicoPathJamoviModule/>.
 
     @Manual{,
       title = {meddecide: Medical Decision and Reliability Analysis for 'jamovi'},
       author = {Serdar Balci},
       year = {2026},
-      note = {R package version 1.1.9},
+      note = {R package version 1.2.0},
       url = {https://github.com/sbalci/ClinicoPathJamoviModule/},
     }

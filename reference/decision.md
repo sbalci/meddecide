@@ -190,7 +190,6 @@ A results object containing:
 |                                           |     |     |     |     |           |
 |-------------------------------------------|-----|-----|-----|-----|-----------|
 | `results$welcome`                         |     |     |     |     | a html    |
-| `results$notices`                         |     |     |     |     | a html    |
 | `results$rawContingency`                  |     |     |     |     | a table   |
 | `results$rawCounts`                       |     |     |     |     | a table   |
 | `results$cTable`                          |     |     |     |     | a table   |

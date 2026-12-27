@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,6 +21,8 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -54,7 +56,7 @@
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -64,9 +66,168 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.0" id="meddecide-120-2026-12-23">meddecide 1.2.0 (2026-12-23)<a class="anchor" aria-label="anchor" href="#meddecide-120-2026-12-23"></a></h2>
+<div class="section level3">
+<h3 id="corrections-to-validation-comparisons-and-study-planning-1-2-0">Corrections to validation, comparisons and study planning<a class="anchor" aria-label="anchor" href="#corrections-to-validation-comparisons-and-study-planning-1-2-0"></a></h3>
+<ul><li>Clinical ROC now handles more than 2,147,483,647 case–control pairs in frozen validation. It identifies pooled partitions and missing reference classes. Observed counts remain available when PPV or NPV cannot be estimated. A missing rate no longer produces a zero-call explanation.</li>
+<li>Advanced ROC checks the common positive and negative counts before each paired DeLong comparison. A comparison can be unavailable while individual curves remain usable. Failed AUC intervals are identified, small p-values retain meaningful precision and marker names are displayed as plain text.</li>
+<li>Decision Curve Analysis rejects repeated prediction columns even under different display names. Medical Decision Comparison protects quoted strings in exported R syntax when restoring settings.</li>
+<li>The calculator identifies ties and requires two estimable Youden indices for a ranking. The Matthews coefficient is stable at extreme frequency scales. Neutral fractional inputs no longer trigger an inversion warning from roundoff. Tables totaling at least 2^53 retain point estimates and omit intervals because adjacent integer counts can become indistinguishable. Co-testing explains the information in the combined rule separately from the information in either test.</li>
+<li>Agreement examples distinguish linear association, rank correlation and absolute agreement. The revised guide corrects the example ICC and removes unsupported calibration advice. The planners explain which confidence limit determines sample size, show normalized proportions and report when the binary simulation stops short of its goal.</li>
+<li>LASSO Logistic distinguishes sparse or constant predictors and identifies why calibration slopes were unavailable. Analysis Without Gold Standard explains the required number of tests and collapsed bootstrap intervals.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="checks-on-comparisons-and-denominators-1-2-0">Checks on comparisons and denominators<a class="anchor" aria-label="anchor" href="#checks-on-comparisons-and-denominators-1-2-0"></a></h3>
+<ul><li>Advanced ROC and LASSO Logistic now reject repeated marker or predictor names before analysis. Repeats could change a Holm-adjusted p-value or a penalized prediction in R. Correct the input list before rerunning a script.</li>
+<li>Specific agreement identifies pairs with fewer than ten shared ratings and explains why agreement is undefined when neither reader uses a selected category. Its guide treats the bands as descriptive and gives a worked example with matched and unmatched calls.</li>
+<li>Analysis Without Gold Standard distinguishes an empty rule group from agreement forced by construction. The teaching workbook illustrates the nonempty case. Both this analysis and Interrater Reliability preserve fractional confidence levels in the affected labels.</li>
+<li>Co-Testing Analysis preserves small positive probabilities near the limits of dependence. The calculator omits count-based intervals for fractional weights, including weights close to zero. Sequential Testing checks unit costs and calculated totals for finite values.</li>
+<li>The module description distinguishes exact binomial intervals from approximate log-scale likelihood-ratio intervals. Co-test probability labels, elastic net mixing limits and multiclass AUC help now describe the available settings.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="diagnostic-accuracy-agreement-and-interpretation-1-2-0">Diagnostic accuracy, agreement and interpretation<a class="anchor" aria-label="anchor" href="#diagnostic-accuracy-agreement-and-interpretation-1-2-0"></a></h3>
+<ul><li>Medical Decision preserves the original test and reference columns even when their names match internal fields. This prevents false perfect accuracy, lost counts and incorrect case labels. Combine Medical Decision Tests now distinguishes rare observed classes from 0% or 100% in prevalence notes.</li>
+<li>Medical Decision Calculator quotes restored strings in exported R syntax and omits undeclared or non-scalar arguments.</li>
+<li>Interrater Reliability rejects repeated reader columns within a panel. When uneven coverage produces kappa outside its usual range, the affected estimate and inference are withheld with a note. Small negative estimates no longer imply systematic disagreement. The two-sided normal test retains small tail probabilities. The summary distinguishes zero kappa from zero observed agreement. The guide clarifies Fisher’s z and unused grades.</li>
+<li>Clinical ROC and Advanced ROC check for the outcome in the marker list. Decision Curve Analysis rejects using the outcome itself as a decision rule. Advanced ROC now treats numerical ties with default strategies as ties. <strong>Net interventions avoided per 100</strong> describes the plot selected by <code>interventionCost</code>. Its argument name and default are unchanged.</li>
+<li>The nine Data Library files include guided exercises. The workbook guide maps their saved settings to 15 functions and shows which results should change. The Advanced ROC examples now request computation explicitly. Updated the Turkish labels and messages for these changes.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-1-2-0">New<a class="anchor" aria-label="anchor" href="#new-1-2-0"></a></h3>
+<ul><li>
+<strong>Advanced ROC Analysis: pooling across cohorts.</strong> When the data hold several independent cohorts (sites, studies, validation sets) and the cohort variable is selected as the Group Variable, the new “Pooling Across Cohorts” box pools the AUC of each test variable over the cohorts. The table gives a fixed-effect and a DerSimonian-Laird random-effects estimate with 95% limits, the number of cohorts, Cochran’s Q, I² and τ², and an optional forest plot shows each cohort beside the pooled value. Pooling is done on the logit scale with the DeLong standard error of each cohort (or the Hanley-McNeil fallback if DeLong fails).
+<ul><li>A cohort whose AUC is exactly 0 or 1, or that has no usable standard error, is left out and named in a table note (leaving out AUC = 1 cohorts can bias the pooled estimate downward). With fewer than two usable cohorts nothing is pooled, and the pooling method and independence notes are omitted.</li>
+<li>Supply a Patient ID to verify that no patient contributes to more than one cohort.</li>
+<li>With fewer than five cohorts a note cautions that I² and τ² are imprecise.</li>
+<li>Several test variables measured on the same patients are still never pooled with each other: they are not independent.</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="statistical-and-reliability-corrections-1-2-0">Statistical and reliability corrections<a class="anchor" aria-label="anchor" href="#statistical-and-reliability-corrections-1-2-0"></a></h3>
+<ul><li>
+<strong>Interrater Reliability (<code>agreement</code>):</strong>
+<ul><li>Paired agreement comparison with three or more raters now treats non-finite Fleiss’ kappa values (<code>-Inf</code>/<code>Inf</code>, for example when one condition places every case in one category) as not estimable instead of reporting infinite differences and false significance. Two-rater weighted bootstrap comparisons hold the full-sample ordinal scale fixed across resamples.</li>
+<li>Lin’s concordance correlation coefficient preserves its exact bias correction factor (<code>C_b</code>) and finite Lin asymptotic confidence interval when Pearson’s <em>r</em> equals 0, rather than dropping the interval with an “identical values” explanation.</li>
+<li>Bhapkar’s marginal homogeneity test distinguishes unidirectional discordance (zero denominator, infinite statistic) from sparse tables and directs users to Stuart-Maxwell. Category counts in Bhapkar and Stuart-Maxwell now coerce factors cleanly to character.</li>
+<li>Kendall’s W exits cleanly with a notice when all raters give constant ratings instead of crashing on <code>p = NaN</code>.</li>
+<li>Fleiss’ and Conger’s kappa lower confidence limit is clamped to −1.</li>
+<li>High-bias PABAK guidance no longer advises substituting PABAK for Cohen’s kappa; it explains that unequal rater margins inflate kappa while PABAK hides both prevalence and bias.</li>
+<li>Bootstrap confidence intervals are left blank (“Not estimable (constant resamples)”) when all resamples are identical (for example, perfect agreement) instead of reporting a zero-width “BCa” interval.</li>
+<li>The embedded agreement sample-size calculator now cites Donner &amp; Eliasziw (1992) and Altaye et al. (2001) instead of the 1987 ICC paper, removes the undisclosed <code>2 * raters</code> floor, avoids contradictory rounding on sparse-cell warnings, and adds a power-shortfall caution for three or more raters and three to five categories.</li>
+<li>Specific agreement cluster ID validation checks only rows participating in at least one valid rater pair, and explicit-<code>NA</code> factor cleanup covers <code>specificCluster</code> and <code>predictionRater</code>.</li>
+<li>Latent-model confidence intervals check Hessian positive-definiteness before taking a square root, preventing raw <code>NaNs produced</code> warnings.</li>
+<li>Updated <code>clearWith</code> for <code>bootstrapCIExplanation</code> (<code>confLevel</code>) and <code>weightedKappaGuide</code> (<code>vars</code>), removed duplicate <code>"Note: "</code> prefixes in table footnotes, and passed <code>ratings</code> to <code>.guardICCResult()</code> in subgroup, hierarchical, and bootstrap fits.</li>
+</ul></li>
+<li>
+<strong>LASSO Logistic (<code>lassologistic</code>):</strong>
+<ul><li>Guarded <code>.init()</code> against duplicating fixed-row tables (<code>performance</code>, <code>scoringPerformance</code>, <code>methodComparison</code>, <code>validationTable</code>) when options outside <code>clearWith</code> are toggled.</li>
+<li>Replaced logical <code>NA</code> values in numeric table cells with blank cells (<code>""</code>), added a convergence check in <code>.calibrationSlope()</code>, and validated <code>patientID</code> against the original explanatory variables before dropping constant predictors.</li>
+</ul></li>
+<li>
+<strong>Advanced ROC Analysis (<code>psychopdaROC</code>):</strong>
+<ul><li>Extended <code>.blankNA()</code> to logical <code>NA</code> and wrapped <code>aucSummaryTable</code> rows so undefined cells render blank instead of <code>"."</code> or <code>"NaN"</code>.</li>
+<li>Fixed numeric <code>subGroup</code> formatting collisions (such as <code>1e15 + 1</code> vs <code>1e15 + 2</code>) by matching cohorts on native values and preserving factor level ordering.</li>
+<li>Forest plot rows now use unique internal row IDs so a cohort literally named <code>"Fixed Effects"</code> or <code>"Random Effects"</code> never collides with pooled rows, and use <code>coord_cartesian()</code> instead of hard axis clipping.</li>
+<li>Guarded <code>.psychopdaPoolAUC()</code> against zero/non-finite logit variances and non-positive DerSimonian-Laird denominators, suppressed raw <code>pROC::var()</code> warnings on <code>AUC = 1</code>, and guarded <code>.calculateEffectSizes()</code> against constant markers or fewer than two cases per class.</li>
+<li>Removed the redundant HTML <code>dotPlotMessage</code> and <code>metaAnalysisWarning</code> panels in favor of native notice banners.</li>
+</ul></li>
+<li>
+<strong>Clinical ROC Analysis (<code>enhancedROC</code>):</strong>
+<ul><li>Distinguished constant predicted risk from complete separation in calibration summary and retained the finite offset-only <code>calibration_in_large</code> MLE whenever <code>0 &lt; sum(y) &lt; n</code> (both in the main calibration summary and in frozen-model validation with extreme valid probabilities below <code>1e-8</code>).</li>
+<li>Blanked unused <code>ici</code>, <code>e50</code>, <code>e90</code>, <code>emax</code>, <code>eo_ratio</code>, and multi-class one-vs-one <code>weighted_auc</code> cells instead of writing <code>NA</code>, and suppressed raw <code><a href="https://rdrr.io/pkg/pROC/man/roc.html" class="external-link">pROC::roc()</a></code>/<code><a href="https://rdrr.io/r/stats/cor.html" class="external-link">var()</a></code> warnings on <code>AUC = 1</code>.</li>
+</ul></li>
+<li>
+<strong>Combine &amp; Compare Medical Decision Tests (<code>decisioncombine</code>, <code>decisioncompare</code>):</strong>
+<ul><li>Added <code>showPairedComparison</code> to <code>pairedComparisonTable</code>’s <code>clearWith</code> and safeguarded row updates to prevent crashes when toggling paired comparisons.</li>
+<li>Added declarative visibility rules on individual test tables (<code>test1</code>/<code>test2</code>/<code>test3</code>) so Test 3 tables hide cleanly when only two tests are selected, and replaced <code>NA</code> blanking with <code>""</code>.</li>
+<li>In <code>decisioncompare</code>, guarded <code>n_analyzed == 0</code> under <code>excludeIndeterminate = FALSE</code> so <code>opaTable</code> cells remain blank and <code>epirTable</code> never prints <code>"NaN%"</code>; added <code>pp</code>/<code>pprob</code> to <code>epirTable1</code>–<code>3</code> <code>clearWith</code>; blanked Cochran’s Q exact <code>df</code> and error-row cells; and closed the radar plot polygon.</li>
+</ul></li>
+<li>
+<strong>Medical Decision, Calculator, Co-Testing &amp; Sequential Testing:</strong>
+<ul><li>Removed the unsound recommendation of discrepant-resolution methods from the <code>decisioncalculator</code> assumptions panel.</li>
+<li>Aligned Fagan nomogram subtitle precision (<code>PercentAccuracy = 0.1</code>) in <code>decisioncalculator</code> and <code>cotest</code> with the 1-decimal tables, and used 3 significant figures for likelihood ratios in <code>decisioncalculator</code> summary prose.</li>
+<li>Replaced <code>decision</code>’s <code>NA_real_</code> blanking with <code>""</code>, added <code>pp</code>/<code>pprob</code> and <code>maxCasesShow</code> to the relevant <code>clearWith</code> lists, cleared stale truncation footnotes, and formatted <code>reportTemplate</code> sensitivity/specificity with <code>.fmtPct()</code>.</li>
+<li>Updated <code>sequentialtests</code> plausibility warnings to check <code>Se + Sp &lt;= 1</code> (uninformative or inverted) and <code>Se + Sp &lt; 1.1</code> (low discrimination) instead of flagging valid high-specificity confirmatory tests (<code>Se = 0.45, Sp = 0.99</code>); blanked <code>NA</code> table cells and used adaptive prevalence formatting.</li>
+</ul></li>
+<li>
+<strong>Analysis Without Gold Standard (<code>nogoldstandard</code>):</strong>
+<ul><li>Updated the plain-language summary to report specificity alongside sensitivity and explain that the <code>any_positive</code> rule fixes specificity and PPV at 100% whenever their respective denominators are positive.</li>
+<li>Allowed converged opposite-mode bootstrap replicates under <code>bayesian</code> penalized EM to reach L2 label alignment instead of discarding them as fitting failures.</li>
+<li>Blanked <code>NA</code> cells in <code>model_fit</code> and used readable method labels in the welcome box.</li>
+</ul></li>
+<li>
+<strong>Decision Curve Analysis (<code>decisioncurve</code>):</strong>
+<ul><li>Guarded <code>.init()</code> against duplicating rows on re-initialization, allowed constant numeric/character binary decision rules when a positive level is selected, removed duplicate <code>ERROR</code> banners immediately preceding <code><a href="https://rdrr.io/pkg/jmvcore/man/reject.html" class="external-link">jmvcore::reject()</a></code>, and applied <code><a href="https://rdrr.io/r/base/droplevels.html" class="external-link">droplevels()</a></code> when listing outcome levels.</li>
+</ul></li>
+<li>
+<strong>Kappa Sample-Size Calculators (<code>kappaSizeCI</code>, <code>kappaSizeFixedN</code>):</strong>
+<ul><li>Resolved contradictory explanation bullets in <code>kappaSizeCI</code> when <code>n_fixed &lt; n_min &lt; 11</code>.</li>
+<li>Added <code>private$.checkpoint()</code> and <code>on.exit(setTimeLimit(...))</code> in <code>kappaSizeFixedN</code>.</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="corrections-from-the-final-review-1-2-0">Corrections from the final review (2026-12-23)<a class="anchor" aria-label="anchor" href="#corrections-from-the-final-review-1-2-0"></a></h3>
+<ul><li>
+<p><strong>Interrater Reliability (<code>agreement</code>):</strong></p>
+<ul><li>The confidence interval of the average-rater ICC(2,k) was wrong, because the <code>irr</code> package counts the number of raters twice. It is now stepped up from the ICC(2,1) interval. For the Shrout and Fleiss (1979) example the interval changes from 0.039–0.929 to 0.071–0.927. The ICC value itself was correct. <strong>Recalculate any ICC(2,k) interval from an earlier version.</strong>
+</li>
+<li>Kappa tables no longer print an interval of 0.000 to 0.000 when one rater used a single category. The interval is blank.</li>
+<li>An average-rater ICC can fall below −1 when raters contradict one another. The value is now shown with a note to check for a reversed scale; it used to be changed to −1.</li>
+<li>Krippendorff’s alpha, Robinson’s A and the grade-boundary table leave the interval blank when there is no variation to estimate it from, instead of printing a zero-width interval.</li>
+<li>When every rating is the same category, Light’s kappa, iota, PABAK and the Finn coefficient say so in plain words. Mean Spearman and Pearson notes no longer describe “rater pairs” when there is only one pair.</li>
+<li>Guide panels: corrected the effect of a narrow range on Lin’s CCC, the effect of a constant offset on the ICC, the HER2 example (HER2-low and HER2-ultralow), the worked examples for specific agreement and directional discordance, and the comparisons of Light’s, Fleiss’ and Krippendorff’s coefficients. Replaced one reference and removed another that could not be verified.</li>
+</ul></li>
+<li>
+<p><strong>Compare Medical Decision Tests (<code>decisioncompare</code>):</strong></p>
+<ul><li>A warning appears when a test does worse than chance beyond sampling variation, which usually means the wrong level was selected as positive.</li>
+<li>PPV and NPV are blank in a stratum that has only diseased or only disease-free patients.</li>
+<li>The copy-ready report states when a likelihood ratio needed a zero-cell correction.</li>
+</ul></li>
+<li>
+<p><strong>Advanced ROC Analysis (<code>psychopdaROC</code>):</strong></p>
+<ul><li>A subgroup with too few cases stops the analysis with a message that names the subgroup. It used to stop with “object ‘groupName’ not found”.</li>
+<li>The bootstrap table leaves the Youden reference blank when no finite cutoff beats chance.</li>
+</ul></li>
+<li><p><strong>Clinical ROC Analysis (<code>enhancedROC</code>):</strong> the notice about a skipped Hosmer-Lemeshow test gives the number of risk groups that remain after ties, and the screening sentence is left out when the NPV cannot be calculated.</p></li>
+<li><p><strong>Decision Curve Analysis (<code>decisioncurve</code>):</strong> a rule that is negative for every patient is accepted when its positive level is declared in the variable.</p></li>
+<li><p><strong>Combine Medical Decision Tests (<code>decisioncombine</code>):</strong> the decision tree plot axis no longer shows a 120% mark.</p></li>
+<li><p><strong>Kappa Sample-Size Calculators (<code>kappaSizeFixedN</code>, <code>kappaSizePower</code>):</strong> proportions typed as percentages get a message that shows the expected format, and enriching the case series is suggested only when a category is rare.</p></li>
+<li><p><strong>Labels that start with <code>&lt;</code> (<code>agreement</code>, <code>decisioncompare</code>, <code>psychopdaROC</code>):</strong> a category such as <code>&lt;LOD</code>, or a rater, test or marker whose name has a <code>&lt;</code> before a letter, showed blank in some tables and titles. It now appears with a space, as <code>&lt; LOD</code>. Results are unchanged.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="module-metadata-and-polish-1-2-0">Module metadata and polish<a class="anchor" aria-label="anchor" href="#module-metadata-and-polish-1-2-0"></a></h3>
+<ul><li>
+<strong>Analysis descriptions.</strong> Updated analysis descriptions across all 15 <code>meddecide</code> and <code>Power</code> analyses for clarity and consistency, and updated <code>DESCRIPTION</code>, <code>CITATION.cff</code>, and <code>psychopdaROC</code> metadata for 1.2.0 cohort AUC pooling.</li>
+<li>
+<strong>Ribbon icon.</strong> Declared the <code>meddecide</code> and <code>Power</code> ribbon icon mappings in <code>jamovi/0000.yaml</code> and removed the duplicate icon file.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="warnings-and-notes-1-2-0">Warnings and notes<a class="anchor" aria-label="anchor" href="#warnings-and-notes-1-2-0"></a></h3>
+<ul><li>
+<strong>One presentation in every analysis.</strong> Errors, warnings and notes now appear as jamovi notice banners at the top of the results in all 15 analyses, most severe first. Thirteen analyses used their own “Important Information” or “Notes” warning panel before; those warning panels are gone, and each message is one line of plain text.</li>
+<li>
+<strong>Sample size calculators for kappa</strong> (confidence interval, fixed sample size, power): the warnings are banners. The required sample size sentence and the method statement stay in their panel, because they need a highlighted figure and several paragraphs.</li>
+<li>
+<strong>Compare Medical Decision Tests</strong>: summary and report sentences that sent the reader to the “Important Information panel” now point to the notices above the results.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="translation-1-2-0">Translation<a class="anchor" aria-label="anchor" href="#translation-1-2-0"></a></h3>
+<ul><li>
+<strong>Interrater Reliability</strong>: the explanation panels for the total deviation index, specific agreement and the agreement heatmap are translated as whole sentences. They were split in the middle, so part of each sentence stayed in English. The weighted kappa guide, the level information table, the rater profile plot titles and the cluster errors of specific agreement are translated too.</li>
+<li>
+<strong>Advanced ROC Analysis</strong>: cautions about the IDI and NRI bootstrap (failed replicates, separation in the logistic calibration) appear in the selected language in the table notes, as do the titles of the criterion and prevalence plots, the names of the optimization metrics and the DeLong test messages.</li>
+<li>
+<strong>Clinical ROC Analysis</strong>: the data check that stops an analysis with no usable rows reports its reasons in the selected language. Three frozen-model evaluation messages were missing from the translated set.</li>
+<li>
+<strong>Analysis Without Gold Standard</strong>: the latent class line of the diagnostics log is translated.</li>
+<li>References in explanation panels are shown as published and are not translated.</li>
+<li>Wording: “Color encodes frequency” and “neither rater favors either call” follow the American spelling used elsewhere, and the level information table no longer starts a cell with a space.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.9" id="meddecide-119-2026-12-01">meddecide 1.1.9 (2026-12-01)<a class="anchor" aria-label="anchor" href="#meddecide-119-2026-12-01"></a></h2>
 <div class="section level3">

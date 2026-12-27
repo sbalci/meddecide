@@ -487,13 +487,11 @@ enhancedROC(
 
 - multiClassAveraging:
 
-  Method for averaging AUC across classes. Both averages are reported
-  side by side for the One-vs-Rest strategy: Macro weights every class
-  equally, Weighted weights each class by how many cases it contains.
-  The One-vs-One strategy reports only its own unweighted average over
-  class pairs, which is what that statistic is defined as. Both averages
-  are always shown, so this setting changes no displayed value; with
-  One-vs-One, Weighted only raises a notice.
+  One-vs-Rest always reports both averages. Macro gives every class
+  equal weight and Weighted uses the observed class proportions.
+  One-vs-One reports only the unweighted mean across class pairs.
+  Selecting Weighted for One-vs-One displays a warning. Neither
+  selection changes the AUC values.
 
 - clinicalImpact:
 
@@ -665,7 +663,6 @@ A results object containing:
 
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
-| `results$results$notices` |  |  |  |  | a html |
 | `results$results$instructions` |  |  |  |  | a html |
 | `results$results$outcomeCoding` |  |  |  |  | Outcome levels with their counts and the role each plays in the analysis |
 | `results$results$imbalanceMetrics` |  |  |  |  | a table |

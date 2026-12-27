@@ -9,13 +9,14 @@ calculations, DeLong test, and comprehensive visualization options.
 
 A psychopdaROCResults object containing:
 
-- `resultsTable`: Detailed results for each threshold
+- `resultsTable`: Operating characteristics at the selected cutpoint(s)
 
-- `sensSpecTable`: Confusion matrix at optimal cutpoint
+- `sensSpecTable`: Confusion matrix at the selected cutpoint (if
+  requested)
 
 - `plotROC`: ROC curve visualization
 
-- `delongTest`: DeLong test results (if requested)
+- `delongComparisonTable`: Paired DeLong test results (if requested)
 
 - `idiTable`: IDI results with confidence intervals (if requested)
 
@@ -44,7 +45,7 @@ beyond basic ROC curve generation. Key features include:
 
 - DeLong test for comparing multiple AUCs
 
-- IDI (Integrated Discrimination Index) with bootstrap CI
+- IDI (Integrated Discrimination Improvement) with bootstrap CI
 
 - NRI (Net Reclassification Index) with bootstrap CI
 
@@ -220,133 +221,50 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Load example medical data
-data(medical_roc_data)
-
-# Basic ROC analysis
-result1 <- psychopdaROC(
-  data = medical_roc_data,
-  dependentVars = "biomarker1",
-  classVar = "disease_status",
-  positiveClass = "Disease", negativeClass = "Healthy",
-  refVar = NULL
+# Two synthetic marker scores per patient, with higher scores indicating disease.
+set.seed(42)
+disease <- rep(c(0, 1), each = 60)
+patients <- data.frame(
+  id = seq_along(disease),
+  status = factor(disease, labels = c("Absent", "Present")),
+  marker_a = stats::rnorm(120, mean = disease),
+  marker_b = stats::rnorm(120, mean = 0.7 * disease)
 )
 
-# Compare multiple biomarkers with DeLong test
-result2 <- psychopdaROC(
-  run = TRUE,
-  data = medical_roc_data,
-  dependentVars = c("biomarker1", "biomarker2", "biomarker3"),
-  classVar = "disease_status",
-  positiveClass = "Disease", negativeClass = "Healthy",
-  delongTest = TRUE,
-  combinePlots = TRUE,
-  refVar = NULL
+# Inspect a prespecified cutoff and its confusion matrix.
+fixed <- psychopdaROC(
+  data = patients, patientID = "id", dependentVars = "marker_a",
+  classVar = "status", positiveClass = "Present", negativeClass = "Absent",
+  direction = ">=", method = "oc_manual", specifyCutScore = "0.5",
+  sensSpecTable = TRUE, run = TRUE
 )
+fixed$resultsTable[[1]]$asDF
+#>              cutpoint sensitivity specificity       ppv       npv youden
+#> "cutpoint_1"      0.5   0.7166667   0.6833333 0.6935484 0.7068966    0.4
+#>                    AUC metricValue
+#> "cutpoint_1" 0.7736111          NA
+fixed$sensSpecTable[[1]]$asDF
+#>         cutpoint           decision pos neg
+#> "1_pos"      0.5 Positive (Present)  43  19
+#> "1_neg"      0.5  Negative (Absent)  17  41
 
-# Advanced analysis with IDI/NRI
-result3 <- psychopdaROC(
-  run = TRUE,
-  data = medical_roc_data,
-  dependentVars = c("biomarker1", "biomarker2"),
-  classVar = "disease_status",
-  positiveClass = "Disease", negativeClass = "Healthy",
-  calculateIDI = TRUE,
-  calculateNRI = TRUE,
-  refVar = "biomarker1",
-  nriThresholds = "0.3,0.7"
+# Compare paired AUCs and overlay curves. Youden cutoffs are exploratory.
+paired <- psychopdaROC(
+  data = patients, patientID = "id", dependentVars = c("marker_a", "marker_b"),
+  classVar = "status", positiveClass = "Present", negativeClass = "Absent",
+  method = "maximize_metric", metric = "youden", delongTest = TRUE,
+  plotROC = TRUE, combinePlots = TRUE, run = TRUE
 )
+#> Multiple optimal cutpoints found, applying break_ties.
+paired$aucSummaryTable$asDF
+#>            variable       auc  ci_lower  ci_upper            p
+#> "marker_a" marker_a 0.7736111 0.6807902 0.8455640 3.238560e-07
+#> "marker_b" marker_b 0.7150000 0.6149400 0.7976161 6.569965e-05
+paired$delongComparisonTable$asDF
+#>                           comparison   auc_diff    ci_lower  ci_upper         z
+#> "pair_1_2" "marker_a" vs. "marker_b" 0.05861111 -0.07275025 0.1899725 0.8745012
+#>                    p    p_holm
+#> "pair_1_2" 0.3818454 0.3818454
+paired$plotROC[[1]]
 
-# Cost-benefit optimization
-result4 <- psychopdaROC(
-  data = medical_roc_data,
-  dependentVars = "biomarker1",
-  classVar = "disease_status",
-  positiveClass = "Disease", negativeClass = "Healthy",
-  method = "oc_cost_ratio",
-  costratioFP = 2.5,  # False positives cost 2.5x false negatives
-  refVar = NULL
-)
-
-# Subgroup analysis by hospital
-result5 <- psychopdaROC(
-  data = medical_roc_data,
-  dependentVars = "biomarker1",
-  classVar = "disease_status",
-  positiveClass = "Disease", negativeClass = "Healthy",
-  subGroup = "hospital",
-  refVar = NULL
-)
-
-# Comprehensive analysis with all features
-result6 <- psychopdaROC(
-  run = TRUE,
-  data = medical_roc_data,
-  dependentVars = c("biomarker1", "biomarker2"),
-  classVar = "disease_status",
-  positiveClass = "Disease", negativeClass = "Healthy",
-  method = "maximize_metric",
-  metric = "youden",
-  plotROC = TRUE,
-  sensSpecTable = TRUE,
-  showThresholdTable = TRUE,
-  delongTest = TRUE,
-  calculateIDI = TRUE,
-  partialAUC = TRUE,
-  bootstrapCI = TRUE,
-  precisionRecallCurve = TRUE,
-  compareClassifiers = TRUE,
-  refVar = NULL
-)
-
-# Financial risk assessment example
-data(financial_roc_data)
-
-financial_result <- psychopdaROC(
-  run = TRUE,
-  data = financial_roc_data,
-  dependentVars = c("credit_score", "income_debt_ratio", "employment_score"),
-  classVar = "default_status",
-  positiveClass = "Default", negativeClass = "No_Default",
-  direction = "<=", # Lower credit scores indicate higher risk
-  method = "oc_cost_ratio",
-  costratioFP = 0.1, # False positives (rejected good clients) cost less
-  subGroup = "client_type", # DeLong comparisons run within each client type
-  refVar = NULL
-)
-
-# Educational assessment example
-data(education_roc_data)
-
-education_result <- psychopdaROC(
-  run = TRUE,
-  data = education_roc_data,
-  dependentVars = c("exam_score", "project_score", "peer_score"),
-  classVar = "pass_status",
-  positiveClass = "Pass", negativeClass = "Fail",
-  method = "maximize_metric",
-  metric = "accuracy",
-  calculateIDI = TRUE,
-  refVar = "exam_score",
-  subGroup = "class_section"
-)
-
-# Manufacturing quality control example
-data(manufacturing_roc_data)
-
-quality_result <- psychopdaROC(
-  run = TRUE,
-  data = manufacturing_roc_data,
-  dependentVars = c("dimension_score", "surface_score", "strength_score"),
-  classVar = "quality_status",
-  positiveClass = "Defect", negativeClass = "Pass",
-  method = "oc_equal_sens_spec", # Balanced sensitivity/specificity
-  plotROC = TRUE,
-  showCriterionPlot = TRUE,
-  showDotPlot = TRUE,
-  subGroup = "production_line",
-  refVar = NULL
-)
-} # }
 ```

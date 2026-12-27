@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,8 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -72,7 +74,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -89,7 +91,7 @@
       <h1>ROC Curve Analysis</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/03-roc-analysis.Rmd" class="external-link"><code>vignettes/03-roc-analysis.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/03-roc-analysis.Rmd" class="external-link"><code>vignettes/03-roc-analysis.Rmd</code></a></small>
       <div class="d-none name"><code>03-roc-analysis.Rmd</code></div>
     </div>
 
@@ -97,14 +99,24 @@
     
 <p>This article is a short introduction to ROC analysis with
 <strong>Advanced ROC Analysis</strong> (<code><a href="../reference/psychopdaROC.html">psychopdaROC()</a></code>,
-<strong>meddecide &gt; ROC</strong>). For every option see the <a href="meddecide-psychopdaroc-comprehensive.html">comprehensive
-guide</a>; for a clinically oriented alternative see <a href="meddecide-enhancedroc-comprehensive.html">Clinical ROC
+<strong>meddecide &gt; ROC</strong>). For more examples see the <a href="meddecide-psychopdaroc-comprehensive.html">comprehensive
+guide</a>. For a clinically oriented alternative see <a href="meddecide-enhancedroc-comprehensive.html">Clinical ROC
 Analysis</a>.</p>
+<p>For a paired comparison, list each marker once in
+<code>dependentVars</code>. With two distinct markers, the single raw
+and Holm-adjusted p-values agree. With three distinct markers, inspect
+all three pairs. When grouping by site, the adjustment applies
+separately within each site.</p>
 <div class="section level2">
 <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
 </h2>
+<p>The package includes 20 teaching observations with a marker
+(<code>value</code>) and a binary reference outcome
+(<code>class</code>). Each row represents an independent
+observation.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">df_roc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"roc_example.csv"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">meddecide</a></span><span class="op">)</span></span>
+<span><span class="va">df_roc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"roc_example.csv"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">df_roc</span><span class="op">$</span><span class="va">class</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; neg pos </span></span>
@@ -113,9 +125,11 @@ Analysis</a>.</p>
 <div class="section level2">
 <h2 id="roc-curve-and-auc">ROC curve and AUC<a class="anchor" aria-label="anchor" href="#roc-curve-and-auc"></a>
 </h2>
-<p>Columns are passed by name. Name both the positive and the negative
-level of the outcome: they are required, and the analysis waits until
-both are chosen rather than guessing which level means “disease”.</p>
+<p>Pass column names as strings and specify both outcome levels. The
+default direction treats scores at or above the cut-point as positive.
+Use <code>direction = "&lt;="</code> when lower values indicate the
+positive class. Choose this direction from the meaning of the marker
+before inspecting the data.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roc_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">df_roc</span>,</span>
@@ -123,7 +137,13 @@ both are chosen rather than guessing which level means “disease”.</p>
 <span>  classVar <span class="op">=</span> <span class="st">"class"</span>,        <span class="co"># outcome column</span></span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"pos"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"neg"</span>,</span>
-<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  sensSpecTable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  fixedSensSpecAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  fixedAnalysisType <span class="op">=</span> <span class="st">"sensitivity"</span>,</span>
+<span>  fixedSensitivityValue <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>  fixedInterpolation <span class="op">=</span> <span class="st">"stepwise"</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">roc_res</span><span class="op">$</span><span class="va">resultsTable</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">asDF</span>  <span class="co"># optimal cut-point, sensitivity, specificity, AUC</span></span>
@@ -159,39 +179,47 @@ both are chosen rather than guessing which level means “disease”.</p>
 </div>
 <p><code>resultsTable</code> and <code>plotROC</code> hold one element
 per marker, hence <code>[[1]]</code>.</p>
-<p>By default the cut-point maximizes Youden’s J (sensitivity +
-specificity - 1) and the AUC confidence interval uses DeLong’s standard
-error on the logit scale (<code>aucInference = "logit"</code>). With 20
-cases, as here, the interval is wide and the “optimal” cut-point is
-unstable; a cut-point chosen on the same data looks better than it will
-on new patients.</p>
+<p>The area under the curve (AUC) is 0.88. A randomly selected positive
+has the higher score in 88% of positive-negative comparisons, counting
+ties as half a win. The default 95% interval uses DeLong’s standard
+error on the logit scale (<code>aucInference = "logit"</code>). It spans
+approximately 0.63 to 0.97.</p>
 </div>
 <div class="section level2">
 <h2 id="choosing-a-threshold">Choosing a threshold<a class="anchor" aria-label="anchor" href="#choosing-a-threshold"></a>
 </h2>
-<ul>
-<li>
-<strong>Youden’s J</strong> balances sensitivity and specificity. It
-ignores prevalence and the different costs of false positives and false
-negatives.</li>
-</ul>
-<p>For a marker that is higher in disease:</p>
-<ul>
-<li>
-<strong>Rule-out</strong>: pick the highest threshold that still
-gives the required sensitivity (for example at least 0.95).</li>
-<li>
-<strong>Rule-in</strong>: pick the lowest threshold that gives the
-required specificity.</li>
-<li>
-<strong>Consequences</strong>: when the harms of the two errors
-differ, use a cost ratio (<code>method = "oc_cost_ratio"</code>) or a
-decision curve (<code><a href="../reference/decisioncurve.html">decisioncurve()</a></code>, <strong>meddecide &gt;
-Decision Curve Analysis</strong>).</li>
-</ul>
-<p><code>sensSpecTable = TRUE</code> adds a confusion matrix at the
-chosen cut-point, and <code>fixedSensSpecAnalysis = TRUE</code> reports
-the threshold that achieves a fixed sensitivity or specificity.</p>
+<p>The default cut-point maximizes Youden’s J (sensitivity + specificity
+− 1), giving equal weight to sensitivity and specificity. Here the rule
+<code>value &gt;= 0.50</code> identifies 7 of the 10 positives and all
+10 negatives correctly. Use <code>sensSpecTable = TRUE</code> to check
+the confusion matrix.</p>
+<p>Suppose the aim is at least 95% sensitivity. The fixed sensitivity
+option adds a separate result alongside the Youden cut-point.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">roc_res</span><span class="op">$</span><span class="va">fixedSensSpecTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;         variable     analysis_type target_value cutpoint achieved_sensitivity</span></span>
+<span><span class="co">#&gt; "value"    value Fixed Sensitivity         0.95      0.2                    1</span></span>
+<span><span class="co">#&gt;         achieved_specificity       ppv npv accuracy youden</span></span>
+<span><span class="co">#&gt; "value"                  0.3 0.5882353   1     0.65    0.3</span></span>
+<span><span class="co">#&gt;              interpolation_used</span></span>
+<span><span class="co">#&gt; "value" Stepwise (Conservative)</span></span></code></pre></div>
+<p>With only ten positives, sensitivity moves in steps of ten percentage
+points. The stepwise method selects <code>value &gt;= 0.20</code>. It
+detects all ten positives and misclassifies seven negatives, giving 30%
+specificity. Always check the <strong>achieved</strong> sensitivity and
+specificity. Interpolating a threshold can miss the stated target.</p>
+<p>The 95% target is illustrative. These data are small, and choosing
+and evaluating a cut-point on the same observations can make its
+performance look too good. Validate the chosen rule in independent data.
+If error costs differ, consider a prespecified false-positive to
+false-negative cost ratio with <code>method = "oc_cost_ratio"</code>.
+For risk predictions on a probability scale, see
+<code><a href="../reference/decisioncurve.html">decisioncurve()</a></code> under <strong>meddecide &gt; Decision Curve
+Analysis</strong>.</p>
+<p>To try two cut-point methods in jamovi, open <strong>File &gt; Open
+&gt; Data Library &gt; meddecide &gt; Cardiac Biomarker ROC</strong>.
+Compare the two saved Advanced ROC analyses, then change the cut-point
+method and click <strong>Run selected analyses</strong>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

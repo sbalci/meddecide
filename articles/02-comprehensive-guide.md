@@ -2,8 +2,16 @@
 
 ## Overview
 
-The `meddecide` package provides comprehensive tools for medical
-decision-making, including:
+This syntax overview illustrates core `meddecide` workflows using two
+hypothetical datasets (`cancer_biomarker` and `diagnostic_data`).
+Substitute your own data for these two examples. The agreement examples
+use the bundled `histopathology` data. For all 15 analyses (including
+`enhancedROC`, `decisioncompare`, `decisioncombine`, `cotest`,
+`sequentialtests`, `nogoldstandard`, `decisioncurve`, and
+`lassologistic`) and runnable code, see [Using meddecide in
+R](https://www.serdarbalci.com/meddecide/articles/16-use-in-r.md).
+
+Core areas illustrated below:
 
 - **ROC Analysis**: Receiver Operating Characteristic curve analysis
   with optimal cutpoint determination
@@ -26,15 +34,17 @@ cutpoints.
 
 ### Basic Usage
 
+Use `run = TRUE` to execute the selected analyses, including the
+intensive options below. In jamovi, click **Run selected analyses**
+after changing those settings. To overlay several curves, enable both
+`plotROC` and `combinePlots`.
+
 ``` r
 
-
-
-# Load example data
-data(cancer_biomarker)  # Hypothetical dataset
-
+# cancer_biomarker is a hypothetical data frame; replace it with your own
 # Basic ROC analysis
 roc_result <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = "PSA",           # Test variable
   classVar = "cancer_status",      # Binary outcome (0/1)
@@ -58,10 +68,11 @@ An ROC curve plots sensitivity (true positive rate) against
 area under the curve (AUC) summarizes rank discrimination. The following
 labels are informal conventions, not clinical acceptance thresholds:
 
-- AUC = 0.5: No discrimination (diagonal line)
-- AUC = 0.7-0.8: Acceptable discrimination
-- AUC = 0.8-0.9: Excellent discrimination
-- AUC \> 0.9: Outstanding discrimination
+- AUC = 0.50: No discrimination (diagonal line)
+- AUC 0.50 to \< 0.70: Poor discrimination
+- AUC 0.70 to \< 0.80: Acceptable discrimination
+- AUC 0.80 to \< 0.90: Excellent discrimination
+- AUC \>= 0.90: Outstanding discrimination
 
 ### Optimal Cutpoint Methods
 
@@ -71,6 +82,7 @@ The package offers several methods to determine optimal cutpoints:
 
 # Method 1: Maximize Youden's Index (default)
 roc_youden <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = "PSA",
   classVar = "cancer_status",
@@ -82,6 +94,7 @@ roc_youden <- psychopdaROC(
 
 # Method 2: Cost-benefit optimization
 roc_cost <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = "PSA",
   classVar = "cancer_status",
@@ -93,6 +106,7 @@ roc_cost <- psychopdaROC(
 
 # Method 3: Equal sensitivity and specificity
 roc_equal <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = "PSA",
   classVar = "cancer_status",
@@ -108,11 +122,13 @@ roc_equal <- psychopdaROC(
 
 # Compare multiple biomarkers
 roc_comparison <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = c("PSA", "CA125", "CEA"),  # Multiple tests
   classVar = "cancer_status",
   positiveClass = "1",
   negativeClass = "0",
+  plotROC = TRUE,
   combinePlots = TRUE,        # Show all curves in one plot
   delongTest = TRUE           # Statistical comparison of AUCs
 )
@@ -124,6 +140,7 @@ roc_comparison <- psychopdaROC(
 
 # Bootstrap confidence intervals
 roc_bootstrap <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = "PSA",
   classVar = "cancer_status",
@@ -135,6 +152,7 @@ roc_bootstrap <- psychopdaROC(
 
 # Partial AUC (focus on high specificity region)
 roc_partial <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = "PSA",
   classVar = "cancer_status",
@@ -147,6 +165,7 @@ roc_partial <- psychopdaROC(
 
 # Net Reclassification Index (NRI) and IDI
 roc_nri <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = c("PSA", "NewBiomarker"),
   classVar = "cancer_status",
@@ -165,12 +184,14 @@ roc_nri <- psychopdaROC(
 
 # Publication-ready plots
 roc_publication <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = c("PSA", "CA125"),
   classVar = "cancer_status",
   positiveClass = "1",
   negativeClass = "0",
   plotROC = TRUE,
+  combinePlots = TRUE,
   cleanPlot = TRUE,           # Clean plot for publications
   showOptimalPoint = TRUE,    # Mark optimal cutpoint
   legendPosition = "bottom"
@@ -178,6 +199,7 @@ roc_publication <- psychopdaROC(
 
 # Additional diagnostic plots
 roc_diagnostic <- psychopdaROC(
+  run = TRUE,
   data = cancer_biomarker,
   dependentVars = "PSA",
   classVar = "cancer_status",
@@ -336,20 +358,32 @@ probabilities**: Updated disease probability after testing -
 ### Introduction
 
 The `agreement` function assesses how well multiple raters agree when
-classifying the same subjects.
+classifying the same subjects. Run this section in order. The first
+comparison uses the three ordered levels in `Rater A` and `Rater B` for
+all 250 cases.
+
+``` r
+
+library(meddecide)
+data("histopathology", package = "meddecide")
+pathology_data <- histopathology[c("Rater A", "Rater B")]
+pathology_data[] <- lapply(pathology_data, ordered, levels = 1:3)
+```
 
 ### Two Raters (Cohen’s Kappa)
 
 ``` r
 
-# Two pathologists rating tumor grades
 kappa_result <- agreement(
   data = pathology_data,
-  vars = c("pathologist1", "pathologist2")
+  vars = c("Rater A", "Rater B")
 )
+kappa_result$irrtable$asDF
 ```
 
-### Interpretation (Landis & Koch descriptive convention, not clinical acceptance cutoffs):
+### Descriptive bands adapted from Landis and Koch
+
+Use a prespecified protocol to judge clinical acceptability.
 
 - κ \< 0.00: Poor agreement
 - 0.00 to \< 0.20: Slight agreement
@@ -362,36 +396,55 @@ kappa_result <- agreement(
 
 ``` r
 
-# For ordinal categories (e.g., grades 1-5)
+# Give adjacent categories more credit than disagreements two levels apart.
 weighted_kappa <- agreement(
   data = pathology_data,
-  vars = c("pathologist1", "pathologist2"),
-  wght = "squared"  # Squared weights for ordinal data
+  vars = c("Rater A", "Rater B"),
+  wght = "squared"
 )
+weighted_kappa$irrtable$asDF
 ```
+
+The same 58.8% of cases have identical grades in both analyses. Kappa
+changes from 0.384 to 0.401 because the weighted calculation gives
+partial credit for adjacent grades.
 
 ### Multiple Raters (Fleiss’ Kappa)
 
+The three binary raters use a different scale. One rating is missing.
+Keep the same 249 complete cases for both panel coefficients.
+
 ``` r
 
-# Three or more raters
+panel <- histopathology[c("Rater 1", "Rater 2", "Rater 3")]
+panel <- panel[complete.cases(panel), ]
 fleiss_kappa <- agreement(
-  data = radiology_data,
-  vars = c("radiologist1", "radiologist2", "radiologist3", "radiologist4")
+  data = panel,
+  vars = c("Rater 1", "Rater 2", "Rater 3")
 )
+fleiss_kappa$irrtable$asDF
 ```
 
-### Exact Kappa
+### Conger’s kappa
+
+With three or more raters, `exct = TRUE` uses each rater’s category
+frequencies to estimate chance agreement. This option selects [Conger’s
+coefficient](https://doi.org/10.1037/0033-2909.88.2.322). It does not
+provide an exact small-sample test.
 
 ``` r
 
-# For small samples with 3+ raters
-exact_kappa <- agreement(
-  data = small_study,
-  vars = c("rater1", "rater2", "rater3"),
-  exct = TRUE  # Use exact method
+conger_kappa <- agreement(
+  data = panel,
+  vars = c("Rater 1", "Rater 2", "Rater 3"),
+  exct = TRUE
 )
+conger_kappa$irrtable$asDF
 ```
+
+All three raters agree on 76.3% of the complete cases. Fleiss’ kappa is
+0.658 and Conger’s kappa is 0.659. The difference reflects how each
+coefficient estimates chance agreement.
 
 ------------------------------------------------------------------------
 

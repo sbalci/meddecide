@@ -12,7 +12,7 @@
 | Do tests differ on the same patients? | `decisioncompare` | Paired comparisons use the relevant complete pairs; per-test estimates can have different denominators. Independent rows are required. |
 | What can imperfect tests tell us without a reference? | `nogoldstandard` | Latent methods require at least three tests; self-built reference rules describe agreement rather than diagnostic accuracy. |
 | Which marker discriminates and at which cutpoint? | `enhancedROC` | AUC does not measure calibration; selected cutpoints have apparent performance. Frozen-model validation needs a locked model and appropriate validation data. |
-| How do ROC markers or cutpoint methods compare? | `psychopdaROC` | Fix outcome coding and direction; patient summaries require a consistent outcome within patient. NRI/IDI based on probabilities require appropriate probability inputs. |
+| How do ROC markers or cutpoint methods compare? | `psychopdaROC` | Fix outcome coding and direction; patient summaries require a consistent outcome within patient. Cohort AUC pooling requires independent cohorts in `subGroup` (supply `patientID` to check overlap); NRI/IDI based on probabilities require appropriate probability inputs. |
 | Does a risk-based action improve net benefit? | `decisioncurve` | Supply risks on a 0–1 scale for a defined binary outcome and horizon. This analysis does not handle censoring. |
 | How can predictors be combined? | `lassologistic` | Penalized coefficients have no conventional coefficient p-values here. Penalty selection by CV and performance validation are separate steps. |
 | How reproducible are ratings? | `agreement` | Choose categorical, ordinal or continuous methods to match the scale and study design. Agreement with a rater does not establish accuracy against disease. |
@@ -70,6 +70,13 @@ tables give sample predictive values and uncertainty at the observed
 sampling fraction. Read the prevalence note before pairing a point
 estimate with its interval. Repeated observations require analysis at
 the patient level or a method that accounts for clustering.
+
+If the comparator cannot establish disease status, use the comparator
+mode and report directional agreement with it. For example, positive
+percent agreement uses comparator positives as its denominator. Swapping
+the comparator and the new test can change the result. See the [FDA
+guidance on studies without a reference
+standard](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda).
 
 ## Combining tests
 

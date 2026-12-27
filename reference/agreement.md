@@ -208,11 +208,11 @@ agreement(
   Wald is kappa plus or minus z times the non-null asymptotic standard
   error, clamped to the range minus one to one; it is symmetric and
   reproduces the limits printed by psych::cohen.kappa. Fisher z applies
-  the arc-tangent transform, builds the interval on that scale with the
-  delta-method standard error, and transforms back; the limits are
-  asymmetric and cannot fall outside the range minus one to one. In
-  simulation the Wald interval covered the true kappa about 85 to 95
-  percent of the time between 20 and 100 cases, while the Fisher z
+  the inverse hyperbolic tangent transform, builds the interval on that
+  scale with the delta-method standard error, and transforms back; the
+  limits are asymmetric and cannot fall outside the range minus one to
+  one. In simulation the Wald interval covered the true kappa about 85
+  to 95 percent of the time between 20 and 100 cases, while the Fisher z
   interval held close to its nominal level at every sample size when
   kappa was moderate and the categories balanced, but under-covered when
   one category was rare (about 88 percent at 20 to 30 cases with a 10
@@ -916,9 +916,9 @@ agreement(
   Compute concordance metrics where a prediction is considered correct
   if it matches ANY of the reference annotators. Useful for AI
   validation studies where multiple pathologists annotate the same cases
-  and no single ground truth exists (e.g., Ottl et al. 2025 HER2
-  scoring). Reports concordance accuracy, per-class concordance F1, and
-  comparison to strict consensus-based evaluation.
+  and no single ground truth exists (for example, HER2 scoring). Reports
+  concordance accuracy, per-class concordance F1, and comparison to
+  strict consensus-based evaluation.
 
 - predictionRater:
 

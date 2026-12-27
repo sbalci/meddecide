@@ -196,10 +196,16 @@ agreement(
 
 ------------------------------------------------------------------------
 
-### 4. Three or More Raters (Fleiss’ / Light’s Kappa)
+### 4. Three or More Raters (Fleiss, Conger and Light)
 
-When 3+ raters are present, the module automatically computes Fleiss’
-kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.
+With three or more raters, the default Fleiss’ kappa uses pooled
+category frequencies to estimate chance agreement. In this example
+`exct = TRUE` selects [Conger’s
+kappa](https://doi.org/10.1037/0033-2909.88.2.322), which uses each
+rater’s own category frequencies. The word “exact” refers to the
+coefficient. It does not provide an exact small-sample test. Set
+`exct = FALSE` to compare with Fleiss’ kappa on the same data. Light’s
+kappa is the mean of the pairwise Cohen’s kappas.
 
 ``` r
 
@@ -212,7 +218,7 @@ agreement(
     data = agreement_threeRater,
     conditionBVars = NULL,
     vars = vars(Rater1, Rater2, Rater3),
-    exct = TRUE,                        # Exact kappa (small samples)
+    exct = TRUE,                        # Conger's kappa for the panel
     lightKappa = TRUE,                  # Light's Kappa (mean pairwise)
     finn = TRUE,                        # Finn coefficient
     finnLevels = 3,                     # Number of response categories
@@ -274,6 +280,21 @@ automatically detects continuous data and suggests ICC, Bland-Altman,
 and CCC.
 
 #### Two continuous raters
+
+For readings of 10, 20 and 30 mm versus 11, 19 and 31 mm, the two-way
+single-measure absolute-agreement ICC is 0.9950. The consistency form
+gives 0.9934. State the [ICC model, unit and
+definition](https://pubmed.ncbi.nlm.nih.gov/27330520/) when reporting a
+value. Pearson correlation measures linear association. Use a rank
+correlation when the question concerns ordering.
+
+For Lin’s concordance coefficient, a correlation of 0.96 and a [bias
+correction
+factor](https://search.r-project.org/CRAN/refmans/epiR/html/epi.ccc.html)
+of 0.92 give 0.8832. A mean offset alone cannot predict the result of
+recalibration. Fit any proposed correction independently of the
+evaluation data, then assess concordance and clinically relevant
+disagreement again.
 
 ``` r
 
@@ -806,6 +827,16 @@ categories across the selected raters; enter the intended label in the
 box. Lists longer than 30 categories show the first 30 and the total
 count. The hint updates when raters or their category labels change and
 never changes the category you entered.
+
+Each pair needs at least ten jointly rated cases. Check the table note
+for omitted pairs and their counts. With two categories, let both
+readers call 38 of 50 cases positive, both call 8 negative, and let 4
+cases be discordant. Positive specific agreement is 76/(76 + 4) = 0.95.
+Negative specific agreement is 16/(16 + 4) = 0.80. If both readers call
+every case negative, no positive calls contribute to the denominator.
+Positive specific agreement is then undefined even though negative
+specific agreement is 1. Interpret the descriptive bands in light of the
+observed disagreements and their consequences.
 
 ``` r
 

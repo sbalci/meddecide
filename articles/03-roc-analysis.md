@@ -3,15 +3,25 @@
 This article is a short introduction to ROC analysis with **Advanced ROC
 Analysis**
 ([`psychopdaROC()`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md),
-**meddecide \> ROC**). For every option see the [comprehensive
-guide](https://www.serdarbalci.com/meddecide/articles/meddecide-psychopdaroc-comprehensive.md);
-for a clinically oriented alternative see [Clinical ROC
+**meddecide \> ROC**). For more examples see the [comprehensive
+guide](https://www.serdarbalci.com/meddecide/articles/meddecide-psychopdaroc-comprehensive.md).
+For a clinically oriented alternative see [Clinical ROC
 Analysis](https://www.serdarbalci.com/meddecide/articles/meddecide-enhancedroc-comprehensive.md).
+
+For a paired comparison, list each marker once in `dependentVars`. With
+two distinct markers, the single raw and Holm-adjusted p-values agree.
+With three distinct markers, inspect all three pairs. When grouping by
+site, the adjustment applies separately within each site.
 
 ## Data
 
+The package includes 20 teaching observations with a marker (`value`)
+and a binary reference outcome (`class`). Each row represents an
+independent observation.
+
 ``` r
 
+library(meddecide)
 df_roc <- read.csv(system.file("extdata", "roc_example.csv", package = "meddecide"))
 table(df_roc$class)
 #> 
@@ -21,9 +31,11 @@ table(df_roc$class)
 
 ## ROC curve and AUC
 
-Columns are passed by name. Name both the positive and the negative
-level of the outcome: they are required, and the analysis waits until
-both are chosen rather than guessing which level means “disease”.
+Pass column names as strings and specify both outcome levels. The
+default direction treats scores at or above the cut-point as positive.
+Use `direction = "<="` when lower values indicate the positive class.
+Choose this direction from the meaning of the marker before inspecting
+the data.
 
 ``` r
 
@@ -33,7 +45,13 @@ roc_res <- psychopdaROC(
   classVar = "class",        # outcome column
   positiveClass = "pos",
   negativeClass = "neg",
-  plotROC = TRUE
+  plotROC = TRUE,
+  sensSpecTable = TRUE,
+  fixedSensSpecAnalysis = TRUE,
+  fixedAnalysisType = "sensitivity",
+  fixedSensitivityValue = 0.95,
+  fixedInterpolation = "stepwise",
+  run = TRUE
 )
 
 roc_res$resultsTable[[1]]$asDF  # optimal cut-point, sensitivity, specificity, AUC
@@ -54,30 +72,49 @@ value](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABEwAAAOECAIAAAA0fzO6AAAABmJ
 
 `resultsTable` and `plotROC` hold one element per marker, hence `[[1]]`.
 
-By default the cut-point maximizes Youden’s J (sensitivity +
-specificity - 1) and the AUC confidence interval uses DeLong’s standard
-error on the logit scale (`aucInference = "logit"`). With 20 cases, as
-here, the interval is wide and the “optimal” cut-point is unstable; a
-cut-point chosen on the same data looks better than it will on new
-patients.
+The area under the curve (AUC) is 0.88. A randomly selected positive has
+the higher score in 88% of positive-negative comparisons, counting ties
+as half a win. The default 95% interval uses DeLong’s standard error on
+the logit scale (`aucInference = "logit"`). It spans approximately 0.63
+to 0.97.
 
 ## Choosing a threshold
 
-- **Youden’s J** balances sensitivity and specificity. It ignores
-  prevalence and the different costs of false positives and false
-  negatives.
+The default cut-point maximizes Youden’s J (sensitivity + specificity −
+1), giving equal weight to sensitivity and specificity. Here the rule
+`value >= 0.50` identifies 7 of the 10 positives and all 10 negatives
+correctly. Use `sensSpecTable = TRUE` to check the confusion matrix.
 
-For a marker that is higher in disease:
+Suppose the aim is at least 95% sensitivity. The fixed sensitivity
+option adds a separate result alongside the Youden cut-point.
 
-- **Rule-out**: pick the highest threshold that still gives the required
-  sensitivity (for example at least 0.95).
-- **Rule-in**: pick the lowest threshold that gives the required
-  specificity.
-- **Consequences**: when the harms of the two errors differ, use a cost
-  ratio (`method = "oc_cost_ratio"`) or a decision curve
-  ([`decisioncurve()`](https://www.serdarbalci.com/meddecide/reference/decisioncurve.md),
-  **meddecide \> Decision Curve Analysis**).
+``` r
 
-`sensSpecTable = TRUE` adds a confusion matrix at the chosen cut-point,
-and `fixedSensSpecAnalysis = TRUE` reports the threshold that achieves a
-fixed sensitivity or specificity.
+roc_res$fixedSensSpecTable$asDF
+#>         variable     analysis_type target_value cutpoint achieved_sensitivity
+#> "value"    value Fixed Sensitivity         0.95      0.2                    1
+#>         achieved_specificity       ppv npv accuracy youden
+#> "value"                  0.3 0.5882353   1     0.65    0.3
+#>              interpolation_used
+#> "value" Stepwise (Conservative)
+```
+
+With only ten positives, sensitivity moves in steps of ten percentage
+points. The stepwise method selects `value >= 0.20`. It detects all ten
+positives and misclassifies seven negatives, giving 30% specificity.
+Always check the **achieved** sensitivity and specificity. Interpolating
+a threshold can miss the stated target.
+
+The 95% target is illustrative. These data are small, and choosing and
+evaluating a cut-point on the same observations can make its performance
+look too good. Validate the chosen rule in independent data. If error
+costs differ, consider a prespecified false-positive to false-negative
+cost ratio with `method = "oc_cost_ratio"`. For risk predictions on a
+probability scale, see
+[`decisioncurve()`](https://www.serdarbalci.com/meddecide/reference/decisioncurve.md)
+under **meddecide \> Decision Curve Analysis**.
+
+To try two cut-point methods in jamovi, open **File \> Open \> Data
+Library \> meddecide \> Cardiac Biomarker ROC**. Compare the two saved
+Advanced ROC analyses, then change the cut-point method and click **Run
+selected analyses**.

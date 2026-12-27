@@ -9,7 +9,8 @@ validate_clinical_data(
   data,
   required_vars = NULL,
   min_observations = 1,
-  clinical_checks = TRUE
+  clinical_checks = TRUE,
+  translate = function(text) text
 )
 ```
 
@@ -30,6 +31,10 @@ validate_clinical_data(
 - clinical_checks:
 
   Additional clinical validation checks
+
+- translate:
+
+  Function applied to each message; an analysis passes its translator.
 
 ## Value
 

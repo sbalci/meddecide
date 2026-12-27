@@ -29,6 +29,13 @@ nomogram uses the OR rule, so its positive arm belongs to the **Either
 Test Positive** row. Open **Test Dependence** to see the fitted model
 and any adjustments to the entered correlations.
 
+With custom inputs, enter sensitivity and specificity from 0.01 to 0.99
+and prevalence from 0.001 to 0.999 as proportions. Near perfect
+dependence, a discordant pattern can be very rare in both groups. A
+rounded probability of zero may still represent a positive value. If the
+pattern is impossible in both groups, its post-test probability is
+undefined.
+
 ### Key Concepts
 
 #### Post-Test Probability
@@ -52,6 +59,13 @@ statistical property of the paired results.
 ## Understanding Test Independence vs. Dependence
 
 ### Independent Tests
+
+Set both sensitivity and specificity to 0.75 for test 1 and 0.25 for
+test 2. Under conditional independence the probability of two negatives
+is 0.25 × 0.75 = 0.1875 in both reference groups. A rule calling either
+positive gives the same positive rate in the two groups. Its likelihood
+ratios are both 1. The two individual Youden indices are +0.50 and
+−0.50. Check the direction of the second test before using that rule.
 
 Tests are **conditionally independent** when the paired positive
 probability equals the product of the marginal positive probabilities
@@ -95,8 +109,6 @@ covid_independent <- cotest(
 print(covid_independent)
 #> 
 #>  CO-TESTING ANALYSIS
-#> 
-#> character(0)
 #> 
 #>  Test Parameters                                                        
 #>  ────────────────────────────────────────────────────────────────────── 
@@ -250,8 +262,6 @@ covid_dependent <- cotest(
 print(covid_dependent)
 #> 
 #>  CO-TESTING ANALYSIS
-#> 
-#> character(0)
 #> 
 #>  Test Parameters                                                        
 #>  ────────────────────────────────────────────────────────────────────── 
@@ -432,8 +442,6 @@ print(cancer_screening)
 #> 
 #>  CO-TESTING ANALYSIS
 #> 
-#> character(0)
-#> 
 #>  Test Parameters                                                        
 #>  ────────────────────────────────────────────────────────────────────── 
 #>    Test      Sensitivity    Specificity    Positive LR    Negative LR   
@@ -609,8 +617,6 @@ cardiac_biomarkers <- cotest(
 print(cardiac_biomarkers)
 #> 
 #>  CO-TESTING ANALYSIS
-#> 
-#> character(0)
 #> 
 #>  Test Parameters                                                        
 #>  ────────────────────────────────────────────────────────────────────── 
@@ -824,8 +830,6 @@ sensitivity_results <- lapply(names(scenarios), function(scenario_name) {
 #> 
 #>  CO-TESTING ANALYSIS
 #> 
-#> character(0)
-#> 
 #>  Test Parameters                                                        
 #>  ────────────────────────────────────────────────────────────────────── 
 #>    Test      Sensitivity    Specificity    Positive LR    Negative LR   
@@ -960,8 +964,6 @@ sensitivity_results <- lapply(names(scenarios), function(scenario_name) {
 #> 
 #>  CO-TESTING ANALYSIS
 #> 
-#> character(0)
-#> 
 #>  Test Parameters                                                        
 #>  ────────────────────────────────────────────────────────────────────── 
 #>    Test      Sensitivity    Specificity    Positive LR    Negative LR   
@@ -1094,8 +1096,6 @@ sensitivity_results <- lapply(names(scenarios), function(scenario_name) {
 #>  High Dependence (ρ = 0.3 ):
 #> 
 #>  CO-TESTING ANALYSIS
-#> 
-#> character(0)
 #> 
 #>  Test Parameters                                                        
 #>  ────────────────────────────────────────────────────────────────────── 

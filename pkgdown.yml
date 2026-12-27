@@ -2,6 +2,7 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  00-glossary: 00-glossary.html
   01-introduction: 01-introduction.html
   02-comprehensive-guide: 02-comprehensive-guide.html
   03-agreement-analysis: 03-agreement-analysis.html
@@ -17,6 +18,7 @@ articles:
   17-methods-and-interpretation: 17-methods-and-interpretation.html
   18-decision-curve-analysis: 18-decision-curve-analysis.html
   19-lasso-logistic: 19-lasso-logistic.html
+  20-workbook-guide: 20-workbook-guide.html
   34-cotest-analysis: 34-cotest-analysis.html
   36-sequential-testing-comprehensive: 36-sequential-testing-comprehensive.html
   meddecide-09-digital-pathology-validation: meddecide-09-digital-pathology-validation.html
@@ -24,7 +26,7 @@ articles:
   meddecide-agreement-comprehensive: meddecide-agreement-comprehensive.html
   meddecide-enhancedroc-comprehensive: meddecide-enhancedroc-comprehensive.html
   meddecide-psychopdaroc-comprehensive: meddecide-psychopdaroc-comprehensive.html
-last_built: 2026-12-02T08:07Z
+last_built: 2026-12-27T09:50Z
 urls:
   reference: https://www.serdarbalci.com/meddecide/reference
   article: https://www.serdarbalci.com/meddecide/articles

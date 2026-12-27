@@ -64,7 +64,7 @@ res_mod <- agreement(
   wght = "squared",
   sft = TRUE,                 # frequency (contingency) table
   specificAgreement = TRUE,   # agreement within each HER2 category
-  stuartMaxwell = TRUE,       # marginal homogeneity: does one modality score higher?
+  stuartMaxwell = TRUE,       # compare the marginal category frequencies
   bhapkar = TRUE
 )
 
@@ -75,13 +75,17 @@ res_mod$raterBiasGroup$stuartMaxwellTable$asDF
 
 - **Weighted kappa** measures overall concordance, giving partial credit
   to one-step differences.
-- **Specific agreement** shows where the modalities disagree; for HER2
-  the Null/Ultralow boundary matters most, because it decides
-  eligibility for HER2-directed antibody-drug conjugates.
-- **Stuart-Maxwell / Bhapkar** test whether the two modalities have the
-  same category distribution. A significant result means one modality
-  systematically scores higher or lower; inspect the contingency table
-  to see which way.
+- **Specific agreement** summarizes agreement for each category. To see
+  how often a Null score on one modality becomes Ultralow on the other,
+  inspect both off-diagonal cells for this pair in the contingency
+  table. These agreement results cannot establish eligibility for
+  treatment.
+- **Stuart–Maxwell and Bhapkar** [test marginal
+  homogeneity](https://support.sas.com/resources/papers/proceedings/pdfs/sgf2008/382-2008.pdf).
+  A significant result suggests that the overall category distributions
+  differ. It cannot establish that one modality consistently scores
+  higher. Compare row and column totals to identify the categories
+  contributing to the difference.
 
 ## 3. Comparing agreement under two conditions
 
@@ -116,8 +120,9 @@ is called from R.
 
 ## Interpreting kappa
 
-Landis and Koch (1977) bands, a descriptive convention rather than a
-validated clinical threshold:
+The module adapts the descriptive bands of Landis and Koch (1977). A
+value exactly on a boundary takes the higher band here. These labels do
+not establish clinical acceptability.
 
 | Kappa           | Label          |
 |-----------------|----------------|

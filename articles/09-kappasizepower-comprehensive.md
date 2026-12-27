@@ -73,12 +73,20 @@ subjects. The confidence-limit planners in the same workbook use `0.60`
 as the anticipated kappa. The power calculation uses it as the
 alternative and requires a separate null value.
 
-Check the Notes for sparse agreement patterns and simulation results.
-When the internal binary-design simulation detects a material shortfall,
-the published approximation remains the headline and the
-simulation-based estimate is reported in the notes. For designs with
-three to five categories and three or more raters, simulate the planned
-analysis to check whether the published N achieves the desired power.
+Check the notice banners above the results for sparse agreement patterns
+and simulation warnings. When the internal binary-design simulation
+detects a material shortfall, the published approximation remains the
+headline and the simulated sample size is reported in the warning banner
+and the Notes summary sentence. For designs with three to five
+categories and three or more raters, simulate the planned analysis to
+check whether the published N achieves the desired power.
+
+For binary outcomes the optional refinement aims 0.01 above the target,
+capped at 0.999. It stops within 0.015 of that aim or after five steps.
+For a target of 0.80, an estimate of 0.795 can satisfy the numerical
+tolerance and still fall below target. Read the achieved power and the
+stopping reason together. Repeat the design check with independent
+simulations before committing to a sample size.
 
 ## Theoretical Background
 
@@ -173,23 +181,23 @@ kappaSizePower(
 - **Clinical Examples**:
   - **2**: Disease present/absent, positive/negative test
   - **3**: Mild/moderate/severe disease
-  - **4**: WHO grade 1-4, ECOG performance status
+  - **4**: A four-grade scale (grades 1–4)
   - **5**: Likert scales, comprehensive rating systems
 
 #### `kappa0`: Null Hypothesis Kappa
 
-- **Range**: 0.01 to 0.99 (exclusive)
+- **Range**: 0.01 through 0.99 in jamovi, including both endpoints
 - **Purpose**: Current or baseline agreement level
 - **Sources**: Literature review, pilot data, current practice
   assessment
 
 #### `kappa1`: Alternative Hypothesis Kappa
 
-- **Range**: 0.01 to 0.99 (exclusive), must differ from `kappa0`
-- **Direction**: Usually `kappa1 > kappa0` (testing whether agreement
-  exceeds the null benchmark). If `kappa1 < kappa0`, the two-sided
-  implementation still runs and emits a warning that it is sizing a
-  study to detect agreement *lower* than `kappa0`.
+- **Range**: 0.01 through 0.99 in jamovi, including both endpoints.
+  Choose a value different from `kappa0`.
+- **Direction**: The test is two-sided. Choose `kappa1 > kappa0` to plan
+  for higher agreement or `kappa1 < kappa0` to plan for lower agreement.
+  Either design can reject the null in either direction.
 - **Purpose**: Anticipated true population kappa under `H1` for the
   single-panel study being planned
 - **Effect Size**: `|kappa1 - kappa0|` represents the departure from the
@@ -221,7 +229,8 @@ kappaSizePower(
 - **Range**: 0.01 to 0.99, typically \>= 0.80
 - **Common values**: 0.80 (80%), 0.90 (90%)
 - **Impact**: Higher power requires larger sample sizes
-- **Minimum**: Should be at least 0.50 for meaningful analysis
+- The analysis flags target power below 0.50. Choose a target in view of
+  the consequences of missing the specified difference.
 
 ## Clinical Applications and Examples
 
@@ -272,8 +281,10 @@ result <- kappaSizePower(
 ```
 
 **Clinical Context**: - Screening programs require high agreement
-levels - Effect size of 0.20 represents substantial improvement - Higher
-power (85%) provides stronger evidence
+levels - Effect size of 0.20 represents substantial improvement - The
+85% target is the intended probability of rejecting the null under the
+stated alternative. It does not measure the strength of the evidence in
+a completed study.
 
 ### Multi-Category Medical Assessments
 

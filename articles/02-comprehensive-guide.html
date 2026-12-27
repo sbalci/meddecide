@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,8 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -72,7 +74,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -89,9 +91,9 @@
       <h1>meddecide: Medical Decision Making in R</h1>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/02-comprehensive-guide.Rmd" class="external-link"><code>vignettes/02-comprehensive-guide.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/02-comprehensive-guide.Rmd" class="external-link"><code>vignettes/02-comprehensive-guide.Rmd</code></a></small>
       <div class="d-none name"><code>02-comprehensive-guide.Rmd</code></div>
     </div>
 
@@ -100,8 +102,17 @@
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>The <code>meddecide</code> package provides comprehensive tools for
-medical decision-making, including:</p>
+<p>This syntax overview illustrates core <code>meddecide</code>
+workflows using two hypothetical datasets (<code>cancer_biomarker</code>
+and <code>diagnostic_data</code>). Substitute your own data for these
+two examples. The agreement examples use the bundled
+<code>histopathology</code> data. For all 15 analyses (including
+<code>enhancedROC</code>, <code>decisioncompare</code>,
+<code>decisioncombine</code>, <code>cotest</code>,
+<code>sequentialtests</code>, <code>nogoldstandard</code>,
+<code>decisioncurve</code>, and <code>lassologistic</code>) and runnable
+code, see <a href="16-use-in-r.html">Using meddecide in R</a>.</p>
+<p>Core areas illustrated below:</p>
 <ul>
 <li>
 <strong>ROC Analysis</strong>: Receiver Operating Characteristic
@@ -132,14 +143,16 @@ determining optimal cutpoints.</p>
 <div class="section level3">
 <h3 id="basic-usage">Basic Usage<a class="anchor" aria-label="anchor" href="#basic-usage"></a>
 </h3>
+<p>Use <code>run = TRUE</code> to execute the selected analyses,
+including the intensive options below. In jamovi, click <strong>Run
+selected analyses</strong> after changing those settings. To overlay
+several curves, enable both <code>plotROC</code> and
+<code>combinePlots</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span></span>
-<span></span>
-<span><span class="co"># Load example data</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">cancer_biomarker</span><span class="op">)</span>  <span class="co"># Hypothetical dataset</span></span>
-<span></span>
+<code class="sourceCode R"><span><span class="co"># cancer_biomarker is a hypothetical data frame; replace it with your own</span></span>
 <span><span class="co"># Basic ROC analysis</span></span>
 <span><span class="va">roc_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"PSA"</span>,           <span class="co"># Test variable</span></span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,      <span class="co"># Binary outcome (0/1)</span></span>
@@ -159,10 +172,11 @@ runnable example.</p>
 area under the curve (AUC) summarizes rank discrimination. The following
 labels are informal conventions, not clinical acceptance thresholds:</p>
 <ul>
-<li>AUC = 0.5: No discrimination (diagonal line)</li>
-<li>AUC = 0.7-0.8: Acceptable discrimination</li>
-<li>AUC = 0.8-0.9: Excellent discrimination</li>
-<li>AUC &gt; 0.9: Outstanding discrimination</li>
+<li>AUC = 0.50: No discrimination (diagonal line)</li>
+<li>AUC 0.50 to &lt; 0.70: Poor discrimination</li>
+<li>AUC 0.70 to &lt; 0.80: Acceptable discrimination</li>
+<li>AUC 0.80 to &lt; 0.90: Excellent discrimination</li>
+<li>AUC &gt;= 0.90: Outstanding discrimination</li>
 </ul>
 </div>
 <div class="section level3">
@@ -173,6 +187,7 @@ cutpoints:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Method 1: Maximize Youden's Index (default)</span></span>
 <span><span class="va">roc_youden</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"PSA"</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
@@ -184,6 +199,7 @@ cutpoints:</p>
 <span></span>
 <span><span class="co"># Method 2: Cost-benefit optimization</span></span>
 <span><span class="va">roc_cost</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"PSA"</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
@@ -195,6 +211,7 @@ cutpoints:</p>
 <span></span>
 <span><span class="co"># Method 3: Equal sensitivity and specificity</span></span>
 <span><span class="va">roc_equal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"PSA"</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
@@ -209,11 +226,13 @@ cutpoints:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compare multiple biomarkers</span></span>
 <span><span class="va">roc_comparison</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PSA"</span>, <span class="st">"CA125"</span>, <span class="st">"CEA"</span><span class="op">)</span>,  <span class="co"># Multiple tests</span></span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"1"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"0"</span>,</span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,        <span class="co"># Show all curves in one plot</span></span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>           <span class="co"># Statistical comparison of AUCs</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -224,6 +243,7 @@ cutpoints:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Bootstrap confidence intervals</span></span>
 <span><span class="va">roc_bootstrap</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"PSA"</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
@@ -235,6 +255,7 @@ cutpoints:</p>
 <span></span>
 <span><span class="co"># Partial AUC (focus on high specificity region)</span></span>
 <span><span class="va">roc_partial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"PSA"</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
@@ -247,6 +268,7 @@ cutpoints:</p>
 <span></span>
 <span><span class="co"># Net Reclassification Index (NRI) and IDI</span></span>
 <span><span class="va">roc_nri</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PSA"</span>, <span class="st">"NewBiomarker"</span><span class="op">)</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
@@ -264,12 +286,14 @@ cutpoints:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Publication-ready plots</span></span>
 <span><span class="va">roc_publication</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PSA"</span>, <span class="st">"CA125"</span><span class="op">)</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"1"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"0"</span>,</span>
 <span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cleanPlot <span class="op">=</span> <span class="cn">TRUE</span>,           <span class="co"># Clean plot for publications</span></span>
 <span>  showOptimalPoint <span class="op">=</span> <span class="cn">TRUE</span>,    <span class="co"># Mark optimal cutpoint</span></span>
 <span>  legendPosition <span class="op">=</span> <span class="st">"bottom"</span></span>
@@ -277,6 +301,7 @@ cutpoints:</p>
 <span></span>
 <span><span class="co"># Additional diagnostic plots</span></span>
 <span><span class="va">roc_diagnostic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cancer_biomarker</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"PSA"</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
@@ -443,22 +468,29 @@ Diagnostic test strength</p>
 <h3 id="introduction-3">Introduction<a class="anchor" aria-label="anchor" href="#introduction-3"></a>
 </h3>
 <p>The <code>agreement</code> function assesses how well multiple raters
-agree when classifying the same subjects.</p>
+agree when classifying the same subjects. Run this section in order. The
+first comparison uses the three ordered levels in <code>Rater A</code>
+and <code>Rater B</code> for all 250 cases.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">meddecide</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span></span>
+<span><span class="va">pathology_data</span> <span class="op">&lt;-</span> <span class="va">histopathology</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Rater A"</span>, <span class="st">"Rater B"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">pathology_data</span><span class="op">[</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">pathology_data</span>, <span class="va">ordered</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="two-raters-cohens-kappa">Two Raters (Cohen’s Kappa)<a class="anchor" aria-label="anchor" href="#two-raters-cohens-kappa"></a>
 </h3>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Two pathologists rating tumor grades</span></span>
-<span><span class="va">kappa_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">kappa_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pathology_data</span>,</span>
-<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pathologist1"</span>, <span class="st">"pathologist2"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Rater A"</span>, <span class="st">"Rater B"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">kappa_result</span><span class="op">$</span><span class="va">irrtable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="interpretation-landis-koch-descriptive-convention-not-clinical-acceptance-cutoffs">Interpretation (Landis &amp; Koch descriptive convention, not
-clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interpretation-landis-koch-descriptive-convention-not-clinical-acceptance-cutoffs"></a>
+<h3 id="descriptive-bands-adapted-from-landis-and-koch">Descriptive bands adapted from Landis and Koch<a class="anchor" aria-label="anchor" href="#descriptive-bands-adapted-from-landis-and-koch"></a>
 </h3>
+<p>Use a prespecified protocol to judge clinical acceptability.</p>
 <ul>
 <li>κ &lt; 0.00: Poor agreement</li>
 <li>0.00 to &lt; 0.20: Slight agreement</li>
@@ -471,34 +503,49 @@ clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interp
 <div class="section level3">
 <h3 id="weighted-kappa-for-ordinal-data">Weighted Kappa for Ordinal Data<a class="anchor" aria-label="anchor" href="#weighted-kappa-for-ordinal-data"></a>
 </h3>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># For ordinal categories (e.g., grades 1-5)</span></span>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Give adjacent categories more credit than disagreements two levels apart.</span></span>
 <span><span class="va">weighted_kappa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pathology_data</span>,</span>
-<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pathologist1"</span>, <span class="st">"pathologist2"</span><span class="op">)</span>,</span>
-<span>  wght <span class="op">=</span> <span class="st">"squared"</span>  <span class="co"># Squared weights for ordinal data</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Rater A"</span>, <span class="st">"Rater B"</span><span class="op">)</span>,</span>
+<span>  wght <span class="op">=</span> <span class="st">"squared"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">weighted_kappa</span><span class="op">$</span><span class="va">irrtable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p>The same 58.8% of cases have identical grades in both analyses. Kappa
+changes from 0.384 to 0.401 because the weighted calculation gives
+partial credit for adjacent grades.</p>
 </div>
 <div class="section level3">
 <h3 id="multiple-raters-fleiss-kappa">Multiple Raters (Fleiss’ Kappa)<a class="anchor" aria-label="anchor" href="#multiple-raters-fleiss-kappa"></a>
 </h3>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Three or more raters</span></span>
+<p>The three binary raters use a different scale. One rating is missing.
+Keep the same 249 complete cases for both panel coefficients.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">panel</span> <span class="op">&lt;-</span> <span class="va">histopathology</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Rater 1"</span>, <span class="st">"Rater 2"</span>, <span class="st">"Rater 3"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">panel</span> <span class="op">&lt;-</span> <span class="va">panel</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/stats/complete.cases.html" class="external-link">complete.cases</a></span><span class="op">(</span><span class="va">panel</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="va">fleiss_kappa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">radiology_data</span>,</span>
-<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"radiologist1"</span>, <span class="st">"radiologist2"</span>, <span class="st">"radiologist3"</span>, <span class="st">"radiologist4"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span>  data <span class="op">=</span> <span class="va">panel</span>,</span>
+<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Rater 1"</span>, <span class="st">"Rater 2"</span>, <span class="st">"Rater 3"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">fleiss_kappa</span><span class="op">$</span><span class="va">irrtable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="exact-kappa">Exact Kappa<a class="anchor" aria-label="anchor" href="#exact-kappa"></a>
+<h3 id="congers-kappa">Conger’s kappa<a class="anchor" aria-label="anchor" href="#congers-kappa"></a>
 </h3>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># For small samples with 3+ raters</span></span>
-<span><span class="va">exact_kappa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">small_study</span>,</span>
-<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rater1"</span>, <span class="st">"rater2"</span>, <span class="st">"rater3"</span><span class="op">)</span>,</span>
-<span>  exct <span class="op">=</span> <span class="cn">TRUE</span>  <span class="co"># Use exact method</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<p>With three or more raters, <code>exct = TRUE</code> uses each rater’s
+category frequencies to estimate chance agreement. This option selects
+<a href="https://doi.org/10.1037/0033-2909.88.2.322" class="external-link">Conger’s
+coefficient</a>. It does not provide an exact small-sample test.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">conger_kappa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agreement.html">agreement</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">panel</span>,</span>
+<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Rater 1"</span>, <span class="st">"Rater 2"</span>, <span class="st">"Rater 3"</span><span class="op">)</span>,</span>
+<span>  exct <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">conger_kappa</span><span class="op">$</span><span class="va">irrtable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p>All three raters agree on 76.3% of the complete cases. Fleiss’ kappa
+is 0.658 and Conger’s kappa is 0.659. The difference reflects how each
+coefficient estimates chance agreement.</p>
 <hr>
 </div>
 </div>
@@ -514,7 +561,7 @@ clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interp
 <div class="section level3">
 <h3 id="basic-sample-size-calculation">Basic Sample Size Calculation<a class="anchor" aria-label="anchor" href="#basic-sample-size-calculation"></a>
 </h3>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Sample size for binary outcome</span></span>
 <span><span class="va">sample_size</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizePower.html">kappaSizePower</a></span><span class="op">(</span></span>
 <span>  outcome <span class="op">=</span> <span class="st">"2"</span>,           <span class="co"># Binary outcome</span></span>
@@ -529,7 +576,7 @@ clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interp
 <div class="section level3">
 <h3 id="multiple-categories">Multiple Categories<a class="anchor" aria-label="anchor" href="#multiple-categories"></a>
 </h3>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Sample size for 3-category outcome</span></span>
 <span><span class="va">sample_size_3cat</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizePower.html">kappaSizePower</a></span><span class="op">(</span></span>
 <span>  outcome <span class="op">=</span> <span class="st">"3"</span>,</span>
@@ -544,7 +591,7 @@ clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interp
 <div class="section level3">
 <h3 id="multiple-raters">Multiple Raters<a class="anchor" aria-label="anchor" href="#multiple-raters"></a>
 </h3>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Sample size for 3 raters</span></span>
 <span><span class="va">sample_size_3raters</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizePower.html">kappaSizePower</a></span><span class="op">(</span></span>
 <span>  outcome <span class="op">=</span> <span class="st">"2"</span>,</span>
@@ -570,7 +617,7 @@ clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interp
 <div class="section level3">
 <h3 id="basic-usage-2">Basic Usage<a class="anchor" aria-label="anchor" href="#basic-usage-2"></a>
 </h3>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Sample size for precise kappa estimation</span></span>
 <span><span class="va">ci_sample_size</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizeCI.html">kappaSizeCI</a></span><span class="op">(</span></span>
 <span>  outcome <span class="op">=</span> <span class="st">"2"</span>,</span>
@@ -585,7 +632,7 @@ clinical acceptance cutoffs):<a class="anchor" aria-label="anchor" href="#interp
 <div class="section level3">
 <h3 id="planning-for-publication">Planning for Publication<a class="anchor" aria-label="anchor" href="#planning-for-publication"></a>
 </h3>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Narrow CI for publication standards</span></span>
 <span><span class="va">publication_size</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizeCI.html">kappaSizeCI</a></span><span class="op">(</span></span>
 <span>  outcome <span class="op">=</span> <span class="st">"2"</span>,</span>
@@ -614,7 +661,7 @@ study interval.</p>
 <div class="section level3">
 <h3 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h3>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># What kappa precision with 100 subjects?</span></span>
 <span><span class="va">fixed_n_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizeFixedN.html">kappaSizeFixedN</a></span><span class="op">(</span></span>
 <span>  outcome <span class="op">=</span> <span class="st">"2"</span>,</span>
@@ -628,7 +675,7 @@ study interval.</p>
 <div class="section level3">
 <h3 id="feasibility-assessment">Feasibility Assessment<a class="anchor" aria-label="anchor" href="#feasibility-assessment"></a>
 </h3>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Check if available sample provides adequate precision</span></span>
 <span><span class="va">feasibility</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kappaSizeFixedN.html">kappaSizeFixedN</a></span><span class="op">(</span></span>
 <span>  outcome <span class="op">=</span> <span class="st">"3"</span>,</span>

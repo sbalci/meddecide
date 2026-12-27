@@ -19,7 +19,7 @@ and agreement-level variables, and sample size for an agreement study."></head><
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,8 @@ and agreement-level variables, and sample size for an agreement study."></head><
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -66,7 +68,7 @@ and agreement-level variables, and sample size for an agreement study."></head><
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -76,7 +78,7 @@ and agreement-level variables, and sample size for an agreement study."></head><
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Interrater Reliability</h1>
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/R/agreement.h.R" class="external-link"><code>R/agreement.h.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/R/agreement.h.R" class="external-link"><code>R/agreement.h.R</code></a></small>
       <div class="d-none name"><code>agreement.Rd</code></div>
     </div>
 
@@ -290,18 +292,19 @@ CI).</p></dd>
 kappa is built. Wald is kappa plus or minus z times the non-null asymptotic
 standard error, clamped to the range minus one to one; it is symmetric and
 reproduces the limits printed by psych::cohen.kappa. Fisher z applies the
-arc-tangent transform, builds the interval on that scale with the
-delta-method standard error, and transforms back; the limits are asymmetric
-and cannot fall outside the range minus one to one. In simulation the Wald
-interval covered the true kappa about 85 to 95 percent of the time between
-20 and 100 cases, while the Fisher z interval held close to its nominal
-level at every sample size when kappa was moderate and the categories
-balanced, but under-covered when one category was rare (about 88 percent at
-20 to 30 cases with a 10 percent positive rate) and when kappa was very
-high (88 to 93 percent up to 50 cases). The setting applies to every table
-that builds a Cohen's kappa interval from the asymptotic standard error:
-the main table with two raters, All-Pairs Kappa, Agreement by Subgroup and
-the inter/intra-rater tables. Bootstrap intervals are not affected.</p></dd>
+inverse hyperbolic tangent transform, builds the interval on that scale
+with the delta-method standard error, and transforms back; the limits are
+asymmetric and cannot fall outside the range minus one to one. In
+simulation the Wald interval covered the true kappa about 85 to 95 percent
+of the time between 20 and 100 cases, while the Fisher z interval held
+close to its nominal level at every sample size when kappa was moderate and
+the categories balanced, but under-covered when one category was rare
+(about 88 percent at 20 to 30 cases with a 10 percent positive rate) and
+when kappa was very high (88 to 93 percent up to 50 cases). The setting
+applies to every table that builds a Cohen's kappa interval from the
+asymptotic standard error: the main table with two raters, All-Pairs Kappa,
+Agreement by Subgroup and the inter/intra-rater tables. Bootstrap intervals
+are not affected.</p></dd>
 
 
 <dt id="arg-proportionalbias">proportionalBias<a class="anchor" aria-label="anchor" href="#arg-proportionalbias"></a></dt>
@@ -1000,9 +1003,9 @@ intervals and when they are preferred over analytical CIs.</p></dd>
 <dd><p>Compute concordance metrics where a
 prediction is considered correct if it matches ANY of the reference
 annotators. Useful for AI validation studies where multiple pathologists
-annotate the same cases and no single ground truth exists (e.g., Ottl et
-al. 2025 HER2 scoring). Reports concordance accuracy, per-class concordance
-F1, and comparison to strict consensus-based evaluation.</p></dd>
+annotate the same cases and no single ground truth exists (for example,
+HER2 scoring). Reports concordance accuracy, per-class concordance F1, and
+comparison to strict consensus-based evaluation.</p></dd>
 
 
 <dt id="arg-predictionrater">predictionRater<a class="anchor" aria-label="anchor" href="#arg-predictionrater"></a></dt>

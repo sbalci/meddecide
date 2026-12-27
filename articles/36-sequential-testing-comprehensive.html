@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,8 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -72,7 +74,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -91,9 +93,9 @@
 Parallel Two-Test Diagnostic Strategies</h3>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/36-sequential-testing-comprehensive.Rmd" class="external-link"><code>vignettes/36-sequential-testing-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/36-sequential-testing-comprehensive.Rmd" class="external-link"><code>vignettes/36-sequential-testing-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>36-sequential-testing-comprehensive.Rmd</code></div>
     </div>
 
@@ -222,6 +224,11 @@ recommendations)</caption>
 <div class="section level2">
 <h2 id="worked-examples-with-sequentialtests">Worked Examples with <code>sequentialtests()</code><a class="anchor" aria-label="anchor" href="#worked-examples-with-sequentialtests"></a>
 </h2>
+<p>Use the same currency unit for <code>test1_cost</code> and
+<code>test2_cost</code>. Each cost must be finite and non-negative. The
+total uses the expected number of patients receiving each test. If a
+total exceeds the numerical range, express both costs in a larger unit
+and label that unit when reporting.</p>
 <div class="section level3">
 <h3 id="example-1-serial-positive-confirmation-hypothetical-screening-confirmatory-assay">Example 1: Serial Positive Confirmation (Hypothetical Screening +
 Confirmatory Assay)<a class="anchor" aria-label="anchor" href="#example-1-serial-positive-confirmation-hypothetical-screening-confirmatory-assay"></a>
@@ -541,7 +548,7 @@ final classification probabilities in this model. <strong>Number Needed
 to Screen</strong> here counts people entering the pathway per expected
 true-positive classification, rounded up.</p>
 <hr>
-<p><em>Generated with <code>meddecide</code> version 1.1.9.</em></p>
+<p><em>Generated with <code>meddecide</code> version 1.2.0.</em></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

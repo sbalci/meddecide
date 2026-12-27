@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,8 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -72,7 +74,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -89,7 +91,7 @@
       <h1>Interrater Reliability &amp; Agreement Analysis - Comprehensive Guide</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/meddecide-agreement-comprehensive.Rmd" class="external-link"><code>vignettes/meddecide-agreement-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/meddecide-agreement-comprehensive.Rmd" class="external-link"><code>vignettes/meddecide-agreement-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>meddecide-agreement-comprehensive.Rmd</code></div>
     </div>
 
@@ -400,10 +402,15 @@ penalized more heavily than Grade 1 vs Grade 2.</p>
 <hr>
 </div>
 <div class="section level3">
-<h3 id="three-or-more-raters-fleiss-lights-kappa">4. Three or More Raters (Fleiss’ / Light’s Kappa)<a class="anchor" aria-label="anchor" href="#three-or-more-raters-fleiss-lights-kappa"></a>
+<h3 id="three-or-more-raters-fleiss-conger-and-light">4. Three or More Raters (Fleiss, Conger and Light)<a class="anchor" aria-label="anchor" href="#three-or-more-raters-fleiss-conger-and-light"></a>
 </h3>
-<p>When 3+ raters are present, the module automatically computes Fleiss’
-kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.</p>
+<p>With three or more raters, the default Fleiss’ kappa uses pooled
+category frequencies to estimate chance agreement. In this example
+<code>exct = TRUE</code> selects <a href="https://doi.org/10.1037/0033-2909.88.2.322" class="external-link">Conger’s kappa</a>,
+which uses each rater’s own category frequencies. The word “exact”
+refers to the coefficient. It does not provide an exact small-sample
+test. Set <code>exct = FALSE</code> to compare with Fleiss’ kappa on the
+same data. Light’s kappa is the mean of the pairwise Cohen’s kappas.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Dataset: agreement_threeRater</span></span>
 <span><span class="co"># Raters: Rater1, Rater2, Rater3</span></span>
@@ -414,7 +421,7 @@ kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.</p>
 <span>    data <span class="op">=</span> <span class="va">agreement_threeRater</span>,</span>
 <span>    conditionBVars <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Rater1</span>, <span class="va">Rater2</span>, <span class="va">Rater3</span><span class="op">)</span>,</span>
-<span>    exct <span class="op">=</span> <span class="cn">TRUE</span>,                        <span class="co"># Exact kappa (small samples)</span></span>
+<span>    exct <span class="op">=</span> <span class="cn">TRUE</span>,                        <span class="co"># Conger's kappa for the panel</span></span>
 <span>    lightKappa <span class="op">=</span> <span class="cn">TRUE</span>,                  <span class="co"># Light's Kappa (mean pairwise)</span></span>
 <span>    finn <span class="op">=</span> <span class="cn">TRUE</span>,                        <span class="co"># Finn coefficient</span></span>
 <span>    finnLevels <span class="op">=</span> <span class="fl">3</span>,                     <span class="co"># Number of response categories</span></span>
@@ -475,6 +482,17 @@ and CCC.</p>
 <div class="section level4">
 <h4 id="two-continuous-raters">Two continuous raters<a class="anchor" aria-label="anchor" href="#two-continuous-raters"></a>
 </h4>
+<p>For readings of 10, 20 and 30 mm versus 11, 19 and 31 mm, the two-way
+single-measure absolute-agreement ICC is 0.9950. The consistency form
+gives 0.9934. State the <a href="https://pubmed.ncbi.nlm.nih.gov/27330520/" class="external-link">ICC model, unit and
+definition</a> when reporting a value. Pearson correlation measures
+linear association. Use a rank correlation when the question concerns
+ordering.</p>
+<p>For Lin’s concordance coefficient, a correlation of 0.96 and a <a href="https://search.r-project.org/CRAN/refmans/epiR/html/epi.ccc.html" class="external-link">bias
+correction factor</a> of 0.92 give 0.8832. A mean offset alone cannot
+predict the result of recalibration. Fit any proposed correction
+independently of the evaluation data, then assess concordance and
+clinically relevant disagreement again.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Dataset: agreement_continuous</span></span>
 <span><span class="co"># Raters: MeasurementA, MeasurementB</span></span>
@@ -968,6 +986,15 @@ selected raters; enter the intended label in the box. Lists longer than
 30 categories show the first 30 and the total count. The hint updates
 when raters or their category labels change and never changes the
 category you entered.</p>
+<p>Each pair needs at least ten jointly rated cases. Check the table
+note for omitted pairs and their counts. With two categories, let both
+readers call 38 of 50 cases positive, both call 8 negative, and let 4
+cases be discordant. Positive specific agreement is 76/(76 + 4) = 0.95.
+Negative specific agreement is 16/(16 + 4) = 0.80. If both readers call
+every case negative, no positive calls contribute to the denominator.
+Positive specific agreement is then undefined even though negative
+specific agreement is 1. Interpret the descriptive bands in light of the
+observed disagreements and their consequences.</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Dataset: agreement_binary</span></span>
 <span></span>

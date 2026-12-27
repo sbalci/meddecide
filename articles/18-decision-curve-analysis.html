@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,8 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -72,7 +74,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -89,7 +91,7 @@
       <h1>Decision Curve Analysis</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/18-decision-curve-analysis.Rmd" class="external-link"><code>vignettes/18-decision-curve-analysis.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/18-decision-curve-analysis.Rmd" class="external-link"><code>vignettes/18-decision-curve-analysis.Rmd</code></a></small>
       <div class="d-none name"><code>18-decision-curve-analysis.Rmd</code></div>
     </div>
 
@@ -119,6 +121,23 @@ and <strong>Treat All</strong>
 where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
 is the observed event proportion).</p>
+<p>If a model assigns everyone to intervention, its net benefit equals
+Treat All. The same actions give the same utility even if printed values
+differ in the last decimal place. A positive net benefit can still fall
+below Treat All. Compare the model with the better default at each
+prespecified threshold.</p>
+<p>Use separate columns for the outcome, the predicted risks and the
+optional binary rule. A copy of the observed outcome would give
+apparently perfect decisions using information unavailable at decision
+time. The software checks column identity. Check the provenance and
+timing of the variables yourself, including predictors derived from
+later clinical records.</p>
+<p>Advanced ROC fits a logistic relationship for each marker on the
+analysis data for its utility calculations. To evaluate existing
+predicted risks directly, use <strong>Decision Curve Analysis</strong>.
+A net reduction in interventions expresses a utility difference on a
+different scale. Monetary cost and health-economic cost effectiveness
+require separate inputs and analysis.</p>
 <div class="section level2">
 <h2 id="bundled-dataset">Bundled dataset<a class="anchor" aria-label="anchor" href="#bundled-dataset"></a>
 </h2>
@@ -149,6 +168,12 @@ its values can be negative.</p>
 <div class="section level2">
 <h2 id="comparing-risk-models-with-bootstrap-bands-and-pairwise-tests">Comparing risk models with bootstrap bands and pairwise tests<a class="anchor" aria-label="anchor" href="#comparing-risk-models-with-bootstrap-bands-and-pairwise-tests"></a>
 </h2>
+<p>Use one distinct prediction column per model. With columns
+<code>p</code> and <code>q</code>, use <code>models = c("p", "q")</code>
+and <code>modelNames = "Basic,Extended"</code>. Listing <code>p</code>
+twice under different aliases creates a self-comparison and duplicates
+the contrast against <code>q</code>. The analysis rejects that input.
+Review the provenance of copied columns separately.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dca_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/decisioncurve.html">decisioncurve</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">dca</span>,</span>

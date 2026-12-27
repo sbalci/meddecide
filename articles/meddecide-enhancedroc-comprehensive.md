@@ -32,18 +32,22 @@ setting.
 
 ### Datasets Used in This Guide
 
-| Dataset | N | Outcome | Prevalence | Key Features | Primary Use |
+The counts below describe the supplied CSV files before marker-specific
+exclusions. Use the observed event fraction when checking results with
+`useObservedPrevalence = TRUE`.
+
+| Dataset | N | Outcome | Observed positives | Key Features | Primary Use |
 |----|----|----|----|----|----|
-| `enhancedroc_biomarker` | 300 | Disease/Healthy | 30% | 3 biomarkers + clinical risk score | Single biomarker validation |
-| `enhancedroc_comparative` | 400 | Cancer/No Cancer | 25% | 5 markers (varying AUCs) | Compare diagnostic tests |
-| `enhancedroc_imbalanced` | 500 | Positive/Negative | 5% | Rare disease, screening/confirmatory markers | Imbalanced data handling |
-| `enhancedroc_multiclass` | 350 | 4 severity levels | Mixed | 3 biomarkers | Multi-class severity grading |
-| `enhancedroc_calibration` | 300 | Event/No Event | 35% | Predicted probs + risk score | Calibration assessment |
-| `enhancedroc_screening` | 600 | Screen Pos/Neg | 8% | High-sensitivity markers | Screening context |
-| `enhancedroc_confirmatory` | 250 | Confirmed/Not | 45% | High-specificity markers | Confirmatory testing |
-| `enhancedroc_small` | 60 | Positive/Negative | 30% | Single simple marker | Small sample testing |
-| `enhancedroc_validation` | 350 | Positive/Negative | 30% | Probability predictors, biomarker | CROC / convex hull |
-| `enhancedroc_tiedscores` | 200 | Disease/No Disease | 35% | Ordinal scores (many ties) | Scores with many ties |
+| `enhancedroc_biomarker` | 300 | Disease/Healthy | 88/300 (29.3%) | 3 biomarkers + clinical risk score | Single biomarker validation |
+| `enhancedroc_comparative` | 400 | Cancer/No Cancer | 106/400 (26.5%) | 5 markers (varying AUCs) | Compare diagnostic tests |
+| `enhancedroc_imbalanced` | 500 | Positive/Negative | 21/500 (4.2%) | Rare disease, screening/confirmatory markers | Imbalanced data handling |
+| `enhancedroc_multiclass` | 350 | 4 severity levels | Four categories | 3 biomarkers | Multi-class severity grading |
+| `enhancedroc_calibration` | 300 | Event/No Event | 113/300 (37.7%) | Predicted probs + risk score | Calibration assessment |
+| `enhancedroc_screening` | 600 | Screen Pos/Neg | 48/600 (8.0%) | High-sensitivity markers | Screening context |
+| `enhancedroc_confirmatory` | 250 | Confirmed/Not | 121/250 (48.4%) | High-specificity markers | Confirmatory testing |
+| `enhancedroc_small` | 60 | Positive/Negative | 17/60 (28.3%) | Single simple marker | Small sample testing |
+| `enhancedroc_validation` | 350 | Positive/Negative | 97/350 (27.7%) | Probability predictors, biomarker | CROC / convex hull |
+| `enhancedroc_tiedscores` | 200 | Disease/No Disease | 61/200 (30.5%) | Ordinal scores (many ties) | Scores with many ties |
 
 ------------------------------------------------------------------------
 
@@ -661,7 +665,13 @@ enhancedROC(
 
 ### 11. Multi-Class ROC
 
-#### One-vs-Rest with macro averaging
+#### One-vs-Rest with both averages
+
+The table reports both averages for the same set of class-specific AUCs.
+The macro average weights each class equally. The weighted average uses
+its share of cases. Switching `multiClassAveraging` leaves both columns
+visible. Inspect the individual classes, especially when a single marker
+is scored in the same direction for all classes.
 
 ``` r
 
@@ -680,7 +690,11 @@ enhancedROC(
 )
 ```
 
-#### One-vs-One with weighted averaging
+#### One-vs-One with an unweighted average over pairs
+
+This example deliberately requests `"weighted"` to demonstrate the
+notice. The one-vs-one summary gives equal weight to each class pair.
+Select `"macro"` to run the same comparison without that notice.
 
 ``` r
 
@@ -799,11 +813,12 @@ enhancedROC(
 
 When evaluating a **locked** risk model (with pre-specified cutoffs) on
 an independent cohort, enable `validationPanel = TRUE` and specify both
-`positiveClass` and `validationNegative`. You can also supply `siteID`
-for multi-site summaries, `impactCutoffs` for pre-locked thresholds,
-`prevalenceScenarios` for rare-disease workload projections, and
-`validationBootstrap = TRUE` for patient-level bootstrap confidence
-intervals.
+`positiveClass` and `validationNegative`, an explicit `direction`, and a
+`modelVersion` that names the locked model. The report is not run
+without them. You can also supply `siteID` for multi-site summaries,
+`impactCutoffs` for pre-locked thresholds, `prevalenceScenarios` for
+rare-disease workload projections, and `validationBootstrap = TRUE` for
+patient-level bootstrap confidence intervals.
 
 Filter the input to the intended evaluation cohort before running the
 report. The optional partition identifier checks for patient IDs shared
@@ -811,6 +826,15 @@ across partitions. Rows from multiple partitions with distinct patients
 are still included if they remain in the data. If patients contribute
 several rows, the bootstrap resamples whole patients; the point
 estimates continue to weight each analyzed row equally.
+
+If several partition labels remain, the results pool their rows. Check
+the denominator ledger after excluding missing scores. For example,
+suppose two positive cases have scores 0.8 and 0.9 and every negative
+case lacks a score. At a cutoff of 0.5, both retained cases are flagged.
+There is no estimate of specificity. The workload table keeps the two
+observed flags and leaves the predictive values blank. At 10% target
+prevalence, 100 true positives per 1,000 are projected under the assumed
+sensitivity. False positives and total flags remain unknown.
 
 ``` r
 
@@ -825,9 +849,13 @@ enhancedROC(
   positiveClass = "Yes",
   validationNegative = "No",
   predictors = c("basic_model", "biomarker_model"),
+  direction = "higher",
   validationPanel = TRUE,
+  modelVersion = "teaching example v1",
+  predictionScale = "probability",
   siteID = "hospital",
   impactCutoffs = "0.10, 0.20",
+  clinicalImpact = TRUE,
   prevalenceScenarios = "0.001, 0.01, 0.05",
   validationBootstrap = TRUE,
   validationDraws = 200,

@@ -1,13 +1,14 @@
 # Advanced ROC Analysis
 
 Exploratory Receiver Operating Characteristic (ROC) curve analysis with
-optimal cutpoint determination. Analyze independent rows or a
-prespecified mean or median per patient. Patient summaries require an ID
-and a consistent outcome within each patient; all calculations and
-resampling then use one summary per patient. Nominal coverage is not
-guaranteed in small or imbalanced samples. Cutpoints selected on these
-data report apparent performance and require validation in the intended
-setting.
+optimal cutpoint determination and optional pooling of AUC across
+independent cohorts supplied via the group variable. Analyze independent
+rows or a prespecified mean or median per patient. Patient summaries
+require an ID and a consistent outcome within each patient; all
+calculations and resampling then use one summary per patient. Nominal
+coverage is not guaranteed in small or imbalanced samples. Cutpoints
+selected on these data report apparent performance and require
+validation in the intended setting.
 
 ## Usage
 
@@ -492,12 +493,15 @@ psychopdaROC(
 - harmBenefitRatio:
 
   Ratio of harm from unnecessary treatment to benefit from necessary
-  treatment. Lower values favor more aggressive treatment policies.
+  treatment. A ratio h marks the reference threshold h/(1+h) when it
+  lies inside the plotted range. This marker does not change the net
+  benefit calculations.
 
 - interventionCost:
 
-  Include cost-effectiveness considerations in clinical utility
-  analysis.
+  Plot the net reduction in interventions per 100 patients relative to
+  treating everyone, in place of net benefit. This is a
+  threshold-weighted comparison without monetary costs.
 
 - fixedSensSpecAnalysis:
 
@@ -539,14 +543,17 @@ psychopdaROC(
 
 - metaAnalysis:
 
-  Shows why marker columns from one cohort cannot be pooled as
-  independent studies. No pooled estimate or inference is computed,
-  including with the legacy override.
+  Pools the AUC of each test variable across the levels of the group
+  variable, which must identify independent cohorts (no patient in more
+  than one). Needs a group variable; without one nothing is pooled,
+  because the test variables of a single cohort are not independent
+  studies.
 
 - metaAnalysisMethod:
 
-  Deprecated compatibility option. Within-cohort meta-analysis is
-  unavailable.
+  Fixed effect, DerSimonian-Laird random effects, or both. Cohort AUCs
+  are pooled on the logit scale with inverse-variance weights from their
+  DeLong standard errors.
 
 - heterogeneityTest:
 
@@ -555,7 +562,8 @@ psychopdaROC(
 
 - forestPlot:
 
-  Deprecated compatibility option. No pooled forest plot is computed.
+  One forest plot per test variable: the AUC and 95 percent interval of
+  every pooled cohort, and the pooled estimate(s) underneath.
 
 - overrideMetaAnalysisWarning:
 
@@ -587,7 +595,6 @@ A results object containing:
 | `results$criterionPlot` |  |  |  |  | an array of images |
 | `results$prevalencePlot` |  |  |  |  | an array of images |
 | `results$dotPlot` |  |  |  |  | an array of images |
-| `results$dotPlotMessage` |  |  |  |  | a html |
 | `results$precisionRecallPlot` |  |  |  |  | an array of images |
 | `results$idiTable` |  |  |  |  | a table |
 | `results$nriTable` |  |  |  |  | a table |
@@ -595,7 +602,6 @@ A results object containing:
 | `results$powerAnalysisTable` |  |  |  |  | a table |
 | `results$bayesianROCTable` |  |  |  |  | a table |
 | `results$clinicalUtilityTable` |  |  |  |  | a table |
-| `results$metaAnalysisWarning` |  |  |  |  | a html |
 | `results$metaAnalysisTable` |  |  |  |  | a table |
 | `results$decisionCurveTable` |  |  |  |  | a table |
 | `results$partialAUCTable` |  |  |  |  | a table |

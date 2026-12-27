@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,8 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
     <li><a class="dropdown-item" href="../articles/17-methods-and-interpretation.html">Choosing and interpreting a meddecide analysis</a></li>
@@ -72,7 +74,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -89,7 +91,7 @@
       <h1>Comparing and Combining Diagnostic Tests</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/14-decision-compare-combine.Rmd" class="external-link"><code>vignettes/14-decision-compare-combine.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/14-decision-compare-combine.Rmd" class="external-link"><code>vignettes/14-decision-compare-combine.Rmd</code></a></small>
       <div class="d-none name"><code>14-decision-compare-combine.Rmd</code></div>
     </div>
 
@@ -122,21 +124,28 @@ denominator alignment, and verification bias.</p>
 </h2>
 <p>Open <strong>Imaging Tests Comparison</strong> from the meddecide
 Data Library and select the saved <strong>Compare Medical Decision
-Tests</strong> analysis. Turn on the statistical comparisons and examine
-<strong>Paired N</strong> beside each comparison. Try dropping the third
-test. The global three-test result drops away and the remaining pair
-continues to use its joint complete cases. To compare predictive values
-at a specific population prevalence, enable <strong>Known population
-prevalence</strong> and enter a proportion. The per-test interval tables
-still use the observed sample prevalence.</p>
+Tests</strong> analysis. Under <strong>Display Options</strong>, read
+the explanations alongside <strong>Paired N</strong>. The comparison
+uses mid-p McNemar tests. Compare discordant results among the 68
+reference positives for sensitivity and among the 152 reference
+negatives for specificity. Removing the third test removes the global
+comparison. Check the remaining pair’s joint denominator. Clear
+<strong>Known population prevalence</strong> to compare sample
+predictive values with the saved 30% scenario. The Wilson setting
+applies to overall percent agreement. Per-test intervals use the
+sample.</p>
+<p>See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3716987/" class="external-link">Fagerland and
+colleagues, Methods</a> for the mid-p calculation and its error-rate
+properties.</p>
 <p>Open <strong>Screening and Confirmatory Testing</strong> and select
 the saved <strong>Combine Medical Decision Tests</strong> analysis. Read
 the <strong>Row type</strong> in the combination table before
 interpreting a row. A pattern such as <code>+/-</code> describes one
 exact result pattern. Parallel and serial strategy rows count everyone
-classified positive by the named rule. Enable <strong>Combinations vs
-each test alone</strong> and use the paired difference columns to see
-the trade-off between finding more cases and raising more false
+classified positive by the named rule. Open <strong>Tables</strong> and
+read <strong>About this analysis</strong>. Under <strong>Combinations vs
+each test alone</strong>, use the paired difference columns to see the
+trade-off between finding more cases and raising more false
 positives.</p>
 </div>
 <div class="section level2">
@@ -271,6 +280,12 @@ are calculated within the corresponding reference-status group. Overall
 accuracy depends on the case mix. Read it alongside the class-specific
 differences.</li>
 </ul>
+<p>If the notice “Positive Level May Be Inverted” appears, a test did
+worse than chance beyond sampling variation (the whole 95% interval of
+its Youden’s J is below 0). Check the levels chosen as positive for the
+test and for the reference before you read any other result. In
+stratified tables, PPV and NPV stay blank for a stratum that holds only
+diseased or only disease-free patients.</p>
 <div class="section level3">
 <h3 id="comparator-imperfect-reference-mode">Comparator (imperfect reference) mode<a class="anchor" aria-label="anchor" href="#comparator-imperfect-reference-mode"></a>
 </h3>

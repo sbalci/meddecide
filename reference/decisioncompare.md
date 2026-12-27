@@ -270,7 +270,6 @@ A results object containing:
 
 |                                 |     |     |     |     |          |
 |---------------------------------|-----|-----|-----|-----|----------|
-| `results$notices`               |     |     |     |     | a html   |
 | `results$levelMapping`          |     |     |     |     | a table  |
 | `results$goldFrequency`         |     |     |     |     | a table  |
 | `results$originalCrossTab`      |     |     |     |     | a table  |
