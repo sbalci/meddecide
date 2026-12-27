@@ -4,7 +4,7 @@
 ([`lassologistic()`](https://www.serdarbalci.com/meddecide/reference/lassologistic.md),
 **meddecide \> Prediction Models \> LASSO Logistic**) fits penalized
 binary logistic regression (LASSO, Ridge, or Elastic Net) via
-[`glmnet::cv.glmnet()`](https://glmnet.stanford.edu/reference/cv.glmnet.html),
+[`glmnet::cv.glmnet()`](https://rdrr.io/pkg/glmnet/man/cv.glmnet.html),
 with an automated data-suitability check, bootstrap optimism correction,
 and an optional integer clinical point-scoring system.
 

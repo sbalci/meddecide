@@ -231,7 +231,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] meddecide_1.2.1
+    ## [1] meddecide_1.2.2
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      
