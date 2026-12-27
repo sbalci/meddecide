@@ -1,0 +1,72 @@
+"file","test","passed","failed","skipped","warning","error"
+"test-agreement-specific-reporting.R","specific agreement discloses only the pairs excluded for low coverage",8,0,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","an unused named category has an undefined estimate and no interval",14,0,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","zero observed agreement stays distinct from an unused category",2,0,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","specific agreement bands describe the sample without prescribing action",6,0,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","fractional confidence levels appear in headings, notes and guides",15,0,FALSE,0,FALSE
+"test-cotest-release-1227.R","Co-testing separates rare discordances from impossible ones",11,0,FALSE,0,FALSE
+"test-cotest-release-1227.R","Co-testing remains stable near the lower joint probability bound",3,0,FALSE,0,FALSE
+"test-decisioncalculator-release-1227.R","Fractional frequencies preserve point estimates and suppress all intervals",20,0,FALSE,0,FALSE
+"test-decisioncalculator-release-1227.R","An inverted result with fractional weights gets no interval-based warning",5,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R1 a corrected slope beside a poor corrected AUC is not read as shrinkage",7,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R2 the bundled example overlaps: no separation, an estimable calibration slope",17,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","the bootstrap cache key is a hash: an edit preserving column sums and moments recomputes",3,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R3 factor terms name the reference level they are compared with",5,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R4 lambda is printed with four significant digits, not four decimals",2,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R5 a data-derived cut is printed short and awards exactly the same patients",14,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R6 character and logical predictors are scored as factors (R API)",3,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R7 individual controls are sentence case and the backend quotes them as such",2,0,FALSE,0,FALSE
+"test-lassologistic-review-2026-10-12.R","R8 the CV plot labels its top axis with the number of non-zero terms",6,0,FALSE,0,FALSE
+"test-meddecide-predictor-inputs.R","psychopdaROC rejects repeated tests before pooled and subgroup comparisons",12,0,FALSE,0,FALSE
+"test-meddecide-predictor-inputs.R","lassologistic refuses duplicate names and clears predictions on a failed refit",12,0,FALSE,0,FALSE
+"test-meddecide-predictor-inputs.R","enhancedROC labels both OVR summaries and preserves the OVO warning",8,0,FALSE,0,FALSE
+"test-nogoldstandard-denominators.R","empty rule groups are undefined even when agreement would be forced",27,0,FALSE,0,FALSE
+"test-nogoldstandard-denominators.R","rule notes follow the conditioning group on repeated runs",12,0,FALSE,0,FALSE
+"test-nogoldstandard-denominators.R","fractional confidence levels are preserved for Wilson and bootstrap intervals",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","latent_class recovers the true sensitivity and specificity, not their transpose",5,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","all_positive does not report a sensitivity that is 1 by construction",7,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","any_positive does not report a specificity that is 1 by construction",4,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","composite uses a strict majority and discloses two-test degeneracy",6,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","penalized EM rejects an unidentified two-test model",1,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","the Bayesian priors are disclosed",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","intervals match the uncertainty source",5,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","an invalid positive level produces a readable message",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","PPV/NPV do not abort the analysis when a metric is undefined",6,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","the method guide does not claim LCA handles conditional dependence",4,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","the clinical summary does not announce a 100% sensitivity range",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","pairwise Kappa uses selected binary meanings, not literal labels",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","pairwise Kappa p-value uses the null variance for H0 kappa equals zero",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","bivariate residuals include expected counts for unobserved response patterns",8,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","latent-class output discloses its class-label convention",6,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","bootstrap estimator warnings are rendered once, not once per resample",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","boundary fits produce an estimability statement rather than NA percent",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","removing configured tests restores instructions and hides stale summary",8,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","scenario examples and method labels describe their actual scope",8,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","explanatory outputs are optional and use non-clinical labels",6,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","method guide populates when enabled after analysis initialization",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","latent-class RNG is reproducible without changing the caller's stream",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","poLCA automatic restarts are not treated as nonconvergence",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","one variable in two test slots is rejected, not fitted as an all-NA column",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","a fractional bootstrap count is refused by the option, not by sprintf",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","identical tests are not reported as perfect without a boundary warning",7,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","three-test residuals are not reported as evidence of independence",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","four-test dependence warning does not imply the flagged pair is the dependent one",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","positive-level selectors start empty instead of on the first level",4,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","penalized-EM bootstrap replicates reuse the full-sample solution",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","every Turkish sprintf template for this analysis formats without error",13,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","a test whose positive level is unset is named, not silently dropped",9,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","a column blank by construction does not raise the zero-width bootstrap notice",4,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","the prior notice describes the pseudo-counts the penalty adds",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","the syntax-pane call quotes test variables and levels, so it parses and runs",6,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","a column name with '<' before a letter is not swallowed by the cell filter",4,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","latent class names a constant test instead of failing inside the optimizer",7,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","pattern probabilities and their Jacobian match the direct row-product formula",2,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","latent-class bootstrap keeps resamples in which a rare test is constant",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","the kappa table explains a blank p-value only when a test is constant",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","rule-method PPV/NPV intervals are Wilson intervals on the test's own counts",7,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","bootstrap PPV/NPV intervals equal an independent empirical bootstrap",6,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","predictive values stay exact when a resample has an empty rule group",3,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","predictive-value intervals: blank by construction, by method, and present with bootstrap",9,0,FALSE,0,FALSE
+"test-nogoldstandard-release-review.R","a test with sensitivity + specificity < 1 is named (2026-10-21)",3,0,FALSE,0,FALSE
+"test-sequentialtests-release-1227.R","Sequential testing rejects invalid costs and arithmetic overflow",7,0,FALSE,0,FALSE
+"test-sequentialtests-release-1227.R","Invalid costs stop an active cost analysis with a native error",8,0,FALSE,0,FALSE

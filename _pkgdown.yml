@@ -2,11 +2,19 @@ url: https://www.serdarbalci.com/meddecide/
 template:
   bootstrap: 5
 
+repo:
+  url:
+    home: https://github.com/sbalci/meddecide/
+    source: https://github.com/sbalci/meddecide/blob/HEAD/
+    issue: https://github.com/sbalci/ClinicoPathJamoviModule/issues/
+    user: https://github.com/
+
 articles:
   - title: Getting started
     navbar: Getting started
     contents:
       - 01-introduction
+      - 20-workbook-guide
       - 00-glossary
       - 16-use-in-r
       - 02-comprehensive-guide

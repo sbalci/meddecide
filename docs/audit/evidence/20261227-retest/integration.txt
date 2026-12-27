@@ -1,0 +1,23 @@
+15 production analyses matched, 60 source files + 15 normalized generated headers
+Regression files byte-identical
+8130 active 1405 empty
+109 new translated messages 66 retired
+
+== meddecide <meddecide>
+RESULT meddecide PASS (0 findings, 1914 functions scanned)
+
+meddecide : 74 R test files; 0 foreign umbrella resolutions
+
+checked 4 analyses with type:Output result items
+all Output result items are wired to an option of the same name
+
+---
+0 unguarded image$state read(s)
+
+OK: no duplicate control names in 15 .u.yaml file(s)
+
+  files: 0 add, 3 update, 0 delete, 168 unchanged
+    update jamovi/i18n/catalog.pot
+    update jamovi/i18n/en.po
+    update jamovi/i18n/tr.po
+meddecide                planned                 15      0        0        0

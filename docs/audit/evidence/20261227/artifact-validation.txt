@@ -1,0 +1,14 @@
+SHA-256 13c24cd18981de963af570516018235eebd672fc416eb10bdde60619046148d7
+PASS CRC and unique paths 2738 members
+Installed files compared 2312 differences 0 []
+PASS jamovi.yaml 1.2.0 15 analyses 9 lessons and corrected interval description
+PASS jamovi-full.yaml 1.2.0 15 analyses 9 lessons and corrected interval description
+PASS compiled English and Turkish catalogs match source
+PASS bundled README and NEWS match source
+test blocks 356 files 60 passed 3098
+PASS agreement-matrix.csv 31 identical between installed package and jamovi bundle True
+PASS diagnostics-matrix.csv 52 identical between installed package and jamovi bundle True
+PASS prediction-matrix.csv 40 identical between installed package and jamovi bundle True
+{'EXEC-IND': 96, 'EXEC-PROP': 27}
+PASS supplemental diagnostic checks 39
+Turkish catalog entries 8087 empty 1433

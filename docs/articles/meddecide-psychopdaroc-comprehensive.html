@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
     <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
@@ -74,7 +75,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -91,7 +92,7 @@
       <h1>Advanced ROC Analysis (psychopdaROC) - Comprehensive Guide</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/meddecide-psychopdaroc-comprehensive.Rmd" class="external-link"><code>vignettes/meddecide-psychopdaroc-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/meddecide-psychopdaroc-comprehensive.Rmd" class="external-link"><code>vignettes/meddecide-psychopdaroc-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>meddecide-psychopdaroc-comprehensive.Rmd</code></div>
     </div>
 
@@ -105,18 +106,73 @@
 </h3>
 <p>The <strong>psychopdaROC</strong> module provides advanced Receiver
 Operating Characteristic (ROC) curve analysis with optimal cutpoint
-determination using the <code>cutpointr</code> framework. It supports 12
-cutpoint optimization methods, 16 optimization metrics, subgroup
-analysis, pooling AUC across independent cohorts (fixed-effect and
-DerSimonian–Laird random-effects models with heterogeneity statistics
-and forest plots), DeLong’s test for comparing ROC curves, IDI/NRI
-reclassification indices, effect size and power analysis, bootstrap ROC
-with prior weighting, clinical utility analysis, and fixed
-sensitivity/specificity analysis.</p>
-<p>All examples below use the test datasets in the
-<code>data-raw/non-rda/</code> folder of the <a href="https://github.com/sbalci/ClinicoPathJamoviModule" class="external-link">ClinicoPath
-repository</a> (<code>.omv</code> for jamovi, <code>.csv</code> for R).
-On this website the code is shown without output.</p>
+determination using the <code>cutpointr</code> framework. It supports
+alternative cutpoint methods and metrics, subgroup analysis, pooling AUC
+across independent cohorts (fixed-effect and DerSimonian–Laird
+random-effects models with heterogeneity statistics and forest plots),
+DeLong’s test for comparing ROC curves, IDI/NRI reclassification
+indices, effect size and power analysis, bootstrap ROC with prior
+weighting, clinical utility analysis, and fixed sensitivity/specificity
+analysis.</p>
+</div>
+<div class="section level3">
+<h3 id="start-with-the-bundled-example">Start with the bundled example<a class="anchor" aria-label="anchor" href="#start-with-the-bundled-example"></a>
+</h3>
+<p>In jamovi, choose <strong>meddecide &gt; ROC &gt; Advanced ROC
+Analysis</strong>. Select a numeric marker, a binary reference outcome
+and both class labels. Keep the outcome out of the test variables. Set
+the direction from the meaning of the marker. Click <strong>Run selected
+analyses</strong> after changing options. Intensive analyses and
+selections above 10,000 marker values require this step even if
+<code>manualRun</code> is off.</p>
+<p>In R, pass column names as strings and use <code>run = TRUE</code>.
+Start with the 20-row CSV installed with meddecide. Suppose the rule was
+specified before seeing the data and classifies a score of 0.40 or
+higher as positive.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">meddecide</a></span><span class="op">)</span></span>
+<span><span class="va">example_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"roc_example.csv"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">manual</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">example_data</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="st">"value"</span>,</span>
+<span>  classVar <span class="op">=</span> <span class="st">"class"</span>,</span>
+<span>  positiveClass <span class="op">=</span> <span class="st">"pos"</span>,</span>
+<span>  negativeClass <span class="op">=</span> <span class="st">"neg"</span>,</span>
+<span>  direction <span class="op">=</span> <span class="st">"&gt;="</span>,</span>
+<span>  method <span class="op">=</span> <span class="st">"oc_manual"</span>,</span>
+<span>  specifyCutScore <span class="op">=</span> <span class="st">"0.4"</span>,</span>
+<span>  sensSpecTable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">manual</span><span class="op">$</span><span class="va">resultsTable</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;              cutpoint sensitivity specificity ppv npv youden  AUC metricValue</span></span>
+<span><span class="co">#&gt; "cutpoint_1"      0.4         0.8         0.8 0.8 0.8    0.6 0.88          NA</span></span>
+<span><span class="va">manual</span><span class="op">$</span><span class="va">sensSpecTable</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;         cutpoint       decision pos neg</span></span>
+<span><span class="co">#&gt; "1_pos"      0.4 Positive (pos)   8   2</span></span>
+<span><span class="co">#&gt; "1_neg"      0.4 Negative (neg)   2   8</span></span></code></pre></div>
+<p>The rule detects 8 of 10 positives and correctly classifies 8 of 10
+negatives. The <a href="03-roc-analysis.html">short ROC tutorial</a>
+uses the same data to compare Youden’s index and a sensitivity target.
+The sample AUC stays at 0.88 while the numbers of false positives and
+false negatives change.</p>
+<div class="section level4">
+<h4 id="independent-observations-and-repeated-measurements">Independent observations and repeated measurements<a class="anchor" aria-label="anchor" href="#independent-observations-and-repeated-measurements"></a>
+</h4>
+<p>With the default <code>analysisUnit = "rows"</code>, each row must be
+independent. Supply <code>patientID</code> to check for repeated IDs.
+For repeated readings, choose <code>"patientMean"</code> or
+<code>"patientMedian"</code> in advance if the patient summary is the
+intended test. Each patient must have a consistent outcome and group.
+The analysis summarizes available scores per marker and excludes
+patients with no score for that marker. The accuracy estimate then
+applies to that summary. Individual lesion or visit accuracy requires a
+design that handles clustering.</p>
+</div>
+<div class="section level4">
+<h4 id="compare-two-saved-jamovi-analyses">Compare two saved jamovi analyses<a class="anchor" aria-label="anchor" href="#compare-two-saved-jamovi-analyses"></a>
+</h4>
 <p>Open <strong>Cardiac Biomarker ROC</strong> under <strong>File &gt;
 Open &gt; Data Library &gt; meddecide</strong> for a saved comparison.
 In the two Advanced ROC analyses, inspect <strong>Cutpoint Optimization
@@ -127,12 +183,34 @@ selected cutoffs and their operating characteristics. The empirical ROC
 AUC describes the marker’s ranking over all cutoffs and does not depend
 on this choice. The selected cutoffs and their apparent performance come
 from the teaching data. For troponin, the saved cutoffs are 2.14 and
-1.95, respectively. Both analyses give an AUC of about 0.896.</p>
+1.95, respectively. Both analyses give an AUC of about 0.896. Both
+detect 39 of 55 positives. The empirical cutoff yields 11 false
+positives among 125 negatives, compared with 19 for the LOESS cutoff.
+These synthetic results illustrate the choice of method. They do not
+establish a diagnostic threshold.</p>
 <hr>
+</div>
 </div>
 <div class="section level3">
 <h3 id="datasets-used-in-this-guide">Datasets Used in This Guide<a class="anchor" aria-label="anchor" href="#datasets-used-in-this-guide"></a>
 </h3>
+<p>The first example and the hospital pooling example in Section 15 run
+with the installed package alone. The optional exercises use synthetic
+CSV files from <a href="https://github.com/sbalci/ClinicoPathJamoviModule/tree/master/data-raw/non-rda" class="external-link">ClinicoPath’s
+data-raw/non-rda folder</a>. To run them interactively, set
+<code>data_path</code> to your local copy of that folder and run the
+chunks in order. Later exercises reuse data frames loaded earlier.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">data_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="st">"path"</span>, <span class="st">"to"</span>, <span class="st">"ClinicoPathJamoviModule"</span>, <span class="st">"data-raw"</span>, <span class="st">"non-rda"</span><span class="op">)</span></span></code></pre></div>
+<p>To render the optional exercises, set the environment variable
+<code>MEDDECIDE_VIGNETTE_DATA</code> to that folder’s absolute path
+before knitting. Otherwise those exercises show code only. Small
+resampling counts keep the examples quick. Increase them and check
+stability for research. Check warnings and procedure notes before
+interpreting estimates.</p>
+<p>The counts below describe the supplied files before marker-specific
+exclusions. The sample fractions need not match the intended
+population.</p>
 <table class="table">
 <colgroup>
 <col width="14%">
@@ -144,9 +222,9 @@ from the teaching data. For troponin, the saved cutoffs are 2.14 and
 </colgroup>
 <thead><tr class="header">
 <th>Dataset</th>
-<th>N</th>
-<th>Class Levels</th>
-<th>Prevalence</th>
+<th>Rows</th>
+<th>Negative / positive</th>
+<th>Positive / known outcomes</th>
 <th>Key Features</th>
 <th>Primary Use</th>
 </tr></thead>
@@ -154,136 +232,170 @@ from the teaching data. For troponin, the saved cutoffs are 2.14 and
 <tr class="odd">
 <td><code>psychopdaROC_test</code></td>
 <td>200</td>
-<td>Healthy/Disease</td>
-<td>~50%</td>
+<td>
+<code>Healthy</code> / <code>Disease</code>
+</td>
+<td>71 / 200</td>
 <td>1 biomarker, age, sex</td>
 <td>Basic single-marker testing</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_screening</code></td>
 <td>250</td>
-<td>No Cancer/Cancer</td>
-<td>~25%</td>
+<td>
+<code>No_Cancer</code> / <code>Cancer</code>
+</td>
+<td>33 / 250</td>
 <td>PSA, CA125</td>
 <td>Cancer screening</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_cardiac</code></td>
 <td>180</td>
-<td>No MI/MI</td>
-<td>~30%</td>
+<td>
+<code>No_MI</code> / <code>MI</code>
+</td>
+<td>55 / 180</td>
 <td>Troponin, creatinine, BNP</td>
 <td>Cardiac biomarkers</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_multibiomarker</code></td>
 <td>220</td>
-<td>Negative/Positive</td>
-<td>~30%</td>
+<td>
+<code>Negative</code> / <code>Positive</code>
+</td>
+<td>73 / 220</td>
 <td>3 markers + combined score</td>
 <td>Multi-marker comparison</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_subgroup</code></td>
 <td>200</td>
-<td>No Disease/Disease</td>
-<td>~30%</td>
+<td>
+<code>Healthy</code> / <code>Disease</code>
+</td>
+<td>57 / 200</td>
 <td>test_score, age_group, sex</td>
 <td>Subgroup analysis</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_perfect</code></td>
 <td>100</td>
-<td>Negative/Positive</td>
-<td>50%</td>
+<td>
+<code>Negative</code> / <code>Positive</code>
+</td>
+<td>44 / 100</td>
 <td>Perfect separation</td>
 <td>AUC=1.0 edge case</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_poor</code></td>
 <td>150</td>
-<td>Negative/Positive</td>
-<td>~50%</td>
+<td>
+<code>Control</code> / <code>Case</code>
+</td>
+<td>65 / 150</td>
 <td>No discrimination</td>
-<td>AUC~0.5 edge case</td>
+<td>AUC about 0.5 edge case</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_overlap</code></td>
 <td>190</td>
-<td>Negative/Positive</td>
-<td>~50%</td>
+<td>
+<code>Non_Diseased</code> / <code>Diseased</code>
+</td>
+<td>74 / 190</td>
 <td>Moderate overlap</td>
-<td>AUC~0.70</td>
+<td>AUC about 0.60</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_rare</code></td>
 <td>300</td>
-<td>No Disease/Disease</td>
-<td>5%</td>
+<td>
+<code>No_Disease</code> / <code>Disease</code>
+</td>
+<td>13 / 300</td>
 <td>Single biomarker</td>
 <td>Rare disease</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_costbenefit</code></td>
 <td>160</td>
-<td>No Event/Event</td>
-<td>~30%</td>
+<td>
+<code>No_Event</code> / <code>Event</code>
+</td>
+<td>42 / 160</td>
 <td>Risk score, cost columns</td>
 <td>Cost-benefit optimization</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_spectrum</code></td>
 <td>170</td>
-<td>3 severity + binary</td>
-<td>varies</td>
+<td>
+<code>Negative</code> / <code>Positive</code>
+</td>
+<td>115 / 170</td>
 <td>Continuous marker</td>
 <td>Disease spectrum</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_timedep</code></td>
 <td>140</td>
-<td>No Event/Event</td>
-<td>~30%</td>
+<td>
+<code>No_Event</code> / <code>Event</code>
+</td>
+<td>39 / 140</td>
 <td>Baseline + follow-up</td>
-<td>Longitudinal comparison</td>
+<td>Two measurements, one outcome</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_small</code></td>
 <td>30</td>
-<td>Negative/Positive</td>
-<td>~50%</td>
+<td>
+<code>Negative</code> / <code>Positive</code>
+</td>
+<td>21 / 30</td>
 <td>Single marker</td>
 <td>Small sample edge case</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_imbalanced</code></td>
 <td>200</td>
-<td>No Event/Event</td>
-<td>2%</td>
+<td>
+<code>No_Event</code> / <code>Event</code>
+</td>
+<td>4 / 200</td>
 <td>Single predictor</td>
 <td>Extreme imbalance</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_missing</code></td>
 <td>150</td>
-<td>Negative/Positive</td>
-<td>~30%</td>
+<td>
+<code>Healthy</code> / <code>Disease</code>
+</td>
+<td>72 / 142</td>
 <td>2 tests + covariate, NAs</td>
 <td>Missing data handling</td>
 </tr>
 <tr class="even">
 <td><code>psychopdaROC_constant</code></td>
 <td>80</td>
-<td>No Event/Event</td>
-<td>~50%</td>
+<td>
+<code>Negative</code> / <code>Positive</code>
+</td>
+<td>49 / 80</td>
 <td>Constant marker (all=50)</td>
 <td>Zero variance edge case</td>
 </tr>
 <tr class="odd">
 <td><code>psychopdaROC_large</code></td>
 <td>500</td>
-<td>No Disease/Disease</td>
-<td>~30%</td>
+<td>
+<code>No_Disease</code> / <code>Disease</code>
+</td>
+<td>164 / 500</td>
 <td>2 biomarkers, site</td>
 <td>Large sample / subgroups</td>
 </tr>
@@ -294,16 +406,23 @@ from the teaching data. For troponin, the saved cutoffs are 2.14 and
 <div class="section level3">
 <h3 id="basic-roc-analysis-default-cutpoint">1. Basic ROC Analysis (Default Cutpoint)<a class="anchor" aria-label="anchor" href="#basic-roc-analysis-default-cutpoint"></a>
 </h3>
-<p>The default analysis uses Youden Index optimization
-(<code>maximize_metric</code> with <code>youden</code>) to find the
-optimal cutpoint.</p>
+<p>The default analysis maximizes Youden’s index
+(<code>maximize_metric</code> with <code>youden</code>). The default
+<code>aucInference = "logit"</code> uses DeLong’s standard error with a
+logit transformation. The legacy <code>"delong"</code> option uses the
+untransformed normal approximation. Both are large-sample methods for a
+single AUC. Paired tests use ordinary paired DeLong.</p>
 <div class="section level4">
 <h4 id="default-single-marker-roc">Default single-marker ROC<a class="anchor" aria-label="anchor" href="#default-single-marker-roc"></a>
 </h4>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">test_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_test.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">test_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_test.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  analysisUnit <span class="op">=</span> <span class="st">"rows"</span>,</span>
+<span>  patientID <span class="op">=</span> <span class="st">"patient_id"</span>,</span>
+<span>  aucInference <span class="op">=</span> <span class="st">"logit"</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -315,8 +434,10 @@ optimal cutpoint.</p>
 <div class="section level4">
 <h4 id="with-confusion-matrix-and-threshold-table">With confusion matrix and threshold table<a class="anchor" aria-label="anchor" href="#with-confusion-matrix-and-threshold-table"></a>
 </h4>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  manualRun <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -331,8 +452,13 @@ optimal cutpoint.</p>
 <div class="section level4">
 <h4 id="lower-values-indicate-positive-class">Lower values indicate positive class<a class="anchor" aria-label="anchor" href="#lower-values-indicate-positive-class"></a>
 </h4>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>The first example has AUC 0.900. Reversing the direction on this same
+marker gives 0.100. This deliberate reversal shows why a direction needs
+to be prespecified. Check coding and units if your result is
+unexpected.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -350,8 +476,15 @@ optimal cutpoint.</p>
 <div class="section level4">
 <h4 id="key-optimization-metrics">Key optimization metrics<a class="anchor" aria-label="anchor" href="#key-optimization-metrics"></a>
 </h4>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p>Youden’s J gives sensitivity and specificity equal weight. Accuracy
+weights them by the sample class fractions. F1 combines precision and
+sensitivity, ignoring true negatives. Cohen’s kappa measures agreement
+beyond that expected from the observed marginal proportions. Choose the
+objective before looking at the results and validate a selected cutoff
+using independent observations.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -361,8 +494,9 @@ optimal cutpoint.</p>
 <span>  metric <span class="op">=</span> <span class="st">"youden"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -372,8 +506,9 @@ optimal cutpoint.</p>
 <span>  metric <span class="op">=</span> <span class="st">"accuracy"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -383,8 +518,9 @@ optimal cutpoint.</p>
 <span>  metric <span class="op">=</span> <span class="st">"F1_score"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -398,8 +534,12 @@ optimal cutpoint.</p>
 <div class="section level4">
 <h4 id="minimize-misclassification-cost">Minimize misclassification cost<a class="anchor" aria-label="anchor" href="#minimize-misclassification-cost"></a>
 </h4>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Here false positives and false negatives each cost one unit. This
+objective therefore selects for accuracy. Use the cost-ratio method
+below to assign different costs.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -414,16 +554,19 @@ optimal cutpoint.</p>
 <h4 id="loess-smoothed-youden">LOESS-smoothed Youden<a class="anchor" aria-label="anchor" href="#loess-smoothed-youden"></a>
 </h4>
 <p>The LOESS methods smooth the metric over the candidate cutpoints
-before taking its maximum (cutpointr uses the <code>fANCOVA</code>
-package, installed with meddecide since 1.1.8; before 1.1.8 these
-methods silently fell back to the plain Youden search).</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
-<span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
-<span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
-<span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
+before taking its maximum. The fit uses <code>fANCOVA</code>. Compare
+the result with the empirical troponin cutoff in the saved jamovi
+example. Inspect the observed rates at the chosen threshold.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cardiac_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_cardiac.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">cardiac_data</span>,</span>
+<span>  classVar <span class="op">=</span> <span class="st">"mi_status"</span>,</span>
+<span>  positiveClass <span class="op">=</span> <span class="st">"MI"</span>,</span>
+<span>  negativeClass <span class="op">=</span> <span class="st">"No_MI"</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="st">"troponin"</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"maximize_loess_metric"</span>,</span>
 <span>  metric <span class="op">=</span> <span class="st">"youden"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -435,8 +578,9 @@ methods silently fell back to the plain Youden search).</p>
 <p><code>boot_runs</code> is the number of bootstrap resamples the
 cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <code>seed</code> to make the cutpoint reproducible.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -451,8 +595,9 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="kernel-smoothed-youden">Kernel-smoothed Youden<a class="anchor" aria-label="anchor" href="#kernel-smoothed-youden"></a>
 </h4>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -465,8 +610,9 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="parametric-normal-youden">Parametric normal Youden<a class="anchor" aria-label="anchor" href="#parametric-normal-youden"></a>
 </h4>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -479,25 +625,30 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="manual-cutpoint">Manual cutpoint<a class="anchor" aria-label="anchor" href="#manual-cutpoint"></a>
 </h4>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"oc_manual"</span>,</span>
-<span>  specifyCutScore <span class="op">=</span> <span class="st">"7.5"</span>,</span>
+<span>  specifyCutScore <span class="op">=</span> <span class="st">"55"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="cost-benefit-optimized-cutpoint">Cost-benefit optimized cutpoint<a class="anchor" aria-label="anchor" href="#cost-benefit-optimized-cutpoint"></a>
 </h4>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">costbenefit_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_costbenefit.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>Here a false positive costs one tenth as much as a false negative.
+The search weights errors by prevalence and the specified ratio. The
+CSV’s extra cost columns have no effect on this argument.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">costbenefit_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_costbenefit.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">costbenefit_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"outcome"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Event"</span>,</span>
@@ -511,8 +662,9 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="equal-sensitivity-and-specificity">Equal sensitivity and specificity<a class="anchor" aria-label="anchor" href="#equal-sensitivity-and-specificity"></a>
 </h4>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -525,8 +677,9 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="closest-to-perfect-classifier-01">Closest to perfect classifier (0,1)<a class="anchor" aria-label="anchor" href="#closest-to-perfect-classifier-01"></a>
 </h4>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -544,8 +697,9 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="metric-tolerance">Metric tolerance<a class="anchor" aria-label="anchor" href="#metric-tolerance"></a>
 </h4>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -558,8 +712,12 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="tie-breaking-methods">Tie-breaking methods<a class="anchor" aria-label="anchor" href="#tie-breaking-methods"></a>
 </h4>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<p>The mean or median of tied cutoffs may yield a different
+classification and a lower objective value. Inspect all tied cutoffs to
+see the alternatives.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -568,8 +726,9 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <span>  break_ties <span class="op">=</span> <span class="st">"mean"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -582,14 +741,18 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="all-observed-cutpoints">All observed cutpoints<a class="anchor" aria-label="anchor" href="#all-observed-cutpoints"></a>
 </h4>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<p><code>allObserved</code> expands the main results. The separate
+threshold table is limited by <code>maxThresholds</code>.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  allObserved <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  showThresholdTable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -601,15 +764,16 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <div class="section level4">
 <h4 id="multi-marker-roc-overlay">Multi-marker ROC overlay<a class="anchor" aria-label="anchor" href="#multi-marker-roc-overlay"></a>
 </h4>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">multi_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_multibiomarker.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">multi_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_multibiomarker.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span>, <span class="va">combined_score</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span>, <span class="st">"combined_score"</span><span class="op">)</span>,</span>
 <span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -623,13 +787,20 @@ compared test values. When a subgroup is selected, the paired
 comparisons and Holm adjustment are performed within each subgroup. The
 AUCs shown in the paired comparison can differ from the single-marker
 AUCs when the markers have different missing values.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<p>For example, two markers may each have four cases and two controls
+but share no controls. The program checks the intersection before
+fitting the paired comparison. It needs at least two shared observations
+of each class within the comparison group. That minimum only permits
+variance estimation. Small samples still warrant caution. A failure to
+estimate an interval is reported separately from the point estimate.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span><span class="op">)</span>,</span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -637,15 +808,17 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="cardiac-biomarker-comparison">Cardiac biomarker comparison<a class="anchor" aria-label="anchor" href="#cardiac-biomarker-comparison"></a>
 </h4>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cardiac_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_cardiac.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cardiac_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_cardiac.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">cardiac_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"mi_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"MI"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_MI"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">troponin</span>, <span class="va">creatinine</span>, <span class="va">bnp</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"troponin"</span>, <span class="st">"creatinine"</span>, <span class="st">"bnp"</span><span class="op">)</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -659,14 +832,20 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="optimal-point-and-confidence-bands">Optimal point and confidence bands<a class="anchor" aria-label="anchor" href="#optimal-point-and-confidence-bands"></a>
 </h4>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<p>The Wilson intervals are pointwise. They do not provide simultaneous
+coverage for the entire curve or account for selecting a cutoff. The
+legacy name <code>interactiveROC</code> requests an additional static
+jamovi plot.</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  interactiveROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  showOptimalPoint <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  showConfidenceBands <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -675,8 +854,13 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="smoothed-roc-with-standard-error">Smoothed ROC with standard error<a class="anchor" aria-label="anchor" href="#smoothed-roc-with-standard-error"></a>
 </h4>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<p>Here LOESS smooths the displayed curve. Its uncertainty band belongs
+to the fitted smooth. The empirical AUC and selected cutoff are
+unchanged.</p>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -688,10 +872,12 @@ AUCs when the markers have different missing values.</p>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="publication-ready-clean-plot">Publication-ready clean plot<a class="anchor" aria-label="anchor" href="#publication-ready-clean-plot"></a>
+<h4 id="clean-plot-without-annotations">Clean plot without annotations<a class="anchor" aria-label="anchor" href="#clean-plot-without-annotations"></a>
 </h4>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -704,13 +890,15 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="legend-positions">Legend positions<a class="anchor" aria-label="anchor" href="#legend-positions"></a>
 </h4>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span><span class="op">)</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  legendPosition <span class="op">=</span> <span class="st">"bottom"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -719,13 +907,15 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="direct-curve-labels">Direct curve labels<a class="anchor" aria-label="anchor" href="#direct-curve-labels"></a>
 </h4>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span><span class="op">)</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  directLabel <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -739,8 +929,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="sensitivityspecificity-vs-threshold">Sensitivity/Specificity vs Threshold<a class="anchor" aria-label="anchor" href="#sensitivityspecificity-vs-threshold"></a>
 </h4>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -753,8 +944,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="predictive-values-vs-prevalence">Predictive values vs Prevalence<a class="anchor" aria-label="anchor" href="#predictive-values-vs-prevalence"></a>
 </h4>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -767,8 +959,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="test-value-distribution-by-class">Test value distribution by class<a class="anchor" aria-label="anchor" href="#test-value-distribution-by-class"></a>
 </h4>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -781,8 +974,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="precision-recall-curve">Precision-Recall curve<a class="anchor" aria-label="anchor" href="#precision-recall-curve"></a>
 </h4>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -800,25 +994,32 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="prior-prevalence-adjustment-for-rare-disease">Prior prevalence adjustment for rare disease<a class="anchor" aria-label="anchor" href="#prior-prevalence-adjustment-for-rare-disease"></a>
 </h4>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">rare_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_rare.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>The sample has 13 positives among 300 observations. Compare
+predictive values under a hypothetical 1% prevalence and the observed
+sample fraction. Transporting these values assumes that sensitivity and
+specificity at this cutoff apply in the target population. Adjusting
+prevalence can also affect the cost-ratio search.</p>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rare_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_rare.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">rare_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"rare_disease"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_Disease"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  usePriorPrev <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  priorPrev <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  priorPrev <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="sample-prevalence-default">Sample prevalence (default)<a class="anchor" aria-label="anchor" href="#sample-prevalence-default"></a>
 </h4>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">rare_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"rare_disease"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -836,10 +1037,13 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="by-age-group">By age group<a class="anchor" aria-label="anchor" href="#by-age-group"></a>
 </h4>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">subgroup_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_subgroup.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>Inspect both class counts in each group. Different estimates alone do
+not demonstrate different discrimination between groups.</p>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">subgroup_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_subgroup.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">subgroup_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -852,8 +1056,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="by-sex">By sex<a class="anchor" aria-label="anchor" href="#by-sex"></a>
 </h4>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">subgroup_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -866,15 +1071,16 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="large-dataset-with-site-subgroups">Large dataset with site subgroups<a class="anchor" aria-label="anchor" href="#large-dataset-with-site-subgroups"></a>
 </h4>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">large_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_large.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">large_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_large.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">large_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_Disease"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"biomarker1"</span>, <span class="st">"biomarker2"</span><span class="op">)</span>,</span>
 <span>  subGroup <span class="op">=</span> <span class="st">"site"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -887,14 +1093,22 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="partial-auc-high-specificity-region">Partial AUC (high specificity region)<a class="anchor" aria-label="anchor" href="#partial-auc-high-specificity-region"></a>
 </h4>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<p>Compare the area over specificity 0.80–1.00 with that over 0.90–1.00.
+The raw areas have different possible maxima. With
+<code>bootstrapCI = TRUE</code>, the partial-AUC interval applies to the
+raw area. A normalized area may be unavailable if the empirical curve
+falls below chance in that region.</p>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  partialAUC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  bootstrapCI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  bootstrapReps <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  partialAUCfrom <span class="op">=</span> <span class="fl">0.8</span>,</span>
 <span>  partialAUCto <span class="op">=</span> <span class="fl">1.0</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -903,14 +1117,17 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="partial-auc-very-high-specificity">Partial AUC (very high specificity)<a class="anchor" aria-label="anchor" href="#partial-auc-very-high-specificity"></a>
 </h4>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  partialAUC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  bootstrapCI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  bootstrapReps <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  partialAUCfrom <span class="op">=</span> <span class="fl">0.9</span>,</span>
 <span>  partialAUCto <span class="op">=</span> <span class="fl">1.0</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -919,8 +1136,10 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="binormal-smoothing">Binormal smoothing<a class="anchor" aria-label="anchor" href="#binormal-smoothing"></a>
 </h4>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -933,8 +1152,14 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="bootstrap-confidence-intervals">Bootstrap confidence intervals<a class="anchor" aria-label="anchor" href="#bootstrap-confidence-intervals"></a>
 </h4>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<p>Stratified resampling estimates uncertainty for full AUC and for a
+separate Youden reference cutoff and its sensitivity and specificity.
+Tied Youden optima use seeded random selection. The reference cutoff is
+independent of the main cutpoint method. These intervals do not correct
+for optimism.</p>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -948,8 +1173,13 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="quantile-based-cis">Quantile-based CIs<a class="anchor" aria-label="anchor" href="#quantile-based-cis"></a>
 </h4>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<p>The plot marks cutoffs at the listed marker quantiles with pointwise
+Wilson intervals for their operating characteristics. Leave
+<code>cleanPlot</code> off.</p>
+<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -965,13 +1195,19 @@ AUCs when the markers have different missing values.</p>
 <div class="section level3">
 <h3 id="fixed-sensitivity-specificity-analysis">10. Fixed Sensitivity / Specificity Analysis<a class="anchor" aria-label="anchor" href="#fixed-sensitivity-specificity-analysis"></a>
 </h3>
+<p>The targets are illustrative. With 33 positives, sensitivity changes
+in steps of at least 1/33. For a target of 95%, stepwise selection gives
+a cutoff of 4.43, detects 32 of 33 positives (97.0%) and classifies 120
+of 217 negatives correctly (55.3%). At a 90% specificity target, the
+cutoff is 11.44, specificity 90.8% and sensitivity 63.6%.</p>
 <div class="section level4">
 <h4 id="fixed-sensitivity-for-screening-95">Fixed sensitivity for screening (95%)<a class="anchor" aria-label="anchor" href="#fixed-sensitivity-for-screening-95"></a>
 </h4>
-<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">screening_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_screening.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">screening_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_screening.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">screening_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
@@ -980,14 +1216,16 @@ AUCs when the markers have different missing values.</p>
 <span>  fixedSensSpecAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  fixedAnalysisType <span class="op">=</span> <span class="st">"sensitivity"</span>,</span>
 <span>  fixedSensitivityValue <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>  fixedInterpolation <span class="op">=</span> <span class="st">"stepwise"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="fixed-specificity-for-confirmation-90">Fixed specificity for confirmation (90%)<a class="anchor" aria-label="anchor" href="#fixed-specificity-for-confirmation-90"></a>
 </h4>
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">screening_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
@@ -996,14 +1234,21 @@ AUCs when the markers have different missing values.</p>
 <span>  fixedSensSpecAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  fixedAnalysisType <span class="op">=</span> <span class="st">"specificity"</span>,</span>
 <span>  fixedSpecificityValue <span class="op">=</span> <span class="fl">0.90</span>,</span>
+<span>  fixedInterpolation <span class="op">=</span> <span class="st">"stepwise"</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="interpolation-methods">Interpolation methods<a class="anchor" aria-label="anchor" href="#interpolation-methods"></a>
 </h4>
-<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<p>Linear interpolation gives a cutoff of 4.7485 in these data. Applying
+it to the observed scores detects only 31 of 33 positives (93.9%).
+Compare achieved rates with the requested target, including for the
+nearest method. Even a cutoff meeting a target here can miss it in a new
+sample.</p>
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">screening_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
@@ -1019,8 +1264,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="fixed-roc-plot-with-explanation">Fixed ROC plot with explanation<a class="anchor" aria-label="anchor" href="#fixed-roc-plot-with-explanation"></a>
 </h4>
-<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">screening_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cancer"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
@@ -1039,16 +1285,28 @@ AUCs when the markers have different missing values.</p>
 <div class="section level3">
 <h3 id="model-comparison-idi-nri">11. Model Comparison (IDI / NRI)<a class="anchor" aria-label="anchor" href="#model-comparison-idi-nri"></a>
 </h3>
+<p>The analysis fits separate one-marker logistic models and evaluates
+them on the same observations. With <code>refVar = NULL</code>, the
+first marker is the reference. IDI compares the difference in mean
+predicted risk between positives and negatives. NRI summarizes upward
+and downward changes for each class. The example category boundaries are
+illustrative. Continuous NRI counts even tiny changes in risk above a
+numerical tie tolerance of approximately 0.000000015.</p>
+<p>Both models are refitted in bootstrap samples. These exploratory
+estimates and percentile intervals provide no test of added clinical
+value or external calibration. They compare separate scores, without
+fitting a joint model.</p>
 <div class="section level4">
 <h4 id="integrated-discrimination-improvement-idi">Integrated Discrimination Improvement (IDI)<a class="anchor" aria-label="anchor" href="#integrated-discrimination-improvement-idi"></a>
 </h4>
-<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span><span class="op">)</span>,</span>
 <span>  calculateIDI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  idiNriBootRuns <span class="op">=</span> <span class="fl">100</span></span>
@@ -1057,14 +1315,16 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="category-based-net-reclassification-index-nri">Category-based Net Reclassification Index (NRI)<a class="anchor" aria-label="anchor" href="#category-based-net-reclassification-index-nri"></a>
 </h4>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span><span class="op">)</span>,</span>
 <span>  calculateNRI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  idiNriBootRuns <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  nriThresholds <span class="op">=</span> <span class="st">"0.3,0.7"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1072,14 +1332,16 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="continuous-nri-no-thresholds">Continuous NRI (no thresholds)<a class="anchor" aria-label="anchor" href="#continuous-nri-no-thresholds"></a>
 </h4>
-<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span><span class="op">)</span>,</span>
 <span>  calculateNRI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  idiNriBootRuns <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  nriThresholds <span class="op">=</span> <span class="st">""</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1087,13 +1349,18 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="comprehensive-classifier-comparison">Comprehensive classifier comparison<a class="anchor" aria-label="anchor" href="#comprehensive-classifier-comparison"></a>
 </h4>
-<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<p>Accuracy and F1 use a separate Youden cutoff, prioritizing
+sensitivity in ties. Interpret a Brier score only if the input really
+represents the positive-class probability. Scaling an assay to [0, 1] is
+insufficient.</p>
+<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span><span class="op">)</span>,</span>
 <span>  compareClassifiers <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1103,16 +1370,24 @@ AUCs when the markers have different missing values.</p>
 <div class="section level3">
 <h3 id="effect-size-power-analysis">12. Effect Size &amp; Power Analysis<a class="anchor" aria-label="anchor" href="#effect-size-power-analysis"></a>
 </h3>
+<p>The effect-size comparison needs two markers. Power calculations
+address each marker’s AUC against 0.5. In the prospective example, an
+expected difference of 0.10 corresponds to an AUC of 0.60. Planning a
+paired comparison between two markers requires a separate calculation.
+Post-hoc power adds no independent evidence to the observed results.
+Older files may contain a <code>correlationROCs</code> setting, which
+the analysis ignores.</p>
 <div class="section level4">
 <h4 id="effect-size-analysis">Effect size analysis<a class="anchor" aria-label="anchor" href="#effect-size-analysis"></a>
 </h4>
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
-<span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
-<span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
-<span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
+<span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
+<span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
+<span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span><span class="op">)</span>,</span>
 <span>  effectSizeAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1120,8 +1395,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="post-hoc-power-analysis">Post-hoc power analysis<a class="anchor" aria-label="anchor" href="#post-hoc-power-analysis"></a>
 </h4>
-<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1137,8 +1413,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="prospective-power-analysis">Prospective power analysis<a class="anchor" aria-label="anchor" href="#prospective-power-analysis"></a>
 </h4>
-<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1153,8 +1430,9 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="sample-size-estimation">Sample size estimation<a class="anchor" aria-label="anchor" href="#sample-size-estimation"></a>
 </h4>
-<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1170,17 +1448,23 @@ AUCs when the markers have different missing values.</p>
 <div class="section level3">
 <h3 id="bootstrap-roc-with-prior-weighting">13. Bootstrap ROC with Prior Weighting<a class="anchor" aria-label="anchor" href="#bootstrap-roc-with-prior-weighting"></a>
 </h3>
+<p>The legacy option <code>bayesianAnalysis</code> pulls the bootstrap
+AUCs toward a specified value. Higher <code>priorPrecision</code> gives
+that value more weight. The reported distribution is a weighted
+bootstrap. It has no Bayesian posterior interpretation.</p>
 <div class="section level4">
 <h4 id="default-prior-auc0-7-precision10">Default prior (AUC=0.7, precision=10)<a class="anchor" aria-label="anchor" href="#default-prior-auc0-7-precision10"></a>
 </h4>
-<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  bayesianAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  bootstrapReps <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  priorAUC <span class="op">=</span> <span class="fl">0.7</span>,</span>
 <span>  priorPrecision <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -1189,14 +1473,16 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="strong-prior-belief-auc0-9-high-precision">Strong prior belief (AUC=0.9, high precision)<a class="anchor" aria-label="anchor" href="#strong-prior-belief-auc0-9-high-precision"></a>
 </h4>
-<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  bayesianAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  bootstrapReps <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  priorAUC <span class="op">=</span> <span class="fl">0.9</span>,</span>
 <span>  priorPrecision <span class="op">=</span> <span class="fl">50</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -1210,8 +1496,26 @@ AUCs when the markers have different missing values.</p>
 <div class="section level4">
 <h4 id="decision-curve-analysis">Decision curve analysis<a class="anchor" aria-label="anchor" href="#decision-curve-analysis"></a>
 </h4>
-<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<p>A separate logistic model fits each marker to predict the
+positive-class risk using these same observations. At a threshold
+probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+the model strategy intervenes if fitted risk is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+Its net benefit is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mi>/</mi><mi>N</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mi>P</mi><mi>/</mi><mi>N</mi><mo stretchy="false" form="postfix">)</mo><mi>t</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">TP/N - (FP/N) t/(1-t)</annotation></semantics></math>.
+Compare it with both treating everyone and treating nobody at each
+plausible threshold. The summary evaluates the median of the threshold
+grid. Apparent benefit can be optimistic. To assess existing predicted
+risks without this refit, use <code><a href="../reference/decisioncurve.html">decisioncurve()</a></code>.</p>
+<p>Here <code>harmBenefitRatio = 0.25</code> marks the reference
+threshold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>0.25</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">0.25/(1+0.25) = 0.20</annotation></semantics></math>
+inside the plotted range. The reference line does not change the net
+benefit calculations.</p>
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1226,10 +1530,18 @@ AUCs when the markers have different missing values.</p>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="with-intervention-cost-analysis">With intervention cost analysis<a class="anchor" aria-label="anchor" href="#with-intervention-cost-analysis"></a>
+<h4 id="net-interventions-avoided-per-100">Net interventions avoided per 100<a class="anchor" aria-label="anchor" href="#net-interventions-avoided-per-100"></a>
 </h4>
-<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
+<p>The legacy argument <code>interventionCost = TRUE</code> changes the
+plot scale. Relative to treating everyone, the net interventions avoided
+per 100 are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo stretchy="false" form="prefix">(</mo><mi>N</mi><msub><mi>B</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub><mo>−</mo><mi>N</mi><msub><mi>B</mi><mrow><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">100 (NB_{model} - NB_{all}) (1-t)/t</annotation></semantics></math>.
+This quantity accounts for missed positives through their relative harm.
+It is neither a simple count of withheld interventions nor a monetary
+cost estimate.</p>
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1237,7 +1549,7 @@ AUCs when the markers have different missing values.</p>
 <span>  dependentVars <span class="op">=</span> <span class="st">"biomarker"</span>,</span>
 <span>  clinicalUtilityAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  interventionCost <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  harmBenefitRatio <span class="op">=</span> <span class="fl">1.0</span>,</span>
+<span>  harmBenefitRatio <span class="op">=</span> <span class="fl">0.25</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -1250,14 +1562,14 @@ AUCs when the markers have different missing values.</p>
 patients</strong> as if they were independent studies is statistically
 invalid because the AUCs are correlated. When no Group Variable
 (<code>subGroup</code>) is supplied, <code>metaAnalysis = TRUE</code>
-refuses to pool and raises a strong warning notice explaining why; use
+refuses to pool and raises a strong warning notice explaining why. Use
 <code>delongTest = TRUE</code> (Section 4) or
 <code>compareClassifiers = TRUE</code> (Section 11) to compare multiple
 markers on the same cohort.</p>
 <p>When the data hold several <strong>independent cohorts</strong>
 (sites, studies, or validation sets) identified by the Group Variable
 (<code>subGroup</code>), <code>metaAnalysis = TRUE</code> pools the AUC
-of each test variable separately across those cohorts:</p>
+of each test variable separately across those cohorts.</p>
 <ul>
 <li>
 <strong>Scale and weights:</strong> Cohort AUCs are transformed to
@@ -1287,8 +1599,8 @@ cohort.</li>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>:</strong>
 Any cohort with AUC exactly 0 or 1 or no usable standard error is left
 out and named in a table note (leaving out AUC = 1 cohorts can bias the
-pooled estimate downward). Fewer than two usable cohorts yields no pool;
-fewer than five cohorts adds a caution that
+pooled estimate downward). At least two usable cohorts are needed. With
+fewer than five, a caution explains that
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>I</mi><mn>2</mn></msup><annotation encoding="application/x-tex">I^2</annotation></semantics></math>
@@ -1296,22 +1608,32 @@ are imprecise and a non-significant
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
 does not demonstrate agreement across cohorts.</li>
 <li>
+<strong>Every cohort needs both classes:</strong> The analysis
+stops, and names the cohort, when one has too few cases of either class.
+Check coding and prespecify eligibility. Report any exclusions and
+consider how they could affect the estimate.</li>
+<li>
 <strong>Forest plot (<code>forestPlot = TRUE</code>):</strong> Draws
 each included cohort (with logit-scale 95% limits matching the pooling
 scale) alongside the pooled estimate(s).</li>
 <li>
 <strong>Legacy compatibility:</strong> Only
 <code>heterogeneityTest</code> and
-<code>overrideMetaAnalysisWarning</code> remain hidden deprecated
-options for saved <code>.omv</code> files;
+<code>overrideMetaAnalysisWarning</code> remain as hidden legacy pooling
+options in saved <code>.omv</code> files.
 <code>overrideMetaAnalysisWarning</code> never overrides the refusal for
 within-cohort marker pooling.</li>
 </ul>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<p>This example uses 800 simulated patients in the bundled
+<code>dca_test_data</code>. There are 34, 36 and 39 positives in the
+three hospitals. The small number of cohorts limits what can be learned
+about heterogeneity.</p>
+<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"dca_test_data"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span></span>
 <span><span class="va">dca_test_data</span><span class="op">$</span><span class="va">cardiac_event</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">dca_test_data</span><span class="op">$</span><span class="va">cardiac_event</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span><span class="va">pooled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">dca_test_data</span>,</span>
 <span>  dependentVars <span class="op">=</span> <span class="st">"troponin"</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"cardiac_event"</span>,</span>
@@ -1322,14 +1644,21 @@ within-cohort marker pooling.</li>
 <span>  metaAnalysis <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  metaAnalysisMethod <span class="op">=</span> <span class="st">"both"</span>,</span>
 <span>  forestPlot <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span><span class="va">pooled</span><span class="op">$</span><span class="va">metaAnalysisTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;                         marker     model_type k pooled_auc  ci_lower  ci_upper</span></span>
+<span><span class="co">#&gt; "troponin ::: fixed"  troponin  Fixed Effects 3  0.5342923 0.4768076 0.5908804</span></span>
+<span><span class="co">#&gt; "troponin ::: random" troponin Random Effects 3  0.5342923 0.4768076 0.5908804</span></span>
+<span><span class="co">#&gt;                       heterogeneity_i2 tau_squared cochran_q q_p_value</span></span>
+<span><span class="co">#&gt; "troponin ::: fixed"                 0          NA 0.6387244 0.7266123</span></span>
+<span><span class="co">#&gt; "troponin ::: random"                0           0 0.6387244 0.7266123</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
 <h3 id="guidance-level-clinicalmode">16. Guidance Level (<code>clinicalMode</code>)<a class="anchor" aria-label="anchor" href="#guidance-level-clinicalmode"></a>
 </h3>
 <p><code>clinicalMode</code> only changes which explanatory notes appear
-in the procedure notes panel; it does not change any statistic. Enable
+in the procedure notes panel. The estimates stay the same. Enable
 <code>showExplanations = TRUE</code> (<em>Interpretation and procedure
 notes</em>) for <code>clinicalMode</code> to display guidance. To tailor
 the cut-point to a clinical goal, choose the <code>method</code> and
@@ -1338,8 +1667,9 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="basic-default">Basic (default)<a class="anchor" aria-label="anchor" href="#basic-default"></a>
 </h4>
-<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1353,8 +1683,9 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="advanced-mode">Advanced mode<a class="anchor" aria-label="anchor" href="#advanced-mode"></a>
 </h4>
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1368,8 +1699,9 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="comprehensive-mode">Comprehensive mode<a class="anchor" aria-label="anchor" href="#comprehensive-mode"></a>
 </h4>
-<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1388,10 +1720,14 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="perfect-separation-auc1-0">Perfect separation (AUC=1.0)<a class="anchor" aria-label="anchor" href="#perfect-separation-auc1-0"></a>
 </h4>
-<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">perfect_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_perfect.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>Check for outcome-derived predictors and overfitting. With zero
+empirical variance, the AUC summary withholds the interval and p-value.
+Validate performance elsewhere.</p>
+<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">perfect_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_perfect.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">perfect_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"condition"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
@@ -1401,12 +1737,13 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="no-discrimination-auc0-5">No discrimination (AUC~0.5)<a class="anchor" aria-label="anchor" href="#no-discrimination-auc0-5"></a>
+<h4 id="weak-discrimination-auc-about-0-48">Weak discrimination (AUC about 0.48)<a class="anchor" aria-label="anchor" href="#weak-discrimination-auc-about-0-48"></a>
 </h4>
-<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">poor_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_poor.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">poor_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_poor.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">poor_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Case"</span>,</span>
@@ -1416,12 +1753,13 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="moderate-overlap-auc0-70">Moderate overlap (AUC~0.70)<a class="anchor" aria-label="anchor" href="#moderate-overlap-auc0-70"></a>
+<h4 id="moderate-overlap-auc-about-0-60">Moderate overlap (AUC about 0.60)<a class="anchor" aria-label="anchor" href="#moderate-overlap-auc-about-0-60"></a>
 </h4>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">overlap_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_overlap.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">overlap_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_overlap.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">overlap_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Diseased"</span>,</span>
@@ -1433,10 +1771,11 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="small-sample-n30">Small sample (n=30)<a class="anchor" aria-label="anchor" href="#small-sample-n30"></a>
 </h4>
-<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">small_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_small.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">small_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_small.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">small_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"class"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
@@ -1448,10 +1787,14 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="extreme-imbalance-2-event-rate">Extreme imbalance (2% event rate)<a class="anchor" aria-label="anchor" href="#extreme-imbalance-2-event-rate"></a>
 </h4>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">imbalanced_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_imbalanced.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>There are only four positive observations. One missed positive
+changes sensitivity by 25 percentage points, even though the AUC looks
+high.</p>
+<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">imbalanced_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_imbalanced.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">imbalanced_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"rare_outcome"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Event"</span>,</span>
@@ -1463,10 +1806,13 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="constant-predictor-zero-variance">Constant predictor (zero variance)<a class="anchor" aria-label="anchor" href="#constant-predictor-zero-variance"></a>
 </h4>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">constant_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_constant.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>The AUC is 0.5 because all pairs tie. There is no useful cutoff and
+the main cutpoint table has no rows.</p>
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">constant_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_constant.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">constant_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"outcome"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
@@ -1478,23 +1824,27 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="missing-data">Missing data<a class="anchor" aria-label="anchor" href="#missing-data"></a>
 </h4>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">missing_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_missing.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>Eight of the 150 rows lack an outcome. Marker-specific missing values
+further reduce the sample. Check the denominator for each estimate.</p>
+<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">missing_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_missing.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">missing_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Healthy"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">test_a</span>, <span class="va">test_b</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"test_a"</span>, <span class="st">"test_b"</span><span class="op">)</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="rare-disease-5-prevalence">Rare disease (5% prevalence)<a class="anchor" aria-label="anchor" href="#rare-disease-5-prevalence"></a>
+<h4 id="rare-disease-13-positives-in-300-observations">Rare disease (13 positives in 300 observations)<a class="anchor" aria-label="anchor" href="#rare-disease-13-positives-in-300-observations"></a>
 </h4>
-<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">rare_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"rare_disease"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
@@ -1506,33 +1856,40 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="large-dataset-n500">Large dataset (n=500)<a class="anchor" aria-label="anchor" href="#large-dataset-n500"></a>
 </h4>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">large_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"disease_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Disease"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_Disease"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">biomarker1</span>, <span class="va">biomarker2</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"biomarker1"</span>, <span class="st">"biomarker2"</span><span class="op">)</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
 </div>
 <div class="section level3">
-<h3 id="time-dependent-spectrum-analysis">18. Time-Dependent &amp; Spectrum Analysis<a class="anchor" aria-label="anchor" href="#time-dependent-spectrum-analysis"></a>
+<h3 id="repeated-measurements-and-disease-spectrum">18. Repeated Measurements and Disease Spectrum<a class="anchor" aria-label="anchor" href="#repeated-measurements-and-disease-spectrum"></a>
 </h3>
 <div class="section level4">
 <h4 id="compare-baseline-vs-follow-up-markers">Compare baseline vs follow-up markers<a class="anchor" aria-label="anchor" href="#compare-baseline-vs-follow-up-markers"></a>
 </h4>
-<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">timedep_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_timedep.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>Both scores are compared against a common binary outcome. The
+analysis does not handle censoring or estimate a time-dependent ROC
+curve. A follow-up measurement cannot be used for a decision made at
+baseline.</p>
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">timedep_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_timedep.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">timedep_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"outcome"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Event"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"No_Event"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">baseline_marker</span>, <span class="va">followup_marker</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"baseline_marker"</span>, <span class="st">"followup_marker"</span><span class="op">)</span>,</span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -1541,10 +1898,13 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
 <h4 id="disease-spectrum-data">Disease spectrum data<a class="anchor" aria-label="anchor" href="#disease-spectrum-data"></a>
 </h4>
-<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">spectrum_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_spectrum.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<p>The binary outcome combines disease severities. A different case mix
+can change the estimated discrimination.</p>
+<div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">spectrum_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_spectrum.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">spectrum_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"binary_status"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
@@ -1556,22 +1916,28 @@ sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="comprehensive-publication-ready-scenario">19. Comprehensive Publication-Ready Scenario<a class="anchor" aria-label="anchor" href="#comprehensive-publication-ready-scenario"></a>
+<h3 id="combined-analysis-for-exploration">19. Combined Analysis for Exploration<a class="anchor" aria-label="anchor" href="#combined-analysis-for-exploration"></a>
 </h3>
-<p>Full research-grade analysis combining multiple features.</p>
-<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<p>The combined example uses the supplied score as a fourth marker.
+Check how that score was constructed and whether its inputs would be
+available at prediction time. Validate scores and selected thresholds in
+an independent sample before drawing conclusions about performance.</p>
+<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
+<span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">multi_data</span>,</span>
 <span>  classVar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  positiveClass <span class="op">=</span> <span class="st">"Positive"</span>,</span>
 <span>  negativeClass <span class="op">=</span> <span class="st">"Negative"</span>,</span>
-<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">marker1</span>, <span class="va">marker2</span>, <span class="va">marker3</span>, <span class="va">combined_score</span><span class="op">)</span>,</span>
+<span>  dependentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"marker1"</span>, <span class="st">"marker2"</span>, <span class="st">"marker3"</span>, <span class="st">"combined_score"</span><span class="op">)</span>,</span>
 <span>  clinicalMode <span class="op">=</span> <span class="st">"comprehensive"</span>,</span>
+<span>  showExplanations <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"maximize_metric"</span>,</span>
 <span>  metric <span class="op">=</span> <span class="st">"youden"</span>,</span>
 <span>  delongTest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  calculateIDI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  calculateNRI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  idiNriBootRuns <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  refVar <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  bootstrapCI <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  bootstrapReps <span class="op">=</span> <span class="fl">100</span>,</span>

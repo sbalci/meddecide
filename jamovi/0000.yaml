@@ -10,10 +10,11 @@ date: '2026-12-23'
 type: R
 description: >
   Medical decision analysis for clinicians and pathologists. Diagnostic test
-  accuracy: sensitivity, specificity, predictive values at a chosen prevalence
-  and likelihood ratios with exact intervals and an explicit zero-cell rule,
-  Fagan nomograms, comparison and combination of tests, co-testing and
-  sequential testing, and analysis without a gold standard (latent class
+  accuracy includes sensitivity, specificity, predictive values at a chosen
+  prevalence, exact binomial intervals for observed proportions, approximate
+  log-scale intervals for likelihood ratios and explicit zero-cell rules. Other
+  tools include Fagan nomograms, test comparisons and combinations, co-testing
+  and sequential testing, and analysis without a gold standard (latent class
   models). ROC analysis: optimal cut-points, partial AUC, DeLong comparisons,
   NRI and IDI, calibration and frozen-model validation. Decision curve analysis
   and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss'

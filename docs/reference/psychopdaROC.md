@@ -493,12 +493,15 @@ psychopdaROC(
 - harmBenefitRatio:
 
   Ratio of harm from unnecessary treatment to benefit from necessary
-  treatment. Lower values favor more aggressive treatment policies.
+  treatment. A ratio h marks the reference threshold h/(1+h) when it
+  lies inside the plotted range. This marker does not change the net
+  benefit calculations.
 
 - interventionCost:
 
-  Include cost-effectiveness considerations in clinical utility
-  analysis.
+  Plot the net reduction in interventions per 100 patients relative to
+  treating everyone, in place of net benefit. This is a
+  threshold-weighted comparison without monetary costs.
 
 - fixedSensSpecAnalysis:
 

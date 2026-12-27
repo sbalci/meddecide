@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/sbalci/meddecide/blob/HEAD/DESCRIPTION)
 
 Balci S (2026). *meddecide: Medical Decision and Reliability Analysis
 for 'jamovi'*. R package version 1.2.0,

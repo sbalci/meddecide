@@ -24,22 +24,28 @@ verification bias.
 ## Try the saved analyses in jamovi
 
 Open **Imaging Tests Comparison** from the meddecide Data Library and
-select the saved **Compare Medical Decision Tests** analysis. Turn on
-the statistical comparisons and examine **Paired N** beside each
-comparison. Try dropping the third test. The global three-test result
-drops away and the remaining pair continues to use its joint complete
-cases. To compare predictive values at a specific population prevalence,
-enable **Known population prevalence** and enter a proportion. The
-per-test interval tables still use the observed sample prevalence.
+select the saved **Compare Medical Decision Tests** analysis. Under
+**Display Options**, read the explanations alongside **Paired N**. The
+comparison uses mid-p McNemar tests. Compare discordant results among
+the 68 reference positives for sensitivity and among the 152 reference
+negatives for specificity. Removing the third test removes the global
+comparison. Check the remaining pair’s joint denominator. Clear **Known
+population prevalence** to compare sample predictive values with the
+saved 30% scenario. The Wilson setting applies to overall percent
+agreement. Per-test intervals use the sample.
+
+See [Fagerland and colleagues,
+Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC3716987/) for the
+mid-p calculation and its error-rate properties.
 
 Open **Screening and Confirmatory Testing** and select the saved
 **Combine Medical Decision Tests** analysis. Read the **Row type** in
 the combination table before interpreting a row. A pattern such as `+/-`
 describes one exact result pattern. Parallel and serial strategy rows
-count everyone classified positive by the named rule. Enable
-**Combinations vs each test alone** and use the paired difference
-columns to see the trade-off between finding more cases and raising more
-false positives.
+count everyone classified positive by the named rule. Open **Tables**
+and read **About this analysis**. Under **Combinations vs each test
+alone**, use the paired difference columns to see the trade-off between
+finding more cases and raising more false positives.
 
 ## Bundled dataset
 
@@ -168,6 +174,13 @@ an equivocal category) stops the analysis unless
   within the corresponding reference-status group. Overall accuracy
   depends on the case mix. Read it alongside the class-specific
   differences.
+
+If the notice “Positive Level May Be Inverted” appears, a test did worse
+than chance beyond sampling variation (the whole 95% interval of its
+Youden’s J is below 0). Check the levels chosen as positive for the test
+and for the reference before you read any other result. In stratified
+tables, PPV and NPV stay blank for a stratum that holds only diseased or
+only disease-free patients.
 
 ### Comparator (imperfect reference) mode
 

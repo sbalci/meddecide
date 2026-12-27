@@ -133,6 +133,12 @@ The output contains:
 
 ## Bootstrap Confidence Intervals
 
+An empty interval can mean the two bootstrap percentiles coincide. For
+example, 99 zeros and a single one give 95% percentile limits of zero
+and zero. The draws vary, but those limits give little information about
+the uncertainty. Check rare patterns and the number of successful
+refits.
+
 With `bootstrap = TRUE` the analysis resamples patients with
 replacement, refits the selected method on each resample, and reports
 percentile intervals. The point estimates do not change; only intervals
@@ -206,6 +212,23 @@ and the analysis warns about it.
 
 For the rule methods the “prevalence” is the proportion meeting the
 rule, and sensitivity and specificity are agreement with that rule.
+
+#### Why a cell can be blank
+
+In the saved all-positive analysis, 44 of 190 cases meet the rule. The
+numerator and denominator for each test’s positive agreement are both
+44. The rule guarantees this result, so the analysis suppresses it.
+
+Now consider two tests that disagree on every case. Requiring both tests
+to be positive leaves no rule-positive cases. Positive agreement is
+**undefined** (0/0). A strict majority of two tests gives the same
+result. Choosing **Any test positive** instead leaves no rule-negative
+cases, so negative agreement is undefined. Check the group counts before
+reading a blank cell.
+
+PPV conditions on positive results of the individual test and NPV on its
+negative results. Each can have a different denominator from the rule
+group.
 
 ### Conditional independence
 

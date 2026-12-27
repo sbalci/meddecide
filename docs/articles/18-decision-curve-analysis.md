@@ -21,6 +21,26 @@ and **Treat All**
 ($`\text{NB}_{\text{all}}(p_t) = \pi - (1 - \pi)\frac{p_t}{1 - p_t}`$,
 where $`\pi`$ is the observed event proportion).
 
+If a model assigns everyone to intervention, its net benefit equals
+Treat All. The same actions give the same utility even if printed values
+differ in the last decimal place. A positive net benefit can still fall
+below Treat All. Compare the model with the better default at each
+prespecified threshold.
+
+Use separate columns for the outcome, the predicted risks and the
+optional binary rule. A copy of the observed outcome would give
+apparently perfect decisions using information unavailable at decision
+time. The software checks column identity. Check the provenance and
+timing of the variables yourself, including predictors derived from
+later clinical records.
+
+Advanced ROC fits a logistic relationship for each marker on the
+analysis data for its utility calculations. To evaluate existing
+predicted risks directly, use **Decision Curve Analysis**. A net
+reduction in interventions expresses a utility difference on a different
+scale. Monetary cost and health-economic cost effectiveness require
+separate inputs and analysis.
+
 ## Bundled dataset
 
 `dca_test_data` contains 800 simulated patients with a binary outcome
@@ -48,6 +68,12 @@ be negative.
 `#> 691 109`
 
 ## Comparing risk models with bootstrap bands and pairwise tests
+
+Use one distinct prediction column per model. With columns `p` and `q`,
+use `models = c("p", "q")` and `modelNames = "Basic,Extended"`. Listing
+`p` twice under different aliases creates a self-comparison and
+duplicates the contrast against `q`. The analysis rejects that input.
+Review the provenance of copied columns separately.
 
 \
 `dca_res`` ``<-`` `[`decisioncurve`](https://www.serdarbalci.com/meddecide/reference/decisioncurve.md)`(`\

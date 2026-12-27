@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
     <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
@@ -74,7 +75,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -91,7 +92,7 @@
       <h1>Digital Pathology Validation: Agreement Between Glass and Digital Reads</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/meddecide-09-digital-pathology-validation.Rmd" class="external-link"><code>vignettes/meddecide-09-digital-pathology-validation.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/meddecide-09-digital-pathology-validation.Rmd" class="external-link"><code>vignettes/meddecide-09-digital-pathology-validation.Rmd</code></a></small>
       <div class="d-none name"><code>meddecide-09-digital-pathology-validation.Rmd</code></div>
     </div>
 
@@ -152,7 +153,7 @@ weights are requested, the analysis reports them per pair
 <span>  wght <span class="op">=</span> <span class="st">"squared"</span>,</span>
 <span>  sft <span class="op">=</span> <span class="cn">TRUE</span>,                 <span class="co"># frequency (contingency) table</span></span>
 <span>  specificAgreement <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># agreement within each HER2 category</span></span>
-<span>  stuartMaxwell <span class="op">=</span> <span class="cn">TRUE</span>,       <span class="co"># marginal homogeneity: does one modality score higher?</span></span>
+<span>  stuartMaxwell <span class="op">=</span> <span class="cn">TRUE</span>,       <span class="co"># compare the marginal category frequencies</span></span>
 <span>  bhapkar <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -164,14 +165,17 @@ weights are requested, the analysis reports them per pair
 <strong>Weighted kappa</strong> measures overall concordance, giving
 partial credit to one-step differences.</li>
 <li>
-<strong>Specific agreement</strong> shows where the modalities
-disagree; for HER2 the Null/Ultralow boundary matters most, because it
-decides eligibility for HER2-directed antibody-drug conjugates.</li>
+<strong>Specific agreement</strong> summarizes agreement for each
+category. To see how often a Null score on one modality becomes Ultralow
+on the other, inspect both off-diagonal cells for this pair in the
+contingency table. These agreement results cannot establish eligibility
+for treatment.</li>
 <li>
-<strong>Stuart-Maxwell / Bhapkar</strong> test whether the two
-modalities have the same category distribution. A significant result
-means one modality systematically scores higher or lower; inspect the
-contingency table to see which way.</li>
+<strong>Stuart–Maxwell and Bhapkar</strong> <a href="https://support.sas.com/resources/papers/proceedings/pdfs/sgf2008/382-2008.pdf" class="external-link">test
+marginal homogeneity</a>. A significant result suggests that the overall
+category distributions differ. It cannot establish that one modality
+consistently scores higher. Compare row and column totals to identify
+the categories contributing to the difference.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -207,8 +211,9 @@ returned when <code><a href="../reference/agreement.html">agreement()</a></code>
 <div class="section level2">
 <h2 id="interpreting-kappa">Interpreting kappa<a class="anchor" aria-label="anchor" href="#interpreting-kappa"></a>
 </h2>
-<p>Landis and Koch (1977) bands, a descriptive convention rather than a
-validated clinical threshold:</p>
+<p>The module adapts the descriptive bands of Landis and Koch (1977). A
+value exactly on a boundary takes the higher band here. These labels do
+not establish clinical acceptability.</p>
 <table class="table">
 <thead><tr class="header">
 <th>Kappa</th>

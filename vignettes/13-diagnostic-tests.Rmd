@@ -24,22 +24,24 @@ This article shows the two basic diagnostic-accuracy analyses:
 Open **Histopathology Diagnostic and Agreement Examples** from the meddecide
 Data Library. In **Medical Decision**, inspect the positive and negative levels
 selected for the reference and index test. Read the four counts in the recoded
-table before interpreting the rates. Turn on **95% confidence intervals** to see
-the uncertainty for those counts. Then enable **Known population prevalence**
-and inspect the saved 0.30 (30%) scenario or enter a different proportion.
-Compare the predictive values in the main table with the sample-prevalence
-values in the interval table. The four counts, sensitivity and specificity
-still describe the same sample.
+table before interpreting the rates. Both saved analyses include intervals.
+The second uses **Known population prevalence** at 0.30. The worksheet has 70
+true positives, 28 false negatives, 37 false positives and 115 true negatives.
+The sample PPV is 70/107. At 30% prevalence the main table gives 55.7%.
+The interval table still refers to the sample. A target PPV paired with a
+sample PPV interval would describe two different populations.
 
-In **Medical Decision Calculator**, enter the four counts from the recoded table
-and use the same prevalence to reproduce the main predictive values. The calculator
-omits PPV and NPV intervals when you supply a population prevalence. Try
-**Observed and projected workload** with a target population size of 1,000 and
-target prevalences `0.01, 0.02`. The saved cut-off scenarios show the
-sensitivity–specificity trade-off. The counts alone support a descriptive
-comparison. Validate a selected cut-off on independent observations. Projected
-counts can be fractional. They assume sensitivity and specificity carry over
-to the target population.
+The **Medical Decision Calculator** has separate example counts. To reproduce
+the worksheet, enter the four numbers above by their labels and match the
+prevalence setting. Supplying prevalence changes PPV, NPV and the calculator’s
+F1 score. MCC and Youden’s index continue to describe the entered counts.
+The calculator omits PPV and NPV intervals at a supplied prevalence.
+
+In the original calculator, compare the two additional cut-offs. These are
+descriptive scenarios. A paired comparison requires the joint results.
+Under **Observed and projected workload**, inspect 1,000 people at prevalences
+0.0001, 0.001 and 0.01. Fractional expected counts are possible because
+the projection assumes transportable sensitivity and specificity.
 
 ## From raw data
 
@@ -107,6 +109,20 @@ calc_rare <- decisioncalculator(
 calc_rare$ratioTable$asDF
 calc_rare$screeningWorkload$asDF
 ```
+
+### Reading the interval method
+
+For integer counts the calculator uses exact binomial intervals for observed
+proportions and approximate log-scale intervals for likelihood ratios.
+For example, with 18 true positives, 2 false negatives, 6 false positives
+and 34 true negatives, LR+ = (18/20)/(6/40) = 6. The 95% interval is
+about 2.83 to 12.73. [Simel, Samsa and Matchar](https://pubmed.ncbi.nlm.nih.gov/1941027/)
+describe the likelihood-ratio method. Fractional frequencies provide point
+estimates only, even when a weight is very close to an integer. The same
+restriction applies when a table totals at least $2^{53}$. At that scale,
+double-precision numbers can no longer distinguish every pair of adjacent
+integer counts. Rescaling weights to look like smaller counts changes the
+implied sample size and cannot recover a valid confidence interval.
 
 ### Zero-cell rule
 

@@ -1,5 +1,80 @@
 # meddecide 1.2.0 (2026-12-23)
 
+## Corrections to validation, comparisons and study planning
+
+- Clinical ROC now handles more than 2,147,483,647 case–control pairs in
+  frozen validation. It identifies pooled partitions and missing reference
+  classes. Observed counts remain available when PPV or NPV cannot be
+  estimated. A missing rate no longer produces a zero-call explanation.
+- Advanced ROC checks the common positive and negative counts before each
+  paired DeLong comparison. A comparison can be unavailable while individual
+  curves remain usable. Failed AUC intervals are identified, small p-values
+  retain meaningful precision and marker names are displayed as plain text.
+- Decision Curve Analysis rejects repeated prediction columns even under
+  different display names. Medical Decision Comparison protects quoted
+  strings in exported R syntax when restoring settings.
+- The calculator identifies ties and requires two estimable Youden indices
+  for a ranking. The Matthews coefficient is stable at extreme frequency
+  scales. Neutral fractional inputs no longer trigger an inversion warning
+  from roundoff. Tables totaling at least 2^53 retain point estimates and
+  omit intervals because adjacent integer counts can become indistinguishable.
+  Co-testing explains the information in the combined rule separately
+  from the information in either test.
+- Agreement examples distinguish linear association, rank correlation and
+  absolute agreement. The revised guide corrects the example ICC and removes
+  unsupported calibration advice. The planners explain which confidence
+  limit determines sample size, show normalized proportions and report when
+  the binary simulation stops short of its goal.
+- LASSO Logistic distinguishes sparse or constant predictors and identifies
+  why calibration slopes were unavailable. Analysis Without Gold Standard
+  explains the required number of tests and collapsed bootstrap intervals.
+
+## Checks on comparisons and denominators
+
+- Advanced ROC and LASSO Logistic now reject repeated marker or predictor
+  names before analysis. Repeats could change a Holm-adjusted p-value or a
+  penalized prediction in R. Correct the input list before rerunning a script.
+- Specific agreement identifies pairs with fewer than ten shared ratings and
+  explains why agreement is undefined when neither reader uses a selected
+  category. Its guide treats the bands as descriptive and gives a worked
+  example with matched and unmatched calls.
+- Analysis Without Gold Standard distinguishes an empty rule group from
+  agreement forced by construction. The teaching workbook illustrates the
+  nonempty case. Both this analysis and Interrater Reliability preserve
+  fractional confidence levels in the affected labels.
+- Co-Testing Analysis preserves small positive probabilities near the limits
+  of dependence. The calculator omits count-based intervals for fractional
+  weights, including weights close to zero. Sequential Testing checks unit
+  costs and calculated totals for finite values.
+- The module description distinguishes exact binomial intervals from
+  approximate log-scale likelihood-ratio intervals. Co-test probability
+  labels, elastic net mixing limits and multiclass AUC help now describe
+  the available settings.
+
+## Diagnostic accuracy, agreement and interpretation
+
+- Medical Decision preserves the original test and reference columns even when
+  their names match internal fields. This prevents false perfect accuracy,
+  lost counts and incorrect case labels. Combine Medical Decision Tests now
+  distinguishes rare observed classes from 0% or 100% in prevalence notes.
+- Medical Decision Calculator quotes restored strings in exported R syntax
+  and omits undeclared or non-scalar arguments.
+- Interrater Reliability rejects repeated reader columns within a panel.
+  When uneven coverage produces kappa outside its usual range, the affected
+  estimate and inference are withheld with a note. Small negative estimates
+  no longer imply systematic disagreement. The two-sided normal test retains
+  small tail probabilities. The summary distinguishes zero kappa from zero
+  observed agreement. The guide clarifies Fisher's z and unused grades.
+- Clinical ROC and Advanced ROC check for the outcome in the marker list.
+  Decision Curve Analysis rejects using the outcome itself as a decision rule.
+  Advanced ROC now treats numerical ties with default strategies as ties.
+  **Net interventions avoided per 100** describes the plot selected by
+  `interventionCost`. Its argument name and default are unchanged.
+- The nine Data Library files include guided exercises. The workbook guide
+  maps their saved settings to 15 functions and shows which results should
+  change. The Advanced ROC examples now request computation explicitly.
+  Updated the Turkish labels and messages for these changes.
+
 ## New
 
 - **Advanced ROC Analysis: pooling across cohorts.** When the data hold several independent
@@ -104,8 +179,8 @@
     and used adaptive prevalence formatting.
 - **Analysis Without Gold Standard (`nogoldstandard`):**
   - Updated the plain-language summary to report specificity alongside sensitivity and
-    explicitly disclose `any_positive` degeneracy (specificity and PPV fixed at 100% by
-    construction).
+    explain that the `any_positive` rule fixes specificity and PPV at 100% whenever
+    their respective denominators are positive.
   - Allowed converged opposite-mode bootstrap replicates under `bayesian` penalized EM to
     reach L2 label alignment instead of discarding them as fitting failures.
   - Blanked `NA` cells in `model_fit` and used readable method labels in the welcome box.

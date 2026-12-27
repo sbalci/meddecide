@@ -1,0 +1,7 @@
+SHA-256 dc23bb32156f0babfdb3875850c34ccac45f4824325fbbacc75aa061a95c67e2
+PASS CRC and unique paths 2738 members
+Installed files compared 2312 differences 0 []
+PASS jamovi.yaml 1.2.0 15 analyses 9 lessons and corrected interval description
+PASS jamovi-full.yaml 1.2.0 15 analyses 9 lessons and corrected interval description
+PASS compiled English and Turkish catalogs match source
+PASS bundled README and NEWS match source

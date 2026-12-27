@@ -1,0 +1,30 @@
+production = manifest = sibling backends True 15 ['agreement', 'cotest', 'decision', 'decisioncalculator', 'decisioncombine', 'decisioncompare', 'decisioncurve', 'enhancedROC', 'kappaSizeCI', 'kappaSizeFixedN', 'kappaSizePower', 'lassologistic', 'nogoldstandard', 'psychopdaROC', 'sequentialtests']
+paired identical files 60
+sibling release inputs 322 8d2815b61164c5e78586469df4cae87aa98bd692352c45fc6b1a0f05187acc10
+
+meddecide : 65 R test files; 0 foreign umbrella resolutions
+
+== meddecide <home>/Documents/GitHub/meddecide
+RESULT meddecide PASS (0 findings, 1909 functions scanned)
+
+checked 4 analyses with type:Output result items
+all Output result items are wired to an option of the same name
+
+---
+0 unguarded image$state read(s)
+
+OK: no duplicate control names in 15 .u.yaml file(s)
+
+test1_sens Sensitivity (0.01–0.99) (0.01–0.99) PASS
+test1_spec Specificity (0.01–0.99) (0.01–0.99) PASS
+test2_sens Sensitivity (0.01–0.99) (0.01–0.99) PASS
+test2_spec Specificity (0.01–0.99) (0.01–0.99) PASS
+prevalence Prevalence (0.001–0.999) (0.001–0.999) PASS
+
+meddecide PASS 15 wrappers and 30 private classes with inherited decoy and namespace guard + actual agreement
+installed-layout PASS 15 wrappers and 30 private classes with inherited decoy and namespace guard + actual agreement
+PASS absent package context rejected
+[1] TRUE
+PASS Turkish control, agreement and summary
+[1] "Analiz için çok az eksiksiz olgu var. 20 olgudan 8 tanesinde sonlanım ve tüm tahmin ediciler kayıtlı; 12 olgu bir tahmin edici eksik olduğu için hariç tutuldu."
+PASS translated order 20 total, 8 included, 12 missing

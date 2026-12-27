@@ -1,0 +1,41 @@
+<scratch>/rc/meddecide 1.2.0 jmvcore 2.7.38 RProtoBuf 0.4.28
+lassologistic rerun 1 visible TRUE rows 5 unique keys 5 signal Max |r| = 1.00 (high, >=0.9). LASSO may select different members of a correlated group across samples.
+lassologistic rerun 2 visible TRUE rows 5 unique keys 5 signal Max |r| = 1.00 (high, >=0.9). The separate contributions of correlated predictors may be difficult to interpret.
+lassologistic rerun 3 visible TRUE rows 5 unique keys 5 signal Max |r| = 1.00 (high, >=0.9). LASSO may select different members of a correlated group across samples.
+psychopdaROC rerun 1 visible TRUE rows 2 unique keys 2 signal Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models. Individual cohort intervals in the forest plot use the logit scale to match the pooling scale, so they can differ slightly from Wald intervals in the AUC table.
+psychopdaROC rerun 2 visible TRUE rows 2 unique keys 2 signal Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.
+psychopdaROC rerun 3 visible TRUE rows 2 unique keys 2 signal Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models. Individual cohort intervals in the forest plot use the logit scale to match the pooling scale, so they can differ slightly from Wald intervals in the AUC table.
+nogoldstandard rerun 1 visible TRUE rows 6 unique keys 6 signal Random seed: 137
+nogoldstandard rerun 2 visible TRUE rows 6 unique keys 6 signal
+nogoldstandard rerun 3 visible TRUE rows 6 unique keys 6 signal Random seed: 137
+lassologistic fresh visible TRUE rows 5 unique keys 5 signal Max |r| = 1.00 (high, >=0.9). LASSO may select different members of a correlated group across samples.
+lassologistic saved 17187 bytes
+lassologistic changes:
+lassologistic unchanged TRUE complete FALSE table_restored TRUE notes_before overall,source notes_restored  label_or_note_restored TRUE
+lassologistic recomputed visible TRUE rows 5 unique keys 5 signal Max |r| = 1.00 (high, >=0.9). LASSO may select different members of a correlated group across samples.
+lassologistic rerun complete TRUE correct label_or_note TRUE notes overall,source
+lassologistic changes: penalty
+lassologistic unchanged FALSE complete FALSE table_restored FALSE notes_before overall,source notes_restored  label_or_note_restored FALSE
+lassologistic recomputed visible TRUE rows 5 unique keys 5 signal Max |r| = 1.00 (high, >=0.9). The separate contributions of correlated predictors may be difficult to interpret.
+lassologistic rerun complete TRUE correct label_or_note TRUE notes overall,source
+psychopdaROC fresh visible TRUE rows 2 unique keys 2 signal Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models. Individual cohort intervals in the forest plot use the logit scale to match the pooling scale, so they can differ slightly from Wald intervals in the AUC table.
+psychopdaROC saved 27855 bytes
+psychopdaROC changes:
+psychopdaROC unchanged TRUE complete FALSE table_restored TRUE notes_before method,independence,few_cohorts notes_restored method,independence,few_cohorts label_or_note_restored TRUE
+psychopdaROC recomputed visible TRUE rows 2 unique keys 2 signal Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models. Individual cohort intervals in the forest plot use the logit scale to match the pooling scale, so they can differ slightly from Wald intervals in the AUC table.
+psychopdaROC rerun complete TRUE correct label_or_note TRUE notes method,independence,few_cohorts
+psychopdaROC changes: aucInference
+psychopdaROC unchanged FALSE complete FALSE table_restored FALSE notes_before method,independence,few_cohorts notes_restored  label_or_note_restored FALSE
+psychopdaROC recomputed visible TRUE rows 2 unique keys 2 signal Each test variable is pooled across the levels of the group variable, read as independent cohorts. Cohort AUCs are combined on the logit scale with inverse-variance weights from their DeLong standard errors and back-transformed; the random-effects model uses the DerSimonian-Laird estimate of the between-cohort variance (tau-squared, on the logit scale). Cochran's Q, its p-value and I-squared describe heterogeneity between cohorts and are the same for both models.
+psychopdaROC rerun complete TRUE correct label_or_note TRUE notes method,independence,few_cohorts
+nogoldstandard fresh visible TRUE rows 6 unique keys 6 signal Random seed: 137
+nogoldstandard saved 10600 bytes
+nogoldstandard changes:
+nogoldstandard unchanged TRUE complete FALSE table_restored TRUE notes_before seed,threshold,source notes_restored  label_or_note_restored FALSE
+nogoldstandard recomputed visible TRUE rows 6 unique keys 6 signal Random seed: 137
+nogoldstandard rerun complete TRUE correct label_or_note TRUE notes seed,threshold,source
+nogoldstandard changes: bootstrap
+nogoldstandard unchanged FALSE complete FALSE table_restored FALSE notes_before seed,threshold,source notes_restored  label_or_note_restored FALSE
+nogoldstandard recomputed visible TRUE rows 6 unique keys 6 signal
+nogoldstandard rerun complete TRUE correct label_or_note TRUE notes threshold,source
+PASS all three option transitions and state reloads

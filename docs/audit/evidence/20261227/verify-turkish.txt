@@ -1,0 +1,6 @@
+PASS all_positive summary, table, notice and 94.5% level
+PASS any_positive summary, table, notice and 94.5% level
+PASS composite summary, table, notice and 94.5% level
+[1] TRUE
+[1] "Bu çiftler, birlikte değerlendirdikleri olgu sayısı 10’dan az olduğu için dışlandı (A ile C (n = 9), B ile C (n = 9))."
+PASS both omitted pairs and their usable counts

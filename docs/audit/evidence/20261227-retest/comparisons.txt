@@ -1,0 +1,43 @@
+System R with the installed package, system R with the jamovi package and jamovi R with the jamovi package produced byte-identical tables.
+agreement-matrix.csv   31 pass   SHA-256 ca5a8f24a379447374b675d4febf2b41e39cca670922fd61e800aa80ce3edeca
+diagnostics-matrix.csv   52 pass   SHA-256 8ca1847ad3dfe898d3936e1257168f3dba1bb745adeb92d51f4d58f95feb106b
+prediction-matrix.csv   40 pass   SHA-256 ddb6a0c067316dba8342035c2a8148d12a0adb9836d7e202aa83f46ab3152551
+checks.csv   39 pass   SHA-256 3804bf9d6b4a851539efad408d2320eff7bcec7a737cc23d89a0d75f9ed7fcfd
+{'EXEC-IND': 96, 'EXEC-PROP': 27, 'boundary': 39}
+joint distributions 7225
+worst_abs_diff  max_total_dev          p_dev          q_dev
+  2.220446e-16   3.330669e-16   2.220446e-16   2.220446e-16
+R version 4.6.0 (2026-04-24)  meddecide 1.2.0
+PASS paired DeLong, Holm and duplicate rejection, n = 120  p = 0.6493147
+PASS paired DeLong, Holm and duplicate rejection, n = 200  p = 0.01871427
+PASS paired DeLong, Holm and duplicate rejection, n = 300  p = 0.000297341
+[1] TRUE
+[1] TRUE
+PASS subgroup DeLong, clearing and recovery for three strata
+[1] TRUE
+[1] TRUE
+PASS all three penalties reject duplicates, 300 ridge risks, clearing and recovery
+PASS one-vs-rest label and both averages under both selections
+
+                                   statsnames        est      lower       upper
+"lr.pos"  Likelihood ratio of a positive test  6.0000000 2.82845364  12.7278027
+"lr.neg"  Likelihood ratio of a negative test  0.1176471 0.03138958   0.4409371
+"diag.or"               Diagnostic odds ratio 51.0000000 9.32406825 278.9554870
+"youden"                       Youden's index  0.7500000 0.51457721   0.8793622
+"nndx"              Number needed to diagnose  1.3333333 1.13718786   1.9433430
+[1] "Likelihood ratios: approximate log-scale 95% interval (Simel, Samsa and Matchar 1991), which can fall short of 95% when sensitivity or specificity is near 100% in a small study. Diagnostic odds ratio: log-scale (Woolf) interval. Youden's index: Agresti-Caffo interval for the difference between the true-positive and false-positive rates. Number needed to diagnose = 1 / Youden's index; its interval is the inverse of the positive part of the Youden interval."
+[1]  2.828454 12.727803
+PASS LR+ approximate log CI
+
+Loaded <scratch>/rc/meddecide
+PASS generated meta-analysis dependency
+MCC at scale 1e-125 = 0.6236349 manual 0.6236349
+MCC at scale 1e-25 = 0.6236349 manual 0.6236349
+MCC at scale 1 = 0.6236349 manual 0.6236349
+MCC at scale 1e+40 = 0.6236349 manual 0.6236349
+MCC at scale 1e+115 = 0.6236349 manual 0.6236349
+MCC at scale 1e+200 = 0.6236349 manual 0.6236349
+PASS asymmetric MCC for six scales
+frozen higher AUC at n = 103500 observed 0.7206461 expected 0.7206461
+frozen lower AUC at n = 103500 observed 0.2793539 expected 0.2793539
+PASS large cohort validation AUC in both directions

@@ -73,6 +73,11 @@ Boolean rules and testing workload under conditional independence
 
 ## Worked Examples with `sequentialtests()`
 
+Use the same currency unit for `test1_cost` and `test2_cost`. Each cost
+must be finite and non-negative. The total uses the expected number of
+patients receiving each test. If a total exceeds the numerical range,
+express both costs in a larger unit and label that unit when reporting.
+
 ### Example 1: Serial Positive Confirmation (Hypothetical Screening + Confirmatory Assay)
 
 \

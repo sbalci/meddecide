@@ -1,0 +1,27 @@
+"file","test","passed","failed","error","skipped","warning"
+"test-agreement-audit-1227.R","A1-A3 teaching examples separate calibration, linear association and agreement",1,5,FALSE,FALSE,0
+"test-agreement-audit-1227.R","A4 setup progress and very large agreement designs are reportable",2,4,FALSE,FALSE,1
+"test-agreement-audit-1227.R","K1 a planning target does not give an assurance probability",0,8,FALSE,FALSE,0
+"test-agreement-audit-1227.R","K1 sparse counts follow the governing restricted fit",0,1,FALSE,FALSE,0
+"test-agreement-audit-1227.R","F1 and F2 fixed-N statements are conditional and use normalized proportions",0,6,FALSE,FALSE,0
+"test-agreement-audit-1227.R","P1 simulated candidate reports stopping reason and any target shortfall",0,9,FALSE,FALSE,0
+"test-cotest-audit-1227.R","A neutral parallel rule can combine informative and inverted tests",3,4,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","The calculator ranks only estimable J values and names ties",1,7,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Finite frequency scales preserve MCC and overflowing totals are rejected",1,2,TRUE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Asymmetric tables retain direction, diagnostic odds and MCC at extreme scales",7,5,TRUE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Roundoff in neutral conditional rates does not imply inversion",6,2,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Huge counts keep point estimates without unreliable interval calculations",5,11,TRUE,FALSE,42
+"test-decisioncurve-audit-1227.R","model aliases cannot disguise repeated prediction columns",6,4,TRUE,FALSE,0
+"test-enhancedROC-audit-1227.R","a single retained class cannot supply predictive values or missing rates",8,10,FALSE,FALSE,0
+"test-enhancedROC-audit-1227.R","partition audit reports pooling of retained labels without subsetting",5,1,FALSE,FALSE,0
+"test-enhancedROC-audit-1227.R","a known zero in the workload denominator retains its own explanation",4,0,FALSE,FALSE,0
+"test-enhancedROC-audit-1227.R","large validation cohorts retain the rank AUC with ties in either direction",3,0,TRUE,FALSE,1
+"test-lassologistic-audit-1227.R","Missing or singleton predictors are distinct from constant predictors",2,3,FALSE,FALSE,0
+"test-lassologistic-audit-1227.R","Calibration slope failures retain their cause even without usable replicates",1,5,TRUE,FALSE,0
+"test-nogoldstandard-audit-1227.R","One complete test prompts for the method-specific minimum",4,3,FALSE,FALSE,0
+"test-nogoldstandard-audit-1227.R","Collapsed bootstrap limits do not imply identical draws",3,2,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","insufficient common class counts omit only the unsupported paired test",0,0,TRUE,FALSE,0
+"test-psychopdaROC-audit-1227.R","paired eligibility is specific to the subgroup and recovers on rerun",0,0,TRUE,FALSE,0
+"test-psychopdaROC-audit-1227.R","failed full and partial AUC intervals retain points and identify the failure",5,4,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","printed DeLong probabilities keep small values distinct from zero",1,2,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","ROC notices show comparisons without markup",0,1,FALSE,FALSE,0

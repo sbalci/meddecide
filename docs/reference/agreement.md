@@ -208,11 +208,11 @@ agreement(
   Wald is kappa plus or minus z times the non-null asymptotic standard
   error, clamped to the range minus one to one; it is symmetric and
   reproduces the limits printed by psych::cohen.kappa. Fisher z applies
-  the arc-tangent transform, builds the interval on that scale with the
-  delta-method standard error, and transforms back; the limits are
-  asymmetric and cannot fall outside the range minus one to one. In
-  simulation the Wald interval covered the true kappa about 85 to 95
-  percent of the time between 20 and 100 cases, while the Fisher z
+  the inverse hyperbolic tangent transform, builds the interval on that
+  scale with the delta-method standard error, and transforms back; the
+  limits are asymmetric and cannot fall outside the range minus one to
+  one. In simulation the Wald interval covered the true kappa about 85
+  to 95 percent of the time between 20 and 100 cases, while the Fisher z
   interval held close to its nominal level at every sample size when
   kappa was moderate and the categories balanced, but under-covered when
   one category was rare (about 88 percent at 20 to 30 cases with a 10
@@ -916,9 +916,9 @@ agreement(
   Compute concordance metrics where a prediction is considered correct
   if it matches ANY of the reference annotators. Useful for AI
   validation studies where multiple pathologists annotate the same cases
-  and no single ground truth exists (e.g., Ottl et al. 2025 HER2
-  scoring). Reports concordance accuracy, per-class concordance F1, and
-  comparison to strict consensus-based evaluation.
+  and no single ground truth exists (for example, HER2 scoring). Reports
+  concordance accuracy, per-class concordance F1, and comparison to
+  strict consensus-based evaluation.
 
 - predictionRater:
 
@@ -1475,80 +1475,11 @@ example:
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # Two raters scoring the same 250 cases as 0 or 1
 agreement(
     data = histopathology,
     vars = c("Rater 1", "Rater 2"),
     sft = TRUE)
-#> 
-#>  INTERRATER RELIABILITY
-#> 
-#>  Interrater Reliability        
-#>  ───────────────────────────── 
-#>                    Cohen's κ   
-#>  ───────────────────────────── 
-#>    Subjects              249   
-#>    Raters                  2   
-#>    Agreement %      91.96787   
-#>    Kappa           0.8205535   
-#>    95% CI Lower    0.7454447   
-#>    95% CI Upper    0.8956623   
-#>    z                12.98160   
-#>    p-value         < .0000001   
-#>  ───────────────────────────── 
-#>    Note. 1 of 250 cases
-#>    excluded due to missing
-#>    values (0.4%). Analysis
-#>    based on 249 complete
-#>    cases.
-#>    Note. Read as category
-#>    codes, not
-#>    measurements: Rater 1,
-#>    Rater 2. These columns
-#>    are numeric and every
-#>    value is a whole number
-#>    no greater than 10,
-#>    which is what a rating
-#>    scale looks like, so
-#>    kappa was computed on
-#>    them. If they are
-#>    measurements (a
-#>    percentage, a count, a
-#>    size), kappa is the
-#>    wrong coefficient - use
-#>    ICC, Lin's CCC or the
-#>    Bland-Altman limits
-#>    instead.
-#>    Note. 95% confidence
-#>    interval from the
-#>    non-null asymptotic
-#>    standard error
-#>    (vcd::Kappa), which
-#>    agrees with
-#>    psych::cohen.kappa. The
-#>    z and p-value test H0:
-#>    kappa = 0 and use the
-#>    null standard error, so
-#>    z is not kappa divided
-#>    by the interval's
-#>    standard error.
-#> 
-#> 
-#>  DATA SUMMARY
-#> 
-#>  Contingency Table (2 Raters)      
-#>  ───────────────────────────────── 
-#>    Rater 1    0     1      Total   
-#>  ───────────────────────────────── 
-#>    0          74      6       80   
-#>    1          14    155      169   
-#>    Total      88    161      249   
-#>  ───────────────────────────────── 
-#>    Note. N = 249 cases. Cell
-#>    counts show frequency of
-#>    agreement/disagreement
-#>    patterns.
-#> 
-# }
+} # }
 ```

@@ -38,6 +38,23 @@ selected raters agree. The unweighted Fleiss or Conger coefficient for
 three or more raters can use observed ratings on incomplete cases. Use
 the table notes to identify the denominator for each estimate.
 
+Select each reader once. A duplicated column would count the same reader
+twice. If many cases have only one rating, compare coverage by reader
+and by site. A single rating can contribute to the estimated category
+frequencies but cannot form an observed pair. If that imbalance puts
+kappa outside its usual range, the analysis withholds the coefficient
+and its inference. A value inside the range does not remove selection
+bias from incomplete ratings.
+
+For ordered grades, an unused intermediate category can change the
+distances between observed categories and move weighted kappa in either
+direction. Document the scale used. For a negative estimate, inspect the
+interval and cross-tabulation before attributing the result to
+systematic disagreement. For example, two balanced readers with 98
+agreements out of 200 have observed agreement 0.49 and expected
+agreement 0.50, giving kappa −0.02. The sign alone cannot distinguish a
+coding problem from sampling variation.
+
 ## Choosing a statistic
 
 | Ratings | Primary statistic | Options |
@@ -109,7 +126,7 @@ usual choice for grades.
 `#>                   method subjects raters peragree     kappa  ci_lower  ci_upper`\
 `#> "1" Quadratic-weighted κ      250      2     58.8 0.4005073 0.2832064 0.5178081`\
 `#>            z            p`\
-`#> "1" 6.376624 1.810345e-10`
+`#> "1" 6.376624 1.810344e-10`
 
 ## Continuous measurements: ICC and Lin’s CCC
 
@@ -144,11 +161,16 @@ Wong 1996):
 
 The `1` forms describe a single rating. The `k` forms describe the mean
 of the `k` ratings and apply when the intended workflow actually uses
-that mean. For measurements in the same units, inspect the Bland–Altman
-plot for the direction and size of their disagreements. Define
-acceptable differences in those units before looking at the plot.
-**Coverage for limits of agreement** sets the target fraction of
-differences under the normal-difference model.
+that mean. A `k` form can fall below −1 when raters contradict one
+another; check whether one rater’s scale is reversed. The interval for
+`icc2k` is stepped up from the `icc21` interval with the Spearman–Brown
+formula.
+
+For measurements in the same units, inspect the Bland–Altman plot for
+the direction and size of their disagreements. Define acceptable
+differences in those units before looking at the plot. **Coverage for
+limits of agreement** sets the target fraction of differences under the
+normal-difference model.
 
 ## Rater clustering
 

@@ -18,6 +18,7 @@ articles:
   17-methods-and-interpretation: 17-methods-and-interpretation.html
   18-decision-curve-analysis: 18-decision-curve-analysis.html
   19-lasso-logistic: 19-lasso-logistic.html
+  20-workbook-guide: 20-workbook-guide.html
   34-cotest-analysis: 34-cotest-analysis.html
   36-sequential-testing-comprehensive: 36-sequential-testing-comprehensive.html
   meddecide-09-digital-pathology-validation: meddecide-09-digital-pathology-validation.html
@@ -25,7 +26,7 @@ articles:
   meddecide-agreement-comprehensive: meddecide-agreement-comprehensive.html
   meddecide-enhancedroc-comprehensive: meddecide-enhancedroc-comprehensive.html
   meddecide-psychopdaroc-comprehensive: meddecide-psychopdaroc-comprehensive.html
-last_built: 2026-12-20T16:03Z
+last_built: 2026-12-27T08:48Z
 urls:
   reference: https://www.serdarbalci.com/meddecide/reference
   article: https://www.serdarbalci.com/meddecide/articles

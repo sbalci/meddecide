@@ -11,8 +11,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Medical Decision and Reliability Analysis for jamovi">
-<meta name="description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
-<meta property="og:description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence and likelihood ratios with exact intervals and an explicit zero-cell rule, Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
+<meta name="description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios, explicit zero-cell rules and Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
+<meta property="og:description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios, explicit zero-cell rules and Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -38,6 +38,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
     <li><a class="dropdown-item" href="articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
@@ -76,7 +77,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -90,9 +91,10 @@
 <p><strong>Medical Decision Analysis, Diagnostic Evaluation, and Reliability Assessment for jamovi and R</strong></p>
 <p><a href="https://github.com/sbalci/meddecide/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/sbalci/meddecide/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://www.gnu.org/licenses/gpl-2.0" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20(%3E=%202)-blue.svg" alt="License: GPL (&gt;= 2)"></a> <a href="https://www.jamovi.org/" class="external-link"><img src="https://img.shields.io/badge/jamovi-module-brightgreen.svg?logo=jamovi" alt="jamovi Module"></a> <a href="https://www.serdarbalci.com/meddecide/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.svg" alt="Documentation"></a></p>
 <div class="section level2">
-<h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
+<h2 id="start-with-a-clinical-question">Start with a clinical question<a class="anchor" aria-label="anchor" href="#start-with-a-clinical-question"></a>
 </h2>
-<p><code>meddecide</code> is a comprehensive R package and jamovi module bridging statistical methodology and practical clinical decision-making. As the diagnostic analytics and decision science engine of the <strong>ClinicoPath</strong> ecosystem, it equips clinicians, pathologists, and biomedical researchers with advanced tools for diagnostic test accuracy evaluation, Decision Curve Analysis (DCA), ROC curve modeling, inter-rater reliability assessment, regularized prediction modeling (LASSO Logistic), and precision/power sample size planning—all accessible through an intuitive graphical interface and reproducible R code.</p>
+<p>Use <strong>meddecide</strong> in jamovi or R to study diagnostic accuracy, compare tests on the same cases, evaluate prediction models and plan agreement studies. The nine Data Library workbooks contain 25 saved analyses covering all 15 functions.</p>
+<p>For a first example, open <strong>Histopathology Diagnostic and Agreement Examples</strong>. Compare its two <strong>Medical Decision</strong> results. The same test on the same 250 cases has a positive predictive value of 65.4% in the sample and an estimated 55.7% at 30% target prevalence. Look at which cells of the 2 × 2 table changed. They should all be identical. The <a href="https://www.serdarbalci.com/meddecide/articles/20-workbook-guide.html">workbook guide</a> explains the calculation and gives an exercise for each file.</p>
 <hr>
 </div>
 <div class="section level2">
@@ -117,7 +119,7 @@
 <td align="left">meddecide (Decision)</td>
 <td align="left"><strong>Medical Decision</strong></td>
 <td align="left"><code>decision</code></td>
-<td align="left">One test against a reference standard: sensitivity, specificity, predictive values (observed or at a prevalence you supply), likelihood ratios, diagnostic odds ratio and Youden’s index with 95% confidence intervals; a Fagan nomogram. A zero cell is handled by an explicit rule (a ratio with an empty numerator is exactly 0).</td>
+<td align="left">One test against a reference standard: sensitivity, specificity, predictive values (observed or at a prevalence you supply), likelihood ratios, diagnostic odds ratio, Youden’s index and a Fagan nomogram. With integer counts, observed proportions use exact binomial intervals and likelihood ratios use approximate log-scale intervals. A zero cell is handled by an explicit rule (a ratio with an empty numerator is exactly 0).</td>
 </tr>
 <tr>
 <td align="left">meddecide (Decision Calculators)</td>
@@ -205,7 +207,16 @@
 </tr>
 </tbody>
 </table>
-<p>Release checks distinguish regression tests, independent numerical comparisons, native jamovi behavior, and clinical validation. A passing comparison supports the methods and cases checked; it does not establish correctness of every option or clinical validity in a new population. See the <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_READINESS_1.2.0_20261220.md" class="external-link">1.2.0 release review</a>.</p>
+<p>Use these examples to learn the software and check assumptions. A successful example does not establish performance in another population or justify a diagnostic or treatment threshold.</p>
+<p><strong>Before interpreting a result</strong></p>
+<ul>
+<li>Select each source column once in Advanced ROC, Decision Curve Analysis and LASSO Logistic. Renaming a model for display cannot create a new model.</li>
+<li>For paired ROC comparisons, count the positive and negative cases with <strong>all</strong> markers present. If only one class remains in frozen validation, review the denominator ledger. The analysis withholds PPV and NPV even if every retained case was correctly classified.</li>
+<li>For calculator intervals, enter observed whole counts. Fractional weights and totals at or above 2^53 give point estimates only.</li>
+<li>Check how many cases contribute to each comparison. A blank cell in the no-gold-standard analysis can indicate an empty group or a value dictated by the rule. The table note explains which applies.</li>
+<li>In specific agreement, look for omitted reader pairs and categories with no calls. Use the observed counts and intervals to interpret the result.</li>
+</ul>
+<p>The <a href="https://github.com/sbalci/meddecide/blob/master/docs/audit/RELEASE_RETEST_1.2.0_20261227.md" class="external-link">release checks</a> cover the audit corrections, saved examples and remaining limits.</p>
 <hr>
 </div>
 <div class="section level2">
@@ -241,7 +252,7 @@
 </tr>
 <tr>
 <td align="left"><strong>Imaging Tests Comparison</strong></td>
-<td align="left">Three paired tests, mid-p McNemar tests, exact per-test intervals at sample prevalence and point predictive values at 30% target prevalence. <a href="https://github.com/sbalci/meddecide/blob/master/data/decisioncompare_imaging.omv" class="external-link">Workbook</a>
+<td align="left">Three paired tests, mid-p McNemar tests, exact binomial intervals for observed proportions and point predictive values at 30% target prevalence. <a href="https://github.com/sbalci/meddecide/blob/master/data/decisioncompare_imaging.omv" class="external-link">Workbook</a>
 </td>
 </tr>
 <tr>
@@ -276,7 +287,7 @@
 </tr>
 </tbody>
 </table>
-<p>The saved settings are for learning the analyses. Use study-specific clinical thresholds, test-accuracy inputs, and validation data for your own research.</p>
+<p>Follow the <a href="https://www.serdarbalci.com/meddecide/articles/20-workbook-guide.html">workbook guide</a> to change one argument at a time, check the expected result and interpret the difference. The example values are teaching choices. Specify the clinical question and independent observation unit for your own study before selecting settings.</p>
 </div>
 <div class="section level2">
 <h2 id="rocket-installation">🚀 Installation<a class="anchor" aria-label="anchor" href="#rocket-installation"></a>
@@ -289,7 +300,7 @@
 <li>Click the <strong>Modules</strong> (+) button in the top right corner, then <strong>jamovi library</strong>.</li>
 <li>Search for <strong>meddecide</strong> and click <strong>Install</strong>.</li>
 </ol>
-<p>To install a build that is not yet in the library, download <code>meddecide_&lt;version&gt;.jmo</code> from the <a href="https://github.com/sbalci/meddecide/releases" class="external-link">GitHub releases</a>, then choose <strong>Modules → Sideload</strong> in jamovi and select the file.</p>
+<p>For local testing with a compatible <code>.jmo</code> file, choose <strong>Modules → Sideload</strong>. Match the operating system, CPU architecture and jamovi series used for the build. See <a href="https://dev.jamovi.org/tutorial/tuts0111-distributing-modules" class="external-link">jamovi’s distribution guide</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="as-an-r-package">As an R Package<a class="anchor" aria-label="anchor" href="#as-an-r-package"></a>
@@ -305,7 +316,7 @@
 </h2>
 <p>Each R function takes the same options as the jamovi panel. Level arguments (the positive and negative levels) are required; pass <code>NULL</code> for one you do not use.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">meddecide</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">meddecide</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># 1. One diagnostic test against a reference standard</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"meddecide"</span><span class="op">)</span></span>
@@ -383,7 +394,7 @@
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/sbalci/meddecide/" class="external-link">Browse source code</a></li>
 <li><a href="https://github.com/sbalci/ClinicoPathJamoviModule/issues/" class="external-link">Report a bug</a></li>
 </ul>
 </div>

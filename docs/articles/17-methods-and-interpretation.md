@@ -69,6 +69,13 @@ sampling fraction. Read the prevalence note before pairing a point
 estimate with its interval. Repeated observations require analysis at
 the patient level or a method that accounts for clustering.
 
+If the comparator cannot establish disease status, use the comparator
+mode and report directional agreement with it. For example, positive
+percent agreement uses comparator positives as its denominator. Swapping
+the comparator and the new test can change the result. See the [FDA
+guidance on studies without a reference
+standard](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda).
+
 ## Combining tests
 
 Under conditional independence, an AND rule has sensitivity $`Se_1Se_2`$

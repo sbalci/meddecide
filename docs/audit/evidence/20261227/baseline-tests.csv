@@ -1,0 +1,18 @@
+"file","test","passed","failed","skipped","warning","error"
+"test-agreement-specific-reporting.R","specific agreement discloses only the pairs excluded for low coverage",4,4,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","an unused named category has an undefined estimate and no interval",2,12,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","zero observed agreement stays distinct from an unused category",1,1,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","specific agreement bands describe the sample without prescribing action",2,4,FALSE,0,FALSE
+"test-agreement-specific-reporting.R","fractional confidence levels appear in headings, notes and guides",2,13,FALSE,0,FALSE
+"test-cotest-release-1227.R","Co-testing separates rare discordances from impossible ones",6,5,FALSE,0,FALSE
+"test-cotest-release-1227.R","Co-testing remains stable near the lower joint probability bound",2,1,FALSE,0,FALSE
+"test-decisioncalculator-release-1227.R","Fractional frequencies preserve point estimates and suppress all intervals",11,9,FALSE,0,FALSE
+"test-decisioncalculator-release-1227.R","An inverted result with fractional weights gets no interval-based warning",3,2,FALSE,0,FALSE
+"test-meddecide-predictor-inputs.R","psychopdaROC rejects repeated tests before pooled and subgroup comparisons",4,8,FALSE,4,FALSE
+"test-meddecide-predictor-inputs.R","lassologistic refuses duplicate names and clears predictions on a failed refit",3,9,FALSE,0,FALSE
+"test-meddecide-predictor-inputs.R","enhancedROC labels both OVR summaries and preserves the OVO warning",6,2,FALSE,0,FALSE
+"test-nogoldstandard-denominators.R","empty rule groups are undefined even when agreement would be forced",12,15,FALSE,0,FALSE
+"test-nogoldstandard-denominators.R","rule notes follow the conditioning group on repeated runs",8,4,FALSE,0,FALSE
+"test-nogoldstandard-denominators.R","fractional confidence levels are preserved for Wilson and bootstrap intervals",1,2,FALSE,0,FALSE
+"test-sequentialtests-release-1227.R","Sequential testing rejects invalid costs and arithmetic overflow",2,5,FALSE,0,FALSE
+"test-sequentialtests-release-1227.R","Invalid costs stop an active cost analysis with a native error",2,6,FALSE,0,FALSE

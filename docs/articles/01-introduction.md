@@ -43,6 +43,12 @@ that produced it. For an example with two saved setups, compare them
 before changing one setting at a time in your own copy. Some Advanced
 ROC settings require **Run selected analyses**.
 
+The [guided
+exercises](https://www.serdarbalci.com/meddecide/articles/20-workbook-guide.md)
+map the 25 saved analyses to their arguments. Try an exercise in a copy
+and compare the result with its checkpoint before substituting your own
+data.
+
 Start with **Histopathology Diagnostic and Agreement Examples** to see
 how target prevalence changes predictive values, or **Kappa Study
 Planning** to compare precision, power and fixed-size designs without

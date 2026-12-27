@@ -1,0 +1,387 @@
+"file","test","passed","failed","error","skipped","warning"
+"test-agreement-audit-1227.R","A1-A3 teaching examples separate calibration, linear association and agreement",6,0,FALSE,FALSE,0
+"test-agreement-audit-1227.R","A4 setup progress and very large agreement designs are reportable",6,0,FALSE,FALSE,0
+"test-agreement-audit-1227.R","K1 a planning target does not give an assurance probability",8,0,FALSE,FALSE,0
+"test-agreement-audit-1227.R","K1 sparse counts follow the governing restricted fit",1,0,FALSE,FALSE,0
+"test-agreement-audit-1227.R","F1 and F2 fixed-N statements are conditional and use normalized proportions",6,0,FALSE,FALSE,0
+"test-agreement-audit-1227.R","P1 simulated candidate reports stopping reason and any target shortfall",9,0,FALSE,FALSE,0
+"test-agreement-audit-fixes.R","diagnostic syntax preserves column and level literals",5,0,FALSE,FALSE,0
+"test-agreement-audit-fixes.R","limits-of-agreement coverage rejects invalid input without substitution",27,0,FALSE,FALSE,0
+"test-agreement-audit-fixes.R","agreement guides use translation while preserving markup",4,0,FALSE,FALSE,0
+"test-agreement-audit-fixes.R","agreement guide headings use the packaged Turkish catalog",3,0,FALSE,FALSE,0
+"test-agreement-explicit-factor-na.R","explicit missing factor levels do not become observed ratings",9,0,FALSE,FALSE,0
+"test-agreement-explicit-factor-na.R","explicit missing factor levels are missing in multi-rater and paired results",4,0,FALSE,FALSE,0
+"test-agreement-release-fallback.R","without a non-null SE the interval is blank, not built from the null SE",8,0,FALSE,FALSE,0
+"test-agreement-release-fixes.R","AR-03: a subgroup rated by 2 of 3 readers is estimated, not dropped",6,0,FALSE,FALSE,0
+"test-agreement-release-fixes.R","AR-01: 3+-rater subgroup table names its interval method; AR-02: no false 3+ clause",8,0,FALSE,FALSE,0
+"test-agreement-reporting.R","incompatible rater coverage cannot produce a reversed interval or clinical verdict",10,0,FALSE,FALSE,0
+"test-agreement-reporting.R","subgroup and institution calculations distinguish coverage from constant ratings",9,0,FALSE,FALSE,0
+"test-agreement-reporting.R","a negative sample kappa alone does not establish systematic disagreement",5,0,FALSE,FALSE,0
+"test-agreement-reporting.R","omitting an unused middle grade can lower weighted kappa",4,0,FALSE,FALSE,0
+"test-agreement-reporting.R","a repeated variable cannot act as another rater within a panel",5,0,FALSE,FALSE,0
+"test-agreement-reporting.R","the two-rater null test retains a small representable tail probability",3,0,FALSE,FALSE,0
+"test-agreement-reporting.R","bootstrap cannot reintroduce a withheld kappa",3,0,FALSE,FALSE,0
+"test-agreement-specific-reporting.R","specific agreement discloses only the pairs excluded for low coverage",8,0,FALSE,FALSE,0
+"test-agreement-specific-reporting.R","an unused named category has an undefined estimate and no interval",14,0,FALSE,FALSE,0
+"test-agreement-specific-reporting.R","zero observed agreement stays distinct from an unused category",2,0,FALSE,FALSE,0
+"test-agreement-specific-reporting.R","specific agreement bands describe the sample without prescribing action",6,0,FALSE,FALSE,0
+"test-agreement-specific-reporting.R","fractional confidence levels appear in headings, notes and guides",15,0,FALSE,FALSE,0
+"test-agreement-ui.R","agreement welcome uses stacked sections before raters are selected",12,0,FALSE,FALSE,0
+"test-agreement-zero-unanimity.R","categorical unanimity counts cases rather than simplified table elements",18,0,FALSE,FALSE,0
+"test-cotest-audit-1227.R","A neutral parallel rule can combine informative and inverted tests",7,0,FALSE,FALSE,0
+"test-cotest-release-1227.R","Co-testing separates rare discordances from impossible ones",11,0,FALSE,FALSE,0
+"test-cotest-release-1227.R","Co-testing remains stable near the lower joint probability bound",3,0,FALSE,FALSE,0
+"test-cotest-release-fixes.R","a run with nothing to report leaves no notice on screen",2,0,FALSE,FALSE,0
+"test-cotest-release-fixes.R","a worked example is disclosed in an INFO or WARNING banner, not in an Html panel",2,0,FALSE,FALSE,0
+"test-decision-audit-fixes.R","diagnostic syntax preserves column and level literals",10,0,FALSE,FALSE,0
+"test-decision-reference-pages.R","reference pages are strings in the compiled full-response catalog",218,0,FALSE,FALSE,0
+"test-decision-release-1226.R","decision keeps the reference distinct from the recoded test",8,0,FALSE,FALSE,0
+"test-decision-release-1226.R","decision comparator estimates preserve the chosen reference and row IDs",3,0,FALSE,FALSE,0
+"test-decision-release-1226.R","decision case labels and row numbers cannot shadow the inputs",28,0,FALSE,FALSE,0
+"test-decision-release-1226.R","decision raw frequencies are independent of count and level column names",3,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","XA-01 TP = 0: LR+ and DOR are exactly 0, uncorrected, with [0, U] intervals",13,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","XA-01 FN = 0: LR- is exactly 0; the DOR (zero denominator) is corrected",6,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","XA-01 FP = 0: LR+ (zero denominator) is corrected, LR- stays observed",5,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","XA-01 a zero-denominator ratio whose correction would not stay above 1 is blank, not estimable",8,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","D1/D7 a two-level variable infers its negative and the Reference definition names it",3,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","D1 three levels with no negative chosen wait (INFO, nothing computed); positive == negative is refused",3,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","D1 both negative-level options allow None (no client preselection of the first level)",2,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","XA-03 a rare prior is printed with two significant figures, not 0.0%",4,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","M1 a run with no notices hides the banners of an earlier one",2,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","D3/D4 comparator mode: no prior-adjusted CI warning and no disease wording",3,0,FALSE,FALSE,0
+"test-decision-release-fixes.R","zero ratio interval is [0, U], U on the 0.5-corrected table (hand oracle, 2026-10-21)",6,0,FALSE,FALSE,0
+"test-decision-release-inputs.R","decision distinguishes pending, fatal and valid input",8,0,FALSE,FALSE,0
+"test-decision-release-metrics.R","decision reports diagnostic measures from a synthetic 2 by 2 table",6,0,FALSE,FALSE,0
+"test-decision.R","decision reports diagnostic measures from a synthetic 2 by 2 table",6,0,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","The calculator ranks only estimable J values and names ties",8,0,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Finite frequency scales preserve MCC and overflowing totals are rejected",5,0,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Asymmetric tables retain direction, diagnostic odds and MCC at extreme scales",19,0,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Roundoff in neutral conditional rates does not imply inversion",8,0,FALSE,FALSE,0
+"test-decisioncalculator-audit-1227.R","Huge counts keep point estimates without unreliable interval calculations",27,0,FALSE,FALSE,0
+"test-decisioncalculator-correction-explanation.R","zero-cell explanation names the selective ratio corrections",5,0,FALSE,FALSE,0
+"test-decisioncalculator-daily-20261226.R","DC26-01 restored character values remain literals in every declared option",174,0,FALSE,FALSE,0
+"test-decisioncalculator-daily-20261226.R","DC26-01 restored undeclared names and list values are omitted from syntax",62,0,FALSE,FALSE,0
+"test-decisioncalculator-daily-20261226.R","DC26-01 valid scalar options keep the public syntax contract",12,0,FALSE,FALSE,0
+"test-decisioncalculator-daily-20261226.R","DC26-01 restored non-scalar values are omitted from scalar-option syntax",232,0,FALSE,FALSE,0
+"test-decisioncalculator-release-1227.R","Fractional frequencies preserve point estimates and suppress all intervals",20,0,FALSE,FALSE,0
+"test-decisioncalculator-release-1227.R","An inverted result with fractional weights gets no interval-based warning",5,0,FALSE,FALSE,0
+"test-decisioncalculator-release-fixes.R","TP = 0: LR+ and DOR are exactly 0, LR- is raw, and no nomogram is drawn",11,0,FALSE,FALSE,0
+"test-decisioncalculator-release-fixes.R","TN = 0 mirror: DOR is 0, and a corrected LR- that would reverse direction is blank",4,0,FALSE,FALSE,0
+"test-decisioncalculator-release-fixes.R","FN = 0: LR- is exactly 0 and LR+ is exactly 10",3,0,FALSE,FALSE,0
+"test-decisioncalculator-release-fixes.R","FP = 0 keeps the corrected LR+, and the nomogram uses the table's ratios",8,0,FALSE,FALSE,0
+"test-decisioncalculator-release-fixes.R","never-positive / never-negative notices say the other LR is exactly 1",5,0,FALSE,FALSE,0
+"test-decisioncalculator-release-fixes.R","zero ratio interval is [0, U], U on the 0.5-corrected table (hand oracle, 2026-10-21)",6,0,FALSE,FALSE,0
+"test-decisioncalculator-release-inputs.R","calculator keeps panels under a fatal input, and a later run clears unused ones",36,0,FALSE,FALSE,0
+"test-decisioncombine-correction-explanation.R","combination notes describe selective correction without changing the estimator",4,0,FALSE,FALSE,0
+"test-decisioncombine-release-1226.R","decisioncombine reports observed minority classes in both prevalence messages",6,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","XA-01 an empty numerator gives LR+ and DOR of exactly 0, not the Haldane 3.06 / 3.16",8,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","XA-01 no displayed LR+ or DOR points the opposite way to the 2x2 it comes from",2,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","XA-01 an empty denominator is still corrected, and the notes state the new rule",5,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","XA-01 a correction that would not exceed 1 is blank, not a number",3,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","DC-01 undefined-by-design cells are empty strings, never a numeric NA",9,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","M1 a run with no notices hides the banners of an earlier one",2,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","XA-04 the proportions CI table names the Wilson method",2,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","DC-02 About: correlation lowers only the metric each strategy targets",2,0,FALSE,FALSE,0
+"test-decisioncombine-release-fixes.R","zero ratio interval is [0, U], U on the 0.5-corrected table (hand oracle, 2026-10-21)",6,0,FALSE,FALSE,0
+"test-decisioncombine-release-inputs.R","decisioncombine distinguishes pending, fatal and valid input",8,0,FALSE,FALSE,0
+"test-decisioncompare-daily-20261227.R","DCMP27-01 every restored scalar string stays one literal argument",369,0,FALSE,FALSE,0
+"test-decisioncompare-daily-20261227.R","DCMP27-01 undeclared option names do not reach generated syntax",4,0,FALSE,FALSE,0
+"test-decisioncompare-daily-20261227.R","DCMP27-01 unsupported restored values are omitted",410,0,FALSE,FALSE,0
+"test-decisioncompare-daily-20261227.R","DCMP27-01 ordinary options and required NULL levels retain their contract",20,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-01: LR+ is exactly 0 for TP = 0, FP > 0, with no correction notice",4,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-01: LR- is exactly 0 for FN = 0, TN > 0, and the report prints 0.00",5,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-01: an empty denominator is still corrected, and only that ratio",4,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-01: an infinite ratio whose correction would fall to 1 or below is blank, not 0/0",5,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-02: with unequal case sets the ranking uses the common cases and says so",7,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-02: the three-test Summary and Report rank on the common cases too",7,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-02: equal case sets keep the standalone ranking and add no basis sentence",1,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-03: the prevalence sentence names its denominator when it is not the sample",3,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-04: variables chosen before their levels give a quiet INFO, not an error",8,0,FALSE,FALSE,0
+"test-decisioncompare-release-fixes.R","IR2-05: the extra-level error names the current checkbox title",3,0,FALSE,FALSE,0
+"test-decisioncurve-audit-1227.R","model aliases cannot disguise repeated prediction columns",12,0,FALSE,FALSE,0
+"test-decisioncurve-audit-fixes.R","diagnostic syntax preserves column and level literals",7,0,FALSE,FALSE,0
+"test-decisioncurve-release-fixes.R","DC-21-01 a null predictor's range is stated as apparent, with no uncertainty",9,0,FALSE,FALSE,0
+"test-decisioncurve-release-fixes.R","DC-21-02 an exact 1:3 split also discloses case-control sampling; 1:1 still does",8,0,FALSE,FALSE,0
+"test-decisioncurve-release-fixes.R","DC-21-03 messages name the controls by their current labels",5,0,FALSE,FALSE,0
+"test-decisioncurve-release-fixes.R","decisioncurve refuses an outcome reused as a rule, only when enabled",2,0,FALSE,FALSE,0
+"test-enhancedROC-audit-1227.R","a single retained class cannot supply predictive values or missing rates",18,0,FALSE,FALSE,0
+"test-enhancedROC-audit-1227.R","partition audit reports pooling of retained labels without subsetting",6,0,FALSE,FALSE,0
+"test-enhancedROC-audit-1227.R","a known zero in the workload denominator retains its own explanation",4,0,FALSE,FALSE,0
+"test-enhancedROC-audit-1227.R","large validation cohorts retain the rank AUC with ties in either direction",6,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes-2026-10-21.R","IR26-01: a slope against Direction keeps the fitted risk model and is disclosed",5,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes-2026-10-21.R","IR26-01: data opposite to a fixed Direction say the marker performs worse than shown",4,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes-2026-10-21.R","IR26-02/03: HL runs on the fitted model, and internal validation shares it",3,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes-2026-10-21.R","IR26-02: a constant marker keeps the prevalence and the HL notice names the real cause",2,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes-2026-10-21.R","IR26-04: every predictor failing rejects the analysis",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes-2026-10-21.R","XA-03: an entered prevalence of 0.0004 is not shown as 0.000",2,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes-2026-10-21.R","XA-05: the AUC interval method is named with table notes off (the default)",2,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","the analysis frame is not stored in jmvcore's private .data slot",3,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","every table still populates after the rename",12,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","all eleven renderers still draw",11,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","the multi-class outcome is cleared at the top of every run",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","a reversed partial-AUC range does not abort when partial AUC is off",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","...but it is still reported when partial AUC is on",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","infinite LR+/LR-/DOR are blank, not the literal 9999",2,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","a clinical preset announces that it overrode the threshold boxes",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","the custom preset raises no override notice",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-fixes.R","no opaque white panel survives in the clinical report",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-inputs.R","enhancedROC distinguishes pending, fatal and valid input",8,0,FALSE,FALSE,0
+"test-enhancedROC-release-inputs.R","enhancedROC refuses a frozen score taken from the outcome itself",1,0,FALSE,FALSE,0
+"test-enhancedROC-release-parity.R","installed ROC wrappers agree with an independent pair-count AUC",2,0,FALSE,FALSE,0
+"test-kappaSizeCI-release-fixes.R","a rejected re-run leaves the panels to jamovi's error state; a success clears them",5,0,FALSE,FALSE,0
+"test-kappaSizeCI-release-fixes.R","F-02: the default view says which two-sided limit sets n",4,0,FALSE,FALSE,0
+"test-kappaSizeFixedN-release-fixes.R","FN-01: the default view names the published figure when re-estimation lowers the bound",6,0,FALSE,FALSE,0
+"test-kappaSizeFixedN-release-fixes.R","FN-02: the plug-in warning no longer says balanced categories keep 0.95 coverage",4,0,FALSE,FALSE,0
+"test-kappaSizePower-release-fixes.R","KSP-21-01: the 3-5 category note fires on the under-powered 3+ rater designs",19,0,FALSE,FALSE,0
+"test-kappaSizePower-release-fixes.R","KSP-21-01: the Methodology no longer claims the note flags only large losses",3,0,FALSE,FALSE,0
+"test-lassologistic-audit-1227.R","Missing or singleton predictors are distinct from constant predictors",5,0,FALSE,FALSE,0
+"test-lassologistic-audit-1227.R","Calibration slope failures retain their cause even without usable replicates",10,0,FALSE,FALSE,0
+"test-lassologistic-audit-fixes.R","diagnostic syntax preserves column and level literals",7,0,FALSE,FALSE,0
+"test-lassologistic-release-fixes.R","LR-01 the corrected AUC is always described as internal validation that can still be optimistic",3,0,FALSE,FALSE,0
+"test-lassologistic-release-fixes.R","LR-02 with no term retained the notices explain the empty Coefficient Plot",3,0,FALSE,FALSE,0
+"test-lassologistic-release-fixes.R","LR-03 the 0.500 fallback threshold is not labelled Youden index",3,0,FALSE,FALSE,0
+"test-lassologistic-release-fixes.R","LR-04 the scoring-method reference row names the fitted penalty",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","meddecide release metadata is synchronized",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","free-text sequential test names are compared literally",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","AUC summary invalidation matches its fixed DeLong calculation",1,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","audit-sensitive output strings remain export-safe",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","agreement has no declared-but-unpopulated audit headings",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","meddecide updater manifest includes all translation catalogs",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","meddecide Boolean controls use state labels rather than action labels",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","IDI and NRI consolidate unstable calibration warnings",10,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","meddecide sources do not request whole dependency namespaces",1,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","redundant utility definitions do not override canonical helpers",1,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","fixed decision tables are populated without changing row structure",5,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","psychopdaROC refuses a meta-analysis of markers from one cohort and draws no forest plot",6,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","psychopdaROC overlays survive a redraw without .run()",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","meddecide images declare requiresData exactly when their renderer reads self$data",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","seeded meddecide analyses leave the caller's RNG stream untouched",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","rater and case clustering cap k below the number of units, and dendrograms draw",5,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","meddecide declares no dependency its code never uses",1,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","every seed-dependent meddecide result shows the seed that drew it",21,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","enhancedROC confidence bands are seeded in the renderer and name their seed",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","fixed epiR rows are scaffolded in .init() and footnotes follow their row",18,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","fixed-row tables across meddecide are scaffolded before .run()",12,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","no meddecide msgid is a fragment, carries padding, or cannot be reordered",4,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","confusion matrices, cross-tabs and check lists are Tables, not HTML",15,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","validation failures leave results in place for jamovi's error presentation",18,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","option-fixed rows exist after .init() and .run() keeps the same keys",27,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","variable boxes come first, all in one top-level supplier",18,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","enhancedROC's negative reference level is chosen from the outcome's levels",4,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","fixed number ranges are Number options; number-list Strings are marked",10,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","enhancedROC presets grey the controls they override",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","notice panels name their severity, errors are reported once, no stale Notice reason",50,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","instructional panels do not sit above every result",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","plot states hold drawing data, and old saved states still render",8,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","display-only toggles are not in the clearWith of the result tables",16,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","agreement reports a failed sub-analysis as a named warning notice",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","the validation-context boxes are greyed until their table is shown",10,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","panels group controls by question and keep dependants beside their option",27,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","agreement sections are Groups and the prediction rater is a variable",10,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","enhancedROC plots follow the jamovi theme unless a theme is chosen",7,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","labels follow one convention and name each thing once",62,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","agreement's sample-size table holds numbers, not formatted text",5,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","enhancedROC shows a predictor whose name starts with < in its table cells",3,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","Fagan nomogram lines follow the jamovi palette and carry a legend",9,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","decisioncombine's verification caution exempts exact result patterns",2,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","cotest shows a worked example's test names translated, unless the user typed one",4,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","agreement's explanation panels, weight guide and level table leave no English outside the translator",14,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","file-level helpers of psychopdaROC and enhancedROC speak through the analysis's translator",12,0,FALSE,FALSE,0
+"test-meddecide-library-audit.R","nogoldstandard keeps its citations as published and translates the latent-class log line",4,0,FALSE,FALSE,0
+"test-meddecide-predictor-inputs.R","psychopdaROC rejects repeated tests before pooled and subgroup comparisons",12,0,FALSE,FALSE,0
+"test-meddecide-predictor-inputs.R","lassologistic refuses duplicate names and clears predictions on a failed refit",12,0,FALSE,FALSE,0
+"test-meddecide-predictor-inputs.R","enhancedROC labels both OVR summaries and preserves the OVO warning",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S1-1: mixed factor and numeric ratings are not space-padded in agreement metrics",12,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S1-2: Finn coefficient maps mixed factor+numeric and character subsets onto one scale",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S1-3 and S3-4: Gwet's AC handles 0 shared cases, single-category SE=NaN, nominal AC2, and unrounded t-CI",11,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S2-1: kappa planning uses normalized inputs and conditional advice",13,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S2-2: Bhapkar does not blow up to ~1e16 under 100% one-way discordance",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S2-3: confusionMatrix and multiAnnotatorConcordance guard continuous data and empty row/col sums",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S2-4: bootstrapCI omits unweighted Fleiss kappa when weights are requested for 3+ raters",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S2-5: raterClustering and caseClustering emit domain notices on 0-overlap euclidean/manhattan pairs",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S3-1: computedVariablesInfo clears with vars and on <2 rater early return",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S3-2: pairedAgreementTest honors exct = TRUE for 3+ raters",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S3-3: PABAK uses max(n_cat_scale, n_cat_observed) without q=2 vs multi-category contradiction",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S3-5: Krippendorff ratio alpha explains NaN on negative/zero-sum values",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S3-6: agreement.u.yaml enabling/labeling and continuous loaTable note",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S3-7: specific-agreement note, latent cluster fallback, BA constant average, pairwise ref, and pooled Cochran check",12,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-agreement.R","S4: about panel uses div cards, iota note updated, 1-rater pooling singular, and Images declare requiresData: false",16,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S2-1: decisioncalculator handles counts > 46340 without integer overflow warnings",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S2-1: decision casts conf_table to double before epiR::epi.tests()",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S2-1: decisioncompare casts conf_table to double before epiR::epi.tests()",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S2-2: decisioncompare 3-test disjoint data reports no statistical comparison",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S2-3: decision missingDataSummary renders analyzed integer count instead of ellipsis",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S2-4: decisioncombine McNemar mid-p matches Fagerland (2013) eq. 6 at ties",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S2-5: decision comparator mode computes PPA/NPA/OPA for never-positive and never-negative tests",27,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S3-1: decisioncompare rounds exact .x5 fractions half-up consistently",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S3-2: decisioncombine Wilson CI clamps 0/n to exact 0 and n/n to exact 1",15,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S3-3: decisioncombine heatmap colors exact-zero ratios at low pole and forest notice separates them",9,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S3-4: decisioncalculator assumptions panel claims Haldane-Anscombe only when applied",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S3-5: sequentialtests sensitivity analysis plot covers [0.001, 0.999]",18,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S3-6: nomogrammer handles explicit NULL arguments and extreme log-odds cleanly",11,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S4: pp=TRUE sets observed-sample accuracy note in decisioncalculator and decisioncompare",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S4: decisioncalculator chance-diagonal Fagan keeps drawable=TRUE with INFO notice",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-diagnostic.R","S4: decision qualifies Youden's Index interpretation when 95% CI includes 0",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","DC-1 & DC-2: CI ribbon fills match curve colours across palettes and Treat All label stays in viewport",21,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","DC-3: data-only re-run clears stale benefitRangeTable 'none' and comparisonTable 'holm' notes",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","DC-4: narrow low-threshold x-axis ticks do not collapse to duplicate percentages across all 4 plots",12,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","DC-5: addNA() explicit NA factor levels on outcome and decisionRuleVar are excluded as missing",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","DC-6: thinning preserves rightmost threshold, active rule appears in procedureNotes and completion notice, American spelling",12,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","LL-1: Ridge scoring never promotes machine-negligible noise to +/-1 and labels 0 as None (0)",19,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","LL-2: data-only re-run clears stale conditional table notes across lassologistic tables",18,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","LL-3: glmnet C++ convergence warnings are muffled cleanly during bootstrap validation",1,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","LL-4: manual cut on 2-valued numeric predictor is reported in manual_ignored and criterion_note does not contradict",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","NGS-1: bootstrap label-switching is detected and aligned in latent_class and bayesian",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","NGS-2: bayesian with K = 4 and a constant 0/200 test leaves latent estimates blank with no prior-driven CI",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","NGS-3: insufficient bootstrap notice fires when non-degenerate PPV has < 20 finite resamples",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-models.R","NGS-4: nogoldstandard.u.yaml enables alpha for bootstrap or rule methods, and bayesian BVR matches latent_class",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","S1-NEW: oc_cost_ratio, oc_equal_sens_spec, and oc_closest_01 run cleanly ungrouped and with subGroup",30,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-01: fixedSensSpec linear and nearest break plateau ties by maximizing the complementary rate",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-02: Hanley-McNeil / Obuchowski-McClish power uses null SE0 and alt SE1",9,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-03: Brier score in compareClassifiers is withheld under direction '<='",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-04: discrete markers use one calibration stratum per distinct probability",10,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-05: large additive offset 1e14 + x preserves Scaled Brier and Internal Validation AUC",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-07: usePriorPrev guards 0/0 Bayes PPV/NPV as NA (not NaN) and notes DCA prevalence",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-08: calibration clamping is monotone on probability scale and discloses/blanks CITL",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-09: frozen validation accepts coded integer factors, tolerates bad prevalences, avoids duplicating metrics",15,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-10: metricValue is NA with explanatory note on non-metric cutpoint methods",14,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-11 & F-22: psychopdaROC and enhancedROC YAML enable and clearWith entries are complete and valid",40,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-12: sensSpecTable restores visibility after removing subGroup and drops empty Inf scaffolds",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-13: bootstrapNRI deduplicates thresholds and returns event/non-event CIs",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-14: direction reversal survives large offset in IDI/NRI and annotates decisionCurveTable",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-15: LOESS ribbon stays in [0,1] and fixedSensSpecROC adapts label placement near edges",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-16: variable names like '<LOD>' are escaped via .rocLabel in psychopdaROC and enhancedROC tables",38,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-17: enhancedROC binary panels hide in multi-class-only mode but stay visible for 0/1 numeric outcomes",9,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-18: IDI/NRI with n < 10 use NA_real_ (not NaN) and collision-free raw note keys",20,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-19: enhancedROC analysisSummary reports AUC CI and selected cutoff sensitivity/specificity",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-20: decisionCurvePlot image state holds precomputed curve grid without patient-level vectors",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-7-roc.R","F-21: conflicting patient outcomes (including excluded levels) are rejected under rows and patientMean",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-1 Stuart-Maxwell and Bhapkar use df = k - 1 (DescTools, irr) and k - components when disconnected",18,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-2 iota uses complete cases when a rating is missing, and equals Conger's kappa there",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-3 PABAK names rater bias, not the prevalence paradox, when one rater never calls positive",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-4 a kappa exactly on a cut-point takes the higher band despite floating point",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-5 the summary describes negative kappa relative to chance in this sample",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-5 zero kappa can coincide with 82 percent raw agreement",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-6 perfect agreement with two raters shows no interval built from the null SE",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-7 the TDI verdict prints the TDI with enough digits to differ from the limit",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-8 the institution homogeneity conclusion does not blame the raters for case mix",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-9 the All-Pairs note says its z and p are a Wald test on the non-null SE",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","A-6 no visible cell of the headline or All-Pairs table is a double NA (shown as NaN)",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-agreement.R","no number cell anywhere in the results is left as a double NA (jamovi shows NaN)",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-calculators.R","F-1 kappaSizeCI never reports fewer than 11 subjects, and its panes agree",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-calculators.R","F-2 kappaSizeCI states the plug-in coverage range found by simulation",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-calculators.R","F-3 cotest does not call a large likelihood-ratio shift 'about the same'",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-calculators.R","F-4 cotest blanks an impossible row's cells and words it once",9,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","D-1 decision: an undefined or unbounded NNDx cell is blank, not NaN",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","D-2 decisioncompare: OPA criterion column is blank and hidden unless requested",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","D-3 decisioncompare: 0/0 rates are blank with a note, not NaN",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","D-4 decisioncompare: epiR's NaN predictive value is blanked, not shown beside 0-1",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","D-5 decision: Fagan nomogram discloses the corrected LR and prints 62.5%",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","D-6 decisioncalculator: with a supplied prior, a note names which metrics use it",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","D-7 decisioncompare: a supplied prior and 95% CIs run together, as in decision",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-diagnostic.R","decisioncompare CI notes preserve rare and near-certain population prevalence",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-enhancedroc.R","wide numeric identifiers keep patient, site and partition identity",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-enhancedroc.R","C-1: interval-method notes and footnotes survive the default (notes off) page",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-enhancedroc.R","C-2: in-sample calibration and sample-prevalence caveats survive the default page",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-enhancedroc.R","C-3: a round seed is printed as typed, not in scientific notation",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-enhancedroc.R","C-4: no negative zero optimism, no redundant screening note, hull of a below-chance curve",7,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-models.R","E-1 nogoldstandard writes no NaN cells; unreported values are blank",12,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-models.R","E-2 lassologistic leaves a non-estimable calibration slope blank, not NaN",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-models.R","E-3 decisioncurve gives each strategy the same colour in all four curve plots",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-models.R","E-4 decisioncurve points to the range of benefit only when it is shown",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-models.R","E-5 decisioncurve documents the outcome as a factor with a chosen event level",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-1 LOESS cutpoint method runs cutpointr's LOESS search",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-2 Bootstrap iterations sets the resamples of the bootstrapped cutpoint",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-3 the chi-squared metric never selects a reversed cut-point",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-4 the tolerance note appears only for methods that use the tolerance",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-5 undefined cells are blank, not NaN; Brier is hidden when no marker is a probability",11,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-6 the threshold table lists only finite cut-offs",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-7 Basic guidance uses the same six AUC bands as the table",1,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-8 the power column is titled Power at Current N",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","B-9 cost-ratio ties follow Tie Breaking Method and are disclosed",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","DeLong with a subgroup compares the markers within each level (pROC::roc.test oracle)",10,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","DeLong skips a level left with one class by listwise deletion instead of stopping",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","DeLong without a subgroup is unchanged: one family, no subgroup note",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","notes name subgroup items as 'marker (level)' and the below-0.5 sentence agrees in number",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","cohort pooling reproduces a hand calculation from pROC, and metafor",46,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","cohort pooling honours the model option and the patient check",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","cohort pooling leaves out a cohort with no finite logit and refuses a pool of one",9,0,FALSE,FALSE,0
+"test-meddecide-release-1-1-8-roc.R","test variables of one cohort are still never pooled",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","psychopdaROC names a subgroup without enough cases instead of failing on groupName",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","psychopdaROC blanks an infinite Youden-reference cutoff and says why",6,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","decisioncompare warns when a positive level is reversed, and only then",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","decisioncompare discloses a corrected likelihood ratio and blanks one-class predictive values",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","enhancedROC reports the number of risk groups when ties prevent the Hosmer-Lemeshow test",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","decisioncurve accepts a constant rule whose positive level is declared but absent",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","kappa planners recognise percentages and offer enrichment only for a rare finding",8,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","kappa has no interval when one rater used a single category",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","the ICC(2,k) interval is the stepped-up ICC(2,1) interval",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","a strongly negative average ICC is reported, not clamped to -1",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","perfect agreement leaves bootstrap and boundary intervals blank",12,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","ratings that all fall in one category give plain messages",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","a single rater pair is not described as consistent agreement among pairs",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","labels containing '<' stay visible in agreement tables and titles",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","test and marker names containing '<' stay visible in decisioncompare and psychopdaROC",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0-review-2.R","the label pass keeps cell footnotes and allowed text",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement paired comparison handles single-category 3-rater condition without Inf",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement Lin's CCC preserves exact Cb and finite CI when pearson_r == 0",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement Bhapkar reports unidirectional discordance accurately",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement Kendall's W handles constant raters without crashing",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement Fleiss kappa lower CI is clamped to -1",1,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement PABAK does not advise substituting PABAK under high rater bias",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement embedded sample size cites 1992, avoids contradictory rounding, and removes 2*raters floor",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement bootstrap CI blanks zero-width intervals on perfect agreement",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement specificCluster ignores unused all-NA rows",1,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","agreement_rho_ci does not warn when hessian is not positive definite",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","kappaSizeCI explanation is self-consistent when n_fixed < n_min < 11",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","lassologistic .init does not duplicate fixed rows on rerun",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","psychopdaROC cohort pooling handles 0 usable markers, numeric collisions, and 'Fixed Effects' label",10,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","psychopdaROC effect sizes do not crash on a constant marker",2,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","enhancedROC keeps finite CITL for constant and separated risks and blanks unused cells",5,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","decisioncombine handles showPairedComparison toggle and hides individualTest3 for 2 tests",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","decisioncompare guards n_analyzed == 0 with excludeIndeterminate = FALSE",3,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","decisioncalculator assumptions panel does not recommend discrepant resolution",1,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","sequentialtests uses Youden-based plausibility checks and blanks NA table cells",4,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","nogoldstandard any_positive summary notes specificity fixed at 100%",1,0,FALSE,FALSE,0
+"test-meddecide-release-1-2-0.R","decisioncurve guards .init re-init and allows constant numeric binary rule",1,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","decision: a Youden interval that includes 0 is not called poor or worse than chance",8,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","decision: the not-estimable LR reason does not claim Se or Sp is unestimable",2,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","decision: an NPV within 0.05 points of 100% is not printed as 100.0%",5,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","agreement: the positive category is matched under the default All-category estimates",5,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","agreement: Gwet's AC under unanimous ratings shows no SE-0 interval",3,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","decisioncalculator: F1 is exactly 0 with no true positive; an undefined PPV has no interval",3,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","enhancedROC: CI text keeps 3 decimals, McClish below-diagonal sets a kept table note without R warning, and Unit of observation marks default",6,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","psychopdaROC: fixedSensSpecTable missed_target_ note keys do not collide for A B vs A.B",2,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","agreement: hierarchicalKappa and mixedEffectsComparison emit one sub-analysis notice each when required variable is missing",1,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","decision: comparatorCases notes truncation when discordant cases exceed maxCasesShow",3,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","decisioncompare: originalCrossTab notes missing rows and cTable1-2 name the reference and test levels",4,0,FALSE,FALSE,0
+"test-meddecide-release-review-2026-11-07.R","decisioncurve: benefitRangeTable flags when the benefit range touches the analyzed window boundary",2,0,FALSE,FALSE,0
+"test-nogoldstandard-audit-1227.R","One complete test prompts for the method-specific minimum",7,0,FALSE,FALSE,0
+"test-nogoldstandard-audit-1227.R","Collapsed bootstrap limits do not imply identical draws",5,0,FALSE,FALSE,0
+"test-nogoldstandard-denominators.R","empty rule groups are undefined even when agreement would be forced",27,0,FALSE,FALSE,0
+"test-nogoldstandard-denominators.R","rule notes follow the conditioning group on repeated runs",12,0,FALSE,FALSE,0
+"test-nogoldstandard-denominators.R","fractional confidence levels are preserved for Wilson and bootstrap intervals",3,0,FALSE,FALSE,0
+"test-nogoldstandard-release-fixes.R","penalized EM checks conditional dependence (VAL-NGS-01)",5,0,FALSE,FALSE,0
+"test-nogoldstandard-release-fixes.R","penalized EM residuals equal the latent_class residuals (same ML model)",1,0,FALSE,FALSE,0
+"test-nogoldstandard-release-fixes.R","three-test latent models warn that dependence cannot be checked (VAL-NGS-02)",4,0,FALSE,FALSE,0
+"test-nogoldstandard-release-fixes.R","an unflagged residual is not worded as confirming independence (VAL-NGS-04)",2,0,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","insufficient common class counts omit only the unsupported paired test",25,0,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","paired eligibility is specific to the subgroup and recovers on rerun",7,0,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","failed full and partial AUC intervals retain points and identify the failure",9,0,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","printed DeLong probabilities keep small values distinct from zero",3,0,FALSE,FALSE,0
+"test-psychopdaROC-audit-1227.R","ROC notices show comparisons without markup",1,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","PR-01 a 'lower = disease' reference keeps its fitted risk model in NRI/IDI",9,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","raw_to_prob keeps a negative slope and falls back only for a constant marker",2,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","PR-02 the tie note names the shown cut's J and the maximum J",3,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","PR-03 a fixed-sensitivity cut that misses its target says so",4,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","PR-04 unit-cost metrics disclose that they reduce to accuracy",3,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","PR-05 and XA-03: AUC band agrees; a 0.0004 prior is not printed as 0.0%",5,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","psychopdaROC refuses a coded class column used as a marker",1,0,FALSE,FALSE,0
+"test-psychopdaROC-release-fixes.R","psychopdaROC never calls treating all patients superior to treat-all",11,0,FALSE,FALSE,0
+"test-roc.R","installed ROC wrappers agree with an independent pair-count AUC",2,0,FALSE,FALSE,0
+"test-sequentialtests-release-1227.R","Sequential testing rejects invalid costs and arithmetic overflow",7,0,FALSE,FALSE,0
+"test-sequentialtests-release-1227.R","Invalid costs stop an active cost analysis with a native error",8,0,FALSE,FALSE,0
+"test-sequentialtests-release-fixes.R","SEQ-21-F1: formulas panel conditions on disease status and names independence",9,0,FALSE,FALSE,0
+"test-sequentialtests-release-fixes.R","SEQ-21-F4: a preset that replaces values typed in an R call says so",6,0,FALSE,FALSE,0
+"test-zzz-dependency-declaration.R","runtime dependencies are declared at the correct strength",3,0,FALSE,FALSE,0
+"test-zzz-dependency-declaration.R","bare symbols used as functions resolve from the package namespace",2,0,FALSE,FALSE,0

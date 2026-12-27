@@ -1,0 +1,11 @@
+R version 4.6.0 (2026-04-24)  meddecide 1.2.0
+PASS paired DeLong, Holm and duplicate rejection, n = 120  p = 0.6493147
+PASS paired DeLong, Holm and duplicate rejection, n = 200  p = 0.01871427
+PASS paired DeLong, Holm and duplicate rejection, n = 300  p = 0.000297341
+[1] TRUE
+[1] TRUE
+PASS subgroup DeLong, clearing and recovery for three strata
+[1] TRUE
+[1] TRUE
+PASS all three penalties reject duplicates, 300 ridge risks, clearing and recovery
+PASS one-vs-rest label and both averages under both selections

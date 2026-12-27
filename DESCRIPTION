@@ -9,8 +9,9 @@ Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
 Maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
 Description: Medical decision analysis for clinicians and pathologists,
  implemented as a 'jamovi' module. Diagnostic test accuracy (sensitivity,
- specificity, predictive values at a chosen prevalence and likelihood ratios
- with exact intervals and an explicit zero-cell rule, Fagan nomograms),
+ specificity, predictive values at a chosen prevalence, exact binomial
+ intervals for observed proportions, approximate log-scale intervals for
+ likelihood ratios, explicit zero-cell rules and Fagan nomograms),
  comparison and combination of tests, co-testing and sequential testing, and
  analysis without a gold standard (latent class models). Receiver operating
  characteristic (ROC) analysis with optimal cut-points, partial area under the

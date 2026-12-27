@@ -1,0 +1,115 @@
+* using log directory ‘<scratch>/check2/meddecide.Rcheck’
+* using R version 4.6.0 (2026-04-24)
+* using platform: aarch64-apple-darwin23
+* R was compiled by
+    Apple clang version 17.0.0 (clang-1700.3.19.1)
+    GNU Fortran (GCC) 14.2.0
+* running under: macOS 27.3
+* using session charset: UTF-8
+* current time: 2026-12-27 09:00:21 UTC
+* using option ‘--no-manual’
+* checking for file ‘meddecide/DESCRIPTION’ ... OK
+* checking extension type ... Package
+* this is package ‘meddecide’ version ‘1.2.0’
+* package encoding: UTF-8
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for executable files ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking for sufficient/correct file permissions ... OK
+* checking whether package ‘meddecide’ can be installed ... OK
+* checking installed package size ... INFO
+  installed size is  9.1Mb
+  sub-directories of 1Mb or more:
+    i18n   3.1Mb
+    R      5.1Mb
+* checking package directory ... OK
+* checking DESCRIPTION meta-information ... OK
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking code files for non-ASCII characters ... OK
+* checking R files for syntax errors ... OK
+* checking whether the package can be loaded ... OK
+* checking whether the package can be loaded with stated dependencies ... OK
+* checking whether the package can be unloaded cleanly ... OK
+* checking whether the namespace can be loaded with stated dependencies ... OK
+* checking whether the namespace can be unloaded cleanly ... OK
+* checking loading without being on the library search path ... OK
+* checking dependencies in R code ... OK
+* checking S3 generic/method consistency ... OK
+* checking replacement functions ... OK
+* checking foreign function calls ... OK
+* checking R code for possible problems ... OK
+* checking Rd files ... OK
+* checking Rd metadata ... OK
+* checking Rd cross-references ... OK
+* checking for missing documentation entries ... OK
+* checking for code/documentation mismatches ... OK
+* checking Rd \usage sections ... OK
+* checking Rd contents ... OK
+* checking for unstated dependencies in examples ... OK
+* checking contents of ‘data’ directory ... OK
+* checking data for non-ASCII characters ... OK
+* checking LazyData ... OK
+* checking data for ASCII and uncompressed saves ... OK
+* checking examples ... OK
+* checking for unstated dependencies in ‘tests’ ... OK
+* checking tests ...
+  Running ‘testthat.R’
+ OK
+* DONE
+
+Status: OK
+
+
+[ FAIL 0 | WARN 0 | SKIP 39 | PASS 3784 ]
+
+══ Skipped tests (39) ══════════════════════════════════════════════════════════
+• file.exists(path) is not TRUE (1): 'test-decision-release-fixes.R:102:3'
+• package source tree not available (7):
+  'test-enhancedROC-release-fixes.R:28:5',
+  'test-enhancedROC-release-fixes.R:72:5',
+  'test-enhancedROC-release-fixes.R:103:5',
+  'test-enhancedROC-release-fixes.R:128:5',
+  'test-meddecide-release-1-1-7-roc.R:330:3',
+  'test-meddecide-release-1-1-7-roc.R:365:3',
+  'test-meddecide-release-1-1-7-roc.R:550:3'
+• package source tree not available in the installed test context (28):
+  'test-meddecide-library-audit.R:63:3', 'test-meddecide-library-audit.R:93:3',
+  'test-meddecide-library-audit.R:109:3',
+  'test-meddecide-library-audit.R:136:3',
+  'test-meddecide-library-audit.R:181:3',
+  'test-meddecide-library-audit.R:193:3',
+  'test-meddecide-library-audit.R:220:3',
+  'test-meddecide-library-audit.R:312:3',
+  'test-meddecide-library-audit.R:336:3',
+  'test-meddecide-library-audit.R:523:3',
+  'test-meddecide-library-audit.R:576:3',
+  'test-meddecide-library-audit.R:657:3',
+  'test-meddecide-library-audit.R:1005:3',
+  'test-meddecide-library-audit.R:1139:3',
+  'test-meddecide-library-audit.R:1228:3',
+  'test-meddecide-library-audit.R:1278:3',
+  'test-meddecide-library-audit.R:1307:3',
+  'test-meddecide-library-audit.R:1332:3',
+  'test-meddecide-library-audit.R:1424:3',
+  'test-meddecide-library-audit.R:1454:3',
+  'test-meddecide-library-audit.R:1477:3',
+  'test-meddecide-library-audit.R:1498:3',
+  'test-meddecide-library-audit.R:1573:3',
+  'test-meddecide-library-audit.R:1612:3',
+  'test-meddecide-library-audit.R:1637:3',
+  'test-meddecide-library-audit.R:1682:3',
+  'test-zzz-dependency-declaration.R:296:3',
+  'test-zzz-dependency-declaration.R:542:3'
+• source tree not available (2):
+  'test-meddecide-release-1-1-8-diagnostic.R:94:5',
+  'test-meddecide-release-1-1-8-models.R:186:5'
+• source tree only (1): 'test-meddecide-release-1-1-8-roc.R:148:5'
+
+[ FAIL 0 | WARN 0 | SKIP 39 | PASS 3784 ]

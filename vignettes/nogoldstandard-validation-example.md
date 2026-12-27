@@ -60,8 +60,10 @@ bootstrap intervals, diagnostics and the test agreement matrix. The saved
 **All tests positive** analysis uses the same three tests and positive levels.
 Here 44 of 190 patients (23.2%) meet the rule. Compare that fraction with the
 fitted high-positive class proportion. The rule uses the evaluated tests
-themselves, so some response probabilities are fixed by construction. Its
-estimates describe agreement with the rule.
+themselves. All 44 rule-positive cases must have a positive result on
+each test, so positive agreement is fixed by construction and left blank.
+If no case met the rule, the denominator would be zero and agreement
+would be undefined. Read the other estimates as agreement with the rule.
 
 ## Reading the results
 

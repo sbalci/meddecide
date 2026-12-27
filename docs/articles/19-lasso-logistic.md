@@ -25,6 +25,13 @@ retain the same four predictors in this workbook. Compare their
 coefficient magnitudes and cross-validation curves to see the effect of
 stronger shrinkage.
 
+First check that both fits use 194 of the 200 cases. Six records lack at
+least one predictor. Keep `nfolds = 10` and `random_seed = 123456`
+fixed. A change in the patient set or in the folds would complicate the
+comparison. The saved lambdas are approximately 0.066 and 0.0094. A
+larger penalty can shrink coefficients while leaving the same variables
+in the model.
+
 \
 [`data`](https://rdrr.io/r/utils/data.html)`(``"dca_test_data"``, package ``=`` ``"meddecide"``)`\
 `df`` ``<-`` ``dca_test_data`\
@@ -37,6 +44,12 @@ stronger shrinkage.
 `#> 691 109`
 
 ## Fitting a cross-validated LASSO model with internal validation
+
+Supply at least two distinct predictor columns in `explanatory`.
+Repeating a name is rejected. Also inspect separate columns that may
+contain duplicate information. Correlated predictors can change variable
+selection, coefficients and predicted probabilities. Compare performance
+on independent data.
 
 Always specify `outcomeLevel` explicitly so the positive event class is
 never inferred from factor level order. Standardization
@@ -186,6 +199,14 @@ their sample median (or manual cutpoints via
 
 ## Key statistical and clinical cautions
 
+Check the excluded predictors before comparing models. A column with one
+recorded value has insufficient observations to estimate variance. A
+column with multiple identical values has zero variance. Both are
+removed before complete-case filtering. For calibration, inspect the
+number of bootstrap replicates with two usable slopes. Separation or
+constant predictions can prevent estimation of a slope even when AUC and
+Brier score remain available.
+
 1.  **Apparent vs. internal vs. external validation:** Cross-validation
     chooses the penalty $`\lambda`$; it does **not** make the apparent
     training AUC in `performance` an external validation estimate.
@@ -201,7 +222,7 @@ their sample median (or manual cutpoints via
     strongly correlated, LASSO may select one predictor arbitrarily over
     another — making individual variable selection unstable even when
     overall risk predictions remain stable. Consider Elastic Net
-    (`penalty = "elasticnet"`, $`0 < \alpha < 1`$) or Ridge
+    (`penalty = "elasticnet"`, `alpha` from 0.01 to 0.99) or Ridge
     (`penalty = "ridge"`) when correlated predictors should share
     weight.
 4.  **Independent patients only:** The analysis assumes independent

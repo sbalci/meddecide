@@ -4,6 +4,8 @@
 
 - [Introduction to
   meddecide](https://www.serdarbalci.com/meddecide/articles/01-introduction.md):
+- [Nine guided exercises in the meddecide Data
+  Library](https://www.serdarbalci.com/meddecide/articles/20-workbook-guide.md):
 - [Glossary
   (Clinician-Friendly)](https://www.serdarbalci.com/meddecide/articles/00-glossary.md):
 - [Use meddecide in

@@ -64,7 +64,8 @@ nogoldstandard(
 
 - test3:
 
-  Third diagnostic test variable (optional).
+  Third diagnostic test variable. Latent class analysis and penalized EM
+  require at least three tests. Reference rules require at least two.
 
 - test3Positive:
 
@@ -88,9 +89,13 @@ nogoldstandard(
 
 - method:
 
-  Method for analyzing tests without a gold standard. Composite
+  Latent class analysis and penalized EM require at least three
+  informative tests. Reference rules require at least two. Composite
   Reference uses a strict majority (more than half positive); ties with
-  an even number of tests are classified as rule negative.
+  an even number of tests are classified as rule negative. Rule-based
+  results describe agreement. Agreement with an empty rule group is
+  undefined. PPV and NPV use each test's positive and negative counts as
+  separate denominators.
 
 - bootstrap:
 

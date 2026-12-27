@@ -66,7 +66,8 @@ lassologistic(
 - explanatory:
 
   Variables to be considered for selection. At least 2 required.
-  Constant variables are removed automatically.
+  Predictors with fewer than two observed values or no variation are
+  removed before complete-case filtering.
 
 - penalty:
 
@@ -76,8 +77,9 @@ lassologistic(
 
 - alpha:
 
-  Mixing parameter for elastic net. Only used when penalty is
-  elasticnet.
+  Elastic net mixing parameter from 0.01 to 0.99 inclusive. Smaller
+  values approach ridge and larger values approach LASSO. Select ridge
+  or LASSO directly under Penalty type for a pure penalty.
 
 - lambda:
 

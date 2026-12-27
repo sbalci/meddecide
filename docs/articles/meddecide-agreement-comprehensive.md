@@ -78,7 +78,7 @@ denominator can vary by pair.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)`\
 `)`
 
 #### With frequency table and additional statistics
@@ -87,7 +87,7 @@ denominator can vary by pair.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    sft ``=`` ``TRUE``,                     ``# Show contingency (frequency) table`\
 `    pabak ``=`` ``TRUE``,                   ``# Prevalence-Adjusted Bias-Adjusted Kappa`\
 `    gwet ``=`` ``TRUE``,                    ``# Gwet's AC1/AC2 (stable with prevalence imbalance)`\
@@ -111,7 +111,7 @@ denominator can vary by pair.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    agreementBySubgroup ``=`` ``TRUE``,`\
 `    subgroupVariable ``=`` ``specimen_type``,   ``# Compare kappa across specimen types`\
 `    subgroupForestPlot ``=`` ``TRUE``,          ``# Forest plot of subgroup kappas`\
@@ -131,7 +131,7 @@ denominator can vary by pair.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_binary``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``PathologistX``, ``PathologistY``)``,`\
+`    vars ``=`` ``vars``(``PathologistX``, ``PathologistY``)``,`\
 `    specificAgreement ``=`` ``TRUE``,`\
 `    specificPositiveCategory ``=`` ``"Positive"``,  ``# Category for PSA/NSA`\
 `    specificConfidenceIntervals ``=`` ``TRUE``,`\
@@ -165,7 +165,7 @@ more heavily than Grade 1 vs Grade 2.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_ordinal``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``PathologistA``, ``PathologistB``)``,`\
+`    vars ``=`` ``vars``(``PathologistA``, ``PathologistB``)``,`\
 `    wght ``=`` ``"equal"``,              ``# Linear weights`\
 `    showLevelInfo ``=`` ``TRUE``,        ``# Show category-level details`\
 `    kendallW ``=`` ``TRUE``,             ``# Kendall's W (coefficient of concordance)`\
@@ -178,16 +178,22 @@ more heavily than Grade 1 vs Grade 2.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_ordinal``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``PathologistA``, ``PathologistB``)``,`\
+`    vars ``=`` ``vars``(``PathologistA``, ``PathologistB``)``,`\
 `    wght ``=`` ``"squared"`\
 `)`
 
 ------------------------------------------------------------------------
 
-### 4. Three or More Raters (Fleiss’ / Light’s Kappa)
+### 4. Three or More Raters (Fleiss, Conger and Light)
 
-When 3+ raters are present, the module automatically computes Fleiss’
-kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.
+With three or more raters, the default Fleiss’ kappa uses pooled
+category frequencies to estimate chance agreement. In this example
+`exct = TRUE` selects [Conger’s
+kappa](https://doi.org/10.1037/0033-2909.88.2.322), which uses each
+rater’s own category frequencies. The word “exact” refers to the
+coefficient. It does not provide an exact small-sample test. Set
+`exct = FALSE` to compare with Fleiss’ kappa on the same data. Light’s
+kappa is the mean of the pairwise Cohen’s kappas.
 
 \
 `# Dataset: agreement_threeRater`\
@@ -198,8 +204,8 @@ kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_threeRater``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1``, ``Rater2``, ``Rater3``)``,`\
-`    exct ``=`` ``TRUE``,                        ``# Exact kappa (small samples)`\
+`    vars ``=`` ``vars``(``Rater1``, ``Rater2``, ``Rater3``)``,`\
+`    exct ``=`` ``TRUE``,                        ``# Conger's kappa for the panel`\
 `    lightKappa ``=`` ``TRUE``,                  ``# Light's Kappa (mean pairwise)`\
 `    finn ``=`` ``TRUE``,                        ``# Finn coefficient`\
 `    finnLevels ``=`` ``3``,                     ``# Number of response categories`\
@@ -221,7 +227,7 @@ kappa. Light’s kappa is the average of all pairwise Cohen’s kappas.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_multiRater``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``SeniorPath1``, ``SeniorPath2``, ``MidLevelPath``, ``JuniorPath1``, ``JuniorPath2``)``,`\
+`    vars ``=`` ``vars``(``SeniorPath1``, ``SeniorPath2``, ``MidLevelPath``, ``JuniorPath1``, ``JuniorPath2``)``,`\
 `    lightKappa ``=`` ``TRUE``,`\
 `    ``# Rater clustering (note: clusterDistance applies to continuous ratings; categorical data uses agreement distance)`\
 `    raterClustering ``=`` ``TRUE``,`\
@@ -259,6 +265,21 @@ and CCC.
 
 #### Two continuous raters
 
+For readings of 10, 20 and 30 mm versus 11, 19 and 31 mm, the two-way
+single-measure absolute-agreement ICC is 0.9950. The consistency form
+gives 0.9934. State the [ICC model, unit and
+definition](https://pubmed.ncbi.nlm.nih.gov/27330520/) when reporting a
+value. Pearson correlation measures linear association. Use a rank
+correlation when the question concerns ordering.
+
+For Lin’s concordance coefficient, a correlation of 0.96 and a [bias
+correction
+factor](https://search.r-project.org/CRAN/refmans/epiR/html/epi.ccc.html)
+of 0.92 give 0.8832. A mean offset alone cannot predict the result of
+recalibration. Fit any proposed correction independently of the
+evaluation data, then assess concordance and clinically relevant
+disagreement again.
+
 \
 `# Dataset: agreement_continuous`\
 `# Raters: MeasurementA, MeasurementB`\
@@ -268,7 +289,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    ``# Intraclass Correlation Coefficient`\
 `    icc ``=`` ``TRUE``,`\
 `    iccType ``=`` ``"icc21"``,          ``# ICC(2,1) two-way random, single measures`\
@@ -300,7 +321,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    icc ``=`` ``TRUE``, iccType ``=`` ``"icc11"`\
 `)`\
 \
@@ -308,7 +329,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    icc ``=`` ``TRUE``, iccType ``=`` ``"icc21"`\
 `)`\
 \
@@ -316,7 +337,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    icc ``=`` ``TRUE``, iccType ``=`` ``"icc31"`\
 `)`\
 \
@@ -324,7 +345,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    icc ``=`` ``TRUE``, iccType ``=`` ``"icc1k"`\
 `)`\
 \
@@ -332,7 +353,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    icc ``=`` ``TRUE``, iccType ``=`` ``"icc2k"`\
 `)`\
 \
@@ -340,7 +361,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    icc ``=`` ``TRUE``, iccType ``=`` ``"icc3k"`\
 `)`
 
@@ -355,7 +376,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``pathology_multi``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Ki67_HALO``, ``Ki67_Aiforia``, ``Ki67_ImageJ``)``,`\
+`    vars ``=`` ``vars``(``Ki67_HALO``, ``Ki67_Aiforia``, ``Ki67_ImageJ``)``,`\
 `    icc ``=`` ``TRUE``,`\
 `    meanPearson ``=`` ``TRUE``,`\
 `    raterProfiles ``=`` ``TRUE``,`\
@@ -374,7 +395,7 @@ and CCC.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``pathology_multi``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Ki67_HALO``, ``Ki67_Aiforia``, ``Ki67_ImageJ``, ``Ki67_Manual``)``,`\
+`    vars ``=`` ``vars``(``Ki67_HALO``, ``Ki67_Aiforia``, ``Ki67_ImageJ``, ``Ki67_Manual``)``,`\
 `    icc ``=`` ``TRUE``,`\
 `    raterClustering ``=`` ``TRUE``,`\
 `    caseClustering ``=`` ``TRUE``,`\
@@ -401,7 +422,7 @@ statistic.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_missing``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1``, ``Rater2``, ``Rater3``)``,`\
+`    vars ``=`` ``vars``(``Rater1``, ``Rater2``, ``Rater3``)``,`\
 `    kripp ``=`` ``TRUE``,`\
 `    krippMethod ``=`` ``"nominal"``,    ``# "nominal", "ordinal", "interval", "ratio"`\
 `    bootstrap ``=`` ``TRUE``,           ``# Bootstrap CI for Krippendorff's alpha`\
@@ -420,7 +441,7 @@ statistic.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``pathology_missing``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``HALO_Score``, ``Aiforia_Score``, ``ImageJ_Score``)``,`\
+`    vars ``=`` ``vars``(``HALO_Score``, ``Aiforia_Score``, ``ImageJ_Score``)``,`\
 `    kripp ``=`` ``TRUE``,`\
 `    krippMethod ``=`` ``"interval"``,   ``# Continuous measurement level`\
 `    icc ``=`` ``TRUE``                  ``# Compare with ICC`\
@@ -441,7 +462,7 @@ PABAK adjusts for both prevalence and bias.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_poor``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``PathologistA``, ``PathologistB``)``,`\
+`    vars ``=`` ``vars``(``PathologistA``, ``PathologistB``)``,`\
 `    gwet ``=`` ``TRUE``,`\
 `    gwetWeights ``=`` ``"unweighted"``,     ``# "unweighted", "linear", "quadratic"`\
 `    pabak ``=`` ``TRUE``,`\
@@ -474,7 +495,7 @@ kappa analyses.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``digital_path_hier``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Ki67_Manual``, ``Ki67_AI_Assisted``)``,`\
+`    vars ``=`` ``vars``(``Ki67_Manual``, ``Ki67_AI_Assisted``)``,`\
 `    hierarchicalKappa ``=`` ``TRUE``,`\
 `    clusterVariable ``=`` ``Institution``,           ``# Nesting variable`\
 `    clusterSpecificKappa ``=`` ``TRUE``,             ``# Kappa per center`\
@@ -496,7 +517,7 @@ kappa analyses.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_hierarchical``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(`\
+`    vars ``=`` ``vars``(`\
 `        ``HospitalA_Rater1``, ``HospitalA_Rater2``,`\
 `        ``HospitalB_Rater1``, ``HospitalB_Rater2``,`\
 `        ``HospitalC_Rater1``, ``HospitalC_Rater2`\
@@ -517,7 +538,7 @@ kappa analyses.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``comprehensive``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater_1``, ``Rater_2``, ``Rater_3``, ``Rater_4``)``,`\
+`    vars ``=`` ``vars``(``Rater_1``, ``Rater_2``, ``Rater_3``, ``Rater_4``)``,`\
 `    pairwiseKappa ``=`` ``TRUE``,`\
 `    referenceRater ``=`` ``Rater_1``,       ``# Compare all raters against this one`\
 `    rankRaters ``=`` ``TRUE``,              ``# Rank raters by agreement with reference`\
@@ -541,7 +562,7 @@ suffixes in variable names (e.g., `Rater1_T1`, `Rater1_T2`).
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_testRetest``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1_T1``, ``Rater1_T2``, ``Rater2_T1``, ``Rater2_T2``, ``Rater3_T1``, ``Rater3_T2``)``,`\
+`    vars ``=`` ``vars``(``Rater1_T1``, ``Rater1_T2``, ``Rater2_T1``, ``Rater2_T2``, ``Rater3_T1``, ``Rater3_T2``)``,`\
 `    interIntraRater ``=`` ``TRUE``,`\
 `    interIntraSeparator ``=`` ``"_"``,      ``# Character separating rater from timepoint`\
 `    finn ``=`` ``TRUE``,`\
@@ -564,8 +585,8 @@ using a bootstrap test of kappa difference.
 \
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_paired``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Manual_Rater1``, ``Manual_Rater2``)``,`\
-`    conditionBVars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``AI_Rater1``, ``AI_Rater2``)``,`\
+`    vars ``=`` ``vars``(``Manual_Rater1``, ``Manual_Rater2``)``,`\
+`    conditionBVars ``=`` ``vars``(``AI_Rater1``, ``AI_Rater2``)``,`\
 `    pairedAgreementTest ``=`` ``TRUE``,`\
 `    pairedBootN ``=`` ``500``,              ``# Number of bootstrap replicates (minimum accepted is 500)`\
 `    agreementBySubgroup ``=`` ``TRUE``,`\
@@ -590,7 +611,7 @@ dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_mixed``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1``, ``Rater2``)``,`\
+`    vars ``=`` ``vars``(``Rater1``, ``Rater2``)``,`\
 `    mixedEffectsComparison ``=`` ``TRUE``,`\
 `    conditionVariable ``=`` ``condition``,`\
 `    icc ``=`` ``TRUE``,`\
@@ -609,7 +630,7 @@ dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``digital_path``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Ki67_Manual``, ``Ki67_AI_Assisted``)``,`\
+`    vars ``=`` ``vars``(``Ki67_Manual``, ``Ki67_AI_Assisted``)``,`\
 `    mixedEffectsComparison ``=`` ``TRUE``,`\
 `    conditionVariable ``=`` ``Pathologist_Experience``,`\
 `    blandAltmanPlot ``=`` ``TRUE``,`\
@@ -631,7 +652,7 @@ dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``pathology_ai``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Ki67_AI``, ``Ki67_Pathologist``)``,`\
+`    vars ``=`` ``vars``(``Ki67_AI``, ``Ki67_Pathologist``)``,`\
 `    blandAltmanPlot ``=`` ``TRUE``,`\
 `    linCCC ``=`` ``TRUE``,`\
 `    icc ``=`` ``TRUE``,`\
@@ -663,7 +684,7 @@ Dedicated visualization of cross-tabulated agreement patterns.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_heatmap``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Scorer_A``, ``Scorer_B``, ``Scorer_C``)``,`\
+`    vars ``=`` ``vars``(``Scorer_A``, ``Scorer_B``, ``Scorer_C``)``,`\
 `    wght ``=`` ``"equal"``,                     ``# Linear weights for ordinal HER2`\
 `    sft ``=`` ``TRUE``,                         ``# Contingency table`\
 `    agreementHeatmap ``=`` ``TRUE``,`\
@@ -683,7 +704,7 @@ Dedicated visualization of cross-tabulated agreement patterns.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    confusionMatrix ``=`` ``TRUE``,`\
 `    confusionNormalize ``=`` ``"none"``     ``# "none", "row", "column"`\
 `)`
@@ -693,7 +714,7 @@ Dedicated visualization of cross-tabulated agreement patterns.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    confusionMatrix ``=`` ``TRUE``,`\
 `    confusionNormalize ``=`` ``"row"`\
 `)`
@@ -713,7 +734,7 @@ agreement statistics.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_small``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1``, ``Rater2``)``,`\
+`    vars ``=`` ``vars``(``Rater1``, ``Rater2``)``,`\
 `    bootstrapCI ``=`` ``TRUE``,`\
 `    nBoot ``=`` ``100``,                    ``# Number of bootstrap replicates (100-5000)`\
 `    confLevel ``=`` ``0.95``                ``# Confidence level`\
@@ -732,7 +753,7 @@ of the other annotators.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_threeRater``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1``, ``Rater2``, ``Rater3``)``,`\
+`    vars ``=`` ``vars``(``Rater1``, ``Rater2``, ``Rater3``)``,`\
 `    multiAnnotatorConcordance ``=`` ``TRUE``,`\
 `    predictionRater ``=`` ``"Rater1"``      ``# Which rater column is the "prediction"`\
 `)`
@@ -751,13 +772,23 @@ box. Lists longer than 30 categories show the first 30 and the total
 count. The hint updates when raters or their category labels change and
 never changes the category you entered.
 
+Each pair needs at least ten jointly rated cases. Check the table note
+for omitted pairs and their counts. With two categories, let both
+readers call 38 of 50 cases positive, both call 8 negative, and let 4
+cases be discordant. Positive specific agreement is 76/(76 + 4) = 0.95.
+Negative specific agreement is 16/(16 + 4) = 0.80. If both readers call
+every case negative, no positive calls contribute to the denominator.
+Positive specific agreement is then undefined even though negative
+specific agreement is 1. Interpret the descriptive bands in light of the
+observed disagreements and their consequences.
+
 \
 `# Dataset: agreement_binary`\
 \
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_binary``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``PathologistX``, ``PathologistY``)``,`\
+`    vars ``=`` ``vars``(``PathologistX``, ``PathologistY``)``,`\
 `    specificAgreement ``=`` ``TRUE``,`\
 `    specificPositiveCategory ``=`` ``"Positive"``,  ``# Target category for PSA/NSA`\
 `    specificAllCategories ``=`` ``TRUE``,           ``# Show all categories`\
@@ -778,7 +809,7 @@ The module can add new computed columns to the dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_threeRater``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1``, ``Rater2``, ``Rater3``)``,`\
+`    vars ``=`` ``vars``(``Rater1``, ``Rater2``, ``Rater3``)``,`\
 `    consensusName ``=`` ``"consensus_rating"``,`\
 `    consensusRule ``=`` ``"majority"``,     ``# "majority", "supermajority", "unanimous"`\
 `    tieBreaker ``=`` ``"exclude"``          ``# "exclude", "first", "lowest", "highest"`\
@@ -792,7 +823,7 @@ The module can add new computed columns to the dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    loaVariable ``=`` ``TRUE``,`\
 `    detailLevel ``=`` ``"detailed"``,       ``# "simple" or "detailed"`\
 `    loaThresholds ``=`` ``"custom"``,       ``# "custom", "quartiles", "tertiles"`\
@@ -814,7 +845,7 @@ The module can add new computed columns to the dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_perfect``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``RaterA``, ``RaterB``)`\
+`    vars ``=`` ``vars``(``RaterA``, ``RaterB``)`\
 `)`\
 `# Expect: kappa = 1.0, 100% agreement`
 
@@ -824,7 +855,7 @@ The module can add new computed columns to the dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_poor``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``PathologistA``, ``PathologistB``)``,`\
+`    vars ``=`` ``vars``(``PathologistA``, ``PathologistB``)``,`\
 `    gwet ``=`` ``TRUE``      ``# Gwet's AC is stable even when kappa is paradoxically low`\
 `)`
 
@@ -834,7 +865,7 @@ The module can add new computed columns to the dataset.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_small``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Rater1``, ``Rater2``)``,`\
+`    vars ``=`` ``vars``(``Rater1``, ``Rater2``)``,`\
 `    bootstrapCI ``=`` ``TRUE``,`\
 `    nBoot ``=`` ``100`\
 `)`
@@ -851,7 +882,7 @@ requires the analysis options to be set.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,         ``# Any dataset (not used for calculation)`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    agreementSampleSize ``=`` ``TRUE``,`\
 `    ssMetric ``=`` ``"kappa"``,                 ``# "kappa", "fleiss", "icc"`\
 `    ssKappaNull ``=`` ``0.4``,                  ``# Null hypothesis kappa`\
@@ -867,7 +898,7 @@ requires the analysis options to be set.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    agreementSampleSize ``=`` ``TRUE``,`\
 `    ssMetric ``=`` ``"icc"``,`\
 `    ssKappaNull ``=`` ``0.5``,`\
@@ -888,7 +919,7 @@ requires the analysis options to be set.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    confLevel ``=`` ``0.90``       ``# Applies to all CI calculations`\
 `)`
 
@@ -900,7 +931,7 @@ requires the analysis options to be set.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_pathology``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``Pathologist1``, ``Pathologist2``)``,`\
+`    vars ``=`` ``vars``(``Pathologist1``, ``Pathologist2``)``,`\
 `    ``# Display`\
 `    sft ``=`` ``TRUE``,`\
 \
@@ -966,7 +997,7 @@ requires the analysis options to be set.
 [`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `    data ``=`` ``agreement_continuous``,`\
 `    conditionBVars ``=`` ``NULL``,`\
-`    vars ``=`` `[`vars`](https://dplyr.tidyverse.org/reference/vars.html)`(``MeasurementA``, ``MeasurementB``)``,`\
+`    vars ``=`` ``vars``(``MeasurementA``, ``MeasurementB``)``,`\
 `    confLevel ``=`` ``0.95``,`\
 `    ``# ICC`\
 `    icc ``=`` ``TRUE``,`\

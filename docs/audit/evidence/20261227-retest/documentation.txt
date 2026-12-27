@@ -1,0 +1,138 @@
+Installed package: <scratch>/rc/meddecide version 1.2.0
+
+            agreement cotest decision decisioncalculator decisioncombine
+  chunk            58      5        7                  5               1
+  RdExample         1      3        0                  2               1
+  RdUsage           1      1        1                  1               1
+
+            decisioncompare decisioncurve enhancedROC kappaSizeCI
+  chunk                   2             4          41           5
+  RdExample               1             1           1           1
+  RdUsage                 1             1           1           1
+
+            kappaSizeFixedN kappaSizePower lassologistic nogoldstandard
+  chunk                   4             19             2              4
+  RdExample               1              1             0              0
+  RdUsage                 1              1             1              1
+
+            psychopdaROC sequentialtests
+  chunk               86               6
+  RdExample            2               1
+  RdUsage              1               1
+
+    chunk RdExample   RdUsage
+      306        14        15
+       kind calls named
+1     chunk   249  2123
+2 RdExample    16   120
+3   RdUsage    15   564
+[1] file        kind        start       parse_error
+<0 rows> (or 0-length row.names)
+[1] file            kind            start           analysis
+[5] named_arg_count unknown         missing         match_error
+<0 rows> (or 0-length row.names)
+Scanned 28 markdown files. Readme blocks identical ignoring source metadata: TRUE
+
+Checking actual result data
+    tablename      Sens      Spec AccurT PrevalenceD       PPV       NPV
+"1"        NA 0.7142857 0.7565789   0.74       0.392 0.6542056 0.8041958
+         LRP       LRN
+"1" 2.934363 0.3776398
+           threshold   treat_all treat_none model_basic_model
+"thresh_1"      0.05  0.09078947          0       0.082828947
+"thresh_2"      0.10  0.04027778          0       0.051944444
+"thresh_3"      0.15 -0.01617647          0       0.041029412
+"thresh_4"      0.20 -0.07968750          0       0.021562500
+"thresh_5"      0.25 -0.15166667          0       0.007083333
+"thresh_6"      0.30 -0.23392857          0       0.008571429
+           model_enhanced_model model_biomarker_model
+"thresh_1"          0.095131579           0.091381579
+"thresh_2"          0.065694444           0.060000000
+"thresh_3"          0.040588235           0.037720588
+"thresh_4"          0.028750000           0.022812500
+"thresh_5"          0.012916667           0.005416667
+"thresh_6"          0.005178571           0.007678571
+       method subjects raters peragree     kappa  ci_lower  ci_upper       z
+"1" Cohen's κ      249      2 91.96787 0.8205535 0.7454447 0.8956623 12.9816
+               p
+"1" 1.555952e-38
+[1] "Required sample size: 196\nAt least 196 subjects rated by 2 raters are needed for the confidence limits to fall within [0.7, 0.9], if the observed kappa comes in at 0.8.\nThe lower limit (0.7) drives the sample size; the expected upper limit then falls at or inside 0.9."
+PASS README.Rmd
+PASS both README blocks give identical results
+
+Revised agreement section
+       method subjects raters peragree     kappa  ci_lower  ci_upper        z
+"1" Cohen's κ      250      2     58.8 0.3837944 0.2933394 0.4742493 8.670063
+               p
+"1" 4.318795e-18
+                  method subjects raters peragree     kappa  ci_lower  ci_upper
+"1" Quadratic-weighted κ      250      2     58.8 0.4005073 0.2832064 0.5178081
+           z            p
+"1" 6.376624 1.810344e-10
+       method subjects raters peragree     kappa ci_lower  ci_upper        z
+"1" Fleiss' κ      249      3 76.30522 0.6583382 0.580087 0.7365895 16.57031
+               p
+"1" 5.058717e-42
+                method subjects raters peragree     kappa  ci_lower  ci_upper
+"1" Conger's κ (exact)      249      3 76.30522 0.6594181 0.5819153 0.7369209
+           z            p
+"1" 16.75777 1.152785e-42
+DONE
+
+Selected workbook arithmetic
+diagnostic counts TP,FP,FN,TN 70 37 28 115
+sensitivity, specificity, PPV, target PPV 0.7142857142857143 0.756578947368421 0.6542056074766355 0.5570486195944294
+pairs 249 Counter({('Positive', 'Positive'): 155, ('Negative', 'Negative'): 74, ('Positive', 'Negative'): 14, ('Negative', 'Positive'): 6})
+imaging Counter({'Benign': 152, 'Malignant': 68})
+patterns Counter({('Healthy', 'Negative', 'Negative'): 233, ('Healthy', 'Positive', 'Negative'): 116, ('Disease', 'Positive', 'Positive'): 30, ('Disease', 'Positive', 'Negative'): 9, ('Healthy', 'Positive', 'Positive'): 5, ('Healthy', 'Negative', 'Positive'): 5, ('Disease', 'Negative', 'Positive'): 2})
+3 positive 44
+thyroid unanimity and kappa 0.25 0.4328202193387136
+troponin paired denominators, AUC 55 125 0.8961454545454546
+cut TP FP 2.14 39 11
+cut TP FP 1.95 39 19
+DCA enhanced, treat all 0.02875
+DCA treat all -0.0796875
+Lasso nonmissing [('ki67_pct', 6), ('mitotic_count', 6), ('tumor_size_cm', 6)]
+
+Clinical ROC example populations
+enhancedroc_calibration.csv 300 [('outcome', Counter({'No Event': 187, 'Event': 113}))]
+enhancedroc_confirmatory.csv 250 [('confirmed_diagnosis', Counter({'Not Confirmed': 129, 'Confirmed': 121})), ('clinical_suspicion', Counter({'High': 102, 'Moderate': 98, 'Low': 50}))]
+enhancedroc_screening.csv 600 [('screening_indication', Counter({'Screen Negative': 552, 'Screen Positive': 48})), ('family_history', Counter({'No': 493, 'Yes': 107}))]
+enhancedroc_biomarker.csv 300 [('disease_status', Counter({'Healthy': 212, 'Disease': 88}))]
+enhancedroc_tiedscores.csv 200 [('disease', Counter({'No Disease': 139, 'Disease': 61}))]
+enhancedroc_validation.csv 350 [('outcome', Counter({'Negative': 253, 'Positive': 97}))]
+enhancedroc_multiclass.csv 350 [('disease_severity', Counter({'Normal': 124, 'Mild': 105, 'Moderate': 77, 'Severe': 44}))]
+enhancedroc_comparative.csv 400 [('cancer_status', Counter({'No Cancer': 294, 'Cancer': 106})), ('tumor_stage', Counter({'II': 127, 'I': 114, 'III': 98, 'IV': 61}))]
+enhancedroc_imbalanced.csv 500 [('rare_disease', Counter({'Negative': 479, 'Positive': 21})), ('risk_factor', Counter({'Low': 303, 'Moderate': 144, 'High': 53}))]
+enhancedroc_small.csv 60 [('disease', Counter({'Negative': 43, 'Positive': 17}))]
+
+UI endpoints in the power planner
+κ0 0.01 κ1 0.4 A minimum of 52 subjects are required for this study of interobserver agreement.
+κ0 0.99 κ1 0.6 A minimum of 2 subjects are required for this study of interobserver agreement.
+Warning: At least one expected cell count is less than five.
+κ0 0.4 κ1 0.01 A minimum of 44 subjects are required for this study of interobserver agreement.
+κ0 0.6 κ1 0.99 A minimum of 34 subjects are required for this study of interobserver agreement.
+
+Rendered content
+02-comprehensive-guide PASS
+meddecide-agreement-comprehensive PASS
+meddecide-09-digital-pathology-validation PASS
+meddecide-enhancedroc-comprehensive PASS
+09-kappasizepower-comprehensive PASS
+20-workbook-guide PASS
+index PASS
+
+Newly rendered site
+markdown checked 28 different since staging []
+missing rendered articles []
+html pages 101 article incl index 25
+Counter({'html.local': 6273, 'html.fragment': 1790, 'html.repo': 109, 'source.local': 64, 'html.sitelink': 51, 'source.repo': 24, 'source.sitelink': 10}) missing 0
+
+Local checkout with pre-existing pages
+markdown checked 28 different since staging []
+missing rendered articles []
+html pages 102 article incl index 25
+Counter({'html.local': 6341, 'html.fragment': 1819, 'html.repo': 110, 'source.local': 64, 'html.sitelink': 52, 'source.repo': 24, 'source.sitelink': 10}) missing 0
+
+── Finished building pkgdown site for package meddecide ────────────────────────
+Pandoc issued deprecation messages for its MathML and MathJax flags.

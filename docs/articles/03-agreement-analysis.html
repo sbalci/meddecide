@@ -36,6 +36,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to meddecide</a></li>
+    <li><a class="dropdown-item" href="../articles/20-workbook-guide.html">Nine guided exercises in the meddecide Data Library</a></li>
     <li><a class="dropdown-item" href="../articles/00-glossary.html">Glossary (Clinician-Friendly)</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-in-r.html">Use meddecide in R</a></li>
     <li><a class="dropdown-item" href="../articles/02-comprehensive-guide.html">meddecide: Medical Decision Making in R</a></li>
@@ -74,7 +75,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/meddecide/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -91,7 +92,7 @@
       <h1>Inter-Rater Agreement and Reliability in Pathology</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/03-agreement-analysis.Rmd" class="external-link"><code>vignettes/03-agreement-analysis.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/03-agreement-analysis.Rmd" class="external-link"><code>vignettes/03-agreement-analysis.Rmd</code></a></small>
       <div class="d-none name"><code>03-agreement-analysis.Rmd</code></div>
     </div>
 
@@ -136,6 +137,21 @@ on which all selected raters agree. The unweighted Fleiss or Conger
 coefficient for three or more raters can use observed ratings on
 incomplete cases. Use the table notes to identify the denominator for
 each estimate.</p>
+<p>Select each reader once. A duplicated column would count the same
+reader twice. If many cases have only one rating, compare coverage by
+reader and by site. A single rating can contribute to the estimated
+category frequencies but cannot form an observed pair. If that imbalance
+puts kappa outside its usual range, the analysis withholds the
+coefficient and its inference. A value inside the range does not remove
+selection bias from incomplete ratings.</p>
+<p>For ordered grades, an unused intermediate category can change the
+distances between observed categories and move weighted kappa in either
+direction. Document the scale used. For a negative estimate, inspect the
+interval and cross-tabulation before attributing the result to
+systematic disagreement. For example, two balanced readers with 98
+agreements out of 200 have observed agreement 0.49 and expected
+agreement 0.50, giving kappa −0.02. The sign alone cannot distinguish a
+coding problem from sampling variation.</p>
 </div>
 <div class="section level2">
 <h2 id="choosing-a-statistic">Choosing a statistic<a class="anchor" aria-label="anchor" href="#choosing-a-statistic"></a>
@@ -261,7 +277,7 @@ weights) is the usual choice for grades.</p>
 <span><span class="co">#&gt;                   method subjects raters peragree     kappa  ci_lower  ci_upper</span></span>
 <span><span class="co">#&gt; "1" Quadratic-weighted κ      250      2     58.8 0.4005073 0.2832064 0.5178081</span></span>
 <span><span class="co">#&gt;            z            p</span></span>
-<span><span class="co">#&gt; "1" 6.376624 1.810345e-10</span></span></code></pre></div>
+<span><span class="co">#&gt; "1" 6.376624 1.810344e-10</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="continuous-measurements-icc-and-lins-ccc">Continuous measurements: ICC and Lin’s CCC<a class="anchor" aria-label="anchor" href="#continuous-measurements-icc-and-lins-ccc"></a>
@@ -326,12 +342,16 @@ matters</td>
 </table>
 <p>The <code>1</code> forms describe a single rating. The <code>k</code>
 forms describe the mean of the <code>k</code> ratings and apply when the
-intended workflow actually uses that mean. For measurements in the same
-units, inspect the Bland–Altman plot for the direction and size of their
-disagreements. Define acceptable differences in those units before
-looking at the plot. <strong>Coverage for limits of agreement</strong>
-sets the target fraction of differences under the normal-difference
-model.</p>
+intended workflow actually uses that mean. A <code>k</code> form can
+fall below −1 when raters contradict one another; check whether one
+rater’s scale is reversed. The interval for <code>icc2k</code> is
+stepped up from the <code>icc21</code> interval with the Spearman–Brown
+formula.</p>
+<p>For measurements in the same units, inspect the Bland–Altman plot for
+the direction and size of their disagreements. Define acceptable
+differences in those units before looking at the plot. <strong>Coverage
+for limits of agreement</strong> sets the target fraction of differences
+under the normal-difference model.</p>
 </div>
 <div class="section level2">
 <h2 id="rater-clustering">Rater clustering<a class="anchor" aria-label="anchor" href="#rater-clustering"></a>

@@ -1,0 +1,12 @@
+PASS dca_test_data.omv: 2 analyses, 3 plots
+PASS decisioncombine_screening.omv: 1 analyses, 1 plots
+PASS decisioncompare_imaging.omv: 1 analyses, 1 plots
+PASS histopathologyMedicalDecision.omv: 9 analyses, 4 plots
+PASS kappa_study_planning.omv: 4 analyses, 0 plots
+PASS lassologistic_pannen.omv: 2 analyses, 6 plots
+PASS nogoldstandard_validation.omv: 2 analyses, 2 plots
+PASS psychopdaROC_cardiac.omv: 3 analyses, 5 plots
+PASS thyroid_agreement_data.omv: 1 analyses, 0 plots
+PASS original data and metadata SHA-256 hashes
+PASS bundled workbook bytes and manifest coverage
+PASS 9 workbooks, 25 analyses, 15 analysis types, 22 cached plots

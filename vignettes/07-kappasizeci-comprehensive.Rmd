@@ -104,6 +104,11 @@ the required N even though the upper limit is closer. With two raters, `props = 
 `kappaU` from 0.65 all the way to 0.99 — widening the upper limit buys nothing. In one-sided mode
 `kappaU` is not used at all.
 
+Try two raters, proportions `0.50, 0.50`, anticipated kappa 0.60 and
+targets 0.10 and 0.61. The upper limit governs this design. An observed
+kappa just below 0.60 could still yield a lower limit well above 0.10.
+The planner does not calculate the probability of attaining either target.
+
 Because the requirement grows roughly as one over the square of the governing distance,
 tightening the binding limit is expensive: distances of 0.20, 0.05 and 0.01 need about 118, 1,624 and 38,193
 subjects respectively. An interval narrow enough to be unsizeable is refused with an explanation

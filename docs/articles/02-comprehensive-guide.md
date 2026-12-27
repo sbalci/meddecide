@@ -2,13 +2,13 @@
 
 ## Overview
 
-This syntax overview illustrates core `meddecide` workflows using
-hypothetical pseudocode datasets (`cancer_biomarker`, `diagnostic_data`,
-`pathology_data`, etc.) that are not bundled with the package. For all
-15 analyses (including `enhancedROC`, `decisioncompare`,
-`decisioncombine`, `cotest`, `sequentialtests`, `nogoldstandard`,
-`decisioncurve`, and `lassologistic`) and runnable code, see [Using
-meddecide in
+This syntax overview illustrates core `meddecide` workflows using two
+hypothetical datasets (`cancer_biomarker` and `diagnostic_data`).
+Substitute your own data for these two examples. The agreement examples
+use the bundled `histopathology` data. For all 15 analyses (including
+`enhancedROC`, `decisioncompare`, `decisioncombine`, `cotest`,
+`sequentialtests`, `nogoldstandard`, `decisioncurve`, and
+`lassologistic`) and runnable code, see [Using meddecide in
 R](https://www.serdarbalci.com/meddecide/articles/16-use-in-r.md).
 
 Core areas illustrated below:
@@ -34,14 +34,16 @@ cutpoints.
 
 ### Basic Usage
 
+Use `run = TRUE` to execute the selected analyses, including the
+intensive options below. In jamovi, click **Run selected analyses**
+after changing those settings. To overlay several curves, enable both
+`plotROC` and `combinePlots`.
+
 \
-\
-\
-`# Load example data`\
-[`data`](https://rdrr.io/r/utils/data.html)`(``cancer_biomarker``)``  ``# Hypothetical dataset`\
-\
+`# cancer_biomarker is a hypothetical data frame; replace it with your own`\
 `# Basic ROC analysis`\
 `roc_result`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` ``"PSA"``,           ``# Test variable`\
 `  classVar ``=`` ``"cancer_status"``,      ``# Binary outcome (0/1)`\
@@ -77,6 +79,7 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Method 1: Maximize Youden's Index (default)`\
 `roc_youden`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` ``"PSA"``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
@@ -88,6 +91,7 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Method 2: Cost-benefit optimization`\
 `roc_cost`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` ``"PSA"``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
@@ -99,6 +103,7 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Method 3: Equal sensitivity and specificity`\
 `roc_equal`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` ``"PSA"``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
@@ -112,11 +117,13 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Compare multiple biomarkers`\
 `roc_comparison`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"PSA"``, ``"CA125"``, ``"CEA"``)``,  ``# Multiple tests`\
 `  classVar ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"1"``,`\
 `  negativeClass ``=`` ``"0"``,`\
+`  plotROC ``=`` ``TRUE``,`\
 `  combinePlots ``=`` ``TRUE``,        ``# Show all curves in one plot`\
 `  delongTest ``=`` ``TRUE``           ``# Statistical comparison of AUCs`\
 `)`
@@ -126,6 +133,7 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Bootstrap confidence intervals`\
 `roc_bootstrap`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` ``"PSA"``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
@@ -137,6 +145,7 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Partial AUC (focus on high specificity region)`\
 `roc_partial`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` ``"PSA"``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
@@ -149,6 +158,7 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Net Reclassification Index (NRI) and IDI`\
 `roc_nri`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"PSA"``, ``"NewBiomarker"``)``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
@@ -165,12 +175,14 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Publication-ready plots`\
 `roc_publication`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"PSA"``, ``"CA125"``)``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
 `  positiveClass ``=`` ``"1"``,`\
 `  negativeClass ``=`` ``"0"``,`\
 `  plotROC ``=`` ``TRUE``,`\
+`  combinePlots ``=`` ``TRUE``,`\
 `  cleanPlot ``=`` ``TRUE``,           ``# Clean plot for publications`\
 `  showOptimalPoint ``=`` ``TRUE``,    ``# Mark optimal cutpoint`\
 `  legendPosition ``=`` ``"bottom"`\
@@ -178,6 +190,7 @@ The package offers several methods to determine optimal cutpoints:
 \
 `# Additional diagnostic plots`\
 `roc_diagnostic`` ``<-`` `[`psychopdaROC`](https://www.serdarbalci.com/meddecide/reference/psychopdaROC.md)`(`\
+`  run ``=`` ``TRUE``,`\
 `  data ``=`` ``cancer_biomarker``,`\
 `  dependentVars ``=`` ``"PSA"``,`\
 `  classVar ``=`` ``"cancer_status"``,`\
@@ -323,18 +336,28 @@ probabilities**: Updated disease probability after testing -
 ### Introduction
 
 The `agreement` function assesses how well multiple raters agree when
-classifying the same subjects.
+classifying the same subjects. Run this section in order. The first
+comparison uses the three ordered levels in `Rater A` and `Rater B` for
+all 250 cases.
+
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`meddecide`](https://github.com/sbalci/ClinicoPathJamoviModule/)`)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"meddecide"``)`\
+`pathology_data`` ``<-`` ``histopathology``[`[`c`](https://rdrr.io/r/base/c.html)`(``"Rater A"``, ``"Rater B"``)``]`\
+`pathology_data``[``]`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(``pathology_data``, ``ordered``, levels ``=`` ``1``:``3``)`
 
 ### Two Raters (Cohen’s Kappa)
 
 \
-`# Two pathologists rating tumor grades`\
 `kappa_result`` ``<-`` `[`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `  data ``=`` ``pathology_data``,`\
-`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"pathologist1"``, ``"pathologist2"``)`\
-`)`
+`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Rater A"``, ``"Rater B"``)`\
+`)`\
+`kappa_result``$``irrtable``$``asDF`
 
-### Interpretation (Landis & Koch descriptive convention, not clinical acceptance cutoffs):
+### Descriptive bands adapted from Landis and Koch
+
+Use a prespecified protocol to judge clinical acceptability.
 
 - κ \< 0.00: Poor agreement
 - 0.00 to \< 0.20: Slight agreement
@@ -346,31 +369,50 @@ classifying the same subjects.
 ### Weighted Kappa for Ordinal Data
 
 \
-`# For ordinal categories (e.g., ordered grades 1-5; set ordered = TRUE in R)`\
+`# Give adjacent categories more credit than disagreements two levels apart.`\
 `weighted_kappa`` ``<-`` `[`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
 `  data ``=`` ``pathology_data``,`\
-`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"pathologist1"``, ``"pathologist2"``)``,`\
-`  wght ``=`` ``"squared"``  ``# Squared weights for ordinal data`\
-`)`
+`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Rater A"``, ``"Rater B"``)``,`\
+`  wght ``=`` ``"squared"`\
+`)`\
+`weighted_kappa``$``irrtable``$``asDF`
+
+The same 58.8% of cases have identical grades in both analyses. Kappa
+changes from 0.384 to 0.401 because the weighted calculation gives
+partial credit for adjacent grades.
 
 ### Multiple Raters (Fleiss’ Kappa)
 
+The three binary raters use a different scale. One rating is missing.
+Keep the same 249 complete cases for both panel coefficients.
+
 \
-`# Three or more raters`\
+`panel`` ``<-`` ``histopathology``[`[`c`](https://rdrr.io/r/base/c.html)`(``"Rater 1"``, ``"Rater 2"``, ``"Rater 3"``)``]`\
+`panel`` ``<-`` ``panel``[`[`complete.cases`](https://rdrr.io/r/stats/complete.cases.html)`(``panel``)``, ``]`\
 `fleiss_kappa`` ``<-`` `[`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
-`  data ``=`` ``radiology_data``,`\
-`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"radiologist1"``, ``"radiologist2"``, ``"radiologist3"``, ``"radiologist4"``)`\
-`)`
+`  data ``=`` ``panel``,`\
+`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Rater 1"``, ``"Rater 2"``, ``"Rater 3"``)`\
+`)`\
+`fleiss_kappa``$``irrtable``$``asDF`
 
-### Exact Kappa
+### Conger’s kappa
+
+With three or more raters, `exct = TRUE` uses each rater’s category
+frequencies to estimate chance agreement. This option selects [Conger’s
+coefficient](https://doi.org/10.1037/0033-2909.88.2.322). It does not
+provide an exact small-sample test.
 
 \
-`# For small samples with 3+ raters`\
-`exact_kappa`` ``<-`` `[`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
-`  data ``=`` ``small_study``,`\
-`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"rater1"``, ``"rater2"``, ``"rater3"``)``,`\
-`  exct ``=`` ``TRUE``  ``# Use exact method`\
-`)`
+`conger_kappa`` ``<-`` `[`agreement`](https://www.serdarbalci.com/meddecide/reference/agreement.md)`(`\
+`  data ``=`` ``panel``,`\
+`  vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Rater 1"``, ``"Rater 2"``, ``"Rater 3"``)``,`\
+`  exct ``=`` ``TRUE`\
+`)`\
+`conger_kappa``$``irrtable``$``asDF`
+
+All three raters agree on 76.3% of the complete cases. Fleiss’ kappa is
+0.658 and Conger’s kappa is 0.659. The difference reflects how each
+coefficient estimates chance agreement.
 
 ------------------------------------------------------------------------
 
