@@ -15,7 +15,7 @@ description: >
   log-scale intervals for likelihood ratios and explicit zero-cell rules. Other
   tools include Fagan nomograms, test comparisons and combinations, co-testing
   and sequential testing, and analysis without a gold standard (latent class
-  models). ROC analysis: optimal cut-points, partial AUC, DeLong comparisons,
+  models). ROC analysis: optimal cutoffs, partial AUC, DeLong comparisons,
   NRI and IDI, calibration and frozen-model validation. Decision curve analysis
   and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss'
   and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific
@@ -132,7 +132,7 @@ analyses:
     menuSubtitle: Clinical ROC analysis with diagnostic metrics and optimal cutoffs
     description: >
       Clinical ROC analysis toolkit for comprehensive diagnostic performance
-      evaluation. Includes ROC curve analysis, Youden Index optimization,
+      evaluation. Includes ROC curve analysis, Youden's index optimization,
       sensitivity/specificity analysis, optimal cutoff determination, and
       comparative ROC analysis. Essential for biomarker validation, diagnostic
       test evaluation, and clinical decision support in medical research.
@@ -258,12 +258,12 @@ analyses:
     menuSubtitle: Advanced ROC analysis with statistical comparisons and effect sizes
     description: >
       Exploratory Receiver Operating Characteristic (ROC) curve analysis with
-      optimal cutpoint determination and optional pooling of AUC across
+      optimal cutoff determination and optional pooling of AUC across
       independent cohorts supplied via the group variable. Analyze independent
       rows or a prespecified mean or median per patient. Patient summaries
       require an ID and a consistent outcome within each patient; all
       calculations and resampling then use one summary per patient. Nominal
-      coverage is not guaranteed in small or imbalanced samples. Cutpoints
+      coverage is not guaranteed in small or imbalanced samples. Cutoffs
       selected on these data report apparent performance and require validation
       in the intended setting.
 datasets:
@@ -309,7 +309,7 @@ datasets:
     path: psychopdaROC_cardiac.omv
     description: >-
       Troponin, BNP and creatinine for ROC comparisons, empirical and
-      LOESS-smoothed cutpoints, and high-specificity partial AUC.
+      LOESS-smoothed cutoffs, and high-specificity partial AUC.
     tags:
       - ROC
   - name: Cardiac Risk Models

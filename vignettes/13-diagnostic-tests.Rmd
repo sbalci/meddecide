@@ -37,7 +37,7 @@ prevalence setting. Supplying prevalence changes PPV, NPV and the calculator’s
 F1 score. MCC and Youden’s index continue to describe the entered counts.
 The calculator omits PPV and NPV intervals at a supplied prevalence.
 
-In the original calculator, compare the two additional cut-offs. These are
+In the original calculator, compare the two additional cutoffs. These are
 descriptive scenarios. A paired comparison requires the joint results.
 Under **Observed and projected workload**, inspect 1,000 people at prevalences
 0.0001, 0.001 and 0.01. Fractional expected counts are possible because

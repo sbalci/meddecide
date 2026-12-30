@@ -23,8 +23,8 @@ library(meddecide)
 | How do observed combinations perform? | `decisioncombine` | Uses observed paired patterns, rather than multiplying marginal accuracies. Single-test rows use cases complete across selected tests. |
 | Do tests differ on the same patients? | `decisioncompare` | Paired comparisons use the relevant complete pairs; per-test estimates can have different denominators. Independent rows are required. |
 | What can imperfect tests tell us without a reference? | `nogoldstandard` | Latent methods require at least three tests; self-built reference rules describe agreement rather than diagnostic accuracy. |
-| Which marker discriminates and at which cutpoint? | `enhancedROC` | AUC does not measure calibration; selected cutpoints have apparent performance. Frozen-model validation needs a locked model and appropriate validation data. |
-| How do ROC markers or cutpoint methods compare? | `psychopdaROC` | Fix outcome coding and direction; patient summaries require a consistent outcome within patient. Cohort AUC pooling requires independent cohorts in `subGroup` (supply `patientID` to check overlap); NRI/IDI based on probabilities require appropriate probability inputs. |
+| Which marker discriminates and at which cutoff? | `enhancedROC` | AUC does not measure calibration; selected cutoffs have apparent performance. Frozen-model validation needs a locked model and appropriate validation data. |
+| How do ROC markers or cutoff methods compare? | `psychopdaROC` | Fix outcome coding and direction; patient summaries require a consistent outcome within patient. Cohort AUC pooling requires independent cohorts in `subGroup` (supply `patientID` to check overlap); NRI/IDI based on probabilities require appropriate probability inputs. |
 | Does a risk-based action improve net benefit? | `decisioncurve` | Supply risks on a 0–1 scale for a defined binary outcome and horizon. This analysis does not handle censoring. |
 | How can predictors be combined? | `lassologistic` | Penalized coefficients have no conventional coefficient p-values here. Penalty selection by CV and performance validation are separate steps. |
 | How reproducible are ratings? | `agreement` | Choose categorical, ordinal or continuous methods to match the scale and study design. Agreement with a rater does not establish accuracy against disease. |
@@ -94,7 +94,7 @@ clinical acceptance thresholds. Check uncertainty, direction, calibration and
 the consequences of errors. Youden's index weights sensitivity and specificity
 equally and does not incorporate prevalence or clinical costs.
 
-Optimizing a cutpoint and reporting its sensitivity on the same data is
+Optimizing a cutoff and reporting its sensitivity on the same data is
 development. Bootstrap intervals around apparent performance do not automatically
 remove selection optimism. Lock the model, preprocessing, outcome definition,
 prediction horizon and threshold before independent validation.

@@ -106,7 +106,7 @@ res$coef_plot
 `scoringSystem = TRUE` converts penalized log-odds coefficients into rounded
 integer points (`scoringMethod = "maxscaled"` by default; `"beta10"`,
 `"smallest"` [Schneeweiss smallest-contribution units], or `"compare"` are also available).
-Continuous predictors are binarized at their sample median (or manual cutpoints
+Continuous predictors are binarized at their sample median (or manual cutoffs
 via `scoreCutMethod = "manual"`).
 
 ```{r lasso-score}

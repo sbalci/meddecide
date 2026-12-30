@@ -40,7 +40,7 @@ r <- kappaSizeFixedN(
   raters = "2", alpha = 0.05, n = 100,
   showExplanations = TRUE
 )
-r$text1
+r$resultTable
 ```
 
 `kappa0` is the agreement anticipated in the study. In `kappaSizePower()`, the
@@ -75,7 +75,7 @@ multi <- kappaSizeFixedN(
   outcome = "3", kappa0 = 0.70, props = "0.50, 0.30, 0.20",
   raters = "3", alpha = 0.05, n = 200
 )
-multi$text1
+multi$resultTable
 ```
 
 ## Model and inference

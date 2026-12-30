@@ -26,7 +26,7 @@ runnable code, see [Using meddecide in R](16-use-in-r.html).
 
 Core areas illustrated below:
 
-- **ROC Analysis**: Receiver Operating Characteristic curve analysis with optimal cutpoint determination
+- **ROC Analysis**: Receiver Operating Characteristic curve analysis with optimal cutoff determination
 - **Diagnostic Test Evaluation**: Sensitivity, specificity, predictive values, and likelihood ratios
 - **Interrater Reliability**: Cohen's kappa and Fleiss' kappa for agreement analysis
 - **Power Analysis**: Sample size calculations for kappa statistics
@@ -37,7 +37,7 @@ Core areas illustrated below:
 
 ### Introduction
 
-ROC (Receiver Operating Characteristic) analysis is fundamental in evaluating diagnostic tests. The `psychopdaROC` function provides comprehensive ROC analysis with multiple methods for determining optimal cutpoints.
+ROC (Receiver Operating Characteristic) analysis is fundamental in evaluating diagnostic tests. The `psychopdaROC` function provides comprehensive ROC analysis with multiple methods for determining optimal cutoffs.
 
 ### Basic Usage
 
@@ -67,7 +67,7 @@ for a runnable example.
 
 ### Understanding ROC Curves
 
-An ROC curve plots sensitivity (true positive rate) against 1-specificity (false positive rate) across all possible cutpoints. The area under the curve (AUC) summarizes rank discrimination. The following
+An ROC curve plots sensitivity (true positive rate) against 1-specificity (false positive rate) across all possible cutoffs. The area under the curve (AUC) summarizes rank discrimination. The following
 labels are informal conventions, not clinical acceptance thresholds:
 
 - AUC = 0.50: No discrimination (diagonal line)
@@ -76,9 +76,9 @@ labels are informal conventions, not clinical acceptance thresholds:
 - AUC 0.80 to < 0.90: Excellent discrimination
 - AUC >= 0.90: Outstanding discrimination
 
-### Optimal Cutpoint Methods
+### Optimal Cutoff Methods
 
-The package offers several methods to determine optimal cutpoints:
+The package offers several methods to determine optimal cutoffs:
 
 ```r
 # Method 1: Maximize Youden's Index (default)
@@ -191,7 +191,7 @@ roc_publication <- psychopdaROC(
   plotROC = TRUE,
   combinePlots = TRUE,
   cleanPlot = TRUE,           # Clean plot for publications
-  showOptimalPoint = TRUE,    # Mark optimal cutpoint
+  showOptimalPoint = TRUE,    # Mark optimal cutoff
   legendPosition = "bottom"
 )
 
@@ -562,9 +562,9 @@ feasibility <- kappaSizeFixedN(
 
 ### 1. ROC Analysis
 - Always verify positive class specification
-- Consider clinical costs when choosing cutpoints
+- Consider clinical costs when choosing cutoffs
 - Use bootstrap CIs for small samples
-- Report both sensitivity and specificity at chosen cutpoint
+- Report both sensitivity and specificity at chosen cutoff
 
 ### 2. Diagnostic Test Evaluation
 - Account for spectrum bias in study design

@@ -1,3 +1,60 @@
+# meddecide 1.2.3 (2026-12-27)
+
+## Changes that can affect saved work or scripts
+
+- **Medical Decision** and **Medical Decision Comparison**: Cohort role,
+  Sampling design and Threshold source are now menus with the choices Clinical
+  ROC already used, plus "Not specified". Text typed into these boxes in an
+  earlier version is read as "Not specified". If the validation context table
+  is on, a notice shows the old text so that you can choose the matching
+  entry. In R, any value outside the new choices is an error.
+- The same two analyses no longer have Model version, Comparator description
+  and Target definition. They were printed back unchanged and used in no
+  calculation. Use **Add Note** on a result for such text. In R, remove the
+  arguments `modelVersion`, `referenceDescription` and `targetDefinition`. The
+  `validationContext` table now has 5 rows and `referenceDefinition` has 4.
+- **Advanced ROC Analysis**: the printed text "DeLong Test Details" is gone,
+  and with it the R result `delongTest`. Its contents are in three tables:
+  `delongAUCTable`, `delongOverallTable` and `delongComparisonTable`, which now
+  has the correlation of the two AUCs.
+- **Kappa planners**: the answer is a table (`resultTable`). In the power
+  planner, the kappaSize package's own English printout appears only with the
+  new option Show summary, as in the other two planners.
+- Tables with one row per variable, rater, pair or cutoff now show every row
+  from the start. One that cannot be computed stays in the table, blank, with
+  a footnote giving the reason. Scripts that count rows will see more of them.
+
+## Improvements
+
+- A setting that fails validation no longer empties the results first. The
+  last valid results stay on screen, greyed, below the error message.
+- Medical Decision Comparison says what is wrong and where to correct it
+  instead of "Validation failed".
+- Clinical ROC greys out each control while nothing reads it. The settings of
+  Class imbalance detection act only while it is on.
+- Notes, warnings and the message that results come from a previous run are
+  native jamovi notices, each said once. The coloured boxes are gone.
+- Every table has a title. Output says "cutoff" throughout, no longer also
+  "cutpoint", "cut-off" and "cut-point". The two confidence levels in
+  Agreement state that they are proportions, for example 0.95.
+- Sentences are translated whole. The Turkish translation covers all new and
+  reworded text.
+- Analysis Without Gold Standard clears old estimates when the selection
+  becomes incomplete.
+- Exported R syntax from Decision Combination, the fixed-sample kappa planner
+  and Analysis Without Gold Standard leaves out settings that the analysis
+  does not know.
+
+No calculation changed in this version.
+
+# meddecide 1.2.2 (2026-12-27)
+
+- No change to the analyses. Only version numbers and dates were updated.
+
+# meddecide 1.2.1 (2026-12-27)
+
+- No change to the analyses. Only version numbers and dates were updated.
+
 # meddecide 1.2.0 (2026-12-23)
 
 ## Corrections to validation, comparisons and study planning

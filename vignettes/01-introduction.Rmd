@@ -13,7 +13,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 
 **meddecide** is a jamovi module, and an R package, for the statistics of
 medical decisions in pathology and clinical research: how well raters agree,
-how accurate a diagnostic test is, where to put a cut-off, how two tests combine,
+how accurate a diagnostic test is, where to put a cutoff, how two tests combine,
 whether a prediction model is clinically useful, and how many cases an agreement
 study needs.
 
@@ -83,7 +83,7 @@ library(meddecide)
 - No reference standard: [Analysis Without a Gold Standard](12-nogoldstandard.html).
 - Clinical utility of risk models:
   [Decision Curve Analysis](18-decision-curve-analysis.html).
-- Cut-offs and AUC: [ROC Curve Analysis](03-roc-analysis.html).
+- Cutoffs and AUC: [ROC Curve Analysis](03-roc-analysis.html).
 - Regularized clinical prediction models:
   [LASSO Logistic Regression](19-lasso-logistic.html).
 - Planning an agreement study: the three kappa sample-size articles.

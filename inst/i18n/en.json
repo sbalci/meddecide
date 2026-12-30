@@ -14,7 +14,7 @@
             "-LR": [
                 ""
             ],
-            "'{var}' was analyzed with only {pos} positive and {neg} negative case(s). Below about 10 per class the AUC, its confidence interval and the selected cutpoint are unstable; treat these results as exploratory.": [
+            "'{var}' was analyzed with only {pos} positive and {neg} negative case(s). Below about 10 per class the AUC, its confidence interval and the selected cutoff are unstable; treat these results as exploratory.": [
                 ""
             ],
             "'Treat All' assumes all patients receive the intervention; 'Treat None' assumes no intervention.": [
@@ -101,7 +101,7 @@
             "{a} vs {b}": [
                 ""
             ],
-            "{better} has both higher sensitivity and higher specificity than {worse}. Moving a single threshold on the same patients trades one for the other, so these rows describe different tests or cohorts, not cut-offs of one marker.": [
+            "{better} has both higher sensitivity and higher specificity than {worse}. Moving a single threshold on the same patients trades one for the other, so these rows describe different tests or cohorts, not cutoffs of one marker.": [
                 ""
             ],
             "{comparison} could not be tested: no case has a determinate result for both tests and the reference standard, or the paired table was empty. This pair has no row in the McNemar table, and it was excluded from the multiplicity correction so that the remaining comparisons are not over-corrected.": [
@@ -113,7 +113,7 @@
             "{ctx} resulted in a non-finite probability.": [
                 ""
             ],
-            "{cutoff} has the highest Youden's J, {margin} above current; its Youden's J interval overlaps the current cut-off's, so these separate intervals do not show a difference.": [
+            "{cutoff} has the highest Youden's J, {margin} above current; its Youden's J interval overlaps the current cutoff's, so these separate intervals do not show a difference.": [
                 ""
             ],
             "{cutoff} has the highest Youden's J, {margin} above current; paired uncertainty cannot be assessed from these summary counts.": [
@@ -935,7 +935,7 @@
             "{tag1}Concern:{tag2} Trainee may systematically underdiagnose severe disease": [
                 ""
             ],
-            "{tag1}Conclusion:{tag2} A non-significant test is not an equivalence test, so this does not establish that the clones may be used in place of one another. That would need an equivalence design with a prespecified margin - concordance at the TPS cutpoints that change category - and adequate power": [
+            "{tag1}Conclusion:{tag2} A non-significant test is not an equivalence test, so this does not establish that the clones may be used in place of one another. That would need an equivalence design with a prespecified margin - concordance at the TPS cutoffs that change category - and adequate power": [
                 ""
             ],
             "{tag1}Confidence intervals:{tag2} Calculated using Fisher's Z-transformation": [
@@ -2789,7 +2789,7 @@
             "%1$s cutoffs for %2$s are equally close to the top-left corner of the ROC curve: %3$s. By this module's convention the smallest of them is reported (cutoff %4$s); the others are equally good by this criterion.": [
                 ""
             ],
-            "%1$s cutoffs for %2$s reach the same highest Youden index (%3$s): %4$s. By this module's convention the one closest to the top-left corner of the ROC curve is reported (cutoff %5$s), and the smallest cutoff if that still ties; the others are equally good by the Youden criterion.": [
+            "%1$s cutoffs for %2$s reach the same highest value of Youden's index (%3$s): %4$s. By this module's convention the one closest to the top-left corner of the ROC curve is reported (cutoff %5$s), and the smallest cutoff if that still ties; the others are equally good by the Youden criterion.": [
                 ""
             ],
             "%1$s denotes %2$s = %3$s": [
@@ -2960,7 +2960,7 @@
             "%s had the highest observed balanced accuracy; this descriptive ranking was not tested as a superiority claim and is not a clinical recommendation.": [
                 ""
             ],
-            "%s has low discriminatory power (sensitivity plus specificity below 1.1, i.e. a Youden index below 0.1). Check its likelihood ratios in the Test Parameters table: an operating point close to the chance diagonal can still give an informative LR+ or LR- when sensitivity and specificity are very unequal.": [
+            "%s has low discriminatory power (sensitivity plus specificity below 1.1, i.e. Youden's index below 0.1). Check its likelihood ratios in the Test Parameters table: an operating point close to the chance diagonal can still give an informative LR+ or LR- when sensitivity and specificity are very unequal.": [
                 ""
             ],
             "%s have bivariate residuals above the descriptive threshold. This is evidence that the conditional-independence model does not reproduce those pairwise tables. The flagged pair is not necessarily the dependent pair: dependence between other tests can be absorbed into the latent classes and appear as misfit elsewhere. Because the residual is squared, it does not show the direction or cause of the dependence and cannot determine whether fitted response probabilities are biased upward or downward. Do not interpret the latent-class parameters as diagnostic accuracy without a dependence-sensitive model or a study-specific sensitivity analysis.": [
@@ -4502,6 +4502,9 @@
             "Adds percentile confidence intervals to the frozen-model metrics, resampling whole patients when a patient identifier is given (jointly across models, within sites). Without it the report shows point estimates only.": [
                 ""
             ],
+            "Adds the kappaSize package's own printed output, which is in English only.": [
+                ""
+            ],
             "Adds the kappaSize package's own printed summary, with a note on why its bound can differ from the one reported here.": [
                 ""
             ],
@@ -4532,7 +4535,7 @@
             "Advanced Agreement Analyses": [
                 ""
             ],
-            "Advanced Cutpoint Settings": [
+            "Advanced Cutoff Settings": [
                 ""
             ],
             "Advanced Diagnostic Metrics": [
@@ -4745,7 +4748,7 @@
             "All counts are zero": [
                 ""
             ],
-            "All four frequencies for cut-off \"{cutoff}\" are zero.": [
+            "All four frequencies for cutoff \"{cutoff}\" are zero.": [
                 ""
             ],
             "All input vectors must have the same length": [
@@ -4757,10 +4760,10 @@
             "All metrics scaled 0-100%; LR scaling is illustrative only, not clinical guidance": [
                 ""
             ],
-            "All observed cutpoints": [
+            "All Observed Cutoffs": [
                 ""
             ],
-            "All Observed Cutpoints": [
+            "All observed cutoffs": [
                 ""
             ],
             "All Pairwise Comparisons": [
@@ -4808,10 +4811,10 @@
             "All three methods are shown for comparison; Points (Selected), the score performance and the lookup table use Max-scaled": [
                 ""
             ],
-            "All tied cutpoints": [
+            "All tied cutoffs": [
                 ""
             ],
-            "All values for cut-off \"{cutoff}\" must be non-negative finite numbers (TP={tp}, FP={fp}, TN={tn}, FN={fn}).": [
+            "All values for cutoff \"{cutoff}\" must be non-negative finite numbers (TP={tp}, FP={fp}, TN={tn}, FN={fn}).": [
                 ""
             ],
             "All-category estimates": [
@@ -5339,13 +5342,13 @@
             "At the computed sample size the goodness-of-fit cells (all raters agreeing on one category, or the single pooled cell for any disagreement) are too sparse at the confidence limit where they are thinnest: the smallest expected count is {min}, and the number of cells below 5 is {below} of {total}. The calculation rests on a large-sample chi-square approximation, so the required n is less dependable here.": [
                 ""
             ],
-            "At the cutoff closest to the top-left corner of the ROC curve, %1$s, sensitivity was %2$.1f%% and specificity %3$.1f%% (Youden index %4$.3f).": [
+            "At the cutoff closest to the top-left corner of the ROC curve, %1$s, sensitivity was %2$.1f%% and specificity %3$.1f%% (Youden's index %4$.3f).": [
                 ""
             ],
-            "At the cutoff that maximized the Youden index, %1$s, sensitivity was %2$.1f%% and specificity %3$.1f%% (Youden index %4$.3f).": [
+            "At the cutoff that maximized Youden's index, %1$s, sensitivity was %2$.1f%% and specificity %3$.1f%% (Youden's index %4$.3f).": [
                 ""
             ],
-            "At the cutoff with the highest Youden index among those meeting the minimum sensitivity and specificity set for this analysis, %1$s, sensitivity was %2$.1f%% and specificity %3$.1f%% (Youden index %4$.3f).": [
+            "At the cutoff with the highest value of Youden's index among those meeting the minimum sensitivity and specificity set for this analysis, %1$s, sensitivity was %2$.1f%% and specificity %3$.1f%% (Youden's index %4$.3f).": [
                 ""
             ],
             "At the disease prevalence observed in this sample, %1$s positive predictive value, %2$s negative predictive value, and %3$s overall accuracy were observed; predictive values and accuracy change with prevalence and would need to be recomputed for a population with a different disease rate.": [
@@ -5495,6 +5498,9 @@
             "AUC-PR uses interpolation linear in true- and false-positive counts (Davis & Goadrich 2006; Keilwagen et al. 2014), matching Clinical ROC Analysis. Tied scores enter together. The precision-recall step plot instead shows average precision. A constant marker has both areas equal to the sample prevalence.": [
                 ""
             ],
+            "AUCs and DeLong standard errors (SE) use only the observations complete for every compared test, so they can differ from the AUC summary table, which uses each test's own complete observations.": [
+                ""
+            ],
             "Auto (determine automatically)": [
                 ""
             ],
@@ -5612,13 +5618,13 @@
             "Balanced approach for diagnostic test validation": [
                 ""
             ],
-            "Bands used: Absolute = 100%%; High >= %1$.0f%%; Low >= %2$.0f%%; Poor below that. Tertiles give only two cut-points, so the Moderate band is empty by construction and every case falls into Absolute, High, Low or Poor. The two cut-points are the tertiles of the agreement percentages of the cases that are not unanimous, so they move with the data.": [
+            "Bands used: Absolute = 100%%; High >= %1$.0f%%; Low >= %2$.0f%%; Poor below that. Tertiles give only two cutoffs, so the Moderate band is empty by construction and every case falls into Absolute, High, Low or Poor. The two cutoffs are the tertiles of the agreement percentages of the cases that are not unanimous, so they move with the data.": [
                 ""
             ],
             "Bands used: Absolute = 100%%; High >= %1$.0f%%; Moderate >= %2$.0f%% (the midpoint of the High and Low thresholds, which is not itself an option); Low >= %3$.0f%%; Poor below that.": [
                 ""
             ],
-            "Bands used: Absolute = 100%%; High >= %1$.0f%%; Moderate >= %2$.0f%%; Low >= %3$.0f%%; Poor below that. The three cut-points are the quartiles of the agreement percentages of the cases that are not unanimous, so they move with the data.": [
+            "Bands used: Absolute = 100%%; High >= %1$.0f%%; Moderate >= %2$.0f%%; Low >= %3$.0f%%; Poor below that. The three cutoffs are the quartiles of the agreement percentages of the cases that are not unanimous, so they move with the data.": [
                 ""
             ],
             "Bar chart": [
@@ -5655,9 +5661,6 @@
                 ""
             ],
             "Basic ROC Analysis": [
-                ""
-            ],
-            "Bayesian ROC analysis for '{var}' failed ({msg}), so it has no row in the Bayesian table.": [
                 ""
             ],
             "BCa (bias-corrected and accelerated)": [
@@ -5786,6 +5789,9 @@
             "Binary Outcome": [
                 ""
             ],
+            "Binary outcome": [
+                ""
+            ],
             "Binary ROC tables need a positive class": [
                 ""
             ],
@@ -5852,7 +5858,7 @@
             "Blue-Red Diverging": [
                 ""
             ],
-            "Blue-White-Red": [
+            "Blue-white-red": [
                 ""
             ],
             "Bonferroni": [
@@ -5886,9 +5892,6 @@
                 ""
             ],
             "Bootstrap CI Failed: %s": [
-                ""
-            ],
-            "Bootstrap CI for {param} of '{var}' could not be added to the table ({msg}).": [
                 ""
             ],
             "Bootstrap CI for partial AUC": [
@@ -5990,7 +5993,7 @@
             "Bootstrap replications": [
                 ""
             ],
-            "Bootstrap resamples averaged for the cutpoint": [
+            "Bootstrap resamples averaged for the cutoff": [
                 ""
             ],
             "Bootstrap ROC analysis (with optional prior)": [
@@ -6149,7 +6152,7 @@
             "Calculate partial AUC for specific sensitivity/specificity ranges": [
                 ""
             ],
-            "Calculate the ROC convex hull (operating points reachable by randomly mixing two cut-offs; in-sample, so optimistic)": [
+            "Calculate the ROC convex hull (operating points reachable by randomly mixing two cutoffs; in-sample, so optimistic)": [
                 ""
             ],
             "Calculates required number of subjects for a prospective interrater agreement study.": [
@@ -6425,6 +6428,9 @@
             "Category frequencies, scale use patterns": [
                 ""
             ],
+            "Category proportions": [
+                ""
+            ],
             "Category-Specific Agreement": [
                 ""
             ],
@@ -6494,13 +6500,16 @@
             "Check Classification Direction. Unselected outcome levels and missing outcomes are excluded and counted.": [
                 ""
             ],
+            "Check Positive class (is {level} the level that means the condition is present?), then Direction, before quoting any cutoff from this analysis.": [
+                ""
+            ],
             "Check that \"Positive Outcome\" is the level the model predicts and that the column is not one minus the risk.": [
                 ""
             ],
-            "Check that the level selected under Test positive level is the one you meant: this analysis has no numeric cut-point, it simply treats that level as a positive result.": [
+            "Check that the level selected under Test positive level is the one you meant: this analysis has no numeric cutoff, it simply treats that level as a positive result.": [
                 ""
             ],
-            "Check that the level you chose under Test positive level is the one you meant: this analysis has no numeric cutpoint, it simply treats that level as a positive result, so swapping the test positive and test negative levels exchanges true positives with false negatives, and false positives with true negatives": [
+            "Check that the level you chose under Test positive level is the one you meant: this analysis has no numeric cutoff, it simply treats that level as a positive result, so swapping the test positive and test negative levels exchanges true positives with false negatives, and false positives with true negatives": [
                 ""
             ],
             "Check the confidence intervals: sensitivity rests on the diseased cases only and specificity on the disease-free cases only, so either can be imprecise even when the total looks adequate (Buderer 1996).": [
@@ -6566,9 +6575,6 @@
             "Choose distinct model names.": [
                 ""
             ],
-            "Choose distinct observed levels in Positive Class and Negative Class.": [
-                ""
-            ],
             "Choose distinct observed levels in Positive Class and Negative Class. Nothing is computed until both are selected; levels are never chosen from their order.": [
                 ""
             ],
@@ -6612,9 +6618,6 @@
                 ""
             ],
             "Choose the outcome level that represents the condition of interest.": [
-                ""
-            ],
-            "Choose the positive and negative classes. Nothing is computed until both are selected. Other outcome levels and missing outcomes will be excluded.": [
                 ""
             ],
             "Choose the positive class": [
@@ -6935,7 +6938,7 @@
             "Clinical Pathology Use Cases": [
                 ""
             ],
-            "Clinical preset in force: %s (it turns Youden optimization on and may replace the minimum sensitivity and specificity).": [
+            "Clinical preset in force: %s (it turns Youden's index optimization on and may replace the minimum sensitivity and specificity).": [
                 ""
             ],
             "Clinical Preset Overrode Your Settings": [
@@ -6944,7 +6947,7 @@
             "Clinical presets": [
                 ""
             ],
-            "Clinical presets change only how the optimal cutoff is searched for: each turns Youden index optimization on and sets the minimum sensitivity and specificity.": [
+            "Clinical presets change only how the optimal cutoff is searched for: each turns Youden's index optimization on and sets the minimum sensitivity and specificity.": [
                 ""
             ],
             "Clinical range highlight": [
@@ -6956,9 +6959,6 @@
             "Clinical Report Sentences": [
                 ""
             ],
-            "Clinical Report Sentences Not Generated": [
-                ""
-            ],
             "Clinical Report Withheld": [
                 ""
             ],
@@ -6968,7 +6968,7 @@
             "Clinical ROC Analysis Results": [
                 ""
             ],
-            "Clinical ROC analysis toolkit for comprehensive diagnostic performance evaluation. Includes ROC curve analysis, Youden Index optimization, sensitivity/specificity analysis, optimal cutoff determination, and comparative ROC analysis. Essential for biomarker validation, diagnostic test evaluation, and clinical decision support in medical research.": [
+            "Clinical ROC analysis toolkit for comprehensive diagnostic performance evaluation. Includes ROC curve analysis, Youden's index optimization, sensitivity/specificity analysis, optimal cutoff determination, and comparative ROC analysis. Essential for biomarker validation, diagnostic test evaluation, and clinical decision support in medical research.": [
                 ""
             ],
             "Clinical ROC analysis with diagnostic metrics and optimal cutoffs": [
@@ -7014,9 +7014,6 @@
                 ""
             ],
             "Clinical utility analysis": [
-                ""
-            ],
-            "Clinical utility analysis for '{var}' failed ({msg}), so it has no row in the Clinical Utility table.": [
                 ""
             ],
             "Clinical Utility Curve": [
@@ -7184,7 +7181,10 @@
             "Cohen's Kappa": [
                 ""
             ],
-            "Cohen's Kappa (2 raters)": [
+            "Cohen's kappa": [
+                ""
+            ],
+            "Cohen's kappa (2 raters)": [
                 ""
             ],
             "Cohen's kappa intervals use the non-null asymptotic standard error from vcd::Kappa, on the scale set by the kappa CI method option; where that standard error is unavailable no interval is shown and a note says so. The pooled Fleiss' kappa row carries no interval": [
@@ -7334,9 +7334,6 @@
             "Comparator Agreement (Radar)": [
                 ""
             ],
-            "Comparator description": [
-                ""
-            ],
             "Comparator Interpretation": [
                 ""
             ],
@@ -7352,7 +7349,7 @@
             "Compare classifier performance": [
                 ""
             ],
-            "Compare diagnostic markers and select cutpoints for explicitly selected positive and negative classes.": [
+            "Compare diagnostic markers and select cutoffs for explicitly selected positive and negative classes.": [
                 ""
             ],
             "Compare Medical Decision Tests": [
@@ -7697,10 +7694,10 @@
             "Confidence level": [
                 ""
             ],
-            "Confidence level for AUC confidence intervals": [
+            "Confidence level (proportion, 0.80 to 0.99)": [
                 ""
             ],
-            "Confidence level for CIs": [
+            "Confidence level for AUC confidence intervals": [
                 ""
             ],
             "Confidence limits are case-resampling percentile bootstrap intervals obtained by refitting the selected method.": [
@@ -7958,7 +7955,10 @@
             "Copy-ready Methods and Results sentences built from these results. Check them against the tables before pasting them into a report.": [
                 ""
             ],
-            "Copy-ready report sentences were not generated because %1$s. Check Positive class (is %2$s the level that means the condition is present?), then Direction, before quoting any cutoff from this analysis.": [
+            "Copy-ready report sentences were not generated because no usable cutoff exists: Youden's index is zero or less at every threshold.": [
+                ""
+            ],
+            "Copy-ready report sentences were not generated because the best AUC is {auc}, below 0.5: Positive class may name the wrong level, Direction may not match the marker, or the marker may not discriminate at all.": [
                 ""
             ],
             "Copy-ready results paragraph": [
@@ -8001,6 +8001,9 @@
                 ""
             ],
             "Correlation distance removes systematic offsets, so raters who rank the cases the same way are grouped together however far apart their readings are. Here {high} and {low} share a cluster although {high} reads on average {diff} units higher than {low}, which is {sds} times the pooled standard deviation of all ratings. The Concordance (1 - Lin's CCC) metric, which is the default, groups raters only when their readings are interchangeable.": [
+                ""
+            ],
+            "Correlation of AUCs": [
                 ""
             ],
             "Correlation vs. Agreement": [
@@ -8069,7 +8072,7 @@
             "Coverage %": [
                 ""
             ],
-            "Coverage for limits of agreement": [
+            "Coverage for limits of agreement (proportion, 0.50 to 0.99)": [
                 ""
             ],
             "Coverage for limits of agreement must be a finite proportion from 0.50 to 0.99 (enter 0.95 for 95%).": [
@@ -8123,9 +8126,6 @@
             "Cross-validated lambda selection": [
                 ""
             ],
-            "Cross-Validation": [
-                ""
-            ],
             "Cross-validation": [
                 ""
             ],
@@ -8159,7 +8159,7 @@
             "Current (reference)": [
                 ""
             ],
-            "Current cut-off has the highest Youden's J ({youden}).": [
+            "Current cutoff has the highest Youden's J ({youden}).": [
                 ""
             ],
             "Current n=%1$d provides %2$.1f%% power at an AUC distance from 0.5 of %3$s.": [
@@ -8210,46 +8210,16 @@
             "Cut point for continuous predictors": [
                 ""
             ],
-            "Cut score is required when using manual cutpoint method.": [
-                ""
-            ],
             "Cut score must be a valid finite number.": [
                 ""
             ],
-            "Cut-off": [
-                ""
-            ],
-            "Cut-off \"{cutoff}\" has no reference-negative observations, so specificity is undefined.": [
-                ""
-            ],
-            "Cut-off \"{cutoff}\" has no reference-positive observations, so sensitivity is undefined.": [
-                ""
-            ],
-            "Cut-off Comparison": [
-                ""
-            ],
-            "Cut-off intervals omitted for fractional counts": [
-                ""
-            ],
-            "Cut-off Scenario": [
-                ""
-            ],
-            "Cut-off scenario 1 name": [
-                ""
-            ],
-            "Cut-off scenario 2 name": [
-                ""
-            ],
-            "Cut-off validation failed": [
-                ""
-            ],
-            "Cut-offs are compared on point estimates; no paired test of the difference is performed. The intervals referred to above are Agresti-Caffo 95% intervals for each scenario's Youden's J, computed separately. For thresholds applied to the same patients, non-overlap is a conservative signal of a difference, and overlap does not show that there is none. Like every interval here, they treat each count as one independent patient and can be too narrow when a patient contributes several slides, blocks or lesions.": [
-                ""
-            ],
-            "Cut-offs describe different cohorts": [
-                ""
-            ],
             "Cutoff": [
+                ""
+            ],
+            "Cutoff \"{cutoff}\" has no reference-negative observations, so specificity is undefined.": [
+                ""
+            ],
+            "Cutoff \"{cutoff}\" has no reference-positive observations, so sensitivity is undefined.": [
                 ""
             ],
             "Cutoff Analysis Plot": [
@@ -8261,43 +8231,64 @@
             "Cutoff analysis table": [
                 ""
             ],
+            "Cutoff caveat": [
+                ""
+            ],
+            "Cutoff Comparison": [
+                ""
+            ],
             "Cutoff Constrained by Your Thresholds: %s": [
+                ""
+            ],
+            "Cutoff intervals omitted for fractional counts": [
+                ""
+            ],
+            "Cutoff method": [
+                ""
+            ],
+            "Cutoff Optimization": [
                 ""
             ],
             "Cutoff points": [
                 ""
             ],
+            "Cutoff Scenario": [
+                ""
+            ],
+            "Cutoff scenario 1 name": [
+                ""
+            ],
+            "Cutoff scenario 2 name": [
+                ""
+            ],
             "Cutoff Type": [
+                ""
+            ],
+            "Cutoff validation failed": [
+                ""
+            ],
+            "Cutoffs are compared on point estimates; no paired test of the difference is performed. The intervals referred to above are Agresti-Caffo 95% intervals for each scenario's Youden's J, computed separately. For thresholds applied to the same patients, non-overlap is a conservative signal of a difference, and overlap does not show that there is none. Like every interval here, they treat each count as one independent patient and can be too narrow when a patient contributes several slides, blocks or lesions.": [
+                ""
+            ],
+            "Cutoffs describe different cohorts": [
                 ""
             ],
             "Cutoffs lie midway between adjacent observed values, so a reported cutoff need not occur in the data.": [
                 ""
             ],
-            "Cutoffs maximize the Youden index, J = sensitivity + specificity - 1 (Youden, 1950), over the thresholds midway between adjacent observed values: the empirical estimator of the Youden-optimal cutoff (Fluss et al., 2005). A patient is test-positive at or above the cutoff (at or below it when lower values are positive).": [
+            "Cutoffs maximize Youden's index, J = sensitivity + specificity - 1 (Youden, 1950), over the thresholds midway between adjacent observed values: the empirical estimator of the Youden-optimal cutoff (Fluss et al., 2005). A patient is test-positive at or above the cutoff (at or below it when lower values are positive).": [
                 ""
             ],
-            "Cutoffs minimize the squared distance to the top-left corner of the ROC plot, (1 - sensitivity)^2 + (1 - specificity)^2, over the thresholds midway between adjacent observed values (Perkins & Schisterman, 2006); Youden optimization was switched off. A patient is test-positive at or above the cutoff (at or below it when lower values are positive).": [
+            "Cutoffs minimize the squared distance to the top-left corner of the ROC plot, (1 - sensitivity)^2 + (1 - specificity)^2, over the thresholds midway between adjacent observed values (Perkins & Schisterman, 2006); Youden's index optimization was switched off. A patient is test-positive at or above the cutoff (at or below it when lower values are positive).": [
                 ""
             ],
-            "Cutpoint": [
+            "Cutoffs selected on these data require external validation before clinical use.": [
                 ""
             ],
-            "Cutpoint caveat": [
+            "cutpointr could not analyze %1$s (%2$s). A built-in Youden's index search was used instead, so the selected cutoff method, metric and tolerance were not applied to that marker.": [
                 ""
             ],
-            "Cutpoint method": [
-                ""
-            ],
-            "Cutpoint Optimization": [
-                ""
-            ],
-            "cutpointr could not analyze %1$s (%2$s). A built-in Youden-index search was used instead, so the selected cutpoint method, metric and tolerance were not applied to that marker.": [
-                ""
-            ],
-            "cutpointr could not run for this marker, so the cutpoint was chosen by a built-in Youden-index search on these same data instead of the selected cutpoint method. The sensitivity, specificity and other metrics reported at that cutpoint are therefore optimistically biased and will typically be lower in a new sample; the bias grows as the sample gets smaller and as more candidate cutpoints are searched. Use bootstrap or split-sample validation before quoting these figures.": [
-                ""
-            ],
-            "Cutpoints selected on these data require external validation before clinical use.": [
+            "cutpointr could not run for this marker, so the cutoff was chosen by a built-in Youden's index search on these same data instead of the selected cutoff method. The sensitivity, specificity and other metrics reported at that cutoff are therefore optimistically biased and will typically be lower in a new sample; the bias grows as the sample gets smaller and as more candidate cutoffs are searched. Use bootstrap or split-sample validation before quoting these figures.": [
                 ""
             ],
             "CV folds": [
@@ -8534,10 +8525,13 @@
             "DeLong intervals could not be computed for %s. The Hanley-McNeil approximation was used instead. Its distributional assumptions may not hold, and its intervals need not be conservative. Nominal coverage is not guaranteed, especially in modest or imbalanced samples.": [
                 ""
             ],
-            "DeLong Test Details": [
+            "DeLong Test for AUC Comparison": [
                 ""
             ],
-            "DeLong Test for AUC Comparison": [
+            "DeLong Test Overall Comparison": [
+                ""
+            ],
+            "DeLong Test Paired AUCs": [
                 ""
             ],
             "DeLong Test Pairwise Comparisons": [
@@ -8612,10 +8606,10 @@
             "Descriptive comparison unavailable. At least two rows need an estimable Youden's J.": [
                 ""
             ],
-            "Descriptive name for the first illustrative cut-off scenario; not clinical guidance.": [
+            "Descriptive name for the first illustrative cutoff scenario; not clinical guidance.": [
                 ""
             ],
-            "Descriptive name for the second illustrative cut-off scenario; not clinical guidance.": [
+            "Descriptive name for the second illustrative cutoff scenario; not clinical guidance.": [
                 ""
             ],
             "Descriptive Performance Summary": [
@@ -8639,7 +8633,7 @@
             "Descriptive Youden ranking": [
                 ""
             ],
-            "Descriptively compare illustrative cut-off scenarios. These examples are not clinical guides.": [
+            "Descriptively compare illustrative cutoff scenarios. These examples are not clinical guides.": [
                 ""
             ],
             "Design": [
@@ -8720,7 +8714,7 @@
             "Determine the required sample size to estimate κ₀ = {kappa0} with confidence limits {limits} in an interobserver agreement study.": [
                 ""
             ],
-            "Determined Cutpoint": [
+            "Determined Cutoff": [
                 ""
             ],
             "Development / exploratory": [
@@ -8774,7 +8768,7 @@
             "diagnostic odds ratio": [
                 ""
             ],
-            "Diagnostic odds ratio compares the odds of a positive result between reference-positive and reference-negative groups. Its magnitude is descriptive and has no universal clinical cut-off.": [
+            "Diagnostic odds ratio compares the odds of a positive result between reference-positive and reference-negative groups. Its magnitude is descriptive and has no universal clinical cutoff.": [
                 ""
             ],
             "Diagnostic odds ratio: the odds of a positive test in patients with the disease divided by the odds of a positive test in patients without it, equal to LR+ / LR- (Glas et al. 2003).": [
@@ -8799,6 +8793,9 @@
                 ""
             ],
             "Diagnostic Statistics": [
+                ""
+            ],
+            "Diagnostic Test Performance": [
                 ""
             ],
             "Diagnostic Test Validation (Balanced)": [
@@ -8870,7 +8867,7 @@
             "Direction": [
                 ""
             ],
-            "Direction (relative to cutpoint)": [
+            "Direction (relative to cutoff)": [
                 ""
             ],
             "Direction Auto-Detected: %s": [
@@ -9233,13 +9230,13 @@
             "Each row must represent an independent observation. These confidence intervals, tests and bootstrap resamples do not account for clustering or repeated measurements. Multiple lesions, blocks, slides or visits from the same patient require a prespecified patient-level summary or a method that accounts for clustering; do not treat them as independent patients.": [
                 ""
             ],
-            "Each row uses the cases that <b>both</b> raters in that pair scored (pairwise-complete), so the Cases count can differ between rows. Rows with fewer than 10 paired observations are omitted.": [
+            "Each row uses the cases that <b>both</b> raters in that pair scored (pairwise-complete), so the Cases count can differ between rows. Rows with fewer than 10 paired observations are left blank.": [
                 ""
             ],
             "Each row uses the cases that both raters in that pair scored (pairwise-complete), so the Cases count can differ between rows.": [
                 ""
             ],
-            "Each row uses the cases that both raters in that pair scored (pairwise-complete), so the Cases count can differ between rows. %d pair(s) with fewer than 10 paired observations are omitted.": [
+            "Each row uses the cases that both raters in that pair scored (pairwise-complete), so the Cases count can differ between rows. %d pair(s) with fewer than 10 paired observations are left blank.": [
                 ""
             ],
             "Each row was analyzed as a separate, independent patient; the confidence intervals and tests assume this.": [
@@ -9300,9 +9297,6 @@
                 ""
             ],
             "Effect Size Visualization": [
-                ""
-            ],
-            "Effect sizes for '{var1}' vs '{var2}' could not be computed ({msg}), so that comparison is omitted.": [
                 ""
             ],
             "Either +": [
@@ -9381,9 +9375,6 @@
                 ""
             ],
             "Enter a finite, non-negative unit cost for each test.": [
-                ""
-            ],
-            "Enter a numeric value in the 'Manual Cut Score' field": [
                 ""
             ],
             "Enter at least one fixed score cutoff.": [
@@ -9531,9 +9522,6 @@
                 ""
             ],
             "Estimate the prevalence for that test by maximum likelihood from the same pooled cells, with kappa held at κ₀: the published procedure plugs in the overall proportion of positive ratings, which makes the test reject a true κ₀ too often with four or more raters and a rare finding.": [
-                ""
-            ],
-            "Estimated AUCs": [
                 ""
             ],
             "Estimated Class or Rule Proportion": [
@@ -9746,7 +9734,7 @@
             "Example only:": [
                 ""
             ],
-            "Examples only—not clinical guides or validated cut-off recommendations": [
+            "Examples only—not clinical guides or validated cutoff recommendations": [
                 ""
             ],
             "Excellent": [
@@ -9818,6 +9806,9 @@
             "Expected kappa (H1) must be greater than null kappa (H0).": [
                 ""
             ],
+            "Expected lower limit": [
+                ""
+            ],
             "expected misclassification cost, using the cost ratio you set for false positives against false negatives; the Optimization Metric setting is not used by this method": [
                 ""
             ],
@@ -9860,6 +9851,9 @@
             "Explanatory Variables": [
                 ""
             ],
+            "Explanatory variables": [
+                ""
+            ],
             "Explicit negative reference level": [
                 ""
             ],
@@ -9899,13 +9893,13 @@
             "Exploratory Pairwise Model Comparison": [
                 ""
             ],
-            "Exploratory Receiver Operating Characteristic (ROC) curve analysis with optimal cutpoint determination and optional pooling of AUC across independent cohorts supplied via the group variable. Analyze independent rows or a prespecified mean or median per patient. Patient summaries require an ID and a consistent outcome within each patient; all calculations and resampling then use one summary per patient. Nominal coverage is not guaranteed in small or imbalanced samples. Cutpoints selected on these data report apparent performance and require validation in the intended setting.": [
+            "Exploratory Receiver Operating Characteristic (ROC) curve analysis with optimal cutoff determination and optional pooling of AUC across independent cohorts supplied via the group variable. Analyze independent rows or a prespecified mean or median per patient. Patient summaries require an ID and a consistent outcome within each patient; all calculations and resampling then use one summary per patient. Nominal coverage is not guaranteed in small or imbalanced samples. Cutoffs selected on these data report apparent performance and require validation in the intended setting.": [
                 ""
             ],
-            "Exploratory ROC analysis: analysis units must be independent; selected cutpoints need validation. Nominal interval coverage is not guaranteed in small or imbalanced samples.": [
+            "Exploratory ROC analysis: analysis units must be independent; selected cutoffs need validation. Nominal interval coverage is not guaranteed in small or imbalanced samples.": [
                 ""
             ],
-            "Explore diagnostic methods or illustrative cut-off scenarios.": [
+            "Explore diagnostic methods or illustrative cutoff scenarios.": [
                 ""
             ],
             "Exploring agreement with the permissive rule that at least one selected test is positive.": [
@@ -10034,13 +10028,13 @@
             "Failed to create the multi-class ROC plot: %s": [
                 ""
             ],
+            "Failed to create the plot of Youden's index: %s": [
+                ""
+            ],
             "Failed to create the Precision-Recall plot: %s": [
                 ""
             ],
             "Failed to create the ROC curve plot: %s": [
-                ""
-            ],
-            "Failed to create the Youden Index plot: %s": [
                 ""
             ],
             "Failed to evaluate custom cutoffs for %1$s: %2$s": [
@@ -10178,6 +10172,12 @@
             "Fewer than 10 cases in %1$d institution(s): %2$s. A kappa from so few cases can move by a tenth or more with a single case, so compare those rows with caution.": [
                 ""
             ],
+            "Fewer than 10 paired observations for this pair of raters, so no estimate is given.": [
+                ""
+            ],
+            "Fewer than 2 cases were rated by both this rater and the reference rater, so no kappa is given.": [
+                ""
+            ],
             "Fewer than 2 institutions have any rated case once missing ratings are removed, so there is no between-institution structure to model.": [
                 ""
             ],
@@ -10229,10 +10229,10 @@
             "Final Result": [
                 ""
             ],
-            "Find a cutpoint for target sensitivity %1$.3f (%2$.1f%%), then report the achieved sensitivity and corresponding specificity.": [
+            "Find a cutoff for target sensitivity %1$.3f (%2$.1f%%), then report the achieved sensitivity and corresponding specificity.": [
                 ""
             ],
-            "Find a cutpoint for target specificity %1$.3f (%2$.1f%%), then report the achieved specificity and corresponding sensitivity.": [
+            "Find a cutoff for target specificity %1$.3f (%2$.1f%%), then report the achieved specificity and corresponding sensitivity.": [
                 ""
             ],
             "Find lower Kappa based on sample size": [
@@ -10244,10 +10244,10 @@
             "Find sample size based on power": [
                 ""
             ],
-            "Find the optimal cutoff by maximizing the Youden index (sensitivity + specificity - 1), subject to the minimum sensitivity/specificity below. When off, the cutoff closest to the top-left corner of the ROC curve is reported instead. The minimum sensitivity and specificity are used only by the Youden search; with this off they are not applied and a warning says so.": [
+            "Find the optimal cutoff by maximizing Youden's index (sensitivity + specificity - 1), subject to the minimum sensitivity/specificity below. When off, the cutoff closest to the top-left corner of the ROC curve is reported instead. The minimum sensitivity and specificity are used only by the Youden search; with this off they are not applied and a warning says so.": [
                 ""
             ],
-            "Finn (1970) proposed no interpretive bands for this coefficient himself. The 0.40, 0.60 and 0.75 cut-points follow the Cicchetti (1994) reliability convention, which was written for the ICC and for kappa rather than for Finn's coefficient; the split at 0.90 into Excellent and Outstanding is this module's own. They are not the Landis {tag1} Koch (1977) kappa bands or the Koo {tag2} Li (2016) ICC bands used elsewhere in this analysis, so the same number is described differently there.": [
+            "Finn (1970) proposed no interpretive bands for this coefficient himself. The 0.40, 0.60 and 0.75 cutoffs follow the Cicchetti (1994) reliability convention, which was written for the ICC and for kappa rather than for Finn's coefficient; the split at 0.90 into Excellent and Outstanding is this module's own. They are not the Landis {tag1} Koch (1977) kappa bands or the Koo {tag2} Li (2016) ICC bands used elsewhere in this analysis, so the same number is described differently there.": [
                 ""
             ],
             "Finn Coefficient": [
@@ -10385,7 +10385,7 @@
             "Fleiss' Kappa": [
                 ""
             ],
-            "Fleiss' Kappa (3+ raters)": [
+            "Fleiss' kappa (3+ raters)": [
                 ""
             ],
             "Fleiss' kappa not computed (weights requested)": [
@@ -10400,10 +10400,10 @@
             "FN": [
                 ""
             ],
-            "FN (cut-off 1)": [
+            "FN (cutoff 1)": [
                 ""
             ],
-            "FN (cut-off 2)": [
+            "FN (cutoff 2)": [
                 ""
             ],
             "FN (n={n})": [
@@ -10469,7 +10469,7 @@
             "For clinical decisions, weigh the clinical relevance of a cutoff as well as its statistical significance.": [
                 ""
             ],
-            "For continuous ratings iota is a variance-ratio reliability coefficient rather than a chance-corrected kappa, and it stays close to ICC(2,1), so the Interpretation label uses the Koo & Li (2016) ICC bands - the same scale as the ICC table in this analysis, so the two panels describe one reliability with one word. Iota is not an ICC and no benchmark has been published for iota itself; the bands are borrowed. They are half-open, so a value landing exactly on a cut-point takes the higher band: 0.75 reads Good.": [
+            "For continuous ratings iota is a variance-ratio reliability coefficient rather than a chance-corrected kappa, and it stays close to ICC(2,1), so the Interpretation label uses the Koo & Li (2016) ICC bands - the same scale as the ICC table in this analysis, so the two panels describe one reliability with one word. Iota is not an ICC and no benchmark has been published for iota itself; the bands are borrowed. They are half-open, so a value landing exactly on a cutoff takes the higher band: 0.75 reads Good.": [
                 ""
             ],
             "For each category C:": [
@@ -10484,7 +10484,7 @@
             "For each rating category {tag1}c{tag2}, this metric reports the mean\n                        within-case agreement rate {tag3}across raters{tag4} on the cases whose\n                        modal rating is {tag5}c{tag6}. In a 4-rater study, a case all 4 raters\n                        score the same gets agreement 1.00; a 3-1 split gets 0.75; a 2-2 split\n                        has no unique mode and is excluded.": [
                 ""
             ],
-            "For one nominal variable iota is numerically Conger's exact kappa, so the Interpretation label uses the Landis & Koch (1977) kappa bands, the same scale as the kappa tables in this analysis. The bands are half-open, so a value landing exactly on a cut-point takes the higher band: 0.20 reads Fair. The published table quotes two-decimal ranges (Fair is 0.21 to 0.40) and leaves the gap between the bands undefined, so a value on the boundary has to be assigned by convention.": [
+            "For one nominal variable iota is numerically Conger's exact kappa, so the Interpretation label uses the Landis & Koch (1977) kappa bands, the same scale as the kappa tables in this analysis. The bands are half-open, so a value landing exactly on a cutoff takes the higher band: 0.20 reads Fair. The published table quotes two-decimal ranges (Fair is 0.21 to 0.40) and leaves the gap between the bands undefined, so a value on the boundary has to be assigned by convention.": [
                 ""
             ],
             "For ordinal data, choose weighted kappa": [
@@ -10559,10 +10559,10 @@
             "FP": [
                 ""
             ],
-            "FP (cut-off 1)": [
+            "FP (cutoff 1)": [
                 ""
             ],
-            "FP (cut-off 2)": [
+            "FP (cutoff 2)": [
                 ""
             ],
             "FP (n={n})": [
@@ -11306,7 +11306,7 @@
             "If the reference standard was obtained only after a positive result on some test, or only where the tests disagreed (discrepant resolution), sensitivity and specificity can be biased, in either direction, for every test and rule in the table, and so can the predictive values of each single test and each combined rule. The predictive values of an exact result pattern (a row such as +/-) are not biased by this, provided whether a case was verified depended only on its pattern and no reference result was filled in from the tests. These data cannot tell this from results withheld because of disease status, and a correction needs the reference standard on a random sample of the cases verified less often.": [
                 ""
             ],
-            "If they were - including a cutpoint, a score, or a regression developed here - the net benefit is apparent and optimistically biased, and the model can appear to beat treat-all when it does not.": [
+            "If they were - including a cutoff, a score, or a regression developed here - the net benefit is apparent and optimistically biased, and the model can appear to beat treat-all when it does not.": [
                 ""
             ],
             "If you know which way the marker should point, set Direction explicitly; a low AUC is then a real finding rather than an artefact of the direction being fitted.": [
@@ -11324,7 +11324,7 @@
             "Illustrative context": [
                 ""
             ],
-            "Illustrative Cut-off Comparison": [
+            "Illustrative Cutoff Comparison": [
                 ""
             ],
             "Illustrative diagnostic-test validation scenario": [
@@ -11462,7 +11462,7 @@
             "Include comprehensive statistical details": [
                 ""
             ],
-            "Incomplete cut-off data": [
+            "Incomplete cutoff data": [
                 ""
             ],
             "Incomplete data; some measures are undefined": [
@@ -11513,7 +11513,7 @@
             "Index": [
                 ""
             ],
-            "indicating %1$s discrimination in this sample: the marker ranks a randomly chosen case from the positive class ahead of a randomly chosen case from the negative class about %2$.0f%% of the time (ties count one half), in the classification direction in use. AUC is a ranking property of pairs, computed over all cutpoints; it does not depend on which cutpoint was selected, and it does not describe how reliably any single cutpoint classifies an individual patient, which also depends on the cutpoint and on disease prevalence. This AUC is an in-sample estimate that has not been internally or externally validated. %3$s": [
+            "indicating %1$s discrimination in this sample: the marker ranks a randomly chosen case from the positive class ahead of a randomly chosen case from the negative class about %2$.0f%% of the time (ties count one half), in the classification direction in use. AUC is a ranking property of pairs, computed over all cutoffs; it does not depend on which cutoff was selected, and it does not describe how reliably any single cutoff classifies an individual patient, which also depends on the cutoff and on disease prevalence. This AUC is an in-sample estimate that has not been internally or externally validated. %3$s": [
                 ""
             ],
             "Individual cohort intervals in the forest plot use the logit scale to match the pooling scale, so they can differ slightly from Wald intervals in the AUC table.": [
@@ -11768,7 +11768,7 @@
             "Interpretation labels follow Koo & Li (2016): below 0.50 poor, below 0.75 moderate, below 0.90 good, and 0.90 or above excellent. This is the same ICC scale the ICC, inter/intra-rater and subgroup tables use.": [
                 ""
             ],
-            "Interpretation labels follow Landis & Koch (1977) for kappa and Koo & Li (2016) for ICC(2,1); the two scales are not interchangeable, so read the label together with the statistic named in the Statistic column. The bands are half-open, so a value landing exactly on a cut-point takes the higher band: kappa = 0.20 reads Fair and an ICC of 0.75 reads Good. The published tables quote two-decimal ranges (Fair is 0.21 to 0.40) and leave the gap between the bands undefined, so a value on the boundary has to be assigned by convention.": [
+            "Interpretation labels follow Landis & Koch (1977) for kappa and Koo & Li (2016) for ICC(2,1); the two scales are not interchangeable, so read the label together with the statistic named in the Statistic column. The bands are half-open, so a value landing exactly on a cutoff takes the higher band: kappa = 0.20 reads Fair and an ICC of 0.75 reads Good. The published tables quote two-decimal ranges (Fair is 0.21 to 0.40) and leave the gap between the bands undefined, so a value on the boundary has to be assigned by convention.": [
                 ""
             ],
             "Interpretation of Misclassified Cases": [
@@ -11783,10 +11783,10 @@
             "Interpretation: %1$s (Landis & Koch, 1977). Light's kappa averages %2$d pairwise kappas between raters.": [
                 ""
             ],
-            "Interpretation: %1$s (Mean r = %2$.3f). Pairwise correlations range from %3$.3f to %4$.3f, indicating %5$s among rater pairs. High correlations indicate measurements vary together linearly. Note: Correlation measures association, not absolute agreement. The pairwise values are called consistent when they span less than 0.20; that cut-off is this module's display convention, not a published rule.": [
+            "Interpretation: %1$s (Mean r = %2$.3f). Pairwise correlations range from %3$.3f to %4$.3f, indicating %5$s among rater pairs. High correlations indicate measurements vary together linearly. Note: Correlation measures association, not absolute agreement. The pairwise values are called consistent when they span less than 0.20; that cutoff is this module's display convention, not a published rule.": [
                 ""
             ],
-            "Interpretation: %1$s (Mean ρ = %2$.3f). Pairwise correlations range from %3$.3f to %4$.3f, indicating %5$s among rater pairs. High positive correlations indicate raters rank cases similarly. The pairwise values are called consistent when they span less than 0.20; that cut-off is this module's display convention, not a published rule.": [
+            "Interpretation: %1$s (Mean ρ = %2$.3f). Pairwise correlations range from %3$.3f to %4$.3f, indicating %5$s among rater pairs. High positive correlations indicate raters rank cases similarly. The pairwise values are called consistent when they span less than 0.20; that cutoff is this module's display convention, not a published rule.": [
                 ""
             ],
             "Interpretation: %1$s (r = %2$.3f, one rater pair). Correlation measures linear association, not absolute agreement.": [
@@ -11870,10 +11870,10 @@
             "Invalid bootstrap settings.": [
                 ""
             ],
-            "Invalid cut-off inputs": [
+            "Invalid cutoff inputs": [
                 ""
             ],
-            "Invalid cutpoint specification": [
+            "Invalid cutoff specification": [
                 ""
             ],
             "Invalid Partial AUC Range": [
@@ -11951,7 +11951,7 @@
             "Iota needs at least two rater columns for one variable. Select two or more raters, or use ICC for continuous ratings and kappa for categorical ratings.": [
                 ""
             ],
-            "Iota publishes no bands of its own, so each branch borrows the scale of the statistic it\n                            coincides with: for one nominal variable iota IS a kappa, and for continuous ratings it\n                            stays close to ICC(2,1). Grading the continuous case on the kappa scale is what used to put\n                            {tag1}Almost perfect{tag2} beside the ICC table's {tag3}Good{tag4} for the same reliability in one output. The\n                            bands are half-open, so a value landing exactly on a cut-point takes the higher band.": [
+            "Iota publishes no bands of its own, so each branch borrows the scale of the statistic it\n                            coincides with: for one nominal variable iota IS a kappa, and for continuous ratings it\n                            stays close to ICC(2,1). Grading the continuous case on the kappa scale is what used to put\n                            {tag1}Almost perfect{tag2} beside the ICC table's {tag3}Good{tag4} for the same reliability in one output. The\n                            bands are half-open, so a value landing exactly on a cutoff takes the higher band.": [
                 ""
             ],
             "Iota requires all variables to be the same type (all numeric OR all categorical). Your data contains mixed types.": [
@@ -12065,6 +12065,9 @@
             "Kappa could not be computed for these data, so no consistency statement can be made. Check the notes on the results table for the reason.": [
                 ""
             ],
+            "Kappa could not be computed: %s": [
+                ""
+            ],
             "Kappa here is the unweighted intraclass kappa for nominal categories (Scott's pi for two raters, Fleiss' kappa for more), which assumes that all raters share the same category prevalences; when raters differ systematically (rater bias), other methods are more appropriate.": [
                 ""
             ],
@@ -12090,6 +12093,9 @@
                 ""
             ],
             "Kappa is undefined for these data, and this is not a failed analysis: there is too little variation across the rating categories to define a chance-agreement baseline, so kappa divides by zero. The Agreement % in this table is still meaningful and is the summary to report.": [
+                ""
+            ],
+            "Kappa is undefined for these data, so there is nothing to bootstrap.": [
                 ""
             ],
             "Kappa is undefined for these data: the raters used only one category, so there is no variation against which to define chance agreement.": [
@@ -12266,7 +12272,7 @@
             "Krippendorff's alpha for an ordinal, interval or ratio scale scores each category by its position on one common category order, and the selected rater variables do not determine one. Either they contradict each other, or - more often - they simply never place some pair of categories relative to each other: if one variable declares Absent and Diffuse and another declares Absent and Focal, nothing in either declaration says whether Focal comes before or after Diffuse. Merging them would invent an order, and the alpha reported here would then depend on which rater variable was selected first. Declare the same full set of categories, in the same sequence, on every rater variable and run again, or choose the Nominal data type, which only asks whether two ratings are the same and needs no order.": [
                 ""
             ],
-            "Krippendorff's alpha has no row here because it is not defined for these data, most often because every rating is the same category.": [
+            "Krippendorff's alpha is not defined for these data, most often because every rating is the same category.": [
                 ""
             ],
             "Krippendorff's alpha is not defined here: every rating is the same category, so there is no variation for the raters to agree or disagree about. It is not perfect agreement - no second category was ever available to be chosen.": [
@@ -12494,6 +12500,9 @@
             "Likelihood Ratios": [
                 ""
             ],
+            "Likelihood Ratios and Related Measures with 95% CI": [
+                ""
+            ],
             "Likelihood ratios describe how a test result changes pre-test odds.": [
                 ""
             ],
@@ -12710,6 +12719,9 @@
             "Lower end of the partial AUC range, on the specificity or sensitivity scale chosen above, for example 0.8 for high specificity.": [
                 ""
             ],
+            "Lower limit": [
+                ""
+            ],
             "Lower LoA": [
                 ""
             ],
@@ -12720,6 +12732,9 @@
                 ""
             ],
             "Lower values of each marker were taken to indicate the positive class, as specified in the analysis options rather than estimated from these data.": [
+                ""
+            ],
+            "Lowest Expected Kappa": [
                 ""
             ],
             "Lowest Expected Kappa for a Fixed Sample Size": [
@@ -12854,10 +12869,10 @@
             "Manual cut score": [
                 ""
             ],
-            "Manual cutpoint": [
+            "Manual cutoff": [
                 ""
             ],
-            "Manual cutpoint value": [
+            "Manual cutoff value": [
                 ""
             ],
             "Manuscript-Ready Report": [
@@ -12869,7 +12884,7 @@
             "Marginal": [
                 ""
             ],
-            "Mark selected cutpoint": [
+            "Mark selected cutoff": [
                 ""
             ],
             "Marker Reads Backwards: %s": [
@@ -12884,7 +12899,7 @@
             "Matthews Correlation": [
                 ""
             ],
-            "Matthews correlation coefficient summarizes all four cells and ranges from -1 to +1. Interpretation is context-dependent; no universal clinical cut-off is assumed.": [
+            "Matthews correlation coefficient summarizes all four cells and ranges from -1 to +1. Interpretation is context-dependent; no universal clinical cutoff is assumed.": [
                 ""
             ],
             "Max |r| = %.2f (<0.7: acceptable)": [
@@ -13001,7 +13016,7 @@
             "Mean of this dataset": [
                 ""
             ],
-            "Mean of tied cutpoints": [
+            "Mean of tied cutoffs": [
                 ""
             ],
             "Mean pairwise kappa": [
@@ -13082,7 +13097,7 @@
             "Median of this dataset": [
                 ""
             ],
-            "Median of tied cutpoints": [
+            "Median of tied cutoffs": [
                 ""
             ],
             "Median, IQR, outliers, range": [
@@ -13094,7 +13109,7 @@
             "Medical Decision Analysis": [
                 ""
             ],
-            "Medical decision analysis for clinicians and pathologists. Diagnostic test accuracy includes sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios and explicit zero-cell rules. Other tools include Fagan nomograms, test comparisons and combinations, co-testing and sequential testing, and analysis without a gold standard (latent class models). ROC analysis: optimal cut-points, partial AUC, DeLong comparisons, NRI and IDI, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss' and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific agreement and related measures. Sample-size and power calculators for kappa studies are in the Power menu. Results support research and teaching; they do not replace clinical judgment. Report problems at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
+            "Medical decision analysis for clinicians and pathologists. Diagnostic test accuracy includes sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios and explicit zero-cell rules. Other tools include Fagan nomograms, test comparisons and combinations, co-testing and sequential testing, and analysis without a gold standard (latent class models). ROC analysis: optimal cutoffs, partial AUC, DeLong comparisons, NRI and IDI, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss' and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific agreement and related measures. Sample-size and power calculators for kappa studies are in the Power menu. Results support research and teaching; they do not replace clinical judgment. Report problems at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
                 ""
             ],
             "Medical Decision Calculator": [
@@ -13193,7 +13208,7 @@
             "Metric Score": [
                 ""
             ],
-            "Metric Score applies only to metric-optimization cutpoint methods (Maximize/Minimize metric, including LOESS and bootstrapped variants) and is left blank for this method.": [
+            "Metric Score applies only to metric-optimization cutoff methods (Maximize/Minimize metric, including LOESS and bootstrapped variants) and is left blank for this method.": [
                 ""
             ],
             "Metric Tolerance": [
@@ -13202,7 +13217,7 @@
             "Metric tolerance": [
                 ""
             ],
-            "Metric tolerance is %1$s: every cutpoint scoring within %2$s of the best %3$s was treated as equivalent and the reported cutpoint is their %4$s. It is therefore <i>not</i> necessarily the cutpoint that maximizes the metric, and its sensitivity and specificity can differ appreciably from the maximum. Set the tolerance to 0 to report the maximizing cutpoint itself.": [
+            "Metric tolerance is %1$s: every cutoff scoring within %2$s of the best %3$s was treated as equivalent and the reported cutoff is their %4$s. It is therefore <i>not</i> necessarily the cutoff that maximizes the metric, and its sensitivity and specificity can differ appreciably from the maximum. Set the tolerance to 0 to report the maximizing cutoff itself.": [
                 ""
             ],
             "Metric Unavailable": [
@@ -13304,7 +13319,7 @@
             "minimum sensitivity 0.90, no minimum specificity": [
                 ""
             ],
-            "Minimum sensitivity a cutoff must achieve to be considered. 0 (the default) searches for the overall Youden optimum with no constraint. Raising it restricts the search, which is what you want for a screening test, but the reported cutoff is then the best one meeting your minimum rather than the Youden maximum - a notice says so when the two differ. Used only when Youden index optimization is on.": [
+            "Minimum sensitivity a cutoff must achieve to be considered. 0 (the default) searches for the overall Youden optimum with no constraint. Raising it restricts the search, which is what you want for a screening test, but the reported cutoff is then the best one meeting your minimum rather than the Youden maximum - a notice says so when the two differ. Used only when Youden's index optimization is on.": [
                 ""
             ],
             "Minimum Sensitivity and Specificity Not Applied": [
@@ -13319,7 +13334,7 @@
             "minimum specificity 0.95, no minimum sensitivity": [
                 ""
             ],
-            "Minimum specificity a cutoff must achieve to be considered. 0 (the default) searches for the overall Youden optimum with no constraint. Raising it restricts the search, which is what you want for a confirmatory test, but the reported cutoff is then the best one meeting your minimum rather than the Youden maximum - a notice says so when the two differ. Used only when Youden index optimization is on.": [
+            "Minimum specificity a cutoff must achieve to be considered. 0 (the default) searches for the overall Youden optimum with no constraint. Raising it restricts the search, which is what you want for a confirmatory test, but the reported cutoff is then the best one meeting your minimum rather than the Youden maximum - a notice says so when the two differ. Used only when Youden's index optimization is on.": [
                 ""
             ],
             "Minimum tests for latent class or penalized EM: 3": [
@@ -13784,7 +13799,7 @@
             "Multi-class strategy": [
                 ""
             ],
-            "Multiple cut-off evaluation": [
+            "Multiple cutoff evaluation": [
                 ""
             ],
             "Multiple rater pairs create multiple heatmaps for comparison": [
@@ -14225,7 +14240,7 @@
             "No Calibration Measure Selected": [
                 ""
             ],
-            "No candidate rule has an estimable Youden index with at least 10 disease-present and 10 disease-absent cases. Youden's J needs both reference groups to be reasonably sized before a ranking means anything.": [
+            "No candidate rule has an estimable Youden's index with at least 10 disease-present and 10 disease-absent cases. Youden's index needs both reference groups to be reasonably sized before a ranking means anything.": [
                 ""
             ],
             "No case had a resolved reference consensus": [
@@ -14252,7 +14267,7 @@
             "No cases excluded.": [
                 ""
             ],
-            "No cases for cut-off": [
+            "No cases for cutoff": [
                 ""
             ],
             "No cases remain for {test} after applying the selected positive and negative levels.": [
@@ -14324,7 +14339,7 @@
             "No cut point separated the two groups, so the search settled on the lowest possible total score and every patient is classified positive: the sensitivity of %1$s with a specificity of %2$s shown here is an artefact of that, not evidence of a sensitive score.": [
                 ""
             ],
-            "No cutoffs meet the specified sensitivity/specificity constraints for %s. Using unconstrained Youden optimization instead.": [
+            "No cutoffs meet the specified sensitivity/specificity constraints for %s. Using unconstrained Youden's index optimization instead.": [
                 ""
             ],
             "No Data": [
@@ -14549,9 +14564,6 @@
             "no reliable evidence either way, because it rests on a zero count and the continuity correction puts it on the other side of 1 from the observed data": [
                 ""
             ],
-            "No report sentences were written, because %s.": [
-                ""
-            ],
             "No Rows Match the Pattern Filter": [
                 ""
             ],
@@ -14648,13 +14660,10 @@
             "No true negative was observed, so the likelihood ratio for negative results is infinite in the observed counts; the value given was computed after adding 0.5 to every cell of the 2x2 table.": [
                 ""
             ],
-            "No usable cut-point exists for this marker in the classification direction currently selected: no threshold separates the groups better than chance. First check Positive Class: is %1$s the level that means the condition is present? Only if it is, check Classification Direction. The AUC and its confidence interval in the Area Under the ROC Curve table are unaffected.": [
+            "No usable cutoff exists for this marker in the classification direction currently selected: no threshold separates the groups better than chance. First check Positive Class: is %1$s the level that means the condition is present? Only if it is, check Classification Direction. The AUC and its confidence interval in the Area Under the ROC Curve table are unaffected.": [
                 ""
             ],
-            "No usable cut-point is shown for this marker: the cut-point chosen by the selected method lies beyond the observed values, so every patient would be classified negative, although some cut-points do separate the groups better than chance in the classification direction currently selected. This happens, for example, when accuracy, a misclassification cost or a total utility is optimized in an imbalanced sample, when at the cost ratio entered the cost-benefit method finds classifying every patient negative the least costly choice, or when Metric Tolerance is wide enough to count that choice as tied with the best cut-point. If a cut-point is needed, lower Metric Tolerance or choose another Cutpoint Method or Optimization Metric. The AUC and its confidence interval in the Area Under the ROC Curve table are unaffected.": [
-                ""
-            ],
-            "no usable cutoff exists - every threshold gives a Youden index of zero or less": [
+            "No usable cutoff is shown for this marker: the cutoff chosen by the selected method lies beyond the observed values, so every patient would be classified negative, although some cutoffs do separate the groups better than chance in the classification direction currently selected. This happens, for example, when accuracy, a misclassification cost or a total utility is optimized in an imbalanced sample, when at the cost ratio entered the cost-benefit method finds classifying every patient negative the least costly choice, or when Metric Tolerance is wide enough to count that choice as tied with the best cutoff. If a cutoff is needed, lower Metric Tolerance or choose another Cutoff Method or Optimization Metric. The AUC and its confidence interval in the Area Under the ROC Curve table are unaffected.": [
                 ""
             ],
             "No usable threshold probabilities were found in the list, so the default 5%, 10%, 15%, 20%, 25% and 30% are used.": [
@@ -14792,10 +14801,34 @@
             "Not computed; the notice above says why.": [
                 ""
             ],
+            "Not computed; the notice above the results says why.": [
+                ""
+            ],
+            "Not computed: {msg}": [
+                ""
+            ],
+            "Not computed: a multi-class average needs an outcome with 3 or more levels.": [
+                ""
+            ],
+            "Not computed: fewer than two cases of one class have a value of both tests.": [
+                ""
+            ],
             "Not computed: invalid frequencies": [
                 ""
             ],
+            "Not computed: no analyzed observations for this row.": [
+                ""
+            ],
             "Not computed: Nominal data type on continuous measurements": [
+                ""
+            ],
+            "Not computed: only {kept} of {total} bootstrap resamples contained both outcome classes.": [
+                ""
+            ],
+            "Not computed: see the note below the table.": [
+                ""
+            ],
+            "Not computed: some values lie outside 0 to 1, so they are not probabilities.": [
                 ""
             ],
             "Not computed: the predictor correlations could not be estimated.": [
@@ -14885,6 +14918,9 @@
             "Not estimable: sensitivity or specificity could not be computed, or the true-negative count is zero and no continuity-corrected value would be valid": [
                 ""
             ],
+            "Not estimable: the marker has the same value in every analyzed row, so no cutoff exists.": [
+                ""
+            ],
             "Not estimable: the recalibration fit did not converge or the predicted risks separate the outcomes, so no finite slope exists.": [
                 ""
             ],
@@ -14942,9 +14978,6 @@
             "Not shown (values outside 0 to 1): {who}": [
                 ""
             ],
-            "Not shown, because they have values outside 0 to 1: %s.": [
-                ""
-            ],
             "Not shown: the ratings are continuous measurements, so almost every value is its own category and a frequency table has one row per case. Use the Bland-Altman plot or the ICC for measurements.": [
                 ""
             ],
@@ -14984,7 +15017,7 @@
             "Note: these band boundaries are more lenient than McBride's (2005) published CCC scale, and they are\n                        context-dependent. A CCC does not establish that two methods can be used in place of one another - that\n                        requires a prespecified acceptable difference, assessed with the Total Deviation Index or Bland-Altman limits.": [
                 ""
             ],
-            "Note: These cutoffs are adapted from Landis {tag1} Koch (1977), who put a value exactly on a cut-point (0.20, 0.40, 0.60, 0.80) in the band below; this analysis puts it in the band above. Different coefficient families originate from distinct statistical traditions (e.g., Krippendorff 2004 for Alpha, Cicchetti 1994 / Koo {tag2} Li 2016 for ICC) with different benchmark thresholds.": [
+            "Note: These cutoffs are adapted from Landis {tag1} Koch (1977), who put a value exactly on a cutoff (0.20, 0.40, 0.60, 0.80) in the band below; this analysis puts it in the band above. Different coefficient families originate from distinct statistical traditions (e.g., Krippendorff 2004 for Alpha, Cicchetti 1994 / Koo {tag2} Li 2016 for ICC) with different benchmark thresholds.": [
                 ""
             ],
             "Notes": [
@@ -15272,7 +15305,7 @@
             "Observed vs Predicted Probabilities ({grp})": [
                 ""
             ],
-            "Odds of a positive result in reference-positive versus reference-negative observations; no universal clinical cut-off is assumed.": [
+            "Odds of a positive result in reference-positive versus reference-negative observations; no universal clinical cutoff is assumed.": [
                 ""
             ],
             "Odds Ratio": [
@@ -15341,6 +15374,9 @@
             "One-sided (lower bound only)": [
                 ""
             ],
+            "One-sided (lower limit)": [
+                ""
+            ],
             "one-sided lower bound": [
                 ""
             ],
@@ -15405,9 +15441,6 @@
                 ""
             ],
             "Only {kept} of {given} ROC quantiles are valid probabilities from 0 to 1. Enter comma-separated values such as 0.1,0.5,0.9. Error bars use the accepted values; none are drawn if no value is valid.": [
-                ""
-            ],
-            "Only {kept} of {total} bootstrap resamples for '{var}' contained both outcome classes, which is too few for a stable interval, so no bootstrap AUC summary is reported for it.": [
                 ""
             ],
             "Only {kept} of the {given} NRI risk threshold(s) entered could be read as a number strictly between 0 and 1. Enter them as comma-separated proportions, for example: 0.2, 0.5": [
@@ -15533,10 +15566,10 @@
             "Optimal Cutoff Selection": [
                 ""
             ],
-            "Optimal cutoffs summary": [
+            "Optimal Cutoffs and Performance": [
                 ""
             ],
-            "Optimal Cutpoints and Performance": [
+            "Optimal cutoffs summary": [
                 ""
             ],
             "Optimal score cutoff (chosen on this data)": [
@@ -15801,9 +15834,6 @@
                 ""
             ],
             "Overall percent agreement with CI": [
-                ""
-            ],
-            "Overall test: p-value = %s": [
                 ""
             ],
             "Overall test: unavailable (contrast covariance is degenerate or inference could not be computed).": [
@@ -16208,7 +16238,7 @@
             "Patient summaries are the independent analysis units. Choose the mean or median before inspecting performance; the resulting accuracy describes that patient summary. This does not estimate lesion-level or visit-level accuracy with cluster-adjusted uncertainty.": [
                 ""
             ],
-            "Patient-level analysis: {rows} included rows were reduced to {patients} patients using the prespecified {method} of available scores for each marker. All cutpoints, models, intervals and resamples use these patient summaries. This estimates accuracy of the patient summary, not of individual lesions or visits. Patients with no observed score for a marker are excluded for that marker.": [
+            "Patient-level analysis: {rows} included rows were reduced to {patients} patients using the prespecified {method} of available scores for each marker. All cutoffs, models, intervals and resamples use these patient summaries. This estimates accuracy of the patient summary, not of individual lesions or visits. Patients with no observed score for a marker are excluded for that marker.": [
                 ""
             ],
             "Patient; all of the patient's rows ({unit}) retained": [
@@ -16418,7 +16448,7 @@
             "Performs LASSO-penalized logistic regression for variable selection in binary classification problems. Ideal for diagnostic pathology studies that build classifiers (e.g., tumor type A vs B) with automatic feature selection.": [
                 ""
             ],
-            "Perkins & Schisterman (2006) show that this criterion and the Youden index can choose different cutoffs, and that only the Youden index is optimal with respect to the overall misclassification rate.": [
+            "Perkins & Schisterman (2006) show that this criterion and Youden's index can choose different cutoffs, and that only Youden's index is optimal with respect to the overall misclassification rate.": [
                 ""
             ],
             "Plain language summary of key findings": [
@@ -16454,7 +16484,7 @@
             "Please select an outcome variable and at least one predictor variable for ROC analysis. • Outcome variable: required (binary/factor). • Predictor variables: at least one numeric variable required for ROC curve calculation.": [
                 ""
             ],
-            "Please specify a cut score for using the manual cutpoint method.": [
+            "Please specify a cut score for using the manual cutoff method.": [
                 ""
             ],
             "Please specify at least two dependent variables to use DeLong's test.": [
@@ -16676,7 +16706,7 @@
             "Positive Class is set to %1$s, but no row of %2$s has that level. Choose an observed level in Positive Class.": [
                 ""
             ],
-            "Positive class: %1$s. Negative class: %2$s. Sensitivity, PPV, LR+, every cutpoint and the AUC describe detection of %1$s relative to %2$s. Other outcome levels are excluded.": [
+            "Positive class: %1$s. Negative class: %2$s. Sensitivity, PPV, LR+, every cutoff and the AUC describe detection of %1$s relative to %2$s. Other outcome levels are excluded.": [
                 ""
             ],
             "Positive class: %1$s. Sensitivity, PPV, LR+, every cutoff and the AUC describe how well each test detects %1$s; specificity and NPV refer to %2$s.": [
@@ -16863,9 +16893,6 @@
                 ""
             ],
             "Power Analysis Curves": [
-                ""
-            ],
-            "Power analysis for '{var}' failed ({msg}), so it has no row in the Power Analysis table.": [
                 ""
             ],
             "Power Analysis Results": [
@@ -17207,7 +17234,7 @@
             "Presentations, intuitive interpretation": [
                 ""
             ],
-            "Presets and scenarios are illustrative examples, not clinical guides. A cut-off requires external validation and consideration of harms, benefits, workflow, and the intended population.": [
+            "Presets and scenarios are illustrative examples, not clinical guides. A cutoff requires external validation and consideration of harms, benefits, workflow, and the intended population.": [
                 ""
             ],
             "Prespecified independently": [
@@ -17867,7 +17894,7 @@
             "Ratio (Pos:Neg)": [
                 ""
             ],
-            "Ratio threshold for imbalance detection (e.g., 3.0 means 3:1 or 1:3 ratio)": [
+            "Ratio threshold for imbalance detection (e.g., 3.0 means 3:1 or 1:3 ratio). Used when Class imbalance detection is on; when it is off, the imbalance warning uses 3:1.": [
                 ""
             ],
             "Ratios with a zero numerator cell are reported as exactly 0 without point-estimate correction (their confidence interval upper limit uses the +0.5 table).": [
@@ -17918,13 +17945,13 @@
             "Reading of the test values: <i>HIGHER values of %1$s were taken to indicate %2$s</i>.": [
                 ""
             ],
-            "Reading of the test values: <i>HIGHER values were taken to indicate %1$s</i> (Classification Direction = \"%2$s\"). If that reading looks reversed for this marker, first check Positive Class: is %1$s the level that means the condition is present? Only if it is, switch Classification Direction to \"<=\": the AUC becomes 1 minus the value shown, and the cutpoint, sensitivity and specificity are re-estimated.": [
+            "Reading of the test values: <i>HIGHER values were taken to indicate %1$s</i> (Classification Direction = \"%2$s\"). If that reading looks reversed for this marker, first check Positive Class: is %1$s the level that means the condition is present? Only if it is, switch Classification Direction to \"<=\": the AUC becomes 1 minus the value shown, and the cutoff, sensitivity and specificity are re-estimated.": [
                 ""
             ],
             "Reading of the test values: <i>LOWER values of %1$s were taken to indicate %2$s</i>.": [
                 ""
             ],
-            "Reading of the test values: <i>LOWER values were taken to indicate %1$s</i> (Classification Direction = \"%2$s\"). If that reading looks reversed for this marker, first check Positive Class: is %1$s the level that means the condition is present? Only if it is, switch Classification Direction to \">=\": the AUC becomes 1 minus the value shown, and the cutpoint, sensitivity and specificity are re-estimated.": [
+            "Reading of the test values: <i>LOWER values were taken to indicate %1$s</i> (Classification Direction = \"%2$s\"). If that reading looks reversed for this marker, first check Positive Class: is %1$s the level that means the condition is present? Only if it is, switch Classification Direction to \">=\": the AUC becomes 1 minus the value shown, and the cutoff, sensitivity and specificity are re-estimated.": [
                 ""
             ],
             "Reading the Cluster Test": [
@@ -17996,10 +18023,10 @@
             "Reference / Comparator": [
                 ""
             ],
-            "Reference and Target": [
+            "Reference class": [
                 ""
             ],
-            "Reference class": [
+            "Reference Definition": [
                 ""
             ],
             "Reference interpretation": [
@@ -18236,9 +18263,6 @@
             "Reported reason": [
                 ""
             ],
-            "Reporting a cutoff and a sensitivity from this analysis would misdescribe the marker.": [
-                ""
-            ],
             "Reporting in agreement studies that follow Layfield et al. 2020 or Boler et al. 2022 conventions": [
                 ""
             ],
@@ -18260,7 +18284,13 @@
             "Required N": [
                 ""
             ],
+            "Required N by simulation": [
+                ""
+            ],
             "Required packages missing: {pkgs}.": [
+                ""
+            ],
+            "Required Sample Size": [
                 ""
             ],
             "Required Sample Size (subjects)": [
@@ -18353,7 +18383,7 @@
             "Results have not been updated for the current settings. Any displayed estimates are from the previous run.": [
                 ""
             ],
-            "Results include Area Under the Curve (AUC), optimal cutpoints, and performance statistics.": [
+            "Results include Area Under the Curve (AUC), optimal cutoffs, and performance statistics.": [
                 ""
             ],
             "Results outside the selected positive/negative pairs were excluded. Review their labels and counts in the Selected Levels and Exclusions table and report exclusions alongside performance. These estimates are conditional on determinate results, not performance on all attempted tests.": [
@@ -18491,7 +18521,7 @@
             "ROC convex hull": [
                 ""
             ],
-            "ROC convex hull - operating points reachable by randomly mixing two cut-offs (in-sample)": [
+            "ROC convex hull - operating points reachable by randomly mixing two cutoffs (in-sample)": [
                 ""
             ],
             "ROC Convex Hull Analysis": [
@@ -18617,7 +18647,7 @@
             "Rows are resampled as independent patients, so the data must have one row per patient; several specimens, blocks or lesions from the same patient make these intervals and any comparison p-values too narrow.": [
                 ""
             ],
-            "Rows are the decision at the cutpoint and columns the criterion: the Positive row holds true and false positives, the Negative row false and true negatives.": [
+            "Rows are the decision at the cutoff and columns the criterion: the Positive row holds true and false positives, the Negative row false and true negatives.": [
                 ""
             ],
             "Rows Excluded": [
@@ -18746,7 +18776,7 @@
             "Sample size: n = {n} complete cases": [
                 ""
             ],
-            "Sample-dependent descriptive ranking of eligible exact-pattern rules, single tests and named testing strategies by observed Youden index; this is not a clinical guide or validated recommendation": [
+            "Sample-dependent descriptive ranking of eligible exact-pattern rules, single tests and named testing strategies by observed Youden's index; this is not a clinical guide or validated recommendation": [
                 ""
             ],
             "Sampled": [
@@ -19100,10 +19130,10 @@
             "Selected binary pairs only; missing and unselected levels excluded": [
                 ""
             ],
-            "selected cutoff %1$.3f (sensitivity %2$.1f%%, specificity %3$.1f%%)": [
+            "Selected cutoff": [
                 ""
             ],
-            "Selected cutpoint": [
+            "selected cutoff %1$.3f (sensitivity %2$.1f%%, specificity %3$.1f%%)": [
                 ""
             ],
             "Selected in development": [
@@ -19208,7 +19238,7 @@
             "Sensitivity and specificity intervals are %s%% Clopper-Pearson exact binomial intervals (Clopper & Pearson 1934). They treat the cutoff as fixed in advance, although it was chosen on these data, so they understate the uncertainty.": [
                 ""
             ],
-            "Sensitivity and specificity use the positive and negative groups separately. They can change with case mix. Small class counts make both the cutpoint and the achieved rates unstable.": [
+            "Sensitivity and specificity use the positive and negative groups separately. They can change with case mix. Small class counts make both the cutoff and the achieved rates unstable.": [
                 ""
             ],
             "Sensitivity and Specificity vs Threshold": [
@@ -19256,7 +19286,7 @@
             "Sensitivity plus specificity is below 1, and the 95% confidence interval for Youden's index ({lower} to {upper}) lies entirely below 0, so this is not sampling noise: a positive result argues AGAINST disease and a negative result argues for it. The usual cause is a wrong choice under Test positive level or Disease present level; swapping it would give the mirror-image performance. Check the level selection before reading any number in these tables.": [
                 ""
             ],
-            "Sensitivity plus specificity minus one; it weights both equally and is not a measure of clinical utility or a universal cut-off.": [
+            "Sensitivity plus specificity minus one; it weights both equally and is not a measure of clinical utility or a universal cutoff.": [
                 ""
             ],
             "Sensitivity range (for high-sensitivity applications)": [
@@ -19355,7 +19385,7 @@
             "Set to NA (exclude case)": [
                 ""
             ],
-            "Sets how the optimal cutoff is searched for: each preset turns Youden index optimization on and sets the minimums (Screening: sensitivity 0.90; Diagnostic validation: 0.80 and 0.80; Confirmatory: specificity 0.95; Research: keeps the minimums you enter, so it differs from Custom only by switching Youden optimization on). No other option changes. The controls a preset overrides are greyed while it is selected.": [
+            "Sets how the optimal cutoff is searched for: each preset turns Youden's index optimization on and sets the minimums (Screening: sensitivity 0.90; Diagnostic validation: 0.80 and 0.80; Confirmatory: specificity 0.95; Research: keeps the minimums you enter, so it differs from Custom only by switching Youden's index optimization on). No other option changes. The controls a preset overrides are greyed while it is selected.": [
                 ""
             ],
             "Setting": [
@@ -19367,10 +19397,10 @@
             "Setup Progress": [
                 ""
             ],
-            "Several cut-points tie for the best %1$s (%2$s): %3$s. The cut-point shown, %4$s, is computed from them and is not one of them; its %1$s is %5$s. Choose 'All tied cutpoints' in Tie Breaking Method to list each one.": [
+            "Several cutoffs tie for the best %1$s (%2$s): %3$s. The cutoff shown, %4$s, is computed from them and is not one of them; its %1$s is %5$s. Choose 'All tied cutoffs' in Tie Breaking Method to list each one.": [
                 ""
             ],
-            "Several cut-points tie for the best value of the selected cutpoint method: %1$s. The cut-point shown, %2$s, is their %3$s. Choose 'All tied cutpoints' in Tie Breaking Method to list each one.": [
+            "Several cutoffs tie for the best value of the selected cutoff method: %1$s. The cutoff shown, %2$s, is their %3$s. Choose 'All tied cutoffs' in Tie Breaking Method to list each one.": [
                 ""
             ],
             "Several Rows per Patient": [
@@ -19421,7 +19451,7 @@
             "Show individual points for small datasets (N < 50 per rater)": [
                 ""
             ],
-            "Show inverse net benefit and inverse Youden index; neither is a count of tests or reviews": [
+            "Show inverse net benefit and inverse Youden's index; neither is a count of tests or reviews": [
                 ""
             ],
             "Show overall percent agreement (OPA) between each test and the gold standard with 95 percent confidence intervals. OPA is the proportion of cases where the test and gold standard agree. Unlike kappa, OPA does not correct for chance agreement.": [
@@ -20228,9 +20258,6 @@
             "Subgroup variable (optional)": [
                 ""
             ],
-            "Subgroup: %s": [
-                ""
-            ],
             "subject": [
                 ""
             ],
@@ -20369,9 +20396,6 @@
             "Target AUC minus 0.5": [
                 ""
             ],
-            "Target definition": [
-                ""
-            ],
             "Target population size": [
                 ""
             ],
@@ -20393,13 +20417,13 @@
             "Target sensitivity": [
                 ""
             ],
-            "Target sensitivity %1$s | achieved %2$s | cutpoint %3$s": [
+            "Target sensitivity %1$s | achieved %2$s | cutoff %3$s": [
                 ""
             ],
             "Target specificity": [
                 ""
             ],
-            "Target specificity %1$s | achieved %2$s | cutpoint %3$s": [
+            "Target specificity %1$s | achieved %2$s | cutoff %3$s": [
                 ""
             ],
             "Target statistical power": [
@@ -20513,10 +20537,10 @@
             "Test 1 (required)": [
                 ""
             ],
-            "Test 1 has low overall discrimination (Sensitivity=%.1f%%, Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
+            "Test 1 has low overall discrimination (Sensitivity=%1$.1f%%, Specificity=%2$.1f%%, Youden's J=%3$.2f). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
                 ""
             ],
-            "Test 1 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, Specificity=%.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed.": [
+            "Test 1 has sensitivity + specificity <= 100%% (Sensitivity=%1$.1f%%, Specificity=%2$.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed.": [
                 ""
             ],
             "Test 1 is required. Select at least one test variable.": [
@@ -20579,10 +20603,10 @@
             "Test 2 (required for comparison)": [
                 ""
             ],
-            "Test 2 has low overall discrimination (Sensitivity=%.1f%%, Specificity=%.1f%%, Youden J=%.2f). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
+            "Test 2 has low overall discrimination (Sensitivity=%1$.1f%%, Specificity=%2$.1f%%, Youden's J=%3$.2f). Verify whether these assumptions are suitable for the intended illustrative comparison.": [
                 ""
             ],
-            "Test 2 has sensitivity + specificity <= 100%% (Sensitivity=%.1f%%, Specificity=%.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed.": [
+            "Test 2 has sensitivity + specificity <= 100%% (Sensitivity=%1$.1f%%, Specificity=%2$.1f%%), so a positive result does not raise disease probability. Check whether the test coding or values are reversed.": [
                 ""
             ],
             "Test 2 Low Discrimination": [
@@ -20711,7 +20735,7 @@
             "Test level": [
                 ""
             ],
-            "Test names are similar (\"%s\" vs \"%s\"). If tests measure similar biomarkers or use similar technology, they may be conditionally dependent. This can bias combined sensitivity and specificity in opposite directions.": [
+            "Test names are similar (\"%1$s\" vs \"%2$s\"). If tests measure similar biomarkers or use similar technology, they may be conditionally dependent. This can bias combined sensitivity and specificity in opposite directions.": [
                 ""
             ],
             "Test Negative": [
@@ -20789,6 +20813,9 @@
             "Test Under Evaluation": [
                 ""
             ],
+            "Test under evaluation": [
+                ""
+            ],
             "Test value": [
                 ""
             ],
@@ -20849,7 +20876,10 @@
             "Tests per detected positive": [
                 ""
             ],
-            "The '%1$s' metric is best at its %2$s, so the cut-point was found by %3$s it; the Cutpoint method setting asked for the opposite direction.": [
+            "Tests whether all compared AUCs are equal.": [
+                ""
+            ],
+            "The '%1$s' metric is best at its %2$s, so the cutoff was found by %3$s it; the Cutoff method setting asked for the opposite direction.": [
                 ""
             ],
             "The '%1$s' preset replaced settings you can still see in the options panel: %2$s. Choose the Custom Configuration preset if you want the values you entered to be used.": [
@@ -20873,7 +20903,7 @@
             "The %1$s analyzed rows that carry a patient identifier (%2$s) come from %3$s patients, so some patients contribute more than one row (slides, cores or lesions). Every panel except the Frozen-model validation report assumes that each row is an independent patient. Rows from one patient are correlated, so the AUC confidence intervals, the tests comparing markers and the confidence intervals for sensitivity and specificity are too narrow, and p-values too small. • Analyze one row per patient (for example a patient-level score), or • for a fixed model with a prespecified cutoff, enable the Frozen-model validation report, whose intervals resample whole patients (every row of a patient must then share one outcome).": [
                 ""
             ],
-            "The 0.60, 0.75 and 0.90 cut-points are display conventions. Report the proportions and uncertainty. Clinical acceptability depends on the intended use.": [
+            "The 0.60, 0.75 and 0.90 cutoffs are display conventions. Report the proportions and uncertainty. Clinical acceptability depends on the intended use.": [
                 ""
             ],
             "The 95 percent confidence interval for the accuracy difference comes from Newcombe's method 10, a different procedure from McNemar's test, and it excludes 0, the value of no difference; the two procedures disagree on these data, so report both rather than either alone.": [
@@ -20891,7 +20921,7 @@
             "The 95% confidence intervals are calculated from your study sample. They do NOT apply to the PPV and NPV in the main table, which are recomputed by Bayes' theorem at the population prevalence you supplied.": [
                 ""
             ],
-            "The achieved value is the rate in this sample at the selected cutpoint. It is not guaranteed in another sample. Cutpoint selection and performance assessment use the same observations, so these are apparent estimates requiring independent validation.": [
+            "The achieved value is the rate in this sample at the selected cutoff. It is not guaranteed in another sample. Cutoff selection and performance assessment use the same observations, so these are apparent estimates requiring independent validation.": [
                 ""
             ],
             "The agreement-based metric counts exact equality only, and these ratings are continuous. A pair of cases received exactly the same value from {pct} percent of the raters on average, and every near miss counts as complete disagreement.": [
@@ -20945,7 +20975,7 @@
             "The AUC in Context column restates it as a percentage, and the AUC Interpretation column places the AUC as displayed in a band that includes its lower edge: Excellent from 0.9, Good from 0.8, Fair from 0.7, Poor from 0.6, Minimal from 0.5, Below chance under 0.5.": [
                 ""
             ],
-            "The AUC is computed over all cutpoints and is not affected by that search.": [
+            "The AUC is computed over all cutoffs and is not affected by that search.": [
                 ""
             ],
             "The AUC is the probability that a randomly chosen case has a HIGHER value than a randomly chosen non-case (ties count one half).": [
@@ -20963,13 +20993,10 @@
             "The AUC of %1$s was %2$.3f (interval not estimable).": [
                 ""
             ],
-            "the balance between sensitivity and specificity, by taking the cutpoint at which the two come closest to being equal; the Optimization Metric setting is not used by this method": [
+            "the balance between sensitivity and specificity, by taking the cutoff at which the two come closest to being equal; the Optimization Metric setting is not used by this method": [
                 ""
             ],
             "The BCa acceleration uses a random subsample of %1$d of the %2$d cases for the leave-one-out step (drawn from the same seed), and is then rescaled by the square root of the ratio of leave-one-out replicates used to the %2$d cases. Without that rescaling the acceleration comes out about sqrt(%2$d/%1$d) times too large - each leave-one-out deviation is set by the full case count while the sums run over the subsample only - and both interval endpoints are shifted too far.": [
-                ""
-            ],
-            "the best AUC is {auc}, below 0.5 - Positive class may name the wrong level, Direction may not match the marker, or the marker may not discriminate at all": [
                 ""
             ],
             "The best performing predictor was '%1$s' with an AUC of %2$.3f.%3$s": [
@@ -20978,7 +21005,7 @@
             "The Bhapkar test is a {tag1}chi-square test for marginal homogeneity{tag2} between\n                        {tag3}two raters{tag4} with {tag5}multiple categories{tag6}. It tests whether two\n                        raters use rating categories with equal frequency. This is the extension of {tag7}McNemar's test{tag8}\n                        (which is limited to 2{tag9}2 tables) to larger contingency tables.": [
                 ""
             ],
-            "The bias grows as the sample gets smaller and as more candidate cutpoints are searched.": [
+            "The bias grows as the sample gets smaller and as more candidate cutoffs are searched.": [
                 ""
             ],
             "The Bland-Altman method assesses {tag1}agreement between two continuous measurements{tag2}\n                        by plotting the difference between methods against their mean. It is the gold standard for\n                        method comparison studies in clinical research.": [
@@ -21134,7 +21161,7 @@
             "The correction shown is the optimism of a logistic regression of the outcome on each marker, fitted to these data. With one marker the only part of that model that changes the AUC is its direction (the sign of the slope), which these data choose. For a clearly discriminating marker the optimism is negligible, but for a weak marker in a small sample it can be several AUC points: about 0.07 for a marker carrying no information with 20 positive and 20 negative patients.": [
                 ""
             ],
-            "the criterion belonging to the cutpoint method you selected": [
+            "the criterion belonging to the cutoff method you selected": [
                 ""
             ],
             "The CROC AUC weights the ROC curve toward its low false-positive end with an exponential magnifier of strength alpha (Swamidass et al. 2010). It is never larger than the ROC AUC, so read it against the random-ranking value, 1/alpha - 1/(exp(alpha) - 1), not against the ROC AUC, and report alpha with the area. Gain over random = CROC AUC - random-ranking CROC AUC. Tied scores are integrated along the straight ROC segment that joins their operating points.": [
@@ -21143,7 +21170,7 @@
             "The current outcome \"{var}\" has {n} levels: {levels}.": [
                 ""
             ],
-            "The current row and the two scenarios have {current}, {scenario1} and {scenario2} reference-positive/reference-negative cases. Moving a cut-off on one cohort changes neither count, so these rows cannot be interpreted as thresholds applied to the same participants.": [
+            "The current row and the two scenarios have {current}, {scenario1} and {scenario2} reference-positive/reference-negative cases. Moving a cutoff on one cohort changes neither count, so these rows cannot be interpreted as thresholds applied to the same participants.": [
                 ""
             ],
             "The current rule variable \"{var}\" has {n} levels: {levels}.": [
@@ -21176,7 +21203,7 @@
             "the cut points you supply when a predictor has three or more values (all selected predictors here have only two observed values)": [
                 ""
             ],
-            "The cut-off comparison is omitted because these scenarios have invalid frequencies: {scenarios}. Their rows are left blank; the other rows and the rest of the analysis are unaffected.": [
+            "The cutoff comparison is omitted because these scenarios have invalid frequencies: {scenarios}. Their rows are left blank; the other rows and the rest of the analysis are unaffected.": [
                 ""
             ],
             "The cutoff is infinite, so everyone is classified the same way.": [
@@ -21185,10 +21212,10 @@
             "The cutoff was chosen on these same data, so the sensitivity, specificity and accuracy reported at it are optimistic.": [
                 ""
             ],
-            "The cutpoint was chosen to optimize %s on these same data. The sensitivity, specificity and other metrics reported at that cutpoint are therefore optimistically biased and will typically be lower in a new sample; the bias grows as the sample gets smaller and as more candidate cutpoints are searched. Use bootstrap or split-sample validation before quoting these figures.": [
+            "The cutoff was chosen to optimize %s on these same data. The sensitivity, specificity and other metrics reported at that cutoff are therefore optimistically biased and will typically be lower in a new sample; the bias grows as the sample gets smaller and as more candidate cutoffs are searched. Use bootstrap or split-sample validation before quoting these figures.": [
                 ""
             ],
-            "The cutpoint was supplied by you rather than searched for in these data, so the sensitivity and specificity reported at it are not inflated by cutpoint selection. They remain subject to ordinary sampling error.": [
+            "The cutoff was supplied by you rather than searched for in these data, so the sensitivity and specificity reported at it are not inflated by cutoff selection. They remain subject to ordinary sampling error.": [
                 ""
             ],
             "The data contain no rows. Check the dataset and any active filters.": [
@@ -21452,7 +21479,7 @@
             "The intercept is the log-odds of the event when every selected predictor is 0 (or at its reference level); with the coefficients above it reproduces the model's predicted probability as plogis(intercept + sum(coefficient x value)). No odds ratio or importance applies to it.": [
                 ""
             ],
-            "The interpretation column applies this module's own cut-points to each component's share of the total variance. They are a reading aid, not a published standard, so judge each share against the purpose of the study.": [
+            "The interpretation column applies this module's own cutoffs to each component's share of the total variance. They are a reading aid, not a published standard, so judge each share against the purpose of the study.": [
                 ""
             ],
             "The interval beside the apparent AUC is DeLong's 95% CI computed on these fitted probabilities as if they were a fixed, pre-specified marker. It does not account for fitting the coefficients or for selecting the variables and lambda on the same patients, so it is centered on an optimistic estimate and can under-cover the model's discrimination in new patients. Enable Bootstrap Internal Validation for an optimism-corrected AUC.": [
@@ -21494,13 +21521,13 @@
             "The kinds of row": [
                 ""
             ],
-            "The labels use the 0, 0.40, 0.60, 0.75 and 0.90 cut-points; below 0 the raters disagree more than uniform random rating on the s-point scale would. Finn (1970) proposed no interpretive bands for this coefficient himself. The first three follow the Cicchetti (1994) reliability convention, which was written for the ICC and for kappa rather than for Finn's coefficient; the split at 0.90 into Excellent and Outstanding is this module's own. These are not the Landis & Koch (1977) kappa bands or the Koo & Li (2016) ICC bands used elsewhere in this analysis, so the same number is described differently there; report the coefficient itself.": [
+            "The labels use the 0, 0.40, 0.60, 0.75 and 0.90 cutoffs; below 0 the raters disagree more than uniform random rating on the s-point scale would. Finn (1970) proposed no interpretive bands for this coefficient himself. The first three follow the Cicchetti (1994) reliability convention, which was written for the ICC and for kappa rather than for Finn's coefficient; the split at 0.90 into Excellent and Outstanding is this module's own. These are not the Landis & Koch (1977) kappa bands or the Koo & Li (2016) ICC bands used elsewhere in this analysis, so the same number is described differently there; report the coefficient itself.": [
                 ""
             ],
-            "The labels use the 0.30, 0.50, 0.70 and 0.90 cut-points. Pearson (1895) proposed no interpretive bands for the coefficient himself; cut-points of this kind come from a widely used rule of thumb for correlation strength, of the sort Mukaka (2012) sets out for medical research. Several such conventions are in circulation and they disagree with one another, so report the coefficient itself and say which convention you are reading it against.": [
+            "The labels use the 0.30, 0.50, 0.70 and 0.90 cutoffs. Pearson (1895) proposed no interpretive bands for the coefficient himself; cutoffs of this kind come from a widely used rule of thumb for correlation strength, of the sort Mukaka (2012) sets out for medical research. Several such conventions are in circulation and they disagree with one another, so report the coefficient itself and say which convention you are reading it against.": [
                 ""
             ],
-            "The labels use the 0.30, 0.50, 0.70 and 0.90 cut-points. Spearman (1904) proposed no interpretive bands for the coefficient himself; cut-points of this kind come from a widely used rule of thumb for correlation strength, of the sort Mukaka (2012) sets out for medical research. Several such conventions are in circulation and they disagree with one another, so report the coefficient itself and say which convention you are reading it against.": [
+            "The labels use the 0.30, 0.50, 0.70 and 0.90 cutoffs. Spearman (1904) proposed no interpretive bands for the coefficient himself; cutoffs of this kind come from a widely used rule of thumb for correlation strength, of the sort Mukaka (2012) sets out for medical research. Several such conventions are in circulation and they disagree with one another, so report the coefficient itself and say which convention you are reading it against.": [
                 ""
             ],
             "The latent model could not be fitted: %s.": [
@@ -21590,7 +21617,7 @@
             "The minimum probability at which a patient would choose the intervention over no intervention.": [
                 ""
             ],
-            "The minimum sensitivity and specificity settings apply only to Youden optimization and were not used.": [
+            "The minimum sensitivity and specificity settings apply only to Youden's index optimization and were not used.": [
                 ""
             ],
             "The minimum threshold is {min}%.": [
@@ -21623,7 +21650,7 @@
             "The model's apparent AUC differs from the AUC of {pred} in the AUC table ({auc}) because the model points the marker the way these data do (the sign of its fitted slope), while the AUC table reads it in the direction set under Direction.": [
                 ""
             ],
-            "The named scenarios are illustrative examples, not clinical guides. The current row compares Youden's J only when at least two rows have estimable values. Choosing a cut-off on the same data used to assess it is optimistically biased and does not establish clinical utility.": [
+            "The named scenarios are illustrative examples, not clinical guides. The current row compares Youden's J only when at least two rows have estimable values. Choosing a cutoff on the same data used to assess it is optimistically biased and does not establish clinical utility.": [
                 ""
             ],
             "The negative level \"%1$s\" is not available. Available levels: %2$s.": [
@@ -21695,7 +21722,7 @@
             "The only rater selected is the reference rater itself. Select at least one other rater to compare with the reference.": [
                 ""
             ],
-            "The optimal threshold maximizes the Youden index on the same data used to fit the model, so sensitivity, specificity, accuracy, precision, and F1 are apparent (in-sample) and optimistic. Enable bootstrap validation for an optimism-corrected estimate of discrimination.": [
+            "The optimal threshold maximizes Youden's index on the same data used to fit the model, so sensitivity, specificity, accuracy, precision, and F1 are apparent (in-sample) and optimistic. Enable bootstrap validation for an optimism-corrected estimate of discrimination.": [
                 ""
             ],
             "The outcome has %1$d observed levels (%2$s), but this analysis compares exactly two. Filter the data to the two levels to compare, or recode the outcome into two groups.": [
@@ -21902,7 +21929,7 @@
             "The remaining values describe agreement with the rule and are not estimates of diagnostic accuracy.": [
                 ""
             ],
-            "The reported cutoff for %1$s is the best one meeting your minimum sensitivity (%2$s) and specificity (%3$s), not the overall Youden optimum. Reported: cutoff %4$s, sensitivity %5$s, specificity %6$s, Youden index %7$s. Unconstrained optimum: cutoff %8$s, sensitivity %9$s, specificity %10$s, Youden index %11$s. Set both minimums to 0 to search without constraints.": [
+            "The reported cutoff for %1$s is the best one meeting your minimum sensitivity (%2$s) and specificity (%3$s), not the overall Youden optimum. Reported: cutoff %4$s, sensitivity %5$s, specificity %6$s, Youden's index %7$s. Unconstrained optimum: cutoff %8$s, sensitivity %9$s, specificity %10$s, Youden's index %11$s. Set both minimums to 0 to search without constraints.": [
                 ""
             ],
             "The requested bootstrap interval could not be computed; DeLong's method was used as the fallback.": [
@@ -21992,6 +22019,9 @@
             "The score's AUC is %.3f, below 0.500: higher total scores are associated with FEWER events.": [
                 ""
             ],
+            "The search for the highest Youden's J did find a cut point (%1$s and above, sensitivity %2$s, specificity %3$s), but the score points the wrong way, so calling the high scores high risk inverts the real risk.": [
+                ""
+            ],
             "The search stopped after five steps outside tolerance (0.015 of its aim of {aim}).": [
                 ""
             ],
@@ -22013,19 +22043,19 @@
             "The selected threshold range spans {span} percentage points.": [
                 ""
             ],
-            "The sensitivity and specificity quoted at the cut score you supplied are a separate matter: those were not inflated by any cutpoint search, but they still carry ordinary sampling error.": [
+            "The sensitivity and specificity quoted at the cut score you supplied are a separate matter: those were not inflated by any cutoff search, but they still carry ordinary sampling error.": [
                 ""
             ],
             "The sensitivity and specificity quoted at the selected cutoff are a separate matter: those ARE optimistic, because that cutoff was searched for on these same data.": [
                 ""
             ],
-            "The sensitivity and specificity quoted at the selected cutpoint are a separate matter: those are optimistic, because that cutpoint was searched for on these same data.": [
+            "The sensitivity and specificity quoted at the selected cutoff are a separate matter: those are optimistic, because that cutoff was searched for on these same data.": [
                 ""
             ],
             "The sensitivity and specificity rules of thumb (SnNout: a negative result on a highly sensitive test rules out; SpPin: a positive result on a highly specific test rules in) can mislead when the other property is low. Judge how far a result moves the probability from its likelihood ratio instead (Pewsner et al. 2004).": [
                 ""
             ],
-            "The sentence in the Interpretation column splits the random share at 0.30, 0.50 and 0.70. These cut-points are this module's convention for putting the share into words; no published source defines them and they carry no diagnostic status. Read the share itself and the two variance components beside it, not the label. A low random share implies the disagreement is an offset that a calibration factor or a shared reference set can remove; a high one implies it is case-by-case noise, which instead points to protocol standardization, training, or averaging replicate reads.": [
+            "The sentence in the Interpretation column splits the random share at 0.30, 0.50 and 0.70. These cutoffs are this module's convention for putting the share into words; no published source defines them and they carry no diagnostic status. Read the share itself and the two variance components beside it, not the label. A low random share implies the disagreement is an offset that a calibration factor or a shared reference set can remove; a high one implies it is case-by-case noise, which instead points to protocol standardization, training, or averaging replicate reads.": [
                 ""
             ],
             "The Shapiro-Wilk test of the differences failed (%s). Normality of the differences is therefore UNTESTED, and the Limits of Agreement below assume it.": [
@@ -22211,19 +22241,10 @@
             "The Wilson interval is approximate because calls from the same case are paired. The exploratory bootstrap resamples whole cases or clusters and can give intervals that are too narrow, especially for rare categories.": [
                 ""
             ],
-            "The word beside strict accuracy uses the 0.70, 0.80 and 0.90 cut-points. No published source defines interpretive bands for an accuracy, so these are a display convention of this module and not a standard; report the accuracy itself.": [
+            "The word beside strict accuracy uses the 0.70, 0.80 and 0.90 cutoffs. No published source defines interpretive bands for an accuracy, so these are a display convention of this module and not a standard; report the accuracy itself.": [
                 ""
             ],
             "The worked example replaced values you supplied: %s. A worked example sets every parameter; to use your own numbers set the worked example to Custom values.": [
-                ""
-            ],
-            "the Youden index (sensitivity + specificity - 1) computed under a normal-distribution model for the two groups; the Optimization Metric setting is not used by this method": [
-                ""
-            ],
-            "the Youden index (sensitivity + specificity - 1) read off a kernel-smoothed ROC curve; the Optimization Metric setting is not used by this method": [
-                ""
-            ],
-            "The Youden search did find a cut point (%1$s and above, sensitivity %2$s, specificity %3$s), but the score points the wrong way, so calling the high scores high risk inverts the real risk.": [
                 ""
             ],
             "There is no true positive at this threshold, so patients screened per true positive is undefined.": [
@@ -22250,7 +22271,7 @@
             "These cases carry a missingness code. They are excluded from agreement denominators rather than counted as negative.": [
                 ""
             ],
-            "These cut-points are this module's display convention for describing the share in words - they have no published source and no diagnostic status, so read the share and the two variance components rather than the row you land in.": [
+            "These cutoffs are this module's display convention for describing the share in words - they have no published source and no diagnostic status, so read the share and the two variance components rather than the row you land in.": [
                 ""
             ],
             "These dependence values are the analysis defaults, not estimates from data.": [
@@ -22262,7 +22283,7 @@
             "These estimates are apparent performance in this dataset and have not been externally validated.": [
                 ""
             ],
-            "These figures are APPARENT (in-sample) and optimistic twice over: the points were derived from a model fitted to this dataset, and the score cutoff was chosen to maximize the Youden index on the same rows. They are not an estimate of how the score would perform on new patients. Enable bootstrap validation for an optimism-corrected estimate of the model, and validate any score externally before clinical use.": [
+            "These figures are APPARENT (in-sample) and optimistic twice over: the points were derived from a model fitted to this dataset, and the score cutoff was chosen to maximize Youden's index on the same rows. They are not an estimate of how the score would perform on new patients. Enable bootstrap validation for an optimism-corrected estimate of the model, and validate any score externally before clinical use.": [
                 ""
             ],
             "These intervals may be conservative: in simulation with at least 100 cases and 3 pathologists, the 95% interval covered the true value in 92 to 99.5% of studies (mean 95.4%), so it is never much too narrow and sometimes wider than necessary.": [
@@ -22283,7 +22304,7 @@
             "These manual cut point entries were not used: %s. Each must be 'variable=value' naming a continuous explanatory variable with three or more distinct values (a name containing a comma, semicolon or '=' cannot be given a manual cut; two-valued predictors are scored directly on their observed values).": [
                 ""
             ],
-            "These markers take the same value in every case and carry no discrimination information: %s. Their AUC of 0.500 has zero empirical variance; the AUC summary withholds the interval and p-value. No clinically useful cutpoint can distinguish the classes. Remove them from the analysis.": [
+            "These markers take the same value in every case and carry no discrimination information: %s. Their AUC of 0.500 has zero empirical variance; the AUC summary withholds the interval and p-value. No clinically useful cutoff can distinguish the classes. Remove them from the analysis.": [
                 ""
             ],
             "These pairs were omitted because they had fewer than 10 jointly rated cases ({pairs}).": [
@@ -22409,6 +22430,9 @@
             "This exploratory test regresses the paired difference on the pair mean. Because the mean is built from the same two measurements as the difference, a non-zero slope also appears whenever the methods differ in precision, even without magnitude-dependent bias. A significant result therefore means 'difference-mean association or unequal precision', not proven proportional bias. Confirm it with replicated measurements or a justified errors-in-variables model before making a proportional-bias claim.": [
                 ""
             ],
+            "This file was saved when these settings were text boxes. They are menus now and read Not specified until you choose an entry. The saved text was: {entries}.": [
+                ""
+            ],
             "This function evaluates a diagnostic test against a stated reference standard. It calculates sensitivity, specificity, predictive values, and likelihood ratios. Reference standards can be imperfect, so disagreement may reflect error in either method.": [
                 ""
             ],
@@ -22493,7 +22517,7 @@
             "this method scores each test against a reference built from the tests themselves, so the figures describe agreement with that rule rather than diagnostic accuracy.": [
                 ""
             ],
-            "This metric counts every false positive and every false negative at an equal unit cost (and every correct classification at an equal unit utility), so it selects the same cut-point as accuracy. Cost ratio (FP:FN) is not used here; to weigh the two errors unequally, choose the Cost-benefit optimized cutpoint method.": [
+            "This metric counts every false positive and every false negative at an equal unit cost (and every correct classification at an equal unit utility), so it selects the same cutoff as accuracy. Cost ratio (FP:FN) is not used here; to weigh the two errors unequally, choose the Cost-benefit optimized cutoff method.": [
                 ""
             ],
             "This model assigns every case the same predicted probability, so it does not discriminate at all and no meaningful threshold exists. A default of 0.500 was used, which classifies every case into one group: the resulting sensitivity of 1.000 (or specificity of 1.000, depending on which side of 0.500 that constant probability falls) and the F1 score are artefacts of that, not evidence of a sensitive or specific test. Only the AUC of 0.500 is informative here.": [
@@ -22571,7 +22595,7 @@
             "This table estimates agreement inside each subgroup separately. It does not test whether agreement differs between subgroups, and nothing here is adjusted for the number of subgroups compared. A subgroup's statistic also depends on that subgroup's case mix: kappa falls when one rating category dominates, and ICC falls when the cases within a subgroup are alike, so two subgroups whose raters behave identically can still differ for that reason alone.": [
                 ""
             ],
-            "This table lists every observed test value as a candidate cutpoint, not only the selected one; the bias above applies to whichever row you report as the cutpoint.": [
+            "This table lists every observed test value as a candidate cutoff, not only the selected one; the bias above applies to whichever row you report as the cutoff.": [
                 ""
             ],
             "This table shows the exact parameters passed to the {tag1}irr::icc(){tag2} function for each model.\n                        Useful for understanding implementation details and replicating results in R.": [
@@ -22626,6 +22650,9 @@
                 ""
             ],
             "Threshold range: {lo}% to {hi}%.": [
+                ""
+            ],
+            "Threshold settings": [
                 ""
             ],
             "Threshold source": [
@@ -22685,10 +22712,10 @@
             "TN": [
                 ""
             ],
-            "TN (cut-off 1)": [
+            "TN (cutoff 1)": [
                 ""
             ],
-            "TN (cut-off 2)": [
+            "TN (cutoff 2)": [
                 ""
             ],
             "TN (n={n})": [
@@ -22829,10 +22856,10 @@
             "TP": [
                 ""
             ],
-            "TP (cut-off 1)": [
+            "TP (cutoff 1)": [
                 ""
             ],
-            "TP (cut-off 2)": [
+            "TP (cutoff 2)": [
                 ""
             ],
             "TP (n={n})": [
@@ -22910,7 +22937,7 @@
             "Troponin + ECG (demo only)": [
                 ""
             ],
-            "Troponin, BNP and creatinine for ROC comparisons, empirical and LOESS-smoothed cutpoints, and high-specificity partial AUC.": [
+            "Troponin, BNP and creatinine for ROC comparisons, empirical and LOESS-smoothed cutoffs, and high-specificity partial AUC.": [
                 ""
             ],
             "True Negative": [
@@ -23168,7 +23195,7 @@
             "Unknown Teaching Example": [
                 ""
             ],
-            "Unless you supplied the cutpoint yourself using the Manual cutpoint method, the optimal cutpoint is searched on these same data, so the sensitivity and specificity reported at it are optimistically biased and will typically be lower in a new sample.": [
+            "Unless you supplied the cutoff yourself using the Manual cutoff method, the optimal cutoff is searched on these same data, so the sensitivity and specificity reported at it are optimistically biased and will typically be lower in a new sample.": [
                 ""
             ],
             "Unlike a rank correlation, A is a measure of {tag1}agreement, not association{tag2}: two raters who differ by one\n                        grade on every case have a perfect correlation but a reduced A. It is defined for any number of raters.": [
@@ -23220,6 +23247,9 @@
                 ""
             ],
             "Upper end of the partial AUC range; it must be greater than the lower end.": [
+                ""
+            ],
+            "Upper limit": [
                 ""
             ],
             "Upper LoA": [
@@ -23330,7 +23360,7 @@
             "Valid draws": [
                 ""
             ],
-            "Validate the cutpoint and its uncertainty in the intended population before clinical use.": [
+            "Validate the cutoff and its uncertainty in the intended population before clinical use.": [
                 ""
             ],
             "Validated kappa sample size formulas are currently available for 2 to 5 categories.": [
@@ -23351,16 +23381,13 @@
             "Validation Context": [
                 ""
             ],
+            "Validation context needs a choice": [
+                ""
+            ],
             "Validation Denominator Ledger": [
                 ""
             ],
-            "Validation failed": [
-                ""
-            ],
             "Validation failed for {pred}: {msg}": [
-                ""
-            ],
-            "Validation failed: %s": [
                 ""
             ],
             "Validation method": [
@@ -23573,7 +23600,7 @@
             "Visualizations": [
                 ""
             ],
-            "W is about 1/m, not 0, for raters who agree no better than chance, so the label is read from the average Spearman correlation between raters, %s here, which is 0 at chance. The labels use the 0.20, 0.40, 0.60 and 0.80 cut-points on that value, half-open, so a value landing exactly on a cut-point takes the higher band; at -0.30 or below the label flags a possibly reversed scale instead. Kendall (1939) publishes no interpretive bands, so these are a display convention of this module and not a standard; report the coefficient itself.": [
+            "W is about 1/m, not 0, for raters who agree no better than chance, so the label is read from the average Spearman correlation between raters, %s here, which is 0 at chance. The labels use the 0.20, 0.40, 0.60 and 0.80 cutoffs on that value, half-open, so a value landing exactly on a cutoff takes the higher band; at -0.30 or below the label flags a possibly reversed scale instead. Kendall (1939) publishes no interpretive bands, so these are a display convention of this module and not a standard; report the coefficient itself.": [
                 ""
             ],
             "Wald (symmetric)": [
@@ -23588,7 +23615,7 @@
             "Warning: an unpenalized logistic refit (a 'Logistic' row) did not converge or produced fitted probabilities at 0 or 1, indicating complete or quasi-complete separation. Its apparent AUC (often ~1.0), AIC, and Brier score are unreliable and should not be interpreted - this is exactly the instability that LASSO penalization is designed to avoid.": [
                 ""
             ],
-            "WARNING: AUC below 0.5 (worse than chance) for: %1$s. First check Positive Class: is %2$s the level that means the condition is present? If it is, the marker either separates the groups in the opposite direction to the one in use or does not separate them at all (an uninformative marker falls below 0.5 about half the time by chance, so check whether the confidence interval excludes 0.5). Classification Direction is currently \"%3$s\"; switching it to \"%4$s\" gives an AUC of 1 minus the value shown and re-estimates the cutpoint, sensitivity and specificity. Change it only if that matches what the marker means clinically.": [
+            "WARNING: AUC below 0.5 (worse than chance) for: %1$s. First check Positive Class: is %2$s the level that means the condition is present? If it is, the marker either separates the groups in the opposite direction to the one in use or does not separate them at all (an uninformative marker falls below 0.5 about half the time by chance, so check whether the confidence interval excludes 0.5). Classification Direction is currently \"%3$s\"; switching it to \"%4$s\" gives an AUC of 1 minus the value shown and re-estimates the cutoff, sensitivity and specificity. Change it only if that matches what the marker means clinically.": [
                 ""
             ],
             "Warning: Very high apparent AUC with small sample size suggests possible overfitting. Enable bootstrap validation to assess optimism.": [
@@ -24179,7 +24206,7 @@
             "Worked Examples (Demonstration Only)": [
                 ""
             ],
-            "Workload uses fixed score cutoffs, not prevalence-selected thresholds. Population prevalence and the utility harm/benefit threshold are separate inputs. Projected counts are expectations, conditional on transportable sensitivity/specificity. Inverse net benefit and inverse Youden are not numbers of tests or reviews. This replaces the legacy prevalence-as-threshold calculation.": [
+            "Workload uses fixed score cutoffs, not prevalence-selected thresholds. Population prevalence and the utility harm/benefit threshold are separate inputs. Projected counts are expectations, conditional on transportable sensitivity/specificity. Inverse net benefit and inverse Youden's index are not numbers of tests or reviews. This replaces the legacy prevalence-as-threshold calculation.": [
                 ""
             ],
             "Worse than chance": [
@@ -24227,36 +24254,6 @@
             "You would need to screen approximately %d people to identify one true positive case.": [
                 ""
             ],
-            "Youden index": [
-                ""
-            ],
-            "Youden Index (Sens + Spec - 1)": [
-                ""
-            ],
-            "Youden Index (Sensitivity + Specificity - 1)": [
-                ""
-            ],
-            "Youden index %1$.2f at this cutoff (sensitivity %2$.2f, specificity %3$.2f).": [
-                ""
-            ],
-            "Youden index optimization is off, so each reported cutoff is the one closest to the top-left corner of the ROC curve, searched over all thresholds. The minimum sensitivity (%1$s) and minimum specificity (%2$s) you set apply only to Youden optimization and were not used, so a reported cutoff may fall below them. Turn Youden index optimization on to restrict the search to cutoffs that meet these minimums.": [
-                ""
-            ],
-            "Youden Index optimization results for each predictor": [
-                ""
-            ],
-            "Youden index optimization turned on": [
-                ""
-            ],
-            "Youden Index Plot Error": [
-                ""
-            ],
-            "Youden Index values across cutoff range": [
-                ""
-            ],
-            "Youden Index vs Threshold": [
-                ""
-            ],
             "Youden's Index": [
                 ""
             ],
@@ -24273,6 +24270,18 @@
                 ""
             ],
             "Youden's index (Sens + Spec - 1)": [
+                ""
+            ],
+            "Youden's index (Sensitivity + Specificity - 1)": [
+                ""
+            ],
+            "Youden's index (sensitivity + specificity - 1) computed under a normal-distribution model for the two groups; the Optimization Metric setting is not used by this method": [
+                ""
+            ],
+            "Youden's index (sensitivity + specificity - 1) read off a kernel-smoothed ROC curve; the Optimization Metric setting is not used by this method": [
+                ""
+            ],
+            "Youden's index %1$.2f at this cutoff (sensitivity %2$.2f, specificity %3$.2f).": [
                 ""
             ],
             "Youden's index and the advanced metrics are descriptive summaries, not clinical decision thresholds.": [
@@ -24311,7 +24320,25 @@
             "Youden's index optimization": [
                 ""
             ],
+            "Youden's index optimization is off, so each reported cutoff is the one closest to the top-left corner of the ROC curve, searched over all thresholds. The minimum sensitivity (%1$s) and minimum specificity (%2$s) you set apply only to Youden's index optimization and were not used, so a reported cutoff may fall below them. Turn Youden's index optimization on to restrict the search to cutoffs that meet these minimums.": [
+                ""
+            ],
             "Youden's Index Optimization Plot": [
+                ""
+            ],
+            "Youden's index optimization results for each predictor": [
+                ""
+            ],
+            "Youden's index optimization turned on": [
+                ""
+            ],
+            "Youden's Index Plot Error": [
+                ""
+            ],
+            "Youden's index values across cutoff range": [
+                ""
+            ],
+            "Youden's index vs Threshold": [
                 ""
             ],
             "Youden's J": [
@@ -24323,7 +24350,7 @@
             "Youden's J corrected for rule selection": [
                 ""
             ],
-            "Youden's J equals sensitivity plus specificity minus one. Use the actual trade-off and clinical consequences when assessing a cutpoint.": [
+            "Youden's J equals sensitivity plus specificity minus one. Use the actual trade-off and clinical consequences when assessing a cutoff.": [
                 ""
             ],
             "Youden's J for {rule} is {youden} (Agresti-Caffo 95% CI {lower} to {upper}; equivalent AUC {auc}), below 0.40, the equivalent of an area under the ROC curve of 0.70, under which discrimination is conventionally read as poor (Hosmer, Lemeshow and Sturdivant 2013). The interval reaches 0.40, so this sample cannot rule out acceptable discrimination; a larger sample could settle it.": [
@@ -24377,6 +24404,9 @@
             "Δ Hedges' g": [
                 ""
             ],
+            "κ₀": [
+                ""
+            ],
             "κ₀ (null) and κ₁ (alternative) must differ; equal values make the required sample size undefined.": [
                 ""
             ],
@@ -24387,6 +24417,9 @@
                 ""
             ],
             "κ₀ must be strictly within the confidence interval (κL, κU)": [
+                ""
+            ],
+            "κ₁": [
                 ""
             ],
             "κ₁ must be strictly between 0 and 1.": [

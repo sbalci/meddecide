@@ -37,7 +37,7 @@ table(df_roc$class)
 ## ROC curve and AUC
 
 Pass column names as strings and specify both outcome levels. The default
-direction treats scores at or above the cut-point as positive. Use
+direction treats scores at or above the cutoff as positive. Use
 `direction = "<="` when lower values indicate the positive class. Choose this
 direction from the meaning of the marker before inspecting the data.
 
@@ -57,7 +57,7 @@ roc_res <- psychopdaROC(
   run = TRUE
 )
 
-roc_res$resultsTable[[1]]$asDF  # optimal cut-point, sensitivity, specificity, AUC
+roc_res$resultsTable[[1]]$asDF  # optimal cutoff, sensitivity, specificity, AUC
 roc_res$aucSummaryTable$asDF    # AUC with its confidence interval
 roc_res$plotROC[[1]]            # ROC curve
 ```
@@ -71,13 +71,13 @@ scale (`aucInference = "logit"`). It spans approximately 0.63 to 0.97.
 
 ## Choosing a threshold
 
-The default cut-point maximizes Youden's J (sensitivity + specificity − 1),
+The default cutoff maximizes Youden's index (sensitivity + specificity − 1),
 giving equal weight to sensitivity and specificity. Here the rule
 `value >= 0.50` identifies 7 of the 10 positives and all 10 negatives
 correctly. Use `sensSpecTable = TRUE` to check the confusion matrix.
 
 Suppose the aim is at least 95% sensitivity. The fixed sensitivity option adds a
-separate result alongside the Youden cut-point.
+separate result alongside the Youden cutoff.
 
 ```{r fixed-target}
 roc_res$fixedSensSpecTable$asDF
@@ -90,12 +90,12 @@ misclassifies seven negatives, giving 30% specificity. Always check the
 the stated target.
 
 The 95% target is illustrative. These data are small, and choosing and evaluating
-a cut-point on the same observations can make its performance look too good.
+a cutoff on the same observations can make its performance look too good.
 Validate the chosen rule in independent data. If error costs differ, consider a
 prespecified false-positive to false-negative cost ratio with
 `method = "oc_cost_ratio"`. For risk predictions on a probability scale, see
 `decisioncurve()` under **meddecide > Decision Curve Analysis**.
 
-To try two cut-point methods in jamovi, open **File > Open > Data Library >
+To try two cutoff methods in jamovi, open **File > Open > Data Library >
 meddecide > Cardiac Biomarker ROC**. Compare the two saved Advanced ROC
-analyses, then change the cut-point method and click **Run selected analyses**.
+analyses, then change the cutoff method and click **Run selected analyses**.
