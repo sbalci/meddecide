@@ -3137,7 +3137,7 @@
             "<div style=\"max-width: 800px;\">\n<h3>Understanding Test Dependence in Diagnostic Testing</h3>\n\n<p>This applies to two tests read <strong>in parallel</strong>: both are performed on the same subject at the same time, before either result is known, and the two results are then combined. For tests performed one after another, where the second is ordered only after a particular first result, use a sequential testing analysis instead — the second test's sensitivity and specificity there apply to the selected subgroup, not to everyone.</p>\n\n<h4>What is conditional independence vs. dependence?</h4>\n<p>Two diagnostic tests are <strong>conditionally independent</strong> if the result of one test does not influence the result of the other test, <em>given the disease status</em>. In other words, within the diseased population, the probability of Test 1 being positive is not affected by knowing the result of Test 2, and vice versa. The same applies within the non-diseased population.</p>\n\n<p>Tests are <strong>conditionally dependent</strong> when the result of one test affects the probability of the other test result, even when we know the patient's true disease status.</p>\n\n<h4>Mathematical Formulation</h4>\n\n<p><strong>Independent Tests:</strong> When tests are independent, joint probabilities are simply the product of individual probabilities:</p>\n<ul>\n  <li>P(Test1+ and Test2+ | Disease+) = P(Test1+ | Disease+) × P(Test2+ | Disease+) = Sens₁ × Sens₂</li>\n  <li>P(Test1+ and Test2+ | Disease−) = P(Test1+ | Disease−) × P(Test2+ | Disease−) = (1−Spec₁) × (1−Spec₂)</li>\n  <li>P(Test1− and Test2− | Disease+) = P(Test1− | Disease+) × P(Test2− | Disease+) = (1−Sens₁) × (1−Sens₂)</li>\n  <li>P(Test1− and Test2− | Disease−) = P(Test1− | Disease−) × P(Test2− | Disease−) = Spec₁ × Spec₂</li>\n</ul>\n\n<p><strong>Dependent Tests:</strong> When tests are dependent, we adjust these probabilities using a correlation parameter (denoted as ρ or ψ) that runs from −1 through 0 (independence) to +1. Positive values describe tests that tend to err together; negative values describe tests that compensate for each other's errors, so that one tends to be positive where the other is negative. Both are permitted here, though the attainable range is narrower than −1 to +1 and depends on the sensitivities and specificities entered — values outside it are truncated, and the analysis says so:</p>\n<ul>\n  <li>P(Test1+ and Test2+ | Disease+) = (Sens₁ × Sens₂) + ρ<sub>pos</sub> × √(Sens₁ × (1−Sens₁) × Sens₂ × (1−Sens₂))</li>\n  <li>P(Test1+ and Test2+ | Disease−) = ((1−Spec₁) × (1−Spec₂)) + ρ<sub>neg</sub> × √((1−Spec₁) × Spec₁ × (1−Spec₂) × Spec₂)</li>\n</ul>\n\n<p>Extreme values are automatically truncated to stay within feasible joint bounds; the realized correlation after truncation is reported.</p>\n\n<p>Note: Similar adjustments are made for the other joint probabilities.</p>\n\n<h4>When to Use Dependent vs. Independent Models</h4>\n\n<p><strong>Independence is the assumption that has to be justified, not the fallback.</strong> It is usually the optimistic choice: it credits the pair with more combined information than tests that tend to err together actually provide. Use it only when you can point to a positive reason, such as:</p>\n<ul>\n  <li>The tests measure genuinely different biological phenomena</li>\n  <li>They use different specimens, and different mechanisms of measurement</li>\n  <li>Paired data from your own or a published series shows no residual correlation within disease status</li>\n</ul>\n\n<p><strong>If you simply do not know how the two tests interact, independence is the wrong default.</strong> Tests that share a specimen, a modality, an observer or a biological pathway are dependent unless shown otherwise. Try a few small positive values (for example 0.05, 0.10 and 0.20) and see how far the conclusion moves; if it moves a lot, the honest report gives the range rather than the independent figure. This is why the independence checkbox is off by default.</p>\n\n<p><strong>Use the dependence model when:</strong></p>\n<ul>\n  <li>Tests measure the same or similar biological phenomena</li>\n  <li>Tests are based on the same biological specimen or mechanism</li>\n  <li>Previous studies indicate correlation between test results</li>\n  <li>Both tests are affected by the same confounding factors</li>\n  <li>You have observed that knowing one test result predicts the other</li>\n</ul>\n\n<h4>Real-World Examples of Dependent Tests</h4>\n<ul>\n  <li>Two imaging tests (e.g., MRI and CT) looking at the same anatomical structure</li>\n  <li>Two serological tests that detect different antibodies but against the same pathogen</li>\n  <li>Tests that may both be affected by the same confounding factor (e.g., inflammation)</li>\n  <li>Multiple readings of the same test by different observers</li>\n  <li>Two different molecular tests detecting different genes of the same pathogen</li>\n</ul>\n\n<h4>Estimating Dependency Parameters</h4>\n<p>The conditional dependence parameters (ρ<sub>pos</sub> for diseased subjects and ρ<sub>neg</sub> for non-diseased subjects) ideally should be estimated from paired testing data with known disease status. Positive values are the usual case, with larger values indicating stronger dependence; negative values are unusual but legitimate where the two tests genuinely compensate for one another. When no data is available, sensitivity analyses using a range of plausible values (e.g., 0.05, 0.1, 0.2) can reveal how much dependence affects results.</p>\n\n<p><strong>The value entered is a correlation (phi), not a covariance or a kappa.</strong> Several sources, Gardner et al. (2000) among them, report the conditional <em>covariance</em> instead. Convert it before entering it: among subjects with disease, phi = covariance / √(Sens₁ × (1−Sens₁) × Sens₂ × (1−Sens₂)); among subjects without disease, the same with (1−Spec) in place of Sens. A kappa measures agreement, not this correlation, and is not interchangeable with it.</p>\n\n<h4>Impact of Ignoring Dependence</h4>\n<p>When two tests tend to err together, assuming independence usually overstates how much the second test adds; for the parallel rule, dependence among subjects with the disease lowers the combined sensitivity (Gardner et al. 2000). <em>Which way</em> each post-test probability moves, however, depends on where the dependence lies — among subjects with the disease, among those without it, or both — and on the sensitivities and specificities, so no single direction holds for every row. For tests that do better than chance (sensitivity plus specificity above 1):</p>\n<ul>\n  <li><strong>Both tests positive</strong> — when the tests share false positives (dependence mainly among subjects <em>without</em> the disease), independence makes this probability too high: two correlated positives are partly the same evidence counted twice. When the dependence lies mainly among subjects <em>with</em> the disease, it can go the other way.</li>\n  <li><strong>Both tests negative</strong> — when the tests miss the disease together (dependence mainly among subjects <em>with</em> the disease), independence makes this probability too low, overstating how safely the pair rules disease out. Dependence mainly among subjects without the disease can reverse this.</li>\n  <li><strong>Either test positive (the parallel rule)</strong> and <strong>one test positive only</strong> — the direction can go either way.</li>\n</ul>\n<p>The dependable way to see the effect for your own tests is to compare: run the analysis once assuming independence and once with your dependence values, and read the change row by row. The points above are a guide to reading that comparison, not rules. Note also that this analysis reports no confidence intervals at all: every figure is conditional on the sensitivity, specificity and prevalence you entered being exact.</p>\n</div>": [
                 ""
             ],
-            "<div style=\"max-width: 900px; font-family: sans-serif;\">\n<h3>Welcome to Co-Testing Analysis</h3>\n<p><strong>Purpose:</strong> This analysis evaluates the combined diagnostic performance of two tests applied <strong>in parallel</strong>, accounting for possible dependence between them.</p>\n\n<p><strong>What \"in parallel\" means here:</strong> both tests are performed on the same subject at the same time, before either result is known, and the two results are then combined into a single conclusion. Neither test gates the other: Test 2 is run whether or not Test 1 came back positive. That is what separates parallel co-testing from <em>sequential</em> (serial) testing, where a second test is ordered only after a particular first result, and where the second test's operating characteristics apply to the selected subgroup rather than to everyone. If your tests are run one after the other with the second conditional on the first, this is the wrong analysis — use <em>Sequential Testing Analysis</em> instead.</p>\n\n<p><strong>Choosing between this and Sequential Testing Analysis for parallel testing.</strong> Sequential Testing Analysis also has a parallel strategy, and for <em>conditionally independent</em> tests the two agree. It computes its combined figures under that independence assumption and warns you in prose when dependence would matter. This analysis is the one that actually models the dependence: if the two tests share a specimen, a modality, an observer or a biological pathway, use this one and enter a dependence parameter.</p>\n\n<p>Because both tests are always performed, each subject falls into exactly one of four result combinations — both positive, Test 1 only, Test 2 only, both negative — and the table below gives the post-test probability of disease for each, plus the combined <em>either positive</em> arm used by the parallel decision rule.</p>\n\n<h4>Quick Start Guide</h4>\n<ol>\n<li><strong>Choose a worked example</strong> (optional): HPV+Pap, PSA+DRE, Troponin+ECG and the rest fill in every parameter for you so you can see the calculation end to end. <strong>They are illustrations, not clinical inputs</strong> — see the warning below.</li>\n<li><strong>Enter your own test parameters</strong>: with <em>Custom values</em> selected, input sensitivity and specificity for each test. While a worked example is selected these boxes are locked, because the example supplies them.</li>\n<li><strong>Set disease prevalence</strong>: the pre-test probability of disease in the population you are actually testing — not the figure quoted in the paper the test was validated in.</li>\n<li><strong>Configure test independence</strong>: state whether the two tests are conditionally independent or dependent (see \"Understanding Test Dependence\" below). This choice can move the answer substantially, so compare both settings.</li>\n<li><strong>Review Results</strong>: The analysis provides post-test probabilities for all test combination outcomes, including the critical <em>Either Test Positive (Parallel Rule)</em> used in clinical co-testing algorithms.</li>\n</ol>\n\n<h4>Key Clinical Scenarios</h4>\n<ul>\n<li><strong>Either Test Positive (Parallel Rule)</strong>: At least one test is positive. This combination rule raises sensitivity relative to either test used alone, at the cost of specificity, so the complementary arm carries the rule-out information. The <em>Either Test Positive</em> row is the probability of disease given <em>at least one</em> positive result, so it pools single-positive and double-positive cases; when only one test is positive read the single-positive row for that test instead (labelled <em>Test 1 Positive Only</em> / <em>Test 2 Positive Only</em>, or by the names you give the two tests). How far a result moves the probability is set by its likelihood ratio: the positive and negative likelihood ratios of each test on its own are listed in the <em>Test Parameters</em> table, while the combined effect of a scenario is reported as its <em>Post-test Probability</em> and <em>Post-test Odds</em> in the <em>Co-Testing Results</em> table rather than as a separate combined likelihood ratio.</li>\n<li><strong>Both Tests Positive</strong>: Both tests are positive. The resulting post-test probability depends on the pre-test prevalence, on the positive likelihood ratios of both tests (listed in the <em>Test Parameters</em> table) and on any conditional dependence you specify. Read the resulting figure in the <em>Post-test Probability</em> column of the <em>Both Tests Positive</em> row.</li>\n<li><strong>Both Tests Negative</strong>: Neither test is positive. This is the arm the parallel rule is designed to act on. The <em>Both Tests Negative</em> row gives the resulting <em>Post-test Probability</em>; its <em>Relative to Prevalence</em> entry is that probability divided by the prevalence you entered, so a value of 0.20 means two negatives cut the probability of disease to one fifth of where it started. The combined negative likelihood ratio behind that shift is not printed as its own number.</li>\n<li><strong>Single Positive</strong>: Only one of the two tests is positive. This result is driven by the positive likelihood ratio of one test together with the negative likelihood ratio of the other; both are listed in the <em>Test Parameters</em> table. The resulting probability is in the corresponding single-positive row of the <em>Co-Testing Results</em> table, and it can sit well below the <em>Both Tests Positive</em> row because the negative test pulls the probability back down.</li>\n</ul>\n\n<h4>Worked examples included</h4>\n<ul>\n<li><strong>HPV + Pap cytology</strong>: sensitive test plus specific test, same specimen (dependent)</li>\n<li><strong>PSA + digital rectal examination</strong>: the one independent example (biochemical plus physical)</li>\n<li><strong>Troponin + ECG</strong>: both driven by extent of injury (dependent)</li>\n<li><strong>Mammography + ultrasound</strong>: two views of the same tissue, dependence set relatively high in both groups (dependent)</li>\n<li><strong>Rapid antigen + PCR</strong>: two assays, one swab, both track viral load (dependent)</li>\n<li><strong>Chest radiograph + sputum microscopy</strong>: imaging plus microbiology (dependent)</li>\n</ul>\n\n<div style=\"background-color: rgba(220, 53, 69, 0.12); border-left: 3px solid rgba(220, 53, 69, 0.85); border-radius: 3px; padding: 10px 14px; margin: 12px 0; color: inherit;\">\n<p style=\"margin: 0;\"><strong>The worked examples are for demonstration only.</strong> Every sensitivity, specificity, prevalence and dependence value in them is a round illustrative number picked to show how the calculation behaves — how a sensitive test pairs with a specific one, how dependence pulls the answer back. They are <strong>not</strong> pooled estimates from the literature, they are <strong>not</strong> drawn from any guideline, and they have <strong>not</strong> been checked for clinical accuracy. Do not quote them, and do not make any clinical decision from a result computed with them. For real work select <em>Custom values</em> and enter sensitivity and specificity from a validation study in a population like yours, together with your own local prevalence.</p>\n</div>\n\n<p><strong>No uncertainty is propagated:</strong> sensitivity, specificity and prevalence are treated as exact. Every probability reported here is conditional on those numbers being right, and carries no confidence interval — published test performance and local prevalence both vary considerably.</p>\n\n<p><strong>Where the inputs come from matters:</strong> sensitivity and specificity measured in a case-control design (clear-cut cases against healthy controls), in a study that checked only some results against the reference standard, or in a population with a different spectrum of disease are often optimistic (spectrum and verification bias). Take both tests' sensitivity and specificity, and any dependence value, from the same population and the same reference standard where you can: figures from two separate studies do not describe the pair tested together. Indeterminate or invalid results (an unsatisfactory smear, an invalid PCR) are outside this calculation.</p>\n\n<p><strong>Tip:</strong> Enable \"Detailed footnotes\" for explanations of each metric. Enable \"Fagan nomogram\" for a visual of the probability update — note that the nomogram plots the <em>parallel rule</em> (positive if either test is positive, negative only if both are negative), so its positive arm corresponds to the \"Either Test Positive\" row of the results table, not to \"Both Tests Positive\".</p>\n</div>": [
+            "<div style=\"max-width: 900px; font-family: sans-serif;\">\n<h3>Welcome to Co-Testing Analysis</h3>\n<p><strong>Purpose:</strong> This analysis evaluates the combined diagnostic performance of two tests applied <strong>in parallel</strong>, accounting for possible dependence between them.</p>\n\n<p><strong>What \"in parallel\" means here:</strong> both tests are performed on the same subject at the same time, before either result is known, and the two results are then combined into a single conclusion. Neither test gates the other: Test 2 is run whether or not Test 1 came back positive. That is what separates parallel co-testing from <em>sequential</em> (serial) testing, where a second test is ordered only after a particular first result, and where the second test's operating characteristics apply to the selected subgroup rather than to everyone. If your tests are run one after the other with the second conditional on the first, this is the wrong analysis — use <em>Sequential Testing Analysis</em> instead.</p>\n\n<p><strong>Choosing between this and Sequential Testing Analysis for parallel testing.</strong> Sequential Testing Analysis also has a parallel strategy, and for <em>conditionally independent</em> tests the two agree. It computes its combined figures under that independence assumption and warns you in prose when dependence would matter. This analysis is the one that actually models the dependence: if the two tests share a specimen, a modality, an observer or a biological pathway, use this one and enter a dependence parameter.</p>\n\n<p>Because both tests are always performed, each subject falls into exactly one of four result combinations — both positive, Test 1 only, Test 2 only, both negative — and the table below gives the post-test probability of disease for each, plus the combined <em>either positive</em> arm used by the parallel decision rule.</p>\n\n<h4>Quick Start Guide</h4>\n<ol>\n<li><strong>Choose a worked example</strong> (optional): HPV+Pap, PSA+DRE, Troponin+ECG and the rest fill in every parameter for you so you can see the calculation end to end. <strong>They are illustrations, not clinical inputs</strong> — see the warning below.</li>\n<li><strong>Enter your own test parameters</strong>: with <em>Custom values</em> selected, input sensitivity and specificity for each test. While a worked example is selected these boxes are locked, because the example supplies them.</li>\n<li><strong>Set disease prevalence</strong>: the pre-test probability of disease in the population you are actually testing — not the figure quoted in the paper the test was validated in.</li>\n<li><strong>Configure test independence</strong>: state whether the two tests are conditionally independent or dependent (see \"Understanding Test Dependence\" below). This choice can move the answer substantially, so compare both settings.</li>\n<li><strong>Review Results</strong>: The analysis provides post-test probabilities for all test combination outcomes, including the critical <em>Either Test Positive (Parallel Rule)</em> used in clinical co-testing algorithms.</li>\n</ol>\n\n<h4>Key Clinical Scenarios</h4>\n<ul>\n<li><strong>Either Test Positive (Parallel Rule)</strong>: At least one test is positive. This combination rule raises sensitivity relative to either test used alone, at the cost of specificity, so the complementary arm carries the rule-out information. The <em>Either Test Positive</em> row is the probability of disease given <em>at least one</em> positive result, so it pools single-positive and double-positive cases; when only one test is positive read the single-positive row for that test instead (labelled <em>Test 1 Positive Only</em> / <em>Test 2 Positive Only</em>, or by the names you give the two tests). How far a result moves the probability is set by its likelihood ratio: the positive and negative likelihood ratios of each test on its own are listed in the <em>Test Parameters</em> table, while the combined effect of a scenario is reported as its <em>Post-test Probability</em> and <em>Post-test Odds</em> in the <em>Co-Testing Results</em> table rather than as a separate combined likelihood ratio.</li>\n<li><strong>Both Tests Positive</strong>: Both tests are positive. The resulting post-test probability depends on the pre-test prevalence, on the positive likelihood ratios of both tests (listed in the <em>Test Parameters</em> table) and on any conditional dependence you specify. Read the resulting figure in the <em>Post-test Probability</em> column of the <em>Both Tests Positive</em> row.</li>\n<li><strong>Both Tests Negative</strong>: Neither test is positive. This is the arm the parallel rule is designed to act on. The <em>Both Tests Negative</em> row gives the resulting <em>Post-test Probability</em>; its <em>Relative to Prevalence</em> entry is that probability divided by the prevalence you entered, so a value of 0.20 means two negatives cut the probability of disease to one fifth of where it started. The combined negative likelihood ratio behind that shift is not printed as its own number.</li>\n<li><strong>Single Positive</strong>: Only one of the two tests is positive. This result is driven by the positive likelihood ratio of one test together with the negative likelihood ratio of the other; both are listed in the <em>Test Parameters</em> table. The resulting probability is in the corresponding single-positive row of the <em>Co-Testing Results</em> table, and it can sit well below the <em>Both Tests Positive</em> row because the negative test pulls the probability back down.</li>\n</ul>\n\n<h4>Worked examples included</h4>\n<ul>\n<li><strong>HPV + Pap cytology</strong>: sensitive test plus specific test, same specimen (dependent)</li>\n<li><strong>PSA + digital rectal examination</strong>: the one independent example (biochemical plus physical)</li>\n<li><strong>Troponin + ECG</strong>: both driven by extent of injury (dependent)</li>\n<li><strong>Mammography + ultrasound</strong>: two views of the same tissue, dependence set relatively high in both groups (dependent)</li>\n<li><strong>Rapid antigen + PCR</strong>: two assays, one swab, both track viral load (dependent)</li>\n<li><strong>Chest radiograph + sputum microscopy</strong>: imaging plus microbiology (dependent)</li>\n</ul>\n\n<div style=\"background-color: rgba(138, 155, 172, 0.06); border-left: 3px solid rgba(138, 155, 172, 0.85); border-radius: 3px; padding: 10px 14px; margin: 12px 0; color: inherit;\">\n<p style=\"margin: 0;\"><strong>The worked examples are for demonstration only.</strong> Every sensitivity, specificity, prevalence and dependence value in them is a round illustrative number picked to show how the calculation behaves — how a sensitive test pairs with a specific one, how dependence pulls the answer back. They are <strong>not</strong> pooled estimates from the literature, they are <strong>not</strong> drawn from any guideline, and they have <strong>not</strong> been checked for clinical accuracy. Do not quote them, and do not make any clinical decision from a result computed with them. For real work select <em>Custom values</em> and enter sensitivity and specificity from a validation study in a population like yours, together with your own local prevalence.</p>\n</div>\n\n<p><strong>No uncertainty is propagated:</strong> sensitivity, specificity and prevalence are treated as exact. Every probability reported here is conditional on those numbers being right, and carries no confidence interval — published test performance and local prevalence both vary considerably.</p>\n\n<p><strong>Where the inputs come from matters:</strong> sensitivity and specificity measured in a case-control design (clear-cut cases against healthy controls), in a study that checked only some results against the reference standard, or in a population with a different spectrum of disease are often optimistic (spectrum and verification bias). Take both tests' sensitivity and specificity, and any dependence value, from the same population and the same reference standard where you can: figures from two separate studies do not describe the pair tested together. Indeterminate or invalid results (an unsatisfactory smear, an invalid PCR) are outside this calculation.</p>\n\n<p><strong>Tip:</strong> Enable \"Detailed footnotes\" for explanations of each metric. Enable \"Fagan nomogram\" for a visual of the probability update — note that the nomogram plots the <em>parallel rule</em> (positive if either test is positive, negative only if both are negative), so its positive arm corresponds to the \"Either Test Positive\" row of the results table, not to \"Both Tests Positive\".</p>\n</div>": [
                 ""
             ],
             "<dt><b>Cochran's Q Test</b></dt>": [
@@ -3677,12 +3677,6 @@
             "<strong>Cases where Test A and Test B have different CORRECTNESS</strong> relative to the reference standard (e.g., Test A correct but Test B wrong, or vice versa). McNemar's test examines whether the imbalance between these discordant types is statistically significant. The p-value comes from the McNemar mid-p test or, if chosen, the asymptotic test without continuity correction, the two versions recommended by Fagerland et al. (2013); precision and power still depend on the number of discordant pairs.": [
                 ""
             ],
-            "<strong>Caution:</strong> No statistical comparison between the tests could be computed for these data, so no test of one test against another was performed; the reason is given in the notices above the results. %s is named here only because it had the highest observed balanced accuracy in this sample, and these data say nothing about whether the tests differ.</p>": [
-                ""
-            ],
-            "<strong>Caution:</strong> No statistically significant difference in overall accuracy was detected between the tests compared. %s is named here only because it had the highest observed balanced accuracy in this sample; the data neither establish that it outperforms the others nor establish that the tests are equivalent, since a non-significant result may simply reflect limited power. The confidence intervals above show how large a real difference remains compatible with these data.</p>": [
-                ""
-            ],
             "<strong>Compares diagnostic CORRECTNESS</strong> of two tests relative to the gold standard. Focuses on <i>discordant pairs</i> (cases where one test is correct and the other is wrong). Tests whether Test A correctly classifies significantly more/fewer cases than Test B. Appropriate for paired/matched data only. P < 0.05 indicates tests differ significantly in accuracy.": [
                 ""
             ],
@@ -4029,9 +4023,6 @@
                 ""
             ],
             "A gold standard variable is required. Select a reference test.": [
-                ""
-            ],
-            "A Haldane-Anscombe continuity correction (+0.5) was applied only to ratios whose denominator cell is zero while their numerator is not.": [
                 ""
             ],
             "A headline kappa says how well the panel agrees as a whole. This section asks the questions a pathology department asks next: how the study was read, whether any pathologist grades systematically higher or lower than colleagues, at which grade boundary the difference lies, and how much of the variation between readings comes from the cases rather than from the pathologists.": [
@@ -5082,9 +5073,6 @@
                 ""
             ],
             "Analyzing %d cases": [
-                ""
-            ],
-            "Anticipated Agreement": [
                 ""
             ],
             "Anticipated kappa": [
@@ -7631,9 +7619,6 @@
             "Confidence interval tables": [
                 ""
             ],
-            "Confidence Interval Type": [
-                ""
-            ],
             "Confidence interval type": [
                 ""
             ],
@@ -8963,6 +8948,9 @@
             "Disease prevalence": [
                 ""
             ],
+            "Disease prevalence (0.001–0.999)": [
+                ""
+            ],
             "Disease prevalence in target population (between 0 and 1)": [
                 ""
             ],
@@ -9815,10 +9803,10 @@
             "Expected Number of Tests": [
                 ""
             ],
-            "Expected proportion of cases in each category": [
+            "Expected proportion in each category (comma-separated, sum to 1)": [
                 ""
             ],
-            "Expected Proportion of Cases in Each Category": [
+            "Expected proportion of cases in each category": [
                 ""
             ],
             "Expected proportions treated as known.": [
@@ -9942,9 +9930,6 @@
                 ""
             ],
             "Extreme prevalence affects predictive values": [
-                ""
-            ],
-            "Extreme prevalence is {prevalence}. PPV and NPV estimates may be unstable; verify them in the target population.": [
                 ""
             ],
             "Extreme Test Imbalance": [
@@ -11324,9 +11309,6 @@
             "Illustrative context": [
                 ""
             ],
-            "Illustrative Cutoff Comparison": [
-                ""
-            ],
             "Illustrative diagnostic-test validation scenario": [
                 ""
             ],
@@ -11742,9 +11724,6 @@
                 ""
             ],
             "Interpretation": [
-                ""
-            ],
-            "Interpretation and procedure notes": [
                 ""
             ],
             "Interpretation Cautions": [
@@ -12300,9 +12279,6 @@
                 ""
             ],
             "Lambda (optimal)": [
-                ""
-            ],
-            "Lambda Selection": [
                 ""
             ],
             "Lambda selection": [
@@ -13151,9 +13127,6 @@
             "Method comparison, detecting systematic bias": [
                 ""
             ],
-            "Method explanations": [
-                ""
-            ],
             "Method for calculating bootstrap confidence intervals. BCa corrects for bias and skewness and is second-order accurate in large samples; for a single AUC in small samples no interval method is uniformly best (Obuchowski and Lieber 1998; Feng et al. 2017).": [
                 ""
             ],
@@ -13182,9 +13155,6 @@
                 ""
             ],
             "Methodology": [
-                ""
-            ],
-            "Methodology and study explanation": [
                 ""
             ],
             "Methodology Notes": [
@@ -14609,6 +14579,9 @@
             "No statistical comparison between the tests could be computed for these data, so no McNemar's or Cochran's test result is available; the reason is given in the notices above the results. These data therefore say nothing about whether the tests differ.": [
                 ""
             ],
+            "No statistical comparison between the tests could be computed for these data, so no test of one test against another was performed; the reason is given in the other notices. {test} is named in the Performance Summary only because it had the highest observed balanced accuracy in this sample, and these data say nothing about whether the tests differ.": [
+                ""
+            ],
             "No statistical comparison between the tests could be computed for these data: neither the global Cochran's Q test nor any pairwise McNemar test produced a result; the reason is given in the notices above the results. Report the per-test performance only.": [
                 ""
             ],
@@ -14619,6 +14592,9 @@
                 ""
             ],
             "no statistically detectable": [
+                ""
+            ],
+            "No statistically significant difference in overall accuracy was detected between the tests compared. {test} is named in the Performance Summary only because it had the highest observed balanced accuracy in this sample; the data neither establish that it outperforms the others nor establish that the tests are equivalent, since a non-significant result may simply reflect limited power. The confidence intervals show how large a real difference remains compatible with these data.": [
                 ""
             ],
             "No stratified kappa: fewer than two institutions have a defined kappa. The cluster-specific table says why each institution's row is empty.": [
@@ -14807,6 +14783,9 @@
             "Not computed: {msg}": [
                 ""
             ],
+            "Not computed: a multi-class AUC needs an outcome with 3 or more levels.": [
+                ""
+            ],
             "Not computed: a multi-class average needs an outcome with 3 or more levels.": [
                 ""
             ],
@@ -14820,6 +14799,9 @@
                 ""
             ],
             "Not computed: Nominal data type on continuous measurements": [
+                ""
+            ],
+            "Not computed: one of the classes compared has no analyzed cases.": [
                 ""
             ],
             "Not computed: only {kept} of {total} bootstrap resamples contained both outcome classes.": [
@@ -15111,9 +15093,6 @@
                 ""
             ],
             "Number of outcome levels": [
-                ""
-            ],
-            "Number of Outcome Levels": [
                 ""
             ],
             "Number of outcome levels (categories) of the rated variable.": [
@@ -17246,9 +17225,6 @@
             "prevalence": [
                 ""
             ],
-            "Prevalence (0.001–0.999)": [
-                ""
-            ],
             "Prevalence (proportion between 0 and 1)": [
                 ""
             ],
@@ -17501,9 +17477,6 @@
             "Proportion of Total": [
                 ""
             ],
-            "Proportions (comma-separated, sum to 1)": [
-                ""
-            ],
             "Proportions are column-normalized (precision per predicted class).": [
                 ""
             ],
@@ -17753,6 +17726,9 @@
             "Ranking agreement, ordinal scales, consensus on ordering": [
                 ""
             ],
+            "Ranking and Overall Accuracy Disagree": [
+                ""
+            ],
             "Ranking Needs Two or More Tests": [
                 ""
             ],
@@ -17855,9 +17831,6 @@
             "Raters": [
                 ""
             ],
-            "raters": [
-                ""
-            ],
             "Raters are considered fixed effects": [
                 ""
             ],
@@ -17895,12 +17868,6 @@
                 ""
             ],
             "Ratio threshold for imbalance detection (e.g., 3.0 means 3:1 or 1:3 ratio). Used when Class imbalance detection is on; when it is off, the imbalance warning uses 3:1.": [
-                ""
-            ],
-            "Ratios with a zero numerator cell are reported as exactly 0 without point-estimate correction (their confidence interval upper limit uses the +0.5 table).": [
-                ""
-            ],
-            "Ratios with both cells zero (0/0), or whose +0.5 correction would reverse direction, are left blank as not estimable.": [
                 ""
             ],
             "Raw and Holm-adjusted pairwise p-values are shown. Holm adjustment controls family-wise error across all displayed pairs under the individual tests' assumptions. The 95% confidence intervals are pointwise and unadjusted; the global test evaluates joint equality of the AUCs.": [
@@ -18399,9 +18366,6 @@
                 ""
             ],
             "Results Summary": [
-                ""
-            ],
-            "Results summary": [
                 ""
             ],
             "Results table": [
@@ -19790,6 +19754,9 @@
             "Sparse Cell Counts": [
                 ""
             ],
+            "Sparse cells": [
+                ""
+            ],
             "Sparse Comparator Class": [
                 ""
             ],
@@ -20871,6 +20838,12 @@
                 ""
             ],
             "Tests do not appear to err independently": [
+                ""
+            ],
+            "Tests Not Compared": [
+                ""
+            ],
+            "Tests Not Shown to Differ": [
                 ""
             ],
             "Tests per detected positive": [
@@ -23619,9 +23592,6 @@
                 ""
             ],
             "Warning: Very high apparent AUC with small sample size suggests possible overfitting. Enable bootstrap validation to assess optimism.": [
-                ""
-            ],
-            "Warnings": [
                 ""
             ],
             "We compared the diagnostic performance of %1$s tests (%2$s) against the reference standard using diagnostic accuracy analysis. The dataset contained %3$d selected rows. %4$s Standalone estimates used available reference/test pairs, and paired comparisons used common determinate rows. Performance metrics included sensitivity, specificity, positive and negative predictive values, likelihood ratios, and overall accuracy. %5$s": [

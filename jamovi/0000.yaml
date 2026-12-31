@@ -15,13 +15,13 @@ description: >
   log-scale intervals for likelihood ratios and explicit zero-cell rules. Other
   tools include Fagan nomograms, test comparisons and combinations, co-testing
   and sequential testing, and analysis without a gold standard (latent class
-  models). ROC analysis: optimal cutoffs, partial AUC, DeLong comparisons,
-  NRI and IDI, calibration and frozen-model validation. Decision curve analysis
-  and LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss'
-  and weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific
-  agreement and related measures. Sample-size and power calculators for kappa
-  studies are in the Power menu. Results support research and teaching; they do
-  not replace clinical judgment. Report problems at
+  models). ROC analysis: optimal cutoffs, partial AUC, DeLong comparisons, NRI
+  and IDI, calibration and frozen-model validation. Decision curve analysis and
+  LASSO logistic prediction models. Interrater reliability: Cohen's, Fleiss' and
+  weighted kappa, Krippendorff's alpha, Gwet's AC1/AC2, ICC, specific agreement
+  and related measures. Sample-size and power calculators for kappa studies are
+  in the Power menu. Results support research and teaching; they do not replace
+  clinical judgment. Report problems at
   <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.
 analyses:
   - title: Lowest Expected Kappa for a Fixed Sample Size

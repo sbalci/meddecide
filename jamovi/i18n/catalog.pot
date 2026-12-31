@@ -6406,8 +6406,8 @@ msgid ""
 "microbiology (dependent)</li>\n"
 "</ul>\n"
 "\n"
-"<div style=\"background-color: rgba(220, 53, 69, 0.12); border-left: 3px "
-"solid rgba(220, 53, 69, 0.85); border-radius: 3px; padding: 10px 14px; "
+"<div style=\"background-color: rgba(138, 155, 172, 0.06); border-left: 3px "
+"solid rgba(138, 155, 172, 0.85); border-radius: 3px; padding: 10px 14px; "
 "margin: 12px 0; color: inherit;\">\n"
 "<p style=\"margin: 0;\"><strong>The worked examples are for demonstration "
 "only.</strong> Every sensitivity, specificity, prevalence and dependence "
@@ -7574,26 +7574,6 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid ""
-"<strong>Caution:</strong> No statistical comparison between the tests could "
-"be computed for these data, so no test of one test against another was "
-"performed; the reason is given in the notices above the results. %s is named "
-"here only because it had the highest observed balanced accuracy in this "
-"sample, and these data say nothing about whether the tests differ.</p>"
-msgstr ""
-
-#: R/decisioncompare.b.R
-msgid ""
-"<strong>Caution:</strong> No statistically significant difference in overall "
-"accuracy was detected between the tests compared. %s is named here only "
-"because it had the highest observed balanced accuracy in this sample; the "
-"data neither establish that it outperforms the others nor establish that the "
-"tests are equivalent, since a non-significant result may simply reflect "
-"limited power. The confidence intervals above show how large a real "
-"difference remains compatible with these data.</p>"
-msgstr ""
-
-#: R/decisioncompare.b.R
-msgid ""
 "<strong>Compares diagnostic CORRECTNESS</strong> of two tests relative to "
 "the gold standard. Focuses on <i>discordant pairs</i> (cases where one test "
 "is correct and the other is wrong). Tests whether Test A correctly "
@@ -8188,12 +8168,6 @@ msgstr ""
 
 #: R/decisioncombine.b.R
 msgid "A gold standard variable is required. Select a reference test."
-msgstr ""
-
-#: R/decisioncalculator.b.R
-msgid ""
-"A Haldane-Anscombe continuity correction (+0.5) was applied only to ratios "
-"whose denominator cell is zero while their numerator is not."
 msgstr ""
 
 #: R/agreement.b.R
@@ -10177,11 +10151,7 @@ msgstr ""
 msgid "Analyzing %d cases"
 msgstr ""
 
-#: kappaSizeFixedN/ui[1].label
-msgid "Anticipated Agreement"
-msgstr ""
-
-#: kappaSizeFixedN/ui[1][0]/kappa0.label
+#: kappaSizeFixedN/ui[1]/kappa0.label
 msgid "Anticipated kappa"
 msgstr ""
 
@@ -12472,7 +12442,6 @@ msgstr ""
 msgid "Category-Specific Agreement"
 msgstr ""
 
-#: R/decisioncompare.b.R
 #: R/nogoldstandard.b.R
 msgid "Caution:"
 msgstr ""
@@ -14405,17 +14374,13 @@ msgstr ""
 msgid "Confidence interval tables"
 msgstr ""
 
-#: kappaSizeCI/ui[1].label
-msgid "Confidence Interval Type"
-msgstr ""
-
 #: kappaSizeCI/options/citype.title
+#: kappaSizeCI/ui[1]/citype.label
 msgid "Confidence interval type"
 msgstr ""
 
 #: R/decision.b.R
 #: R/decisioncurve.b.R
-#: decisioncalculator/ui[2][0].label
 #: enhancedROC/ui[4][0][0].label
 msgid "Confidence Intervals"
 msgstr ""
@@ -16640,7 +16605,6 @@ msgstr ""
 #: R/enhancedROC.b.R
 #: R/psychopdaROC.b.R
 #: R/sequentialtests.b.R
-#: cotest/ui[4].label
 #: enhancedROC/ui[3][0][0][0].label
 #: sequentialtests/results/summary_table.columns.title
 msgid "Disease Prevalence"
@@ -16651,6 +16615,10 @@ msgstr ""
 #: enhancedROC/options/prevalence.title
 #: sequentialtests/options/prevalence.title
 msgid "Disease prevalence"
+msgstr ""
+
+#: cotest/ui[4]/prevalence.label
+msgid "Disease prevalence (0.001–0.999)"
 msgstr ""
 
 #: decision/ui[3]/pprob.label
@@ -18095,7 +18063,7 @@ msgstr ""
 msgid "Example only:"
 msgstr ""
 
-#: decisioncalculator/ui[5][0][0][1].label
+#: decisioncalculator/ui[5][0][1].label
 msgid "Examples only—not clinical guides or validated cutoff recommendations"
 msgstr ""
 
@@ -18235,15 +18203,15 @@ msgstr ""
 msgid "Expected Number of Tests"
 msgstr ""
 
+#: kappaSizeCI/ui[3]/props.label
+#: kappaSizeFixedN/ui[2]/props.label
+#: kappaSizePower/ui[2]/props.label
+msgid "Expected proportion in each category (comma-separated, sum to 1)"
+msgstr ""
+
 #: kappaSizeFixedN/options/props.title
 #: kappaSizePower/options/props.title
 msgid "Expected proportion of cases in each category"
-msgstr ""
-
-#: kappaSizeCI/ui[3].label
-#: kappaSizeFixedN/ui[2].label
-#: kappaSizePower/ui[2].label
-msgid "Expected Proportion of Cases in Each Category"
 msgstr ""
 
 #: R/kappaSizePower.b.R
@@ -18271,6 +18239,10 @@ msgid "Explanation"
 msgstr ""
 
 #: decisioncompare/options/showExplanations.title
+#: kappaSizeCI/options/showExplanations.title
+#: kappaSizeFixedN/options/showExplanations.title
+#: lassologistic/options/showExplanations.title
+#: psychopdaROC/options/showExplanations.title
 #: sequentialtests/options/show_explanation.title
 msgid "Explanations"
 msgstr ""
@@ -18474,12 +18446,6 @@ msgstr ""
 
 #: R/decision.b.R
 msgid "Extreme prevalence affects predictive values"
-msgstr ""
-
-#: R/decisioncalculator.b.R
-msgid ""
-"Extreme prevalence is {prevalence}. PPV and NPV estimates may be unstable; "
-"verify them in the target population."
 msgstr ""
 
 #: R/nogoldstandard.b.R
@@ -20860,10 +20826,6 @@ msgstr ""
 msgid "Illustrative context"
 msgstr ""
 
-#: decisioncalculator/ui[5][0].label
-msgid "Illustrative Cutoff Comparison"
-msgstr ""
-
 #: R/nogoldstandard.b.R
 msgid "Illustrative diagnostic-test validation scenario"
 msgstr ""
@@ -21589,10 +21551,6 @@ msgstr ""
 #: nogoldstandard/results/conditional_dependence.columns.title
 #: psychopdaROC/results/effectSizeTable.columns.title
 msgid "Interpretation"
-msgstr ""
-
-#: psychopdaROC/options/showExplanations.title
-msgid "Interpretation and procedure notes"
 msgstr ""
 
 #: R/nogoldstandard.b.R
@@ -22651,10 +22609,6 @@ msgstr ""
 
 #: R/lassologistic.b.R
 msgid "Lambda (optimal)"
-msgstr ""
-
-#: lassologistic/ui[2][1].label
-msgid "Lambda Selection"
 msgstr ""
 
 #: R/lassologistic.b.R
@@ -24129,10 +24083,6 @@ msgstr ""
 msgid "Method comparison, detecting systematic bias"
 msgstr ""
 
-#: lassologistic/options/showExplanations.title
-msgid "Method explanations"
-msgstr ""
-
 #: enhancedROC/options/bootstrapMethod.description
 msgid ""
 "Method for calculating bootstrap confidence intervals. BCa corrects for bias "
@@ -24187,11 +24137,6 @@ msgstr ""
 
 #: kappaSizeFixedN/results/methodology.title
 msgid "Methodology"
-msgstr ""
-
-#: kappaSizeCI/options/showExplanations.title
-#: kappaSizeFixedN/options/showExplanations.title
-msgid "Methodology and study explanation"
 msgstr ""
 
 #: lassologistic/results/methodologyNotes.title
@@ -26585,6 +26530,15 @@ msgstr ""
 #: R/decisioncompare.b.R
 msgid ""
 "No statistical comparison between the tests could be computed for these "
+"data, so no test of one test against another was performed; the reason is "
+"given in the other notices. {test} is named in the Performance Summary only "
+"because it had the highest observed balanced accuracy in this sample, and "
+"these data say nothing about whether the tests differ."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"No statistical comparison between the tests could be computed for these "
 "data: neither the global Cochran's Q test nor any pairwise McNemar test "
 "produced a result; the reason is given in the notices above the results. "
 "Report the per-test performance only."
@@ -26607,6 +26561,17 @@ msgstr ""
 
 #: R/decision.b.R
 msgid "no statistically detectable"
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"No statistically significant difference in overall accuracy was detected "
+"between the tests compared. {test} is named in the Performance Summary only "
+"because it had the highest observed balanced accuracy in this sample; the "
+"data neither establish that it outperforms the others nor establish that the "
+"tests are equivalent, since a non-significant result may simply reflect "
+"limited power. The confidence intervals show how large a real difference "
+"remains compatible with these data."
 msgstr ""
 
 #: R/agreement.b.R
@@ -26930,6 +26895,10 @@ msgid "Not computed: {msg}"
 msgstr ""
 
 #: R/enhancedROC.b.R
+msgid "Not computed: a multi-class AUC needs an outcome with 3 or more levels."
+msgstr ""
+
+#: R/enhancedROC.b.R
 msgid "Not computed: a multi-class average needs an outcome with 3 or more levels."
 msgstr ""
 
@@ -26947,6 +26916,10 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Not computed: Nominal data type on continuous measurements"
+msgstr ""
+
+#: R/enhancedROC.b.R
+msgid "Not computed: one of the classes compared has no analyzed cases."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -27455,15 +27428,12 @@ msgid "Number of knots"
 msgstr ""
 
 #: kappaSizeCI/options/outcome.title
+#: kappaSizeCI/ui[0][0][0]/outcome.label
 #: kappaSizeFixedN/options/outcome.title
+#: kappaSizeFixedN/ui[0][0][0]/outcome.label
 #: kappaSizePower/options/outcome.title
+#: kappaSizePower/ui[0][0][0]/outcome.label
 msgid "Number of outcome levels"
-msgstr ""
-
-#: kappaSizeCI/ui[0][0][0].label
-#: kappaSizeFixedN/ui[0][0][0].label
-#: kappaSizePower/ui[0][0][0].label
-msgid "Number of Outcome Levels"
 msgstr ""
 
 #: kappaSizeCI/options/outcome.description.ui
@@ -27502,13 +27472,16 @@ msgid "Number of Predictors"
 msgstr ""
 
 #: R/agreement.b.R
-#: kappaSizeCI/ui[0][1][0].label
-#: kappaSizeFixedN/ui[0][1][0].label
-#: kappaSizePower/ui[0][1][0].label
 msgid "Number of Raters"
 msgstr ""
 
 #: agreement/options/ssNRaters.title
+#: kappaSizeCI/options/raters.title
+#: kappaSizeCI/ui[0][1][0]/raters.label
+#: kappaSizeFixedN/options/raters.title
+#: kappaSizeFixedN/ui[0][1][0]/raters.label
+#: kappaSizePower/options/raters.title
+#: kappaSizePower/ui[0][1][0]/raters.label
 msgid "Number of raters"
 msgstr ""
 
@@ -28589,11 +28562,8 @@ msgstr ""
 msgid "Outcome Level Lost to Missing Predictor Values"
 msgstr ""
 
-#: kappaSizeCI/ui[0][0][0][0]/outcome.label
 #: kappaSizeCI/results/resultTable.columns.title
-#: kappaSizeFixedN/ui[0][0][0][0]/outcome.label
 #: kappaSizeFixedN/results/resultTable.columns.title
-#: kappaSizePower/ui[0][0][0][0]/outcome.label
 #: kappaSizePower/results/resultTable.columns.title
 msgid "Outcome levels"
 msgstr ""
@@ -29842,6 +29812,8 @@ msgstr ""
 
 #: agreement/options/showSummary.title
 #: decisioncalculator/options/showSummary.title
+#: decisioncompare/options/showSummary.title
+#: lassologistic/options/showSummary.title
 #: nogoldstandard/options/showSummary.title
 #: nogoldstandard/ui[3][0]/showSummary.label
 msgid "Plain-language summary"
@@ -31267,10 +31239,6 @@ msgstr ""
 msgid "prevalence"
 msgstr ""
 
-#: cotest/ui[4][0]/prevalence.label
-msgid "Prevalence (0.001–0.999)"
-msgstr ""
-
 #: decisioncalculator/ui[3][0][0]/pprob.label
 msgid "Prevalence (proportion between 0 and 1)"
 msgstr ""
@@ -31706,12 +31674,6 @@ msgstr ""
 msgid "Proportion of Total"
 msgstr ""
 
-#: kappaSizeCI/ui[3][0]/props.label
-#: kappaSizeFixedN/ui[2][0]/props.label
-#: kappaSizePower/ui[2][0]/props.label
-msgid "Proportions (comma-separated, sum to 1)"
-msgstr ""
-
 #: R/agreement.b.R
 msgid "Proportions are column-normalized (precision per predicted class)."
 msgstr ""
@@ -32105,6 +32067,10 @@ msgstr ""
 msgid "Ranking agreement, ordinal scales, consensus on ordering"
 msgstr ""
 
+#: R/decisioncompare.b.R
+msgid "Ranking and Overall Accuracy Disagree"
+msgstr ""
+
 #: R/decisioncombine.b.R
 msgid "Ranking Needs Two or More Tests"
 msgstr ""
@@ -32267,19 +32233,10 @@ msgstr ""
 #: agreement/results/iccGroup/iccTable.columns.title
 #: agreement/results/iccGroup/meanPearsonTable.columns.title
 #: agreement/results/maxwellREGroup/iotaTable.columns.title
-#: kappaSizeCI/ui[0][1][0][0]/raters.label
 #: kappaSizeCI/results/resultTable.columns.title
-#: kappaSizeFixedN/ui[0][1][0][0]/raters.label
 #: kappaSizeFixedN/results/resultTable.columns.title
-#: kappaSizePower/ui[0][1][0][0]/raters.label
 #: kappaSizePower/results/resultTable.columns.title
 msgid "Raters"
-msgstr ""
-
-#: kappaSizeCI/options/raters.title
-#: kappaSizeFixedN/options/raters.title
-#: kappaSizePower/options/raters.title
-msgid "raters"
 msgstr ""
 
 #: R/agreement.b.R
@@ -32335,19 +32292,6 @@ msgid ""
 "Ratio threshold for imbalance detection (e.g., 3.0 means 3:1 or 1:3 ratio). "
 "Used when Class imbalance detection is on; when it is off, the imbalance "
 "warning uses 3:1."
-msgstr ""
-
-#: R/decisioncalculator.b.R
-msgid ""
-"Ratios with a zero numerator cell are reported as exactly 0 without "
-"point-estimate correction (their confidence interval upper limit uses the "
-"+0.5 table)."
-msgstr ""
-
-#: R/decisioncalculator.b.R
-msgid ""
-"Ratios with both cells zero (0/0), or whose +0.5 correction would reverse "
-"direction, are left blank as not estimable."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -33187,10 +33131,6 @@ msgstr ""
 
 #: lassologistic/results/summaryText.title
 msgid "Results Summary"
-msgstr ""
-
-#: lassologistic/options/showSummary.title
-msgid "Results summary"
 msgstr ""
 
 #: decisioncurve/options/showTable.title
@@ -35607,6 +35547,10 @@ msgstr ""
 msgid "Sparse Cell Counts"
 msgstr ""
 
+#: R/decisioncalculator.b.R
+msgid "Sparse cells"
+msgstr ""
+
 #: R/decisioncompare.b.R
 msgid "Sparse Comparator Class"
 msgstr ""
@@ -36474,7 +36418,6 @@ msgstr ""
 #: R/decisioncompare.b.R
 #: agreement/results/summary.title
 #: decisioncalculator/results/summary.title
-#: decisioncompare/options/showSummary.title
 #: decisioncompare/results/summaryReport.title
 #: kappaSizeCI/results/text_summary.title
 msgid "Summary"
@@ -37348,7 +37291,6 @@ msgstr ""
 msgid "Testing Stage"
 msgstr ""
 
-#: sequentialtests/ui[3].label
 #: sequentialtests/results/summary_table.columns.title
 msgid "Testing Strategy"
 msgstr ""
@@ -37372,6 +37314,14 @@ msgstr ""
 
 #: R/nogoldstandard.b.R
 msgid "Tests do not appear to err independently"
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid "Tests Not Compared"
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid "Tests Not Shown to Differ"
 msgstr ""
 
 #: decisioncalculator/results/screeningWorkload.columns.title
@@ -43238,10 +43188,6 @@ msgstr ""
 msgid ""
 "Warning: Very high apparent AUC with small sample size suggests possible "
 "overfitting. Enable bootstrap validation to assess optimism."
-msgstr ""
-
-#: R/decisioncalculator.b.R
-msgid "Warnings"
 msgstr ""
 
 #: R/decisioncompare.b.R

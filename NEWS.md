@@ -48,6 +48,20 @@
   reworded text.
 - Analysis Without Gold Standard clears old estimates when the selection
   becomes incomplete.
+- **More tables show every row from the start.** The Multi-Class ROC Summary
+  keeps a blank row, with a footnote, for a class without analyzed cases. The
+  original-data tables of Medical Decision Comparison list levels that no
+  patient has, with 0. In R, the row names of these tables and of Outcome Coding
+  changed.
+- Cautions in Medical Decision Comparison, Combine Medical Decision Tests and
+  Medical Decision Calculator are jamovi notices instead of coloured boxes, for
+  example when ranking and overall accuracy disagree or when a table has very
+  few errors.
+- Medical Decision Comparison no longer stops with an R error when the negative
+  level of the reference standard is missing from the data.
+- The same checkbox has the same name everywhere: "Explanations" and
+  "Plain-language summary". Labels that repeated the name of the control below
+  them are gone.
 - Exported R syntax from Decision Combination, the fixed-sample kappa planner
   and Analysis Without Gold Standard leaves out settings that the analysis
   does not know.

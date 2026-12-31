@@ -7370,8 +7370,8 @@ msgid ""
 "microbiology (dependent)</li>\n"
 "</ul>\n"
 "\n"
-"<div style=\"background-color: rgba(220, 53, 69, 0.12); border-left: 3px "
-"solid rgba(220, 53, 69, 0.85); border-radius: 3px; padding: 10px 14px; "
+"<div style=\"background-color: rgba(138, 155, 172, 0.06); border-left: 3px "
+"solid rgba(138, 155, 172, 0.85); border-radius: 3px; padding: 10px 14px; "
 "margin: 12px 0; color: inherit;\">\n"
 "<p style=\"margin: 0;\"><strong>The worked examples are for demonstration "
 "only.</strong> Every sensitivity, specificity, prevalence and dependence "
@@ -7410,7 +7410,7 @@ msgid ""
 "positive arm corresponds to the \"Either Test Positive\" row of the results "
 "table, not to \"Both Tests Positive\".</p>\n"
 "</div>"
-msgstr ""
+msgstr "<div style=\"max-width: 900px; font-family: sans-serif;\">\n<h3>Birlikte Test Analizine Hoş Geldiniz</h3>\n<p><strong>Amaç:</strong> Bu analiz, <strong>paralel</strong> uygulanan iki testin birleşik tanısal performansını, aralarındaki olası bağımlılığı hesaba katarak değerlendirir.</p>\n\n<p><strong>Burada \"paralel\" ne anlama gelir:</strong> her iki test de aynı deneğe aynı anda, sonuçlardan herhangi biri bilinmeden uygulanır ve iki sonuç daha sonra tek bir yargıda birleştirilir. Hiçbir test diğerinin yapılmasını koşullandırmaz: Test 1 pozitif çıksa da çıkmasa da Test 2 yapılır. Paralel birlikte testi <em>sıralı</em> (seri) testten ayıran budur; sıralı testte ikinci test yalnızca belirli bir ilk sonuçtan sonra istenir ve ikinci testin performans özellikleri herkese değil, seçilmiş alt gruba uygulanır. Testleriniz birbiri ardına yapılıyor ve ikincisi birincinin sonucuna bağlıysa bu yanlış analizdir — bunun yerine <em>Sıralı Test Analizi</em>'ni kullanın.</p>\n\n<p><strong>Paralel test için bu analiz ile Sıralı Test Analizi arasında seçim.</strong> Sıralı Test Analizi'nin de paralel bir stratejisi vardır ve <em>koşullu olarak bağımsız</em> testler için ikisi aynı sonucu verir. O analiz birleşik değerlerini bu bağımsızlık varsayımı altında hesaplar ve bağımlılığın önemli olacağı durumlarda metin içinde uyarır. Bağımlılığı gerçekten modelleyen analiz budur: iki test bir örneği, bir yöntemi, bir gözlemciyi ya da bir biyolojik yolağı paylaşıyorsa bu analizi kullanın ve bir bağımlılık parametresi girin.</p>\n\n<p>Her iki test de her zaman yapıldığı için her denek dört sonuç kombinasyonundan tam olarak birine düşer — her ikisi pozitif, yalnızca Test 1, yalnızca Test 2, her ikisi negatif — ve aşağıdaki tablo her biri için hastalığın test sonrası olasılığını, ayrıca paralel karar kuralının kullandığı birleşik <em>herhangi biri pozitif</em> kolunu verir.</p>\n\n<h4>Hızlı Başlangıç Kılavuzu</h4>\n<ol>\n<li><strong>Bir işlenmiş örnek seçin</strong> (isteğe bağlı): HPV+Pap, PSA+rektal muayene, Troponin+EKG ve diğerleri, hesaplamayı baştan sona görebilmeniz için tüm parametreleri sizin yerinize doldurur. <strong>Bunlar klinik girdiler değil, örneklemelerdir</strong> — aşağıdaki uyarıya bakın.</li>\n<li><strong>Kendi test parametrelerinizi girin</strong>: <em>Özel değerler</em> seçiliyken her test için duyarlılık ve özgüllüğü girin. Bir işlenmiş örnek seçiliyken bu kutular kilitlidir, çünkü değerleri örnek sağlar.</li>\n<li><strong>Hastalık prevalansını ayarlayın</strong>: gerçekten test ettiğiniz popülasyondaki hastalığın test öncesi olasılığı — testin doğrulandığı makalede belirtilen rakam değil.</li>\n<li><strong>Test bağımsızlığını yapılandırın</strong>: iki testin koşullu olarak bağımsız mı yoksa bağımlı mı olduğunu belirtin (aşağıdaki \"Test Bağımlılığını Anlama\" bölümüne bakın). Bu seçim sonucu önemli ölçüde değiştirebilir, bu nedenle her iki ayarı karşılaştırın.</li>\n<li><strong>Sonuçları İnceleyin</strong>: Analiz, klinik birlikte test algoritmalarında kullanılan kritik <em>Herhangi Bir Test Pozitif (Paralel Kural)</em> dahil, tüm test kombinasyonu sonuçları için test sonrası olasılıkları verir.</li>\n</ol>\n\n<h4>Temel Klinik Senaryolar</h4>\n<ul>\n<li><strong>Herhangi Bir Test Pozitif (Paralel Kural)</strong>: En az bir test pozitiftir. Bu birleştirme kuralı, özgüllük pahasına, testlerin tek başına kullanımına göre duyarlılığı artırır; bu nedenle dışlama bilgisini tamamlayıcı kol taşır. <em>Herhangi Bir Test Pozitif</em> satırı, <em>en az bir</em> pozitif sonuç olduğunda hastalık olasılığıdır; dolayısıyla tek pozitif ve çift pozitif olguları bir araya getirir. Yalnızca bir test pozitif olduğunda bunun yerine o testin tek pozitif satırını okuyun (<em>Yalnızca Test 1 Pozitif</em> / <em>Yalnızca Test 2 Pozitif</em> olarak ya da testlere verdiğiniz adlarla etiketlenir). Bir sonucun olasılığı ne kadar değiştirdiğini olabilirlik oranı belirler: her testin tek başına pozitif ve negatif olabilirlik oranları <em>Test Parametreleri</em> tablosunda listelenir; bir senaryonun birleşik etkisi ise ayrı bir birleşik olabilirlik oranı olarak değil, <em>Birlikte Test Sonuçları</em> tablosunda <em>Test Sonrası Olasılık</em> ve <em>Test Sonrası Odds</em> olarak bildirilir.</li>\n<li><strong>Her İki Test Pozitif</strong>: Her iki test de pozitiftir. Ortaya çıkan test sonrası olasılık; test öncesi prevalansa, her iki testin pozitif olabilirlik oranlarına (<em>Test Parametreleri</em> tablosunda listelenir) ve belirttiğiniz koşullu bağımlılığa bağlıdır. Ortaya çıkan değeri <em>Her İki Test Pozitif</em> satırının <em>Test Sonrası Olasılık</em> sütununda okuyun.</li>\n<li><strong>Her İki Test Negatif</strong>: Hiçbir test pozitif değildir. Paralel kuralın üzerinde karar vermek için tasarlandığı kol budur. <em>Her İki Test Negatif</em> satırı ortaya çıkan <em>Test Sonrası Olasılığı</em> verir; <em>Yaygınlığa Göreceli</em> değeri bu olasılığın girdiğiniz prevalansa bölümüdür, dolayısıyla 0.20 değeri iki negatif sonucun hastalık olasılığını başlangıçtaki değerin beşte birine indirdiği anlamına gelir. Bu kaymanın arkasındaki birleşik negatif olabilirlik oranı ayrı bir sayı olarak yazdırılmaz.</li>\n<li><strong>Tek Pozitif</strong>: İki testten yalnızca biri pozitiftir. Bu sonucu bir testin pozitif olabilirlik oranı ile diğerinin negatif olabilirlik oranı birlikte belirler; her ikisi de <em>Test Parametreleri</em> tablosunda listelenir. Ortaya çıkan olasılık <em>Birlikte Test Sonuçları</em> tablosunun ilgili tek pozitif satırındadır ve negatif test olasılığı geri çektiği için <em>Her İki Test Pozitif</em> satırının oldukça altında kalabilir.</li>\n</ul>\n\n<h4>Dahil edilen işlenmiş örnekler</h4>\n<ul>\n<li><strong>HPV + Pap sitoloji</strong>: duyarlı test artı özgül test, aynı örnek (bağımlı)</li>\n<li><strong>PSA + parmakla rektal muayene</strong>: tek bağımsız örnek (biyokimyasal artı fizik muayene)</li>\n<li><strong>Troponin + EKG</strong>: her ikisi de hasarın yaygınlığından etkilenir (bağımlı)</li>\n<li><strong>Mamografi + ultrasonografi</strong>: aynı dokunun iki görüntüsü, bağımlılık her iki grupta da görece yüksek ayarlanmış (bağımlı)</li>\n<li><strong>Hızlı antijen + PCR</strong>: iki test, tek sürüntü, her ikisi de viral yükü izler (bağımlı)</li>\n<li><strong>Akciğer grafisi + balgam mikroskopisi</strong>: görüntüleme artı mikrobiyoloji (bağımlı)</li>\n</ul>\n\n<div style=\"background-color: rgba(138, 155, 172, 0.06); border-left: 3px solid rgba(138, 155, 172, 0.85); border-radius: 3px; padding: 10px 14px; margin: 12px 0; color: inherit;\">\n<p style=\"margin: 0;\"><strong>İşlenmiş örnekler yalnızca gösterim amaçlıdır.</strong> İçlerindeki her duyarlılık, özgüllük, prevalans ve bağımlılık değeri, hesaplamanın nasıl işlediğini — duyarlı bir testin özgül bir testle nasıl eşleştiğini, bağımlılığın sonucu nasıl geri çektiğini — göstermek için seçilmiş yuvarlak, temsili bir sayıdır. Bunlar literatürden birleştirilmiş tahminler <strong>değildir</strong>, herhangi bir kılavuzdan <strong>alınmamıştır</strong> ve klinik doğruluk açısından <strong>kontrol edilmemiştir</strong>. Bunları alıntılamayın ve bunlarla hesaplanan bir sonuca dayanarak herhangi bir klinik karar vermeyin. Gerçek çalışmalar için <em>Özel değerler</em>'i seçin ve sizinkine benzer bir popülasyondaki bir doğrulama çalışmasından alınan duyarlılık ve özgüllüğü, kendi yerel prevalansınızla birlikte girin.</p>\n</div>\n\n<p><strong>Belirsizlik yayılımı yapılmaz:</strong> duyarlılık, özgüllük ve prevalans kesin değerler olarak ele alınır. Burada bildirilen her olasılık bu sayıların doğru olmasına koşulludur ve güven aralığı içermez — yayımlanmış test performansı ve yerel prevalans önemli ölçüde değişkenlik gösterir.</p>\n\n<p><strong>Girdilerin nereden geldiği önemlidir:</strong> olgu-kontrol tasarımında (belirgin olgulara karşı sağlıklı kontroller), sonuçların yalnızca bir kısmının referans standartla karşılaştırıldığı bir çalışmada ya da farklı bir hastalık spektrumuna sahip bir popülasyonda ölçülen duyarlılık ve özgüllük çoğu zaman iyimserdir (spektrum ve doğrulama yanlılığı). Mümkün olduğunda her iki testin duyarlılık ve özgüllüğünü ve tüm bağımlılık değerlerini aynı popülasyondan ve aynı referans standarttan alın: iki ayrı çalışmadan gelen değerler birlikte test edilen çifti tanımlamaz. Belirsiz veya geçersiz sonuçlar (yetersiz bir yayma, geçersiz bir PCR) bu hesaplamanın dışındadır.</p>\n\n<p><strong>İpucu:</strong> Her ölçütün açıklamaları için \"Ayrıntılı dipnotlar\" seçeneğini etkinleştirin. Olasılık güncellemesinin görsel bir gösterimi için \"Fagan nomogramı\" seçeneğini etkinleştirin — nomogramın <em>paralel kuralı</em> (testlerden herhangi biri pozitifse pozitif, yalnızca her ikisi negatifse negatif) çizdiğini unutmayın; dolayısıyla pozitif kolu sonuç tablosunun \"Her İki Test Pozitif\" satırına değil, \"Herhangi Bir Test Pozitif\" satırına karşılık gelir.</p>\n</div>"
 
 #: R/decisioncompare.b.R
 msgid "<dt><b>Cochran's Q Test</b></dt>"
@@ -8950,40 +8950,6 @@ msgstr ""
 
 #: R/decisioncompare.b.R
 msgid ""
-"<strong>Caution:</strong> No statistical comparison between the tests could "
-"be computed for these data, so no test of one test against another was "
-"performed; the reason is given in the notices above the results. %s is named "
-"here only because it had the highest observed balanced accuracy in this "
-"sample, and these data say nothing about whether the tests differ.</p>"
-msgstr ""
-"<strong>Dikkat:</strong> Bu veriler için testler arasında hiçbir "
-"istatistiksel karşılaştırma hesaplanamadı, bu nedenle bir testin diğeriyle "
-"karşılaştırıldığı bir test yapılmadı; nedeni sonuçların üzerindeki "
-"bildirimlerde verilmiştir. %s burada yalnızca bu örneklemde en yüksek "
-"gözlenen dengeli doğruluğa sahip olduğu için anılmaktadır ve bu veriler "
-"testlerin farklı olup olmadığı hakkında hiçbir şey söylemez.</p>"
-
-#: R/decisioncompare.b.R
-msgid ""
-"<strong>Caution:</strong> No statistically significant difference in overall "
-"accuracy was detected between the tests compared. %s is named here only "
-"because it had the highest observed balanced accuracy in this sample; the "
-"data neither establish that it outperforms the others nor establish that the "
-"tests are equivalent, since a non-significant result may simply reflect "
-"limited power. The confidence intervals above show how large a real "
-"difference remains compatible with these data.</p>"
-msgstr ""
-"<strong>Dikkat:</strong> Karşılaştırılan testler arasında genel doğrulukta "
-"istatistiksel olarak anlamlı bir fark saptanmadı. %s burada yalnızca bu "
-"örneklemde en yüksek gözlenen dengeli doğruluğa sahip olduğu için "
-"anılmaktadır; anlamlı olmayan bir sonuç yalnızca sınırlı gücü yansıtıyor "
-"olabileceğinden, veriler ne onun diğerlerinden daha iyi performans "
-"gösterdiğini ne de testlerin eşdeğer olduğunu ortaya koyar. Yukarıdaki güven "
-"aralıkları, bu verilerle ne büyüklükte gerçek bir farkın hâlâ uyumlu "
-"olduğunu gösterir.</p>"
-
-#: R/decisioncompare.b.R
-msgid ""
 "<strong>Compares diagnostic CORRECTNESS</strong> of two tests relative to "
 "the gold standard. Focuses on <i>discordant pairs</i> (cases where one test "
 "is correct and the other is wrong). Tests whether Test A correctly "
@@ -9655,14 +9621,6 @@ msgstr ""
 #: R/decisioncombine.b.R
 msgid "A gold standard variable is required. Select a reference test."
 msgstr "Bir altın standart değişkeni gereklidir. Bir referans test seçin."
-
-#: R/decisioncalculator.b.R
-msgid ""
-"A Haldane-Anscombe continuity correction (+0.5) was applied only to ratios "
-"whose denominator cell is zero while their numerator is not."
-msgstr ""
-"Haldane-Anscombe süreklilik düzeltmesi (+0.5) yalnızca payda hücresi sıfır, "
-"pay hücresi sıfırdan farklı olan oranlara uygulandı."
 
 #: R/agreement.b.R
 msgid ""
@@ -12125,11 +12083,7 @@ msgstr ""
 msgid "Analyzing %d cases"
 msgstr "%d olgu analiz ediliyor"
 
-#: kappaSizeFixedN/ui[1].label
-msgid "Anticipated Agreement"
-msgstr "Beklenen Uyum"
-
-#: kappaSizeFixedN/ui[1][0]/kappa0.label
+#: kappaSizeFixedN/ui[1]/kappa0.label
 msgid "Anticipated kappa"
 msgstr "Beklenen kappa"
 
@@ -14847,7 +14801,6 @@ msgstr "Kategori oranları"
 msgid "Category-Specific Agreement"
 msgstr "Kategoriye Özgü Uyum"
 
-#: R/decisioncompare.b.R
 #: R/nogoldstandard.b.R
 msgid "Caution:"
 msgstr "Dikkat:"
@@ -17004,17 +16957,13 @@ msgstr "Her çift için güven aralığı"
 msgid "Confidence interval tables"
 msgstr "Güven aralığı tabloları"
 
-#: kappaSizeCI/ui[1].label
-msgid "Confidence Interval Type"
-msgstr "Güven Aralığı Türü"
-
 #: kappaSizeCI/options/citype.title
+#: kappaSizeCI/ui[1]/citype.label
 msgid "Confidence interval type"
 msgstr "Güven Aralığı Türü"
 
 #: R/decision.b.R
 #: R/decisioncurve.b.R
-#: decisioncalculator/ui[2][0].label
 #: enhancedROC/ui[4][0][0].label
 msgid "Confidence Intervals"
 msgstr "Güven Aralıkları"
@@ -19629,7 +19578,6 @@ msgstr "Hastalık var düzeyi"
 #: R/enhancedROC.b.R
 #: R/psychopdaROC.b.R
 #: R/sequentialtests.b.R
-#: cotest/ui[4].label
 #: enhancedROC/ui[3][0][0][0].label
 #: sequentialtests/results/summary_table.columns.title
 msgid "Disease Prevalence"
@@ -19641,6 +19589,10 @@ msgstr "Hastalık Prevalansı"
 #: sequentialtests/options/prevalence.title
 msgid "Disease prevalence"
 msgstr "Hastalık yaygınlığı (prevalansı)"
+
+#: cotest/ui[4]/prevalence.label
+msgid "Disease prevalence (0.001–0.999)"
+msgstr "Hastalık prevalansı (0,001–0,999)"
 
 #: decision/ui[3]/pprob.label
 msgid "Disease prevalence in target population (between 0 and 1)"
@@ -21459,7 +21411,7 @@ msgstr ""
 msgid "Example only:"
 msgstr "Yalnızca örnek:"
 
-#: decisioncalculator/ui[5][0][0][1].label
+#: decisioncalculator/ui[5][0][1].label
 msgid "Examples only—not clinical guides or validated cutoff recommendations"
 msgstr ""
 "Yalnızca örnektir—klinik rehber veya doğrulanmış kesim noktası önerisi "
@@ -21622,16 +21574,16 @@ msgstr ""
 msgid "Expected Number of Tests"
 msgstr "Beklenen Test Sayısı"
 
+#: kappaSizeCI/ui[3]/props.label
+#: kappaSizeFixedN/ui[2]/props.label
+#: kappaSizePower/ui[2]/props.label
+msgid "Expected proportion in each category (comma-separated, sum to 1)"
+msgstr "Her kategoride beklenen oran (virgülle ayrılmış, toplamı 1)"
+
 #: kappaSizeFixedN/options/props.title
 #: kappaSizePower/options/props.title
 msgid "Expected proportion of cases in each category"
 msgstr "Her kategoride beklenen olgu oranı"
-
-#: kappaSizeCI/ui[3].label
-#: kappaSizeFixedN/ui[2].label
-#: kappaSizePower/ui[2].label
-msgid "Expected Proportion of Cases in Each Category"
-msgstr "Her Kategoride Beklenen Olgu Oranı"
 
 #: R/kappaSizePower.b.R
 msgid "Expected proportions treated as known."
@@ -21662,6 +21614,10 @@ msgid "Explanation"
 msgstr "Açıklama"
 
 #: decisioncompare/options/showExplanations.title
+#: kappaSizeCI/options/showExplanations.title
+#: kappaSizeFixedN/options/showExplanations.title
+#: lassologistic/options/showExplanations.title
+#: psychopdaROC/options/showExplanations.title
 #: sequentialtests/options/show_explanation.title
 msgid "Explanations"
 msgstr "Açıklamalar"
@@ -21909,14 +21865,6 @@ msgstr "Aşırı Prevalans"
 #: R/decision.b.R
 msgid "Extreme prevalence affects predictive values"
 msgstr "Aşırı prevalans öngörü değerlerini etkiler"
-
-#: R/decisioncalculator.b.R
-msgid ""
-"Extreme prevalence is {prevalence}. PPV and NPV estimates may be unstable; "
-"verify them in the target population."
-msgstr ""
-"Aşırı prevalans: {prevalence}. PÖD ve NÖD tahminleri kararsız olabilir; "
-"bunları hedef popülasyonda doğrulayın."
 
 #: R/nogoldstandard.b.R
 msgid "Extreme Test Imbalance"
@@ -24740,10 +24688,6 @@ msgstr "{values} göz ardı edildi."
 msgid "Illustrative context"
 msgstr "Açıklayıcı bağlam"
 
-#: decisioncalculator/ui[5][0].label
-msgid "Illustrative Cutoff Comparison"
-msgstr "Açıklayıcı Kesim Değeri Karşılaştırması"
-
 #: R/nogoldstandard.b.R
 msgid "Illustrative diagnostic-test validation scenario"
 msgstr "Açıklayıcı tanı testi validasyon senaryosu"
@@ -25571,10 +25515,6 @@ msgstr ""
 #: psychopdaROC/results/effectSizeTable.columns.title
 msgid "Interpretation"
 msgstr "Yorum"
-
-#: psychopdaROC/options/showExplanations.title
-msgid "Interpretation and procedure notes"
-msgstr "Yorum ve işlem notları"
 
 #: R/nogoldstandard.b.R
 msgid "Interpretation Cautions"
@@ -26922,10 +26862,6 @@ msgstr ""
 #: R/lassologistic.b.R
 msgid "Lambda (optimal)"
 msgstr "Lambda (optimal)"
-
-#: lassologistic/ui[2][1].label
-msgid "Lambda Selection"
-msgstr "Lambda Seçimi"
 
 #: R/lassologistic.b.R
 msgid "Lambda selection"
@@ -28594,10 +28530,6 @@ msgstr ""
 msgid "Method comparison, detecting systematic bias"
 msgstr ""
 
-#: lassologistic/options/showExplanations.title
-msgid "Method explanations"
-msgstr "Yöntem açıklamaları"
-
 #: enhancedROC/options/bootstrapMethod.description
 msgid ""
 "Method for calculating bootstrap confidence intervals. BCa corrects for bias "
@@ -28668,11 +28600,6 @@ msgstr "Metodolojik Notlar:"
 #: kappaSizeFixedN/results/methodology.title
 msgid "Methodology"
 msgstr "Yöntem"
-
-#: kappaSizeCI/options/showExplanations.title
-#: kappaSizeFixedN/options/showExplanations.title
-msgid "Methodology and study explanation"
-msgstr "Yöntem ve çalışma açıklaması"
 
 #: lassologistic/results/methodologyNotes.title
 msgid "Methodology Notes"
@@ -31472,6 +31399,15 @@ msgstr ""
 #: R/decisioncompare.b.R
 msgid ""
 "No statistical comparison between the tests could be computed for these "
+"data, so no test of one test against another was performed; the reason is "
+"given in the other notices. {test} is named in the Performance Summary only "
+"because it had the highest observed balanced accuracy in this sample, and "
+"these data say nothing about whether the tests differ."
+msgstr "Bu veriler için testler arasında hiçbir istatistiksel karşılaştırma hesaplanamadı, bu nedenle bir testin diğeriyle karşılaştırıldığı bir test yapılmadı; nedeni diğer bildirimlerde verilmiştir. {test}, Performans Özeti'nde yalnızca bu örneklemde en yüksek gözlenen dengeli doğruluğa sahip olduğu için anılmaktadır ve bu veriler testlerin farklı olup olmadığı hakkında hiçbir şey söylemez."
+
+#: R/decisioncompare.b.R
+msgid ""
+"No statistical comparison between the tests could be computed for these "
 "data: neither the global Cochran's Q test nor any pairwise McNemar test "
 "produced a result; the reason is given in the notices above the results. "
 "Report the per-test performance only."
@@ -31506,6 +31442,17 @@ msgstr ""
 #: R/decision.b.R
 msgid "no statistically detectable"
 msgstr "istatistiksel olarak saptanamayan"
+
+#: R/decisioncompare.b.R
+msgid ""
+"No statistically significant difference in overall accuracy was detected "
+"between the tests compared. {test} is named in the Performance Summary only "
+"because it had the highest observed balanced accuracy in this sample; the "
+"data neither establish that it outperforms the others nor establish that the "
+"tests are equivalent, since a non-significant result may simply reflect "
+"limited power. The confidence intervals show how large a real difference "
+"remains compatible with these data."
+msgstr "Karşılaştırılan testler arasında genel doğrulukta istatistiksel olarak anlamlı bir fark saptanmadı. {test}, Performans Özeti'nde yalnızca bu örneklemde en yüksek gözlenen dengeli doğruluğa sahip olduğu için anılmaktadır; anlamlı olmayan bir sonuç yalnızca sınırlı gücü yansıtıyor olabileceğinden, veriler ne onun diğerlerinden daha iyi performans gösterdiğini ne de testlerin eşdeğer olduğunu ortaya koyar. Güven aralıkları, bu verilerle ne büyüklükte gerçek bir farkın hâlâ uyumlu olduğunu gösterir."
 
 #: R/agreement.b.R
 msgid ""
@@ -31894,6 +31841,10 @@ msgid "Not computed: {msg}"
 msgstr "Hesaplanmadı: {msg}"
 
 #: R/enhancedROC.b.R
+msgid "Not computed: a multi-class AUC needs an outcome with 3 or more levels."
+msgstr "Hesaplanmadı: çok sınıflı AUC için 3 veya daha fazla düzeyi olan bir sonuç gerekir."
+
+#: R/enhancedROC.b.R
 msgid "Not computed: a multi-class average needs an outcome with 3 or more levels."
 msgstr ""
 "Hesaplanmadı: çok sınıflı ortalama için 3 veya daha fazla düzeyi olan bir "
@@ -31916,6 +31867,10 @@ msgstr "Hesaplanmadı: bu satır için analiz edilen gözlem yok."
 #: R/agreement.b.R
 msgid "Not computed: Nominal data type on continuous measurements"
 msgstr "Hesaplanmadı: sürekli ölçümlerde Nominal (Kategorik) veri türü"
+
+#: R/enhancedROC.b.R
+msgid "Not computed: one of the classes compared has no analyzed cases."
+msgstr "Hesaplanmadı: karşılaştırılan sınıflardan birinde analiz edilen olgu yok."
 
 #: R/psychopdaROC.b.R
 msgid ""
@@ -32503,16 +32458,13 @@ msgid "Number of knots"
 msgstr "Düğüm sayısı"
 
 #: kappaSizeCI/options/outcome.title
+#: kappaSizeCI/ui[0][0][0]/outcome.label
 #: kappaSizeFixedN/options/outcome.title
+#: kappaSizeFixedN/ui[0][0][0]/outcome.label
 #: kappaSizePower/options/outcome.title
+#: kappaSizePower/ui[0][0][0]/outcome.label
 msgid "Number of outcome levels"
 msgstr "Sonuç düzeyi sayısı"
-
-#: kappaSizeCI/ui[0][0][0].label
-#: kappaSizeFixedN/ui[0][0][0].label
-#: kappaSizePower/ui[0][0][0].label
-msgid "Number of Outcome Levels"
-msgstr "Sonuç Düzeyi Sayısı"
 
 #: kappaSizeCI/options/outcome.description.ui
 #: kappaSizeFixedN/options/outcome.description.ui
@@ -32554,13 +32506,16 @@ msgid "Number of Predictors"
 msgstr "Öngörücü Sayısı"
 
 #: R/agreement.b.R
-#: kappaSizeCI/ui[0][1][0].label
-#: kappaSizeFixedN/ui[0][1][0].label
-#: kappaSizePower/ui[0][1][0].label
 msgid "Number of Raters"
 msgstr "Değerlendirici Sayısı"
 
 #: agreement/options/ssNRaters.title
+#: kappaSizeCI/options/raters.title
+#: kappaSizeCI/ui[0][1][0]/raters.label
+#: kappaSizeFixedN/options/raters.title
+#: kappaSizeFixedN/ui[0][1][0]/raters.label
+#: kappaSizePower/options/raters.title
+#: kappaSizePower/ui[0][1][0]/raters.label
 msgid "Number of raters"
 msgstr "Değerlendirici sayısı"
 
@@ -33946,11 +33901,8 @@ msgstr ""
 msgid "Outcome Level Lost to Missing Predictor Values"
 msgstr "Eksik Öngörücü Değerleri Nedeniyle Kaybedilen Sonlanım Düzeyi"
 
-#: kappaSizeCI/ui[0][0][0][0]/outcome.label
 #: kappaSizeCI/results/resultTable.columns.title
-#: kappaSizeFixedN/ui[0][0][0][0]/outcome.label
 #: kappaSizeFixedN/results/resultTable.columns.title
-#: kappaSizePower/ui[0][0][0][0]/outcome.label
 #: kappaSizePower/results/resultTable.columns.title
 msgid "Outcome levels"
 msgstr "Sonuç düzeyleri"
@@ -35402,6 +35354,8 @@ msgstr "Sade Dille Özet"
 
 #: agreement/options/showSummary.title
 #: decisioncalculator/options/showSummary.title
+#: decisioncompare/options/showSummary.title
+#: lassologistic/options/showSummary.title
 #: nogoldstandard/options/showSummary.title
 #: nogoldstandard/ui[3][0]/showSummary.label
 msgid "Plain-language summary"
@@ -37068,10 +37022,6 @@ msgstr "Prevalans"
 msgid "prevalence"
 msgstr "prevalans"
 
-#: cotest/ui[4][0]/prevalence.label
-msgid "Prevalence (0.001–0.999)"
-msgstr "Prevalans (0,001–0,999)"
-
 #: decisioncalculator/ui[3][0][0]/pprob.label
 msgid "Prevalence (proportion between 0 and 1)"
 msgstr "Prevalans (0 ile 1 arasında oran)"
@@ -37596,12 +37546,6 @@ msgstr "Sonucun olmadığı dışlanan deneklerin oranı"
 msgid "Proportion of Total"
 msgstr "Toplamın Oranı"
 
-#: kappaSizeCI/ui[3][0]/props.label
-#: kappaSizeFixedN/ui[2][0]/props.label
-#: kappaSizePower/ui[2][0]/props.label
-msgid "Proportions (comma-separated, sum to 1)"
-msgstr "Oranlar (virgülle ayrılmış, toplamı 1)"
-
 #: R/agreement.b.R
 msgid "Proportions are column-normalized (precision per predicted class)."
 msgstr "Oranlar sütun-normalize edilmiştir (tahmin edilen sınıf başına kesinlik)."
@@ -38032,6 +37976,10 @@ msgstr ""
 msgid "Ranking agreement, ordinal scales, consensus on ordering"
 msgstr ""
 
+#: R/decisioncompare.b.R
+msgid "Ranking and Overall Accuracy Disagree"
+msgstr "Sıralama ile Genel Doğruluk Uyuşmuyor"
+
 #: R/decisioncombine.b.R
 msgid "Ranking Needs Two or More Tests"
 msgstr "Sıralama İçin En Az İki Test Gerekir"
@@ -38196,20 +38144,11 @@ msgstr "Değerlendirici varyans ayrıştırması (sistematik ve rastgele)"
 #: agreement/results/iccGroup/iccTable.columns.title
 #: agreement/results/iccGroup/meanPearsonTable.columns.title
 #: agreement/results/maxwellREGroup/iotaTable.columns.title
-#: kappaSizeCI/ui[0][1][0][0]/raters.label
 #: kappaSizeCI/results/resultTable.columns.title
-#: kappaSizeFixedN/ui[0][1][0][0]/raters.label
 #: kappaSizeFixedN/results/resultTable.columns.title
-#: kappaSizePower/ui[0][1][0][0]/raters.label
 #: kappaSizePower/results/resultTable.columns.title
 msgid "Raters"
 msgstr "Değerlendiriciler"
-
-#: kappaSizeCI/options/raters.title
-#: kappaSizeFixedN/options/raters.title
-#: kappaSizePower/options/raters.title
-msgid "raters"
-msgstr "değerlendiriciler"
 
 #: R/agreement.b.R
 msgid "Raters are considered fixed effects"
@@ -38268,23 +38207,6 @@ msgstr ""
 "Dengesizlik tespiti için oran eşiği (ör. 3.0, 3:1 veya 1:3 oranı anlamına "
 "gelir). Sınıf dengesizliği tespiti açıkken kullanılır; kapalıyken "
 "dengesizlik uyarısı 3:1 oranını kullanır."
-
-#: R/decisioncalculator.b.R
-msgid ""
-"Ratios with a zero numerator cell are reported as exactly 0 without "
-"point-estimate correction (their confidence interval upper limit uses the "
-"+0.5 table)."
-msgstr ""
-"Pay hücresi sıfır olan oranlar nokta tahmini düzeltmesi yapılmadan tam "
-"olarak 0 bildirilir (güven aralığı üst sınırı +0.5 tablosunu kullanır)."
-
-#: R/decisioncalculator.b.R
-msgid ""
-"Ratios with both cells zero (0/0), or whose +0.5 correction would reverse "
-"direction, are left blank as not estimable."
-msgstr ""
-"Her iki hücresi de sıfır olan (0/0) veya +0.5 düzeltmesinin yönü tersine "
-"çevireceği oranlar tahmin edilemez olarak boş bırakılır."
 
 #: R/psychopdaROC.b.R
 msgid ""
@@ -39243,10 +39165,6 @@ msgstr "Sonuçlar Bölümü:"
 
 #: lassologistic/results/summaryText.title
 msgid "Results Summary"
-msgstr "Sonuç özeti"
-
-#: lassologistic/options/showSummary.title
-msgid "Results summary"
 msgstr "Sonuç özeti"
 
 #: decisioncurve/options/showTable.title
@@ -42126,6 +42044,10 @@ msgstr "Seyrek kategoriler."
 msgid "Sparse Cell Counts"
 msgstr "Seyrek Hücre Sayıları"
 
+#: R/decisioncalculator.b.R
+msgid "Sparse cells"
+msgstr "Seyrek hücreler"
+
 #: R/decisioncompare.b.R
 msgid "Sparse Comparator Class"
 msgstr "Seyrek Karşılaştırıcı Sınıfı"
@@ -43098,7 +43020,6 @@ msgstr "Duyarlılık ve özgüllük toplamı"
 #: R/decisioncompare.b.R
 #: agreement/results/summary.title
 #: decisioncalculator/results/summary.title
-#: decisioncompare/options/showSummary.title
 #: decisioncompare/results/summaryReport.title
 #: kappaSizeCI/results/text_summary.title
 msgid "Summary"
@@ -44041,7 +43962,6 @@ msgstr "Test Pozitif (%)"
 msgid "Testing Stage"
 msgstr "Test Aşaması"
 
-#: sequentialtests/ui[3].label
 #: sequentialtests/results/summary_table.columns.title
 msgid "Testing Strategy"
 msgstr "Test Stratejisi"
@@ -44066,6 +43986,14 @@ msgstr "Analiz edilen testler:"
 #: R/nogoldstandard.b.R
 msgid "Tests do not appear to err independently"
 msgstr "Testler bağımsız olarak hata yapmıyor gibi görünüyor"
+
+#: R/decisioncompare.b.R
+msgid "Tests Not Compared"
+msgstr "Testler Karşılaştırılamadı"
+
+#: R/decisioncompare.b.R
+msgid "Tests Not Shown to Differ"
+msgstr "Testler Arasında Fark Gösterilemedi"
 
 #: decisioncalculator/results/screeningWorkload.columns.title
 #: enhancedROC/results/results/screeningWorkload.columns.title
@@ -51938,10 +51866,6 @@ msgstr ""
 "Uyarı: Küçük örneklem boyutu ile çok yüksek görünürde EAA olası aşırı uyuma "
 "işaret eder. İyimserliği değerlendirmek için bootstrap doğrulamasını "
 "etkinleştirin."
-
-#: R/decisioncalculator.b.R
-msgid "Warnings"
-msgstr "Uyarılar"
 
 #: R/decisioncompare.b.R
 msgid ""
