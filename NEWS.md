@@ -23,6 +23,12 @@
 - Tables with one row per variable, rater, pair or cutoff now show every row
   from the start. One that cannot be computed stays in the table, blank, with
   a footnote giving the reason. Scripts that count rows will see more of them.
+- **Percentages are proportions.** Four columns now hold 0.825 instead of 82.5.
+  jamovi shows them as percentages, with the number format chosen in its
+  settings. In R they are `irrtable$peragree` and `pathologistTable$pct_exact`
+  (Interrater Reliability), `detailedComparison$percent_change` (Clinical ROC
+  Analysis) and `methodComparison$info_loss` (LASSO Logistic Regression). Re-run saved analyses that
+  show these tables.
 
 ## Improvements
 

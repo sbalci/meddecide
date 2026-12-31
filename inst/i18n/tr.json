@@ -8822,8 +8822,8 @@
             "Difference (1 - 2)": [
                 "Fark (1 - 2)"
             ],
-            "Difference (1 - 2) = value 1 - value 2, as in ROC Curve Comparisons; Relative difference (%) = 100 × (value 1 - value 2) / value 2. Value 1 belongs to the first predictor named in Metric.": [
-                "Fark (1 - 2) = değer 1 - değer 2, ROC Eğrisi Karşılaştırmaları'ndaki gibi; Göreli fark (%) = 100 × (değer 1 - değer 2) / değer 2. Değer 1, Ölçüt sütununda adı geçen ilk öngörücüye aittir."
+            "Difference (1 - 2) = value 1 - value 2, as in ROC Curve Comparisons; Relative difference = (value 1 - value 2) / value 2. Value 1 belongs to the first predictor named in Metric.": [
+                "Fark (1 - 2) = değer 1 - değer 2, ROC Eğrisi Karşılaştırmaları'ndaki gibi; Göreli fark = (değer 1 - değer 2) / değer 2. Değer 1, Ölçüt sütununda adı geçen ilk öngörücüye aittir."
             ],
             "Difference (B - A)": [
                 "Fark (B - A)"
@@ -9683,8 +9683,8 @@
             "Exact agreement pools every pair of readings this pathologist shares with a colleague on the same case. Mean pairwise kappa averages unweighted Cohen's kappa over the colleagues who read at least 2 of the same cases, leaving out a colleague for whom kappa is undefined (every shared case in one category). Neither is adjusted for how difficult each pathologist's cases were.": [
                 "Birebir uyum, bu patoloğun aynı olguda bir meslektaşıyla paylaştığı tüm okuma çiftlerini birleştirir. Ortalama ikili kappa, aynı olgulardan en az 2'sini okumuş meslektaşlar üzerinden ağırlıksız Cohen kappasının ortalamasını alır; kappanın tanımsız olduğu bir meslektaş (paylaşılan olguların tümü tek bir kategoride) dışarıda bırakılır. İkisi de her patoloğun olgularının ne kadar zor olduğuna göre düzeltilmemiştir."
             ],
-            "Exact agreement with colleagues %": [
-                "Meslektaşlarla birebir uyum %"
+            "Exact agreement with colleagues": [
+                "Meslektaşlarla birebir uyum"
             ],
             "Exact binomial (independent cases)": [
                 "Kesin binom (bağımsız olgular)"
@@ -18167,11 +18167,11 @@
             "Relationship to Agreement Measures": [
                 ""
             ],
-            "Relative AUC Loss vs Full Model (%)": [
-                "Tam Modele Göre Göreli AUC Kaybı (%)"
+            "Relative AUC Loss vs Full Model": [
+                "Tam Modele Göre Göreli AUC Kaybı"
             ],
-            "Relative difference (%)": [
-                "Göreli fark (%)"
+            "Relative difference": [
+                "Göreli fark"
             ],
             "Relative F1 Change": [
                 "Göreli F1 Değişimi"

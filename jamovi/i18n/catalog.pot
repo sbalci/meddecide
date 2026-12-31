@@ -12584,15 +12584,15 @@ msgstr ""
 #: R/decision.b.R
 msgid ""
 "Check that the level selected under Test positive level is the one you "
-"meant: this analysis has no numeric cutoff, it simply treats that level "
-"as a positive result."
+"meant: this analysis has no numeric cutoff, it simply treats that level as a "
+"positive result."
 msgstr ""
 
 #: R/decision.b.R
 msgid ""
 "Check that the level you chose under Test positive level is the one you "
-"meant: this analysis has no numeric cutoff, it simply treats that level as "
-"a positive result, so swapping the test positive and test negative levels "
+"meant: this analysis has no numeric cutoff, it simply treats that level as a "
+"positive result, so swapping the test positive and test negative levels "
 "exchanges true positives with false negatives, and false positives with true "
 "negatives"
 msgstr ""
@@ -16411,8 +16411,8 @@ msgstr ""
 #: R/enhancedROC.b.R
 msgid ""
 "Difference (1 - 2) = value 1 - value 2, as in ROC Curve Comparisons; "
-"Relative difference (%) = 100 × (value 1 - value 2) / value 2. Value 1 "
-"belongs to the first predictor named in Metric."
+"Relative difference = (value 1 - value 2) / value 2. Value 1 belongs to the "
+"first predictor named in Metric."
 msgstr ""
 
 #: agreement/results/pairedAgreementGroup/pairedAgreementTable.columns.title
@@ -18014,7 +18014,7 @@ msgid ""
 msgstr ""
 
 #: agreement/results/gradingGroup/pathologistTable.columns.title
-msgid "Exact agreement with colleagues %"
+msgid "Exact agreement with colleagues"
 msgstr ""
 
 #: R/decision.b.R
@@ -20832,8 +20832,8 @@ msgstr ""
 
 #: R/decisioncurve.b.R
 msgid ""
-"If they were - including a cutoff, a score, or a regression developed here "
-"- the net benefit is apparent and optimistically biased, and the model can "
+"If they were - including a cutoff, a score, or a regression developed here - "
+"the net benefit is apparent and optimistically biased, and the model can "
 "appear to beat treat-all when it does not."
 msgstr ""
 
@@ -32807,11 +32807,11 @@ msgid "Relationship to Agreement Measures"
 msgstr ""
 
 #: lassologistic/results/methodComparison.columns.title
-msgid "Relative AUC Loss vs Full Model (%)"
+msgid "Relative AUC Loss vs Full Model"
 msgstr ""
 
 #: enhancedROC/results/results/detailedComparison.columns.title
-msgid "Relative difference (%)"
+msgid "Relative difference"
 msgstr ""
 
 #: R/agreement.b.R

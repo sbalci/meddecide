@@ -19354,12 +19354,12 @@ msgstr "Fark (1 - 2)"
 #: R/enhancedROC.b.R
 msgid ""
 "Difference (1 - 2) = value 1 - value 2, as in ROC Curve Comparisons; "
-"Relative difference (%) = 100 × (value 1 - value 2) / value 2. Value 1 "
-"belongs to the first predictor named in Metric."
+"Relative difference = (value 1 - value 2) / value 2. Value 1 belongs to the "
+"first predictor named in Metric."
 msgstr ""
 "Fark (1 - 2) = değer 1 - değer 2, ROC Eğrisi Karşılaştırmaları'ndaki gibi; "
-"Göreli fark (%) = 100 × (değer 1 - değer 2) / değer 2. Değer 1, Ölçüt "
-"sütununda adı geçen ilk öngörücüye aittir."
+"Göreli fark = (değer 1 - değer 2) / değer 2. Değer 1, Ölçüt sütununda adı "
+"geçen ilk öngörücüye aittir."
 
 #: agreement/results/pairedAgreementGroup/pairedAgreementTable.columns.title
 msgid "Difference (B - A)"
@@ -21367,8 +21367,8 @@ msgstr ""
 "patoloğun olgularının ne kadar zor olduğuna göre düzeltilmemiştir."
 
 #: agreement/results/gradingGroup/pathologistTable.columns.title
-msgid "Exact agreement with colleagues %"
-msgstr "Meslektaşlarla birebir uyum %"
+msgid "Exact agreement with colleagues"
+msgstr "Meslektaşlarla birebir uyum"
 
 #: R/decision.b.R
 #: R/decisioncompare.b.R
@@ -38802,12 +38802,12 @@ msgid "Relationship to Agreement Measures"
 msgstr ""
 
 #: lassologistic/results/methodComparison.columns.title
-msgid "Relative AUC Loss vs Full Model (%)"
-msgstr "Tam Modele Göre Göreli AUC Kaybı (%)"
+msgid "Relative AUC Loss vs Full Model"
+msgstr "Tam Modele Göre Göreli AUC Kaybı"
 
 #: enhancedROC/results/results/detailedComparison.columns.title
-msgid "Relative difference (%)"
-msgstr "Göreli fark (%)"
+msgid "Relative difference"
+msgstr "Göreli fark"
 
 #: R/agreement.b.R
 msgid "Relative F1 Change"

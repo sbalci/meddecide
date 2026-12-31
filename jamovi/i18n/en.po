@@ -13708,7 +13708,7 @@ msgstr ""
 #: R/psychopdaROC.b.R
 #: psychopdaROC/options/metric/cohens_kappa.title
 msgid "Cohen's kappa"
-msgstr ""
+msgstr "Cohen's kappa"
 
 #: agreement/options/ssMetric/kappa.title
 msgid "Cohen's kappa (2 raters)"
@@ -16442,8 +16442,8 @@ msgstr ""
 #: R/enhancedROC.b.R
 msgid ""
 "Difference (1 - 2) = value 1 - value 2, as in ROC Curve Comparisons; "
-"Relative difference (%) = 100 × (value 1 - value 2) / value 2. Value 1 "
-"belongs to the first predictor named in Metric."
+"Relative difference = (value 1 - value 2) / value 2. Value 1 belongs to the "
+"first predictor named in Metric."
 msgstr ""
 
 #: agreement/results/pairedAgreementGroup/pairedAgreementTable.columns.title
@@ -18045,7 +18045,7 @@ msgid ""
 msgstr ""
 
 #: agreement/results/gradingGroup/pathologistTable.columns.title
-msgid "Exact agreement with colleagues %"
+msgid "Exact agreement with colleagues"
 msgstr ""
 
 #: R/decision.b.R
@@ -32838,11 +32838,11 @@ msgid "Relationship to Agreement Measures"
 msgstr ""
 
 #: lassologistic/results/methodComparison.columns.title
-msgid "Relative AUC Loss vs Full Model (%)"
+msgid "Relative AUC Loss vs Full Model"
 msgstr ""
 
 #: enhancedROC/results/results/detailedComparison.columns.title
-msgid "Relative difference (%)"
+msgid "Relative difference"
 msgstr ""
 
 #: R/agreement.b.R

@@ -7182,7 +7182,7 @@
                 ""
             ],
             "Cohen's kappa": [
-                ""
+                "Cohen's kappa"
             ],
             "Cohen's kappa (2 raters)": [
                 ""
@@ -8822,7 +8822,7 @@
             "Difference (1 - 2)": [
                 ""
             ],
-            "Difference (1 - 2) = value 1 - value 2, as in ROC Curve Comparisons; Relative difference (%) = 100 × (value 1 - value 2) / value 2. Value 1 belongs to the first predictor named in Metric.": [
+            "Difference (1 - 2) = value 1 - value 2, as in ROC Curve Comparisons; Relative difference = (value 1 - value 2) / value 2. Value 1 belongs to the first predictor named in Metric.": [
                 ""
             ],
             "Difference (B - A)": [
@@ -9683,7 +9683,7 @@
             "Exact agreement pools every pair of readings this pathologist shares with a colleague on the same case. Mean pairwise kappa averages unweighted Cohen's kappa over the colleagues who read at least 2 of the same cases, leaving out a colleague for whom kappa is undefined (every shared case in one category). Neither is adjusted for how difficult each pathologist's cases were.": [
                 ""
             ],
-            "Exact agreement with colleagues %": [
+            "Exact agreement with colleagues": [
                 ""
             ],
             "Exact binomial (independent cases)": [
@@ -18167,10 +18167,10 @@
             "Relationship to Agreement Measures": [
                 ""
             ],
-            "Relative AUC Loss vs Full Model (%)": [
+            "Relative AUC Loss vs Full Model": [
                 ""
             ],
-            "Relative difference (%)": [
+            "Relative difference": [
                 ""
             ],
             "Relative F1 Change": [
