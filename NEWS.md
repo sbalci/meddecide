@@ -33,7 +33,8 @@
 ## Improvements
 
 - A setting that fails validation no longer empties the results first. The
-  last valid results stay on screen, greyed, below the error message.
+  previous results stay on screen, greyed, below the error message. jamovi
+  still removes tables and plots that depend on the setting you changed.
 - Medical Decision Comparison says what is wrong and where to correct it
   instead of "Validation failed".
 - Clinical ROC greys out each control while nothing reads it. The settings of
