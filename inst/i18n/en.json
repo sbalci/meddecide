@@ -4505,6 +4505,9 @@
             "Adds the methodology (models, how the bound is computed, analysis advice) and the step-by-step Study Explanation. The bound, the warnings and the main caveats are always shown.": [
                 ""
             ],
+            "Adds the methodology (models, how the sample size is computed, analysis advice) and the step-by-step Study Explanation. The sample size and the warnings are always shown.": [
+                ""
+            ],
             "Adds the methodology (models, how the sample size is computed, analysis advice) and the step-by-step Study Explanation. The sample size, the warnings and the main caveats are always shown.": [
                 ""
             ],
@@ -14216,6 +14219,12 @@
             "No case had a resolved reference consensus": [
                 ""
             ],
+            "No case has this category as its consensus rating.": [
+                ""
+            ],
+            "No case has this category as its single most frequent rating.": [
+                ""
+            ],
             "No case in the analyzed data meets the strict-majority rule, so there is no rule-positive group. The positive-response probability cannot be computed from an empty denominator and is left blank rather than reported.": [
                 ""
             ],
@@ -14504,6 +14513,9 @@
             "No rater pair has at least 3 commonly rated cases with variation in both raters, so no rank correlation could be computed.": [
                 ""
             ],
+            "No rater used this category in the analyzed cases.": [
+                ""
+            ],
             "No ratings could be read from the selected rater variables, so the pathologist grading analysis is not computed.": [
                 ""
             ],
@@ -14640,6 +14652,9 @@
                 ""
             ],
             "No usable cutoff is shown for this marker: the cutoff chosen by the selected method lies beyond the observed values, so every patient would be classified negative, although some cutoffs do separate the groups better than chance in the classification direction currently selected. This happens, for example, when accuracy, a misclassification cost or a total utility is optimized in an imbalanced sample, when at the cost ratio entered the cost-benefit method finds classifying every patient negative the least costly choice, or when Metric Tolerance is wide enough to count that choice as tied with the best cutoff. If a cutoff is needed, lower Metric Tolerance or choose another Cutoff Method or Optimization Metric. The AUC and its confidence interval in the Area Under the ROC Curve table are unaffected.": [
+                ""
+            ],
+            "No usable cutoff was found for this row.": [
                 ""
             ],
             "No usable threshold probabilities were found in the list, so the default 5%, 10%, 15%, 20%, 25% and 30% are used.": [
@@ -14789,6 +14804,9 @@
             "Not computed: a multi-class average needs an outcome with 3 or more levels.": [
                 ""
             ],
+            "Not computed: every rating is in this category or a higher one, so there is nothing to compare at this boundary.": [
+                ""
+            ],
             "Not computed: fewer than two cases of one class have a value of both tests.": [
                 ""
             ],
@@ -14813,10 +14831,22 @@
             "Not computed: some values lie outside 0 to 1, so they are not probabilities.": [
                 ""
             ],
+            "Not computed: the model was fitted without the institution variance.": [
+                ""
+            ],
+            "Not computed: the penalized model retained no terms to refit.": [
+                ""
+            ],
             "Not computed: the predictor correlations could not be estimated.": [
                 ""
             ],
             "Not computed: the ratings are continuous measurements, so two raters almost never give exactly the same value and exact-match agreement says nothing about how close they are. Use the ICC, Lin's CCC or the Bland-Altman limits of agreement.": [
+                ""
+            ],
+            "Not computed: this subgroup has fewer than {n} cases rated by at least two raters.": [
+                ""
+            ],
+            "Not computed: this subgroup has fewer than {n} complete cases.": [
                 ""
             ],
             "not defined": [
@@ -15000,9 +15030,6 @@
                 ""
             ],
             "Note: These cutoffs are adapted from Landis {tag1} Koch (1977), who put a value exactly on a cutoff (0.20, 0.40, 0.60, 0.80) in the band below; this analysis puts it in the band above. Different coefficient families originate from distinct statistical traditions (e.g., Krippendorff 2004 for Alpha, Cicchetti 1994 / Koo {tag2} Li 2016 for ICC) with different benchmark thresholds.": [
-                ""
-            ],
-            "Notes": [
                 ""
             ],
             "Nothing about the clinical rule is shown until then.": [
@@ -19448,9 +19475,6 @@
             "Showing the first {shown} of {total} discordant cases.": [
                 ""
             ],
-            "Showing the first {shown} of {total} level combinations.": [
-                ""
-            ],
             "Shown and applied as the shortest number that divides these cases exactly as the computed cut does, so the same patients earn the points: %s.": [
                 ""
             ],
@@ -22178,10 +22202,10 @@
             "The unpenalized companion fit did not converge, so the bivariate residuals could not be computed. Penalized EM assumes the tests err independently within each class; run the latent class analysis and check its residuals before interpreting these estimates.": [
                 ""
             ],
-            "The unpenalized refit on all candidate variables could not be fitted (%s), so its row is omitted.": [
+            "The unpenalized refit on all candidate variables could not be fitted (%s), so its row is blank.": [
                 ""
             ],
-            "The unpenalized refit on the retained terms could not be fitted (%s), so its row is omitted.": [
+            "The unpenalized refit on the retained terms could not be fitted (%s), so its row is blank.": [
                 ""
             ],
             "The upper limit ({upper}) drives the sample size; the expected lower limit then falls at or inside {lower}.": [
@@ -22280,7 +22304,7 @@
             "These markers take the same value in every case and carry no discrimination information: %s. Their AUC of 0.500 has zero empirical variance; the AUC summary withholds the interval and p-value. No clinically useful cutoff can distinguish the classes. Remove them from the analysis.": [
                 ""
             ],
-            "These pairs were omitted because they had fewer than 10 jointly rated cases ({pairs}).": [
+            "These pairs have no estimate because they had fewer than 10 jointly rated cases ({pairs}).": [
                 ""
             ],
             "These pairwise results are exploratory because the global Cochran's Q test was not significant.": [

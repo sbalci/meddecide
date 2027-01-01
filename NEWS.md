@@ -20,6 +20,12 @@
 - **Kappa planners**: the answer is a table (`resultTable`). In the power
   planner, the kappaSize package's own English printout appears only with the
   new option Show summary, as in the other two planners.
+- **Explanations are optional.** In the power planner for kappa, the methodology
+  and the study explanation appear only with the new checkbox **Explanations**.
+  The confidence-interval planner shows its methodology with the checkbox it
+  already had. In Co-Testing Analysis, the reading of the results and its
+  copy-ready summary are under **Guidance and explanations**. All three are off
+  by default. Sample sizes and warnings are always shown.
 - Tables with one row per variable, rater, pair or cutoff now show every row
   from the start. One that cannot be computed stays in the table, blank, with
   a footnote giving the reason. Scripts that count rows will see more of them.
@@ -48,11 +54,21 @@
   reworded text.
 - Analysis Without Gold Standard clears old estimates when the selection
   becomes incomplete.
-- **More tables show every row from the start.** The Multi-Class ROC Summary
-  keeps a blank row, with a footnote, for a class without analyzed cases. The
-  original-data tables of Medical Decision Comparison list levels that no
-  patient has, with 0. In R, the row names of these tables and of Outcome Coding
-  changed.
+- **More tables show every row from the start**, in Interrater Reliability, Medical
+  Decision, Medical Decision Comparison, Combine Medical Decision Tests,
+  Clinical ROC Analysis, Advanced ROC Analysis and LASSO Logistic Regression. Rows
+  that follow from your selections (categories, raters, tests, strata,
+  subgroups, summary lines) are there before the calculation ends. A
+  category, subgroup or class without cases, or a test without a usable cutoff,
+  keeps a blank row with a footnote that gives the reason. In the
+  original-data tables, levels and combinations of levels that no patient has
+  are listed with 0. In R, these tables
+  can have more rows than before and other row names, and Advanced ROC
+  Analysis has a `resultsTable` item for a subgroup level without data. Select
+  rows by their label, not by position or row name.
+- **Interrater Reliability** shows no tables or plots until two raters are
+  selected. After that it shows only the ones you tick. A ticked table that
+  cannot be calculated stays, and a note below it says why.
 - Cautions in Medical Decision Comparison, Combine Medical Decision Tests and
   Medical Decision Calculator are jamovi notices instead of coloured boxes, for
   example when ranking and overall accuracy disagree or when a table has very
@@ -66,7 +82,17 @@
   and Analysis Without Gold Standard leaves out settings that the analysis
   does not know.
 
-No calculation changed in this version.
+### Errors fixed
+
+- **Interrater Reliability**: in the mixed-effects table, an ordered condition
+  variable is compared with its reference condition, as the row labels say.
+  Before, the rows held linear and quadratic trends under the names of the
+  conditions. The estimates of such analyses change.
+- **Advanced ROC Analysis** no longer stops when the subgroup variable is text.
+- **Combine Medical Decision Tests** keeps the previous results on screen,
+  greyed, after an input error.
+
+No other calculation changed in this version.
 
 # meddecide 1.2.2 (2026-12-27)
 

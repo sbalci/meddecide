@@ -9126,6 +9126,13 @@ msgid ""
 "caveats are always shown."
 msgstr ""
 
+#: kappaSizePower/options/showExplanations.description.ui
+msgid ""
+"Adds the methodology (models, how the sample size is computed, analysis "
+"advice) and the step-by-step Study Explanation. The sample size and the "
+"warnings are always shown."
+msgstr ""
+
 #: kappaSizeCI/options/showExplanations.description.ui
 msgid ""
 "Adds the methodology (models, how the sample size is computed, analysis "
@@ -18272,6 +18279,7 @@ msgstr ""
 #: decisioncompare/options/showExplanations.title
 #: kappaSizeCI/options/showExplanations.title
 #: kappaSizeFixedN/options/showExplanations.title
+#: kappaSizePower/options/showExplanations.title
 #: lassologistic/options/showExplanations.title
 #: psychopdaROC/options/showExplanations.title
 #: sequentialtests/options/show_explanation.title
@@ -24166,7 +24174,9 @@ msgstr ""
 msgid "Methodological Notes:"
 msgstr ""
 
+#: kappaSizeCI/results/methodology.title
 #: kappaSizeFixedN/results/methodology.title
+#: kappaSizePower/results/methodology.title
 msgid "Methodology"
 msgstr ""
 
@@ -25866,6 +25876,14 @@ msgstr ""
 msgid "No case had a resolved reference consensus"
 msgstr ""
 
+#: R/agreement.b.R
+msgid "No case has this category as its consensus rating."
+msgstr ""
+
+#: R/agreement.b.R
+msgid "No case has this category as its single most frequent rating."
+msgstr ""
+
 #: R/nogoldstandard.b.R
 msgid ""
 "No case in the analyzed data meets the strict-majority rule, so there is no "
@@ -26416,6 +26434,10 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
+msgid "No rater used this category in the analyzed cases."
+msgstr ""
+
+#: R/agreement.b.R
 msgid ""
 "No ratings could be read from the selected rater variables, so the "
 "pathologist grading analysis is not computed."
@@ -26694,6 +26716,10 @@ msgid ""
 "the Area Under the ROC Curve table are unaffected."
 msgstr ""
 
+#: R/psychopdaROC.b.R
+msgid "No usable cutoff was found for this row."
+msgstr ""
+
 #: R/decisioncurve.b.R
 msgid ""
 "No usable threshold probabilities were found in the list, so the default 5%, "
@@ -26933,6 +26959,12 @@ msgstr ""
 msgid "Not computed: a multi-class average needs an outcome with 3 or more levels."
 msgstr ""
 
+#: R/agreement.b.R
+msgid ""
+"Not computed: every rating is in this category or a higher one, so there is "
+"nothing to compare at this boundary."
+msgstr ""
+
 #: R/psychopdaROC.b.R
 msgid "Not computed: fewer than two cases of one class have a value of both tests."
 msgstr ""
@@ -26941,6 +26973,9 @@ msgstr ""
 msgid "Not computed: invalid frequencies"
 msgstr ""
 
+#: R/agreement.b.R
+#: R/decisioncompare.b.R
+#: R/enhancedROC.b.R
 #: R/psychopdaROC.b.R
 msgid "Not computed: no analyzed observations for this row."
 msgstr ""
@@ -26967,6 +27002,14 @@ msgstr ""
 msgid "Not computed: some values lie outside 0 to 1, so they are not probabilities."
 msgstr ""
 
+#: R/agreement.b.R
+msgid "Not computed: the model was fitted without the institution variance."
+msgstr ""
+
+#: R/lassologistic.b.R
+msgid "Not computed: the penalized model retained no terms to refit."
+msgstr ""
+
 #: R/lassologistic.b.R
 msgid "Not computed: the predictor correlations could not be estimated."
 msgstr ""
@@ -26977,6 +27020,16 @@ msgid ""
 "never give exactly the same value and exact-match agreement says nothing "
 "about how close they are. Use the ICC, Lin's CCC or the Bland-Altman limits "
 "of agreement."
+msgstr ""
+
+#: R/agreement.b.R
+msgid ""
+"Not computed: this subgroup has fewer than {n} cases rated by at least two "
+"raters."
+msgstr ""
+
+#: R/agreement.b.R
+msgid "Not computed: this subgroup has fewer than {n} complete cases."
 msgstr ""
 
 #: R/sequentialtests.b.R
@@ -27296,11 +27349,6 @@ msgid ""
 "from distinct statistical traditions (e.g., Krippendorff 2004 for Alpha, "
 "Cicchetti 1994 / Koo {tag2} Li 2016 for ICC) with different benchmark "
 "thresholds."
-msgstr ""
-
-#: kappaSizeCI/results/methodology.title
-#: kappaSizePower/results/methodology.title
-msgid "Notes"
 msgstr ""
 
 #: R/decisioncurve.b.R
@@ -35058,10 +35106,6 @@ msgstr ""
 msgid "Showing the first {shown} of {total} discordant cases."
 msgstr ""
 
-#: R/decision.b.R
-msgid "Showing the first {shown} of {total} level combinations."
-msgstr ""
-
 #: R/lassologistic.b.R
 msgid ""
 "Shown and applied as the shortest number that divides these cases exactly as "
@@ -40505,13 +40549,13 @@ msgstr ""
 #: R/lassologistic.b.R
 msgid ""
 "The unpenalized refit on all candidate variables could not be fitted (%s), "
-"so its row is omitted."
+"so its row is blank."
 msgstr ""
 
 #: R/lassologistic.b.R
 msgid ""
 "The unpenalized refit on the retained terms could not be fitted (%s), so its "
-"row is omitted."
+"row is blank."
 msgstr ""
 
 #: R/kappaSizeCI.b.R
@@ -40741,8 +40785,8 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid ""
-"These pairs were omitted because they had fewer than 10 jointly rated cases "
-"({pairs})."
+"These pairs have no estimate because they had fewer than 10 jointly rated "
+"cases ({pairs})."
 msgstr ""
 
 #: R/decisioncompare.b.R

@@ -4505,6 +4505,9 @@
             "Adds the methodology (models, how the bound is computed, analysis advice) and the step-by-step Study Explanation. The bound, the warnings and the main caveats are always shown.": [
                 "Yöntemi (modeller, sınırın nasıl hesaplandığı, analiz önerileri) ve adım adım Çalışma Açıklamasını ekler. Sınır, uyarılar ve temel çekinceler her zaman gösterilir."
             ],
+            "Adds the methodology (models, how the sample size is computed, analysis advice) and the step-by-step Study Explanation. The sample size and the warnings are always shown.": [
+                "Yöntemi (modeller, örneklem büyüklüğünün nasıl hesaplandığı, analiz önerileri) ve adım adım Çalışma Açıklamasını ekler. Örneklem büyüklüğü ve uyarılar her zaman gösterilir."
+            ],
             "Adds the methodology (models, how the sample size is computed, analysis advice) and the step-by-step Study Explanation. The sample size, the warnings and the main caveats are always shown.": [
                 "Yöntemi (modeller, örneklem büyüklüğünün nasıl hesaplandığı, analiz önerileri) ve adım adım Çalışma Açıklamasını ekler. Örneklem büyüklüğü, uyarılar ve temel çekinceler her zaman gösterilir."
             ],
@@ -14216,6 +14219,12 @@
             "No case had a resolved reference consensus": [
                 "Hiçbir olguda çözümlenmiş bir referans uzlaşısı bulunmadı"
             ],
+            "No case has this category as its consensus rating.": [
+                "Hiçbir olgunun uzlaşı değerlendirmesi bu kategori değil."
+            ],
+            "No case has this category as its single most frequent rating.": [
+                "Hiçbir olguda en sık verilen tek kategori bu değil."
+            ],
             "No case in the analyzed data meets the strict-majority rule, so there is no rule-positive group. The positive-response probability cannot be computed from an empty denominator and is left blank rather than reported.": [
                 "Analiz edilen verilerde hiçbir olgu kesin çoğunluk kuralını karşılamıyor, bu nedenle kural pozitif grup yoktur. Pozitif yanıt olasılığı boş bir paydadan hesaplanamaz ve bildirilmek yerine boş bırakılır."
             ],
@@ -14504,6 +14513,9 @@
             "No rater pair has at least 3 commonly rated cases with variation in both raters, so no rank correlation could be computed.": [
                 "Hiçbir değerlendirici çiftinde, her iki değerlendiricinin değerlerinde de değişkenlik bulunan ve ortak olarak değerlendirilmiş en az 3 olgu yoktur; bu nedenle hiçbir sıra korelasyonu hesaplanamadı."
             ],
+            "No rater used this category in the analyzed cases.": [
+                "Analiz edilen olgularda hiçbir değerlendirici bu kategoriyi kullanmadı."
+            ],
             "No ratings could be read from the selected rater variables, so the pathologist grading analysis is not computed.": [
                 "Seçilen değerlendirici değişkenlerinden hiçbir değerlendirme okunamadı; bu nedenle patolog derecelendirme analizi hesaplanmamıştır."
             ],
@@ -14641,6 +14653,9 @@
             ],
             "No usable cutoff is shown for this marker: the cutoff chosen by the selected method lies beyond the observed values, so every patient would be classified negative, although some cutoffs do separate the groups better than chance in the classification direction currently selected. This happens, for example, when accuracy, a misclassification cost or a total utility is optimized in an imbalanced sample, when at the cost ratio entered the cost-benefit method finds classifying every patient negative the least costly choice, or when Metric Tolerance is wide enough to count that choice as tied with the best cutoff. If a cutoff is needed, lower Metric Tolerance or choose another Cutoff Method or Optimization Metric. The AUC and its confidence interval in the Area Under the ROC Curve table are unaffected.": [
                 "Bu belirteç için kullanılabilir bir kesim noktası gösterilmez: seçilen yöntemin belirlediği kesim noktası gözlenen değerlerin dışındadır ve tüm hastaları negatif sınıflandırır; oysa bazı kesim noktaları, seçili sınıflandırma yönünde grupları şanstan daha iyi ayırır. Bu durum örneğin dengesiz bir örneklemde doğruluk, yanlış sınıflandırma maliyeti veya toplam yarar eniyilenirken, girilen maliyet oranında maliyet-yarar yöntemi tüm hastaları negatif sınıflandırmayı en düşük maliyetli seçenek bulduğunda ya da Ölçüt Toleransı bu seçeneği en iyi kesim noktasıyla eşit sayacak kadar geniş olduğunda oluşur. Bir kesim noktası gerekiyorsa Ölçüt Toleransını azaltın veya başka bir Kesim Noktası Yöntemi ya da Eniyileme Ölçütü seçin. ROC Eğrisi Altında Kalan Alan tablosundaki AUC ve güven aralığı etkilenmez."
+            ],
+            "No usable cutoff was found for this row.": [
+                "Bu satır için kullanılabilir bir kesim noktası bulunamadı."
             ],
             "No usable threshold probabilities were found in the list, so the default 5%, 10%, 15%, 20%, 25% and 30% are used.": [
                 "Listede kullanılabilir eşik olasılıkları bulunamadı, bu nedenle varsayılan %5, %10, %15, %20, %25 ve %30 kullanılır."
@@ -14789,6 +14804,9 @@
             "Not computed: a multi-class average needs an outcome with 3 or more levels.": [
                 "Hesaplanmadı: çok sınıflı ortalama için 3 veya daha fazla düzeyi olan bir sonuç gerekir."
             ],
+            "Not computed: every rating is in this category or a higher one, so there is nothing to compare at this boundary.": [
+                "Hesaplanmadı: tüm değerlendirmeler bu kategoride veya daha yüksek bir kategoride olduğundan bu sınırda karşılaştırılacak bir şey yok."
+            ],
             "Not computed: fewer than two cases of one class have a value of both tests.": [
                 "Hesaplanmadı: sınıflardan birinde her iki testin de değeri bulunan olgu sayısı ikiden az."
             ],
@@ -14813,11 +14831,23 @@
             "Not computed: some values lie outside 0 to 1, so they are not probabilities.": [
                 "Hesaplanmadı: bazı değerler 0 ile 1 aralığının dışında, dolayısıyla olasılık değiller."
             ],
+            "Not computed: the model was fitted without the institution variance.": [
+                "Hesaplanmadı: model, kurum varyansı olmadan kuruldu."
+            ],
+            "Not computed: the penalized model retained no terms to refit.": [
+                "Hesaplanmadı: cezalandırılmış model, yeniden uyarlanacak hiçbir terim tutmadı."
+            ],
             "Not computed: the predictor correlations could not be estimated.": [
                 ""
             ],
             "Not computed: the ratings are continuous measurements, so two raters almost never give exactly the same value and exact-match agreement says nothing about how close they are. Use the ICC, Lin's CCC or the Bland-Altman limits of agreement.": [
                 "Hesaplanmadı: değerlendirmeler sürekli ölçümlerdir, bu nedenle iki değerlendirici neredeyse hiçbir zaman tam olarak aynı değeri vermez ve birebir uyum, değerlerin birbirine ne kadar yakın olduğu hakkında hiçbir şey söylemez. ICC, Lin'in CCC katsayısı veya Bland-Altman uyum sınırlarını kullanın."
+            ],
+            "Not computed: this subgroup has fewer than {n} cases rated by at least two raters.": [
+                "Hesaplanmadı: bu alt grupta en az iki değerlendiricinin değerlendirdiği olgu sayısı {n} değerinden az."
+            ],
+            "Not computed: this subgroup has fewer than {n} complete cases.": [
+                "Hesaplanmadı: bu alt grupta eksiksiz olgu sayısı {n} değerinden az."
             ],
             "not defined": [
                 "tanımlanmamış"
@@ -15001,9 +15031,6 @@
             ],
             "Note: These cutoffs are adapted from Landis {tag1} Koch (1977), who put a value exactly on a cutoff (0.20, 0.40, 0.60, 0.80) in the band below; this analysis puts it in the band above. Different coefficient families originate from distinct statistical traditions (e.g., Krippendorff 2004 for Alpha, Cicchetti 1994 / Koo {tag2} Li 2016 for ICC) with different benchmark thresholds.": [
                 "Not: Bu kesim noktaları, tam kesim noktasına (0.20, 0.40, 0.60, 0.80) denk gelen bir değeri alt aralığa koyan Landis {tag1} Koch (1977) çalışmasından uyarlanmıştır; bu analiz böyle bir değeri üst aralığa koyar. Farklı katsayı aileleri farklı istatistiksel geleneklerden gelir (örn. alfa için Krippendorff 2004, ICC için Cicchetti 1994 / Koo {tag2} Li 2016) ve farklı eşik değerleri kullanır."
-            ],
-            "Notes": [
-                "Notlar"
             ],
             "Nothing about the clinical rule is shown until then.": [
                 "O zamana kadar klinik kuralla ilgili hiçbir şey gösterilmez."
@@ -19448,9 +19475,6 @@
             "Showing the first {shown} of {total} discordant cases.": [
                 ""
             ],
-            "Showing the first {shown} of {total} level combinations.": [
-                "{total} düzey kombinasyonunun ilk {shown} tanesi gösteriliyor."
-            ],
             "Shown and applied as the shortest number that divides these cases exactly as the computed cut does, so the same patients earn the points: %s.": [
                 "Hesaplanan kesim noktasıyla bu olguları tam olarak aynı biçimde ayıran en kısa sayı olarak gösterilir ve uygulanır; böylece puanları aynı hastalar alır: %s."
             ],
@@ -22178,11 +22202,11 @@
             "The unpenalized companion fit did not converge, so the bivariate residuals could not be computed. Penalized EM assumes the tests err independently within each class; run the latent class analysis and check its residuals before interpreting these estimates.": [
                 "Cezalandırılmamış eşlik eden uyum yakınsamadı, bu nedenle iki değişkenli kalıntılar hesaplanamadı. Cezalandırılmış EM, testlerin her sınıf içinde birbirinden bağımsız hata yaptığını varsayar; bu tahminleri yorumlamadan önce örtük sınıf analizini çalıştırın ve kalıntılarını kontrol edin."
             ],
-            "The unpenalized refit on all candidate variables could not be fitted (%s), so its row is omitted.": [
-                "Tüm aday değişkenler üzerindeki cezalandırılmamış yeniden uyarlama uyarlanamadı (%s), bu nedenle satırı atlandı."
+            "The unpenalized refit on all candidate variables could not be fitted (%s), so its row is blank.": [
+                "Tüm aday değişkenler üzerindeki cezalandırılmamış yeniden uyarlama uyarlanamadı (%s), bu nedenle satırı boş bırakıldı."
             ],
-            "The unpenalized refit on the retained terms could not be fitted (%s), so its row is omitted.": [
-                "Modelde tutulan terimler üzerindeki cezalandırılmamış yeniden uyarlama uyarlanamadı (%s), bu nedenle satırı atlandı."
+            "The unpenalized refit on the retained terms could not be fitted (%s), so its row is blank.": [
+                "Modelde tutulan terimler üzerindeki cezalandırılmamış yeniden uyarlama uyarlanamadı (%s), bu nedenle satırı boş bırakıldı."
             ],
             "The upper limit ({upper}) drives the sample size; the expected lower limit then falls at or inside {lower}.": [
                 "Örneklem büyüklüğünü üst sınır ({upper}) belirler; beklenen alt sınır bu durumda {lower} değerinde ya da onun içinde kalır."
@@ -22280,8 +22304,8 @@
             "These markers take the same value in every case and carry no discrimination information: %s. Their AUC of 0.500 has zero empirical variance; the AUC summary withholds the interval and p-value. No clinically useful cutoff can distinguish the classes. Remove them from the analysis.": [
                 "Bu belirteçler her olguda aynı değeri alır ve ayırt etme bilgisi taşımaz: %s. AUC değerleri 0.500 olup ampirik varyansları sıfırdır; AUC özeti aralığı ve p değerini göstermez. Klinik olarak yararlı hiçbir kesim noktası sınıfları ayıramaz. Bunları analizden çıkarın."
             ],
-            "These pairs were omitted because they had fewer than 10 jointly rated cases ({pairs}).": [
-                "Bu çiftler, birlikte değerlendirdikleri olgu sayısı 10’dan az olduğu için dışlandı ({pairs})."
+            "These pairs have no estimate because they had fewer than 10 jointly rated cases ({pairs}).": [
+                "Birlikte değerlendirilen olgu sayısı 10'dan az olduğundan bu çiftler için tahmin verilmez ({pairs})."
             ],
             "These pairwise results are exploratory because the global Cochran's Q test was not significant.": [
                 "Genel Cochran Q testi anlamlı olmadığından bu ikili sonuçlar keşifseldir."
