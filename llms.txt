@@ -44,8 +44,8 @@ titles are given as they appear in jamovi.
 | meddecide (Decision) | **Compare Medical Decision Tests** | `decisioncompare` | Two or three tests on the same patients: paired McNemar tests, paired differences in sensitivity and specificity (Newcombe), Cochran’s Q. |
 | meddecide (Decision) | **Analysis Without Gold Standard** | `nogoldstandard` | Two-class latent model or fixed-prior penalized EM (at least three tests); reference rules describe agreement. Dependence diagnostics cannot establish conditional independence. |
 | meddecide (Decision Curve Analysis) | **Decision Curve Analysis** | `decisioncurve` | Net benefit of risk models and clinical rules across threshold probabilities against treat all and treat none, interventions avoided, bootstrap intervals (pointwise or simultaneous). |
-| meddecide (ROC) | **Clinical ROC Analysis** | `enhancedROC` | ROC curves, AUC with DeLong intervals, cut-points (Youden’s index, closest to top left, clinical presets), calibration and Brier score, frozen-model validation. |
-| meddecide (ROC) | **Advanced ROC Analysis** | `psychopdaROC` | Cut-point methods from `cutpointr`, threshold tables, confusion matrices, partial AUC, pooling AUC across independent cohorts (fixed/DerSimonian–Laird random effects and forest plots), DeLong comparison of markers, NRI and IDI, bootstrap intervals. |
+| meddecide (ROC) | **Clinical ROC Analysis** | `enhancedROC` | ROC curves, AUC with DeLong intervals, cutoffs (Youden’s index, closest to top left, clinical presets), calibration and Brier score, frozen-model validation. |
+| meddecide (ROC) | **Advanced ROC Analysis** | `psychopdaROC` | Cutoff methods from `cutpointr`, threshold tables, confusion matrices, partial AUC, pooling AUC across independent cohorts (fixed/DerSimonian–Laird random effects and forest plots), DeLong comparison of markers, NRI and IDI, bootstrap intervals. |
 | meddecide (Agreement) | **Interrater Reliability** | `agreement` | Cohen’s, weighted and Fleiss’ kappa, Krippendorff’s alpha, Gwet’s AC1/AC2, ICC, Lin’s CCC, Bland–Altman, specific (positive/negative) agreement, rater clustering and more. |
 | meddecide (Prediction Models) | **LASSO Logistic** | `lassologistic` | Penalized logistic regression (LASSO, ridge or elastic net) with cross-validated λ and a data-suitability check. |
 | Power (Power Analysis by meddecide) | **Confidence Interval Approach for the Number of Subjects Required** | `kappaSizeCI` | Subjects needed so that the expected kappa confidence interval stays within the lower and upper limits you set. |
@@ -89,13 +89,13 @@ the positive category and account for missing or indeterminate results.
 Repeated slides or lesions from one patient do not become independent
 patients.
 
-An AUC or kappa label does not establish clinical acceptability.
-Cutpoints selected on the analysis data have apparent performance;
-validate a locked threshold or model in independent patients.
-Cross-validation used to choose a penalty does not make the displayed
-training AUC an external validation result. A decision curve needs
-calibrated risks, a defined outcome and clinically justified thresholds;
-its net benefit is not a count of lives saved.
+An AUC or kappa label does not establish clinical acceptability. Cutoffs
+selected on the analysis data have apparent performance; validate a
+locked threshold or model in independent patients. Cross-validation used
+to choose a penalty does not make the displayed training AUC an external
+validation result. A decision curve needs calibrated risks, a defined
+outcome and clinically justified thresholds; its net benefit is not a
+count of lives saved.
 
 The kappa planners use a common-correlation model and goodness-of-fit
 inference. Their target is not automatically Cohen’s kappa with unequal
@@ -113,12 +113,12 @@ jamovi requests it.
 
 | Data Library entry | What to compare in the saved analyses |
 |:---|:---|
-| **Histopathology Diagnostic and Agreement Examples** | Exact multi-rater agreement and quadratic two-rater kappa. Also compare observed and supplied prevalence, four-count cut-off and workload scenarios, co-testing dependence, and sequential versus parallel testing. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/histopathologyMedicalDecision.omv) |
+| **Histopathology Diagnostic and Agreement Examples** | Exact multi-rater agreement and quadratic two-rater kappa. Also compare observed and supplied prevalence, four-count cutoff and workload scenarios, co-testing dependence, and sequential versus parallel testing. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/histopathologyMedicalDecision.omv) |
 | **Thyroid Cytology Agreement (Bethesda)** | Five nominal raters, category-use summaries and all-pairs agreement. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/thyroid_agreement_data.omv) |
 | **Imaging Tests Comparison** | Three paired tests, mid-p McNemar tests, exact binomial intervals for observed proportions and point predictive values at 30% target prevalence. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/decisioncompare_imaging.omv) |
 | **Screening and Confirmatory Testing** | Observed result patterns and accuracy of AND and OR rules from two tests measured on the same cases. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/decisioncombine_screening.omv) |
 | **Three Imperfect Tests Without a Gold Standard** | Latent-class estimates with bootstrap intervals and descriptive agreement against an all-positive reference rule. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/nogoldstandard_validation.omv) · [Guide](https://github.com/sbalci/meddecide/blob/master/vignettes/nogoldstandard-validation-example.md) |
-| **Cardiac Biomarker ROC** | Empirical and LOESS-smoothed Youden cutpoints, paired AUC comparison, and partial AUC in a high-specificity region. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/psychopdaROC_cardiac.omv) |
+| **Cardiac Biomarker ROC** | Empirical and LOESS-smoothed Youden cutoffs, paired AUC comparison, and partial AUC in a high-specificity region. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/psychopdaROC_cardiac.omv) |
 | **Cardiac Risk Models** | Net benefit on two threshold grids, simultaneous bootstrap bands and interventions avoided. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/dca_test_data.omv) |
 | **PanNEN Classification** | The one-standard-error and minimum-error LASSO penalties using the same cross-validation folds. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/lassologistic_pannen.omv) |
 | **Kappa Study Planning** | Two-sided and one-sided precision targets, power at a specified alternative, and the expected lower confidence limit at fixed N. [Workbook](https://github.com/sbalci/meddecide/blob/master/data/kappa_study_planning.omv) |

@@ -5,10 +5,10 @@
 ### Overview
 
 The **psychopdaROC** module provides advanced Receiver Operating
-Characteristic (ROC) curve analysis with optimal cutpoint determination
-using the `cutpointr` framework. It supports alternative cutpoint
-methods and metrics, subgroup analysis, pooling AUC across independent
-cohorts (fixed-effect and DerSimonian–Laird random-effects models with
+Characteristic (ROC) curve analysis with optimal cutoff determination
+using the `cutpointr` framework. It supports alternative cutoff methods
+and metrics, subgroup analysis, pooling AUC across independent cohorts
+(fixed-effect and DerSimonian–Laird random-effects models with
 heterogeneity statistics and forest plots), DeLong’s test for comparing
 ROC curves, IDI/NRI reclassification indices, effect size and power
 analysis, bootstrap ROC with prior weighting, clinical utility analysis,
@@ -76,7 +76,7 @@ accuracy requires a design that handles clustering.
 
 Open **Cardiac Biomarker ROC** under **File \> Open \> Data Library \>
 meddecide** for a saved comparison. In the two Advanced ROC analyses,
-inspect **Cutpoint Optimization \> Cutpoint method**. Maximizing the
+inspect **Cutoff Optimization \> Cutoff method**. Maximizing the
 empirical Youden index uses the observed sensitivity and specificity at
 candidate cuts. The LOESS method smooths the objective before choosing a
 cutoff. Compare the selected cutoffs and their operating
@@ -138,7 +138,7 @@ exclusions. The sample fractions need not match the intended population.
 
 ------------------------------------------------------------------------
 
-### 1. Basic ROC Analysis (Default Cutpoint)
+### 1. Basic ROC Analysis (Default Cutoff)
 
 The default analysis maximizes Youden’s index (`maximize_metric` with
 `youden`). The default `aucInference = "logit"` uses DeLong’s standard
@@ -207,7 +207,7 @@ psychopdaROC(
 
 ------------------------------------------------------------------------
 
-### 2. Cutpoint Optimization Methods
+### 2. Cutoff Optimization Methods
 
 #### Key optimization metrics
 
@@ -301,7 +301,7 @@ psychopdaROC(
 
 #### LOESS-smoothed Youden
 
-The LOESS methods smooth the metric over the candidate cutpoints before
+The LOESS methods smooth the metric over the candidate cutoffs before
 taking its maximum. The fit uses `fANCOVA`. Compare the result with the
 empirical troponin cutoff in the saved jamovi example. Inspect the
 observed rates at the chosen threshold.
@@ -323,11 +323,11 @@ psychopdaROC(
 )
 ```
 
-#### Bootstrap-optimized cutpoint
+#### Bootstrap-optimized cutoff
 
-`boot_runs` is the number of bootstrap resamples the cutpoint is
-averaged over (0 uses cutpointr’s default of 50). Fix `seed` to make the
-cutpoint reproducible.
+`boot_runs` is the number of bootstrap resamples the cutoff is averaged
+over (0 uses cutpointr’s default of 50). Fix `seed` to make the cutoff
+reproducible.
 
 ``` r
 
@@ -377,7 +377,7 @@ psychopdaROC(
 )
 ```
 
-#### Manual cutpoint
+#### Manual cutoff
 
 ``` r
 
@@ -394,7 +394,7 @@ psychopdaROC(
 )
 ```
 
-#### Cost-benefit optimized cutpoint
+#### Cost-benefit optimized cutoff
 
 Here a false positive costs one tenth as much as a false negative. The
 search weights errors by prevalence and the specified ratio. The CSV’s
@@ -451,7 +451,7 @@ psychopdaROC(
 
 ------------------------------------------------------------------------
 
-### 3. Cutpoint Fine-Tuning
+### 3. Cutoff Fine-Tuning
 
 #### Metric tolerance
 
@@ -503,7 +503,7 @@ psychopdaROC(
 )
 ```
 
-#### All observed cutpoints
+#### All observed cutoffs
 
 `allObserved` expands the main results. The separate threshold table is
 limited by `maxThresholds`.
@@ -939,7 +939,7 @@ psychopdaROC(
 Stratified resampling estimates uncertainty for full AUC and for a
 separate Youden reference cutoff and its sensitivity and specificity.
 Tied Youden optima use seeded random selection. The reference cutoff is
-independent of the main cutpoint method. These intervals do not correct
+independent of the main cutoff method. These intervals do not correct
 for optimism.
 
 ``` r
@@ -1437,9 +1437,9 @@ pooled$metaAnalysisTable$asDF
 `clinicalMode` only changes which explanatory notes appear in the
 procedure notes panel. The estimates stay the same. Enable
 `showExplanations = TRUE` (*Interpretation and procedure notes*) for
-`clinicalMode` to display guidance. To tailor the cut-point to a
-clinical goal, choose the `method` and `metric` (sections above), or
-report performance at a fixed sensitivity or specificity
+`clinicalMode` to display guidance. To tailor the cutoff to a clinical
+goal, choose the `method` and `metric` (sections above), or report
+performance at a fixed sensitivity or specificity
 (`fixedSensSpecAnalysis`).
 
 #### Basic (default)
@@ -1592,7 +1592,7 @@ psychopdaROC(
 #### Constant predictor (zero variance)
 
 The AUC is 0.5 because all pairs tie. There is no useful cutoff and the
-main cutpoint table has no rows.
+main cutoff table has no rows.
 
 ``` r
 

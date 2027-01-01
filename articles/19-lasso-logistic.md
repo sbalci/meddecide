@@ -4,7 +4,7 @@
 ([`lassologistic()`](https://www.serdarbalci.com/meddecide/reference/lassologistic.md),
 **meddecide \> Prediction Models \> LASSO Logistic**) fits penalized
 binary logistic regression (LASSO, Ridge, or Elastic Net) via
-[`glmnet::cv.glmnet()`](https://rdrr.io/pkg/glmnet/man/cv.glmnet.html),
+[`glmnet::cv.glmnet()`](https://glmnet.stanford.edu/reference/cv.glmnet.html),
 with an automated data-suitability check, bootstrap optimism correction,
 and an optional integer clinical point-scoring system.
 
@@ -95,27 +95,27 @@ res$suitabilityReport$asDF
 #> "p"              p = 9 predictors, n/p = 88.9 (good ratio)
 #> "collinearity"           Max |r| = 0.62 (<0.7: acceptable)
 res$modelSummary$asDF
-#>                           statistic                   value
-#> 1           Complete cases analyzed                     800
-#> 2            Excluded from analysis                    None
-#> 3            Event class (positive)             Yes (n=109)
-#> 4                   Reference class              No (n=691)
-#> 5                Variables analyzed                       8
-#> 6  Model terms (after dummy coding)                       9
-#> 7                    Terms selected                       5
-#> 8                      Penalty type              LASSO (L1)
-#> 9                             Alpha                    1.00
-#> 10                 Lambda (optimal)                 0.01906
-#> 11                 Lambda selection 1SE Rule (parsimonious)
-#> 12                         CV folds                      10
-#> 13                      Random seed                      42
+#>                                      statistic                   value
+#> "n"                    Complete cases analyzed                     800
+#> "excluded"              Excluded from analysis                    None
+#> "event"                 Event class (positive)             Yes (n=109)
+#> "reference"                    Reference class              No (n=691)
+#> "variables"                 Variables analyzed                       8
+#> "terms"       Model terms (after dummy coding)                       9
+#> "selected"                      Terms selected                       5
+#> "penalty"                         Penalty type              LASSO (L1)
+#> "alpha"                                  Alpha                    1.00
+#> "lambda"                      Lambda (optimal)                 0.01906
+#> "lambda_rule"                 Lambda selection 1SE Rule (parsimonious)
+#> "folds"                               CV folds                      10
+#> "seed"                             Random seed                      42
 res$coefficients$asDF
 #>                    variable  coefficient oddsRatio importance
-#> 1                       age  0.032753713  1.033296  1.0000000
-#> 2                   sexMale  0.356923774  1.428927  0.4484271
-#> 3               diabetesYes  0.394816341  1.484112  0.4802394
-#> 4           hypertensionYes  0.117876741  1.125105  0.1499823
-#> 5               cholesterol  0.002279244  1.002282  0.2255026
+#> "1"                     age  0.032753713  1.033296  1.0000000
+#> "2"                 sexMale  0.356923774  1.428927  0.4484271
+#> "3"             diabetesYes  0.394816341  1.484112  0.4802394
+#> "4"         hypertensionYes  0.117876741  1.125105  0.1499823
+#> "5"             cholesterol  0.002279244  1.002282  0.2255026
 #> "intercept"     (Intercept) -4.990473352        NA         NA
 res$performance$asDF
 #>                                      metric               value
@@ -129,7 +129,7 @@ res$performance$asDF
 #> "brier"                         Brier Score              0.1100
 #>                                                            interpretation
 #> "auc"                                                          Acceptable
-#> "threshold"                                                  Youden index
+#> "threshold"                                                Youden's index
 #> "accuracy"                                                           <NA>
 #> "sensitivity"                                                        <NA>
 #> "specificity"                                                        <NA>
@@ -169,8 +169,7 @@ Plot](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAAMgCAIAAAC8ggxVAAAABmJL
 rounded integer points (`scoringMethod = "maxscaled"` by default;
 `"beta10"`, `"smallest"` \[Schneeweiss smallest-contribution units\], or
 `"compare"` are also available). Continuous predictors are binarized at
-their sample median (or manual cutpoints via
-`scoreCutMethod = "manual"`).
+their sample median (or manual cutoffs via `scoreCutMethod = "manual"`).
 
 ``` r
 
@@ -201,11 +200,11 @@ res_score$scoringTable$asDF
 #> 4               1                2      2
 #> 5               1                2      2
 res_score$methodComparison$asDF
-#>                                         method       auc accuracy info_loss
-#> "beta10"                                Beta10 0.6831145  0.56375  4.130915
-#> "smallest"                       Smallest-unit 0.6831809  0.58625  4.121598
-#> "maxscaled"                         Max-scaled 0.6831809  0.58625  4.121598
-#> "full"      Full LASSO (L1) model (continuous) 0.7125493       NA  0.000000
+#>                                         method       auc accuracy  info_loss
+#> "beta10"                                Beta10 0.6831145  0.56375 0.04130915
+#> "smallest"                       Smallest-unit 0.6831809  0.58625 0.04121598
+#> "maxscaled"                         Max-scaled 0.6831809  0.58625 0.04121598
+#> "full"      Full LASSO (L1) model (continuous) 0.7125493       NA 0.00000000
 #>                                                                   reference
 #> "beta10"                                                  Mehta et al. 2016
 #> "smallest"  Sullivan-type (Sullivan et al. 2004), B = smallest contribution

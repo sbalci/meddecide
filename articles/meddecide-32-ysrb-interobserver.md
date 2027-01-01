@@ -100,7 +100,7 @@ knitr::kable(res$irrtable$asDF, digits = 3,
 
 |     | method    | subjects | raters | peragree | kappa | ci_lower | ci_upper |     z |   p |
 |:----|:----------|---------:|-------:|---------:|------:|---------:|---------:|------:|----:|
-| “1” | Fleiss’ κ |       99 |      4 |   60.606 | 0.571 |    0.453 |    0.689 | 9.609 |   0 |
+| “1” | Fleiss’ κ |       99 |      4 |    0.606 | 0.571 |    0.453 |    0.689 | 9.609 |   0 |
 
 Overall agreement (Fleiss’ kappa across all four readers) {.table}
 
@@ -231,7 +231,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] meddecide_1.2.2
+    ## [1] meddecide_1.2.3
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] vcd_1.4-14              RColorBrewer_1.1-3      rstudioapi_0.19.0      

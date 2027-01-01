@@ -263,8 +263,8 @@ paired$aucSummaryTable$asDF
 paired$delongComparisonTable$asDF
 #>                           comparison   auc_diff    ci_lower  ci_upper         z
 #> "pair_1_2" "marker_a" vs. "marker_b" 0.05861111 -0.07275025 0.1899725 0.8745012
-#>                    p    p_holm
-#> "pair_1_2" 0.3818454 0.3818454
+#>                    p    p_holm correlation
+#> "pair_1_2" 0.3818454 0.3818454  -0.1295173
 paired$plotROC[[1]]
 
 ```

@@ -317,4 +317,4 @@ expected true-positive classification, rounded up.
 
 ------------------------------------------------------------------------
 
-*Generated with `meddecide` version 1.2.2.*
+*Generated with `meddecide` version 1.2.3.*

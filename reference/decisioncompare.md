@@ -17,8 +17,6 @@ recoding; they are never pooled as negative.
 decisioncompare(
   data,
   referenceType = "legacy",
-  referenceDescription = "",
-  targetDefinition = "",
   gold = NULL,
   goldPositive,
   goldNegative,
@@ -52,10 +50,9 @@ decisioncompare(
   showReportSentence = FALSE,
   showDescriptiveReport = FALSE,
   showValidationContext = FALSE,
-  cohortRole = "",
-  samplingDesign = "",
-  thresholdSource = "",
-  modelVersion = "",
+  cohortRole = "unspecified",
+  samplingDesign = "unspecified",
+  thresholdSource = "unspecified",
   analysisUnit = ""
 )
 ```
@@ -71,17 +68,6 @@ decisioncompare(
   Comparator interpretation; legacy retains diagnostic terminology. All
   modes require explicit positive and negative levels. Consensus and
   method report agreement without disease-risk interpretation.
-
-- referenceDescription:
-
-  Free text describing the reference or comparator (e.g. consensus of
-  three pathologists); displayed in the Reference and target table and,
-  when shown, the Validation context table; not validated.
-
-- targetDefinition:
-
-  Free text defining the target condition the positive level represents;
-  displayed in the Reference and target table only, not validated.
 
 - gold:
 
@@ -235,29 +221,25 @@ decisioncompare(
 - showValidationContext:
 
   Display the user-declared validation context (cohort role, sampling
-  design, threshold source, model version, unit of observation) with the
-  reference interpretation and comparator description in the Validation
-  context table.
+  design, threshold source, unit of observation) with the reference
+  interpretation in the Validation Context table.
 
 - cohortRole:
 
-  Declared role of this cohort (e.g. development, internal or external
-  validation); displayed only, not verified.
+  Declared role of this cohort, shown in the Validation Context table;
+  not verified. "unspecified" (default) prints "Not specified".
 
 - samplingDesign:
 
-  Declared sampling design (e.g. consecutive, case-control); displayed
-  only, not verified. Case-control sampling distorts predictive values.
+  Declared sampling design, shown in the Validation Context table; not
+  verified. Enriched or case-control sampling distorts predictive
+  values. "unspecified" (default) prints "Not specified".
 
 - thresholdSource:
 
-  Declared origin of any cut-off used to make the tests binary (e.g.
-  prespecified, chosen in this sample); displayed only, not verified.
-
-- modelVersion:
-
-  Declared version of the test, assay or algorithm; displayed only, not
-  verified.
+  Declared origin of any cutoff used to make a test binary, shown in the
+  Validation Context table; not verified. "unspecified" (default) prints
+  "Not specified".
 
 - analysisUnit:
 

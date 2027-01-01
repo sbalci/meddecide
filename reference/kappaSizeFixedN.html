@@ -21,7 +21,7 @@ hypothesis test and kappaSizeCI to size it for target confidence limits."></head
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -158,7 +158,10 @@ output.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$text1</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text_summary</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text2</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$methodology</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table></div>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$resultTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$text1</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text_summary</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text2</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$methodology</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+<p><code>results$resultTable$asDF</code></p>
+<p><code>as.data.frame(results$resultTable)</code></p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,10 +126,10 @@ observation.</p>
 <h2 id="roc-curve-and-auc">ROC curve and AUC<a class="anchor" aria-label="anchor" href="#roc-curve-and-auc"></a>
 </h2>
 <p>Pass column names as strings and specify both outcome levels. The
-default direction treats scores at or above the cut-point as positive.
-Use <code>direction = "&lt;="</code> when lower values indicate the
-positive class. Choose this direction from the meaning of the marker
-before inspecting the data.</p>
+default direction treats scores at or above the cutoff as positive. Use
+<code>direction = "&lt;="</code> when lower values indicate the positive
+class. Choose this direction from the meaning of the marker before
+inspecting the data.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roc_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">df_roc</span>,</span>
@@ -146,7 +146,7 @@ before inspecting the data.</p>
 <span>  run <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">roc_res</span><span class="op">$</span><span class="va">resultsTable</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">asDF</span>  <span class="co"># optimal cut-point, sensitivity, specificity, AUC</span></span>
+<span><span class="va">roc_res</span><span class="op">$</span><span class="va">resultsTable</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">asDF</span>  <span class="co"># optimal cutoff, sensitivity, specificity, AUC</span></span>
 <span><span class="co">#&gt;              cutpoint sensitivity specificity ppv       npv youden  AUC</span></span>
 <span><span class="co">#&gt; "cutpoint_1"      0.5         0.7           1   1 0.7692308    0.7 0.88</span></span>
 <span><span class="co">#&gt;              metricValue</span></span>
@@ -188,13 +188,13 @@ approximately 0.63 to 0.97.</p>
 <div class="section level2">
 <h2 id="choosing-a-threshold">Choosing a threshold<a class="anchor" aria-label="anchor" href="#choosing-a-threshold"></a>
 </h2>
-<p>The default cut-point maximizes Youden’s J (sensitivity + specificity
-− 1), giving equal weight to sensitivity and specificity. Here the rule
-<code>value &gt;= 0.50</code> identifies 7 of the 10 positives and all
-10 negatives correctly. Use <code>sensSpecTable = TRUE</code> to check
-the confusion matrix.</p>
+<p>The default cutoff maximizes Youden’s index (sensitivity +
+specificity − 1), giving equal weight to sensitivity and specificity.
+Here the rule <code>value &gt;= 0.50</code> identifies 7 of the 10
+positives and all 10 negatives correctly. Use
+<code>sensSpecTable = TRUE</code> to check the confusion matrix.</p>
 <p>Suppose the aim is at least 95% sensitivity. The fixed sensitivity
-option adds a separate result alongside the Youden cut-point.</p>
+option adds a separate result alongside the Youden cutoff.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roc_res</span><span class="op">$</span><span class="va">fixedSensSpecTable</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="co">#&gt;         variable     analysis_type target_value cutpoint achieved_sensitivity</span></span>
@@ -209,17 +209,17 @@ detects all ten positives and misclassifies seven negatives, giving 30%
 specificity. Always check the <strong>achieved</strong> sensitivity and
 specificity. Interpolating a threshold can miss the stated target.</p>
 <p>The 95% target is illustrative. These data are small, and choosing
-and evaluating a cut-point on the same observations can make its
+and evaluating a cutoff on the same observations can make its
 performance look too good. Validate the chosen rule in independent data.
 If error costs differ, consider a prespecified false-positive to
 false-negative cost ratio with <code>method = "oc_cost_ratio"</code>.
 For risk predictions on a probability scale, see
 <code><a href="../reference/decisioncurve.html">decisioncurve()</a></code> under <strong>meddecide &gt; Decision Curve
 Analysis</strong>.</p>
-<p>To try two cut-point methods in jamovi, open <strong>File &gt; Open
-&gt; Data Library &gt; meddecide &gt; Cardiac Biomarker ROC</strong>.
-Compare the two saved Advanced ROC analyses, then change the cut-point
-method and click <strong>Run selected analyses</strong>.</p>
+<p>To try two cutoff methods in jamovi, open <strong>File &gt; Open &gt;
+Data Library &gt; meddecide &gt; Cardiac Biomarker ROC</strong>. Compare
+the two saved Advanced ROC analyses, then change the cutoff method and
+click <strong>Run selected analyses</strong>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

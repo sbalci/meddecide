@@ -56,7 +56,7 @@ predictive value cannot be transferred to the new PPV.
   In the workload table `0.0001` means 0.01%. At that prevalence the
   expected number with disease is 0.1 per 1,000. Fractional expected
   counts are plausible over repeated screening rounds. The two
-  additional cut-offs illustrate a trade-off, without a paired test. Set
+  additional cutoffs illustrate a trade-off, without a paired test. Set
   TP and FN to zero in both additional rows. Sensitivity is now
   undefined for both. The remaining estimate cannot establish a winner.
   Restore the four counts afterward.
@@ -121,12 +121,12 @@ compare `maximize_metric` with `maximize_loess_metric` for Youden’s
 index. In the first panel check how many positive and negative cases
 have values for all three markers. Those are the paired denominators for
 DeLong’s test. Press **Run selected analyses** after editing either
-setup. Compare cutpoints and AUC separately. Smoothing the cutpoint
+setup. Compare cutoffs and AUC separately. Smoothing the cutoff
 objective can change the threshold without changing the ordering of
 patients. In `enhancedROC` inspect the partial area for troponin between
 specificities 0.80 and 1.00. A restricted area needs its integration
-range and scale when reported. The fitted cutpoints still need
-validation in independent patients.
+range and scale when reported. The fitted cutoffs still need validation
+in independent patients.
 
 ## 7. Cardiac Risk Models
 

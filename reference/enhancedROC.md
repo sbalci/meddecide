@@ -1,7 +1,7 @@
 # Clinical ROC Analysis
 
 Clinical ROC analysis toolkit for comprehensive diagnostic performance
-evaluation. Includes ROC curve analysis, Youden Index optimization,
+evaluation. Includes ROC curve analysis, Youden's index optimization,
 sensitivity/specificity analysis, optimal cutoff determination, and
 comparative ROC analysis. Essential for biomarker validation, diagnostic
 test evaluation, and clinical decision support in medical research.
@@ -159,7 +159,7 @@ enhancedROC(
 
 - youdenOptimization:
 
-  Find the optimal cutoff by maximizing the Youden index (sensitivity +
+  Find the optimal cutoff by maximizing Youden's index (sensitivity +
   specificity - 1), subject to the minimum sensitivity/specificity
   below. When off, the cutoff closest to the top-left corner of the ROC
   curve is reported instead. The minimum sensitivity and specificity are
@@ -178,7 +178,7 @@ enhancedROC(
   Raising it restricts the search, which is what you want for a
   screening test, but the reported cutoff is then the best one meeting
   your minimum rather than the Youden maximum - a notice says so when
-  the two differ. Used only when Youden index optimization is on.
+  the two differ. Used only when Youden's index optimization is on.
 
 - specificityThreshold:
 
@@ -187,7 +187,7 @@ enhancedROC(
   Raising it restricts the search, which is what you want for a
   confirmatory test, but the reported cutoff is then the best one
   meeting your minimum rather than the Youden maximum - a notice says so
-  when the two differ. Used only when Youden index optimization is on.
+  when the two differ. Used only when Youden's index optimization is on.
 
 - confidenceLevel:
 
@@ -308,7 +308,7 @@ enhancedROC(
 - convexHull:
 
   Calculate the ROC convex hull (operating points reachable by randomly
-  mixing two cut-offs; in-sample, so optimistic)
+  mixing two cutoffs; in-sample, so optimistic)
 
 - detectImbalance:
 
@@ -318,7 +318,8 @@ enhancedROC(
 - imbalanceThreshold:
 
   Ratio threshold for imbalance detection (e.g., 3.0 means 3:1 or 1:3
-  ratio)
+  ratio). Used when Class imbalance detection is on; when it is off, the
+  imbalance warning uses 3:1.
 
 - showImbalanceWarning:
 
@@ -353,13 +354,13 @@ enhancedROC(
 
 - clinicalPresets:
 
-  Sets how the optimal cutoff is searched for: each preset turns Youden
-  index optimization on and sets the minimums (Screening: sensitivity
-  0.90; Diagnostic validation: 0.80 and 0.80; Confirmatory: specificity
-  0.95; Research: keeps the minimums you enter, so it differs from
-  Custom only by switching Youden optimization on). No other option
-  changes. The controls a preset overrides are greyed while it is
-  selected.
+  Sets how the optimal cutoff is searched for: each preset turns
+  Youden's index optimization on and sets the minimums (Screening:
+  sensitivity 0.90; Diagnostic validation: 0.80 and 0.80; Confirmatory:
+  specificity 0.95; Research: keeps the minimums you enter, so it
+  differs from Custom only by switching Youden's index optimization on).
+  No other option changes. The controls a preset overrides are greyed
+  while it is selected.
 
 - comprehensive_output:
 
@@ -500,8 +501,8 @@ enhancedROC(
 
 - nntCalculation:
 
-  Show inverse net benefit and inverse Youden index; neither is a count
-  of tests or reviews
+  Show inverse net benefit and inverse Youden's index; neither is a
+  count of tests or reviews
 
 - clinicalUtilityCurve:
 
@@ -673,13 +674,13 @@ A results object containing:
 | `results$results$rocComparisons` |  |  |  |  | Pairwise comparisons between ROC curves |
 | `results$results$detailedComparison` |  |  |  |  | Comprehensive comparison of diagnostic metrics between models |
 | `results$results$statisticalSummary` |  |  |  |  | Summary of statistical tests for model comparison |
-| `results$results$optimalCutoffSummary` |  |  |  |  | Youden Index optimization results for each predictor |
+| `results$results$optimalCutoffSummary` |  |  |  |  | Youden's index optimization results for each predictor |
 | `results$results$cutoffAnalysis` |  |  |  |  | Comprehensive analysis across multiple cutoff values |
 | `results$results$diagnosticPerformance` |  |  |  |  | Comprehensive diagnostic performance measures at optimal cutoff |
 | `results$results$clinicalApplicationMetrics` |  |  |  |  | Clinical metrics including predictive values and likelihood ratios |
 | `results$results$partialAucAnalysis` |  |  |  |  | Partial AUC analysis for specific sensitivity/specificity ranges |
 | `results$results$crocAnalysisTable` |  |  |  |  | Concentrated ROC analysis with early retrieval focus |
-| `results$results$convexHullTable` |  |  |  |  | ROC convex hull - operating points reachable by randomly mixing two cut-offs (in-sample) |
+| `results$results$convexHullTable` |  |  |  |  | ROC convex hull - operating points reachable by randomly mixing two cutoffs (in-sample) |
 | `results$results$comprehensiveAnalysisSummary` |  |  |  |  | Enhanced statistical summary for comprehensive output |
 | `results$results$clinicalInterpretationGuide` |  |  |  |  | a html |
 | `results$results$methodsExplanation` |  |  |  |  | a html |
@@ -687,7 +688,7 @@ A results object containing:
 | `results$results$prcPlot` |  |  |  |  | Precision-Recall curve for imbalanced data |
 | `results$results$comparativeROCPlot` |  |  |  |  | Multiple ROC curves for comparison |
 | `results$results$cutoffAnalysisPlot` |  |  |  |  | Sensitivity and specificity across cutoff values |
-| `results$results$youdenIndexPlot` |  |  |  |  | Youden Index values across cutoff range |
+| `results$results$youdenIndexPlot` |  |  |  |  | Youden's index values across cutoff range |
 | `results$results$clinicalDecisionPlot` |  |  |  |  | Clinical decision curves and threshold analysis |
 | `results$results$crocCurvePlot` |  |  |  |  | Concentrated ROC curve with exponential magnifier transformation |
 | `results$results$convexHullPlot` |  |  |  |  | ROC curve with convex hull overlay |

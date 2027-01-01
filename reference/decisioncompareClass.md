@@ -16,6 +16,8 @@ used internally by the jamovi analysis wrapper and not called directly.
 
 ### Public methods
 
+- [`decisioncompareClass$new()`](#method-decisioncompareClass-initialize)
+
 - [`decisioncompareClass$clone()`](#method-decisioncompareClass-clone)
 
 Inherited methods
@@ -48,7 +50,22 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- `decisioncompareBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `decisioncompareClass$new()`
+
+Create a new `decisioncompareClass` analysis instance.
+
+#### Usage
+
+    decisioncompareClass$new(...)
+
+#### Arguments
+
+- `...`:
+
+  Arguments passed to `super$initialize()`.
 
 ------------------------------------------------------------------------
 

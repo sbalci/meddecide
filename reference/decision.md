@@ -9,8 +9,6 @@ Positive Predictive Value, Negative Predictive Value.
 decision(
   data,
   referenceType = "legacy",
-  referenceDescription = "",
-  targetDefinition = "",
   gold = NULL,
   goldPositive,
   newtest = NULL,
@@ -31,10 +29,9 @@ decision(
   showMisclassified = FALSE,
   maxCasesShow = 50,
   showValidationContext = FALSE,
-  cohortRole = "",
-  samplingDesign = "",
-  thresholdSource = "",
-  modelVersion = "",
+  cohortRole = "unspecified",
+  samplingDesign = "unspecified",
+  thresholdSource = "unspecified",
   analysisUnit = "slide"
 )
 ```
@@ -51,14 +48,6 @@ decision(
   Comparator interpretation; legacy preserves existing binary
   calculations. Consensus and method report agreement without
   disease-risk interpretation.
-
-- referenceDescription:
-
-  .
-
-- targetDefinition:
-
-  .
 
 - gold:
 
@@ -165,19 +154,20 @@ decision(
 
 - cohortRole:
 
-  .
+  Declared role of this cohort, shown in the Validation Context table;
+  not verified. "unspecified" (default) prints "Not specified".
 
 - samplingDesign:
 
-  .
+  Declared sampling design, shown in the Validation Context table; not
+  verified. Enriched or case-control sampling distorts predictive
+  values. "unspecified" (default) prints "Not specified".
 
 - thresholdSource:
 
-  .
-
-- modelVersion:
-
-  .
+  Declared origin of any cutoff used to make a test binary, shown in the
+  Validation Context table; not verified. "unspecified" (default) prints
+  "Not specified".
 
 - analysisUnit:
 

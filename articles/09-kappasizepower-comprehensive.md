@@ -77,9 +77,9 @@ Check the notice banners above the results for sparse agreement patterns
 and simulation warnings. When the internal binary-design simulation
 detects a material shortfall, the published approximation remains the
 headline and the simulated sample size is reported in the warning banner
-and the Notes summary sentence. For designs with three to five
-categories and three or more raters, simulate the planned analysis to
-check whether the published N achieves the desired power.
+and in the “Required N by simulation” column. For designs with three to
+five categories and three or more raters, simulate the planned analysis
+to check whether the published N achieves the desired power.
 
 For binary outcomes the optional refinement aims 0.01 above the target,
 capped at 0.999. It stops within 0.015 of that aim or after five steps.

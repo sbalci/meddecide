@@ -260,7 +260,7 @@ agreement(
 
   Color palette for the heatmap. Every scheme shows the share of all
   cases in a cell on a fixed 0 to 100 percent scale, so color means
-  frequency, on or off the diagonal, not agreement. Blue-White-Red: blue
+  frequency, on or off the diagonal, not agreement. Blue-white-red: blue
   for empty or rare cells, white at half of all cases, red above half.
   Traffic light: red for few cases through green for many, so a crowded
   off-diagonal cell is green too. Viridis is perceptually uniform and
@@ -1030,7 +1030,7 @@ agreement(
 - loaThresholds:
 
   For Detailed mode only: How to define 5 LoA categories. Custom =
-  user-defined cutpoints. Quartiles/Tertiles = data-driven splits.
+  user-defined cutoffs. Quartiles/Tertiles = data-driven splits.
 
 - loaHighThreshold:
 

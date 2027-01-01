@@ -16,7 +16,9 @@ kappaSizePower(
   props = "0.20, 0.80",
   raters = "2",
   alpha = 0.05,
-  power = 0.8
+  power = 0.8,
+  showSummary = FALSE,
+  showExplanations = FALSE
 )
 ```
 
@@ -63,16 +65,33 @@ kappaSizePower(
   type II error). Conventional values are 0.80 or 0.90; must exceed
   alpha.
 
+- showSummary:
+
+  If TRUE, shows the kappaSize package's own printed result and summary.
+
+- showExplanations:
+
+  If TRUE, shows the Methodology and Study Explanation panels.
+
 ## Value
 
 A results object containing:
 
 |                        |     |     |     |     |                |
 |------------------------|-----|-----|-----|-----|----------------|
+| `results$resultTable`  |     |     |     |     | a table        |
 | `results$methodology`  |     |     |     |     | a html         |
 | `results$text1`        |     |     |     |     | a preformatted |
 | `results$text_summary` |     |     |     |     | a preformatted |
 | `results$text2`        |     |     |     |     | a preformatted |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$resultTable$asDF`
+
+`as.data.frame(results$resultTable)`
 
 ## Examples
 

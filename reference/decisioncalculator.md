@@ -110,11 +110,11 @@ decisioncalculator(
 
 - multiplecuts:
 
-  Boolean selection whether to evaluate multiple cut-off scenarios.
+  Boolean selection whether to evaluate multiple cutoff scenarios.
 
 - cutoff1:
 
-  Name identifier for cut-off scenario 1.
+  Name identifier for cutoff scenario 1.
 
 - tp1:
 
@@ -134,7 +134,7 @@ decisioncalculator(
 
 - cutoff2:
 
-  Name identifier for cut-off scenario 2.
+  Name identifier for cutoff scenario 2.
 
 - tp2:
 

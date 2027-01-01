@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Medical Decision and Reliability Analysis for jamovi">
-<meta name="description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios, explicit zero-cell rules and Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
-<meta property="og:description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios, explicit zero-cell rules and Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cut-points, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
+<meta name="description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios, explicit zero-cell rules and Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cutoffs, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
+<meta property="og:description" content="Medical decision analysis for clinicians and pathologists, implemented as a jamovi module. Diagnostic test accuracy (sensitivity, specificity, predictive values at a chosen prevalence, exact binomial intervals for observed proportions, approximate log-scale intervals for likelihood ratios, explicit zero-cell rules and Fagan nomograms), comparison and combination of tests, co-testing and sequential testing, and analysis without a gold standard (latent class models). Receiver operating characteristic (ROC) analysis with optimal cutoffs, partial area under the curve, DeLong comparisons, pooling AUC across independent cohorts with fixed- and random-effects models and forest plots, net reclassification and integrated discrimination improvement, calibration and frozen-model validation. Decision curve analysis and LASSO logistic prediction models. Interrater reliability (Cohens, Fleiss and weighted kappa, Krippendorffs alpha, Gwets AC1/AC2, intraclass correlation, specific agreement), and sample-size and power calculators for kappa studies. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -166,13 +166,13 @@
 <td align="left">meddecide (ROC)</td>
 <td align="left"><strong>Clinical ROC Analysis</strong></td>
 <td align="left"><code>enhancedROC</code></td>
-<td align="left">ROC curves, AUC with DeLong intervals, cut-points (Youden’s index, closest to top left, clinical presets), calibration and Brier score, frozen-model validation.</td>
+<td align="left">ROC curves, AUC with DeLong intervals, cutoffs (Youden’s index, closest to top left, clinical presets), calibration and Brier score, frozen-model validation.</td>
 </tr>
 <tr>
 <td align="left">meddecide (ROC)</td>
 <td align="left"><strong>Advanced ROC Analysis</strong></td>
 <td align="left"><code>psychopdaROC</code></td>
-<td align="left">Cut-point methods from <code>cutpointr</code>, threshold tables, confusion matrices, partial AUC, pooling AUC across independent cohorts (fixed/DerSimonian–Laird random effects and forest plots), DeLong comparison of markers, NRI and IDI, bootstrap intervals.</td>
+<td align="left">Cutoff methods from <code>cutpointr</code>, threshold tables, confusion matrices, partial AUC, pooling AUC across independent cohorts (fixed/DerSimonian–Laird random effects and forest plots), DeLong comparison of markers, NRI and IDI, bootstrap intervals.</td>
 </tr>
 <tr>
 <td align="left">meddecide (Agreement)</td>
@@ -222,7 +222,7 @@
 <h2 id="interpreting-results">Interpreting results<a class="anchor" aria-label="anchor" href="#interpreting-results"></a>
 </h2>
 <p>Sensitivity and specificity require a defensible reference standard and representative cases. Predictive values depend on prevalence; a case-control sampling fraction is not a population prevalence. Specify the positive category and account for missing or indeterminate results. Repeated slides or lesions from one patient do not become independent patients.</p>
-<p>An AUC or kappa label does not establish clinical acceptability. Cutpoints selected on the analysis data have apparent performance; validate a locked threshold or model in independent patients. Cross-validation used to choose a penalty does not make the displayed training AUC an external validation result. A decision curve needs calibrated risks, a defined outcome and clinically justified thresholds; its net benefit is not a count of lives saved.</p>
+<p>An AUC or kappa label does not establish clinical acceptability. Cutoffs selected on the analysis data have apparent performance; validate a locked threshold or model in independent patients. Cross-validation used to choose a penalty does not make the displayed training AUC an external validation result. A decision curve needs calibrated risks, a defined outcome and clinically justified thresholds; its net benefit is not a count of lives saved.</p>
 <p>The kappa planners use a common-correlation model and goodness-of-fit inference. Their target is not automatically Cohen’s kappa with unequal rater margins, a weighted kappa, or an ICC. Precision planning and power planning answer different questions. See the <a href="https://www.serdarbalci.com/meddecide/articles/17-methods-and-interpretation.html">methods and interpretation guide</a>.</p>
 </div>
 <div class="section level2">
@@ -241,7 +241,7 @@
 <tbody>
 <tr>
 <td align="left"><strong>Histopathology Diagnostic and Agreement Examples</strong></td>
-<td align="left">Exact multi-rater agreement and quadratic two-rater kappa. Also compare observed and supplied prevalence, four-count cut-off and workload scenarios, co-testing dependence, and sequential versus parallel testing. <a href="https://github.com/sbalci/meddecide/blob/master/data/histopathologyMedicalDecision.omv" class="external-link">Workbook</a>
+<td align="left">Exact multi-rater agreement and quadratic two-rater kappa. Also compare observed and supplied prevalence, four-count cutoff and workload scenarios, co-testing dependence, and sequential versus parallel testing. <a href="https://github.com/sbalci/meddecide/blob/master/data/histopathologyMedicalDecision.omv" class="external-link">Workbook</a>
 </td>
 </tr>
 <tr>
@@ -266,7 +266,7 @@
 </tr>
 <tr>
 <td align="left"><strong>Cardiac Biomarker ROC</strong></td>
-<td align="left">Empirical and LOESS-smoothed Youden cutpoints, paired AUC comparison, and partial AUC in a high-specificity region. <a href="https://github.com/sbalci/meddecide/blob/master/data/psychopdaROC_cardiac.omv" class="external-link">Workbook</a>
+<td align="left">Empirical and LOESS-smoothed Youden cutoffs, paired AUC comparison, and partial AUC in a high-specificity region. <a href="https://github.com/sbalci/meddecide/blob/master/data/psychopdaROC_cardiac.omv" class="external-link">Workbook</a>
 </td>
 </tr>
 <tr>

@@ -14,7 +14,7 @@ R](https://www.serdarbalci.com/meddecide/articles/16-use-in-r.md).
 Core areas illustrated below:
 
 - **ROC Analysis**: Receiver Operating Characteristic curve analysis
-  with optimal cutpoint determination
+  with optimal cutoff determination
 - **Diagnostic Test Evaluation**: Sensitivity, specificity, predictive
   values, and likelihood ratios
 - **Interrater Reliability**: Cohen’s kappa and Fleiss’ kappa for
@@ -30,7 +30,7 @@ Core areas illustrated below:
 ROC (Receiver Operating Characteristic) analysis is fundamental in
 evaluating diagnostic tests. The `psychopdaROC` function provides
 comprehensive ROC analysis with multiple methods for determining optimal
-cutpoints.
+cutoffs.
 
 ### Basic Usage
 
@@ -64,7 +64,7 @@ for a runnable example.
 ### Understanding ROC Curves
 
 An ROC curve plots sensitivity (true positive rate) against
-1-specificity (false positive rate) across all possible cutpoints. The
+1-specificity (false positive rate) across all possible cutoffs. The
 area under the curve (AUC) summarizes rank discrimination. The following
 labels are informal conventions, not clinical acceptance thresholds:
 
@@ -74,9 +74,9 @@ labels are informal conventions, not clinical acceptance thresholds:
 - AUC 0.80 to \< 0.90: Excellent discrimination
 - AUC \>= 0.90: Outstanding discrimination
 
-### Optimal Cutpoint Methods
+### Optimal Cutoff Methods
 
-The package offers several methods to determine optimal cutpoints:
+The package offers several methods to determine optimal cutoffs:
 
 ``` r
 
@@ -193,7 +193,7 @@ roc_publication <- psychopdaROC(
   plotROC = TRUE,
   combinePlots = TRUE,
   cleanPlot = TRUE,           # Clean plot for publications
-  showOptimalPoint = TRUE,    # Mark optimal cutpoint
+  showOptimalPoint = TRUE,    # Mark optimal cutoff
   legendPosition = "bottom"
 )
 
@@ -590,9 +590,9 @@ feasibility <- kappaSizeFixedN(
 ### 1. ROC Analysis
 
 - Always verify positive class specification
-- Consider clinical costs when choosing cutpoints
+- Consider clinical costs when choosing cutoffs
 - Use bootstrap CIs for small samples
-- Report both sensitivity and specificity at chosen cutpoint
+- Report both sensitivity and specificity at chosen cutoff
 
 ### 2. Diagnostic Test Evaluation
 

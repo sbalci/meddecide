@@ -2,9 +2,9 @@
 
 **meddecide** is a jamovi module, and an R package, for the statistics
 of medical decisions in pathology and clinical research: how well raters
-agree, how accurate a diagnostic test is, where to put a cut-off, how
-two tests combine, whether a prediction model is clinically useful, and
-how many cases an agreement study needs.
+agree, how accurate a diagnostic test is, where to put a cutoff, how two
+tests combine, whether a prediction model is clinically useful, and how
+many cases an agreement study needs.
 
 ## What is in the module
 
@@ -84,7 +84,7 @@ library(meddecide)
   Standard](https://www.serdarbalci.com/meddecide/articles/12-nogoldstandard.md).
 - Clinical utility of risk models: [Decision Curve
   Analysis](https://www.serdarbalci.com/meddecide/articles/18-decision-curve-analysis.md).
-- Cut-offs and AUC: [ROC Curve
+- Cutoffs and AUC: [ROC Curve
   Analysis](https://www.serdarbalci.com/meddecide/articles/03-roc-analysis.md).
 - Regularized clinical prediction models: [LASSO Logistic
   Regression](https://www.serdarbalci.com/meddecide/articles/19-lasso-logistic.md).

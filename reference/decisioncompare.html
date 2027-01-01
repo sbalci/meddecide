@@ -25,7 +25,7 @@ recoding; they are never pooled as negative."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,8 +106,6 @@ recoding; they are never pooled as negative.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">decisioncompare</span><span class="op">(</span></span>
 <span>  <span class="va">data</span>,</span>
 <span>  referenceType <span class="op">=</span> <span class="st">"legacy"</span>,</span>
-<span>  referenceDescription <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  targetDefinition <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  gold <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">goldPositive</span>,</span>
 <span>  <span class="va">goldNegative</span>,</span>
@@ -141,10 +139,9 @@ recoding; they are never pooled as negative.</p>
 <span>  showReportSentence <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  showDescriptiveReport <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  showValidationContext <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  cohortRole <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  samplingDesign <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  thresholdSource <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  modelVersion <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  cohortRole <span class="op">=</span> <span class="st">"unspecified"</span>,</span>
+<span>  samplingDesign <span class="op">=</span> <span class="st">"unspecified"</span>,</span>
+<span>  thresholdSource <span class="op">=</span> <span class="st">"unspecified"</span>,</span>
 <span>  analysisUnit <span class="op">=</span> <span class="st">""</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -161,19 +158,6 @@ recoding; they are never pooled as negative.</p>
 <dd><p>Comparator interpretation; legacy retains diagnostic
 terminology. All modes require explicit positive and negative levels.
 Consensus and method report agreement without disease-risk interpretation.</p></dd>
-
-
-<dt id="arg-referencedescription">referenceDescription<a class="anchor" aria-label="anchor" href="#arg-referencedescription"></a></dt>
-<dd><p>Free text describing the reference or
-comparator (e.g. consensus of three pathologists); displayed in the
-Reference and target table and, when shown, the Validation context table;
-not validated.</p></dd>
-
-
-<dt id="arg-targetdefinition">targetDefinition<a class="anchor" aria-label="anchor" href="#arg-targetdefinition"></a></dt>
-<dd><p>Free text defining the target condition the
-positive level represents; displayed in the Reference and target table
-only, not validated.</p></dd>
 
 
 <dt id="arg-gold">gold<a class="anchor" aria-label="anchor" href="#arg-gold"></a></dt>
@@ -336,31 +320,26 @@ templates.</p></dd>
 
 <dt id="arg-showvalidationcontext">showValidationContext<a class="anchor" aria-label="anchor" href="#arg-showvalidationcontext"></a></dt>
 <dd><p>Display the user-declared validation context
-(cohort role, sampling design, threshold source, model version, unit of
-observation) with the reference interpretation and comparator description
-in the Validation context table.</p></dd>
+(cohort role, sampling design, threshold source, unit of observation) with
+the reference interpretation in the Validation Context table.</p></dd>
 
 
 <dt id="arg-cohortrole">cohortRole<a class="anchor" aria-label="anchor" href="#arg-cohortrole"></a></dt>
-<dd><p>Declared role of this cohort (e.g. development, internal
-or external validation); displayed only, not verified.</p></dd>
+<dd><p>Declared role of this cohort, shown in the Validation
+Context table; not verified. "unspecified" (default) prints "Not
+specified".</p></dd>
 
 
 <dt id="arg-samplingdesign">samplingDesign<a class="anchor" aria-label="anchor" href="#arg-samplingdesign"></a></dt>
-<dd><p>Declared sampling design (e.g. consecutive,
-case-control); displayed only, not verified. Case-control sampling distorts
-predictive values.</p></dd>
+<dd><p>Declared sampling design, shown in the Validation
+Context table; not verified. Enriched or case-control sampling distorts
+predictive values. "unspecified" (default) prints "Not specified".</p></dd>
 
 
 <dt id="arg-thresholdsource">thresholdSource<a class="anchor" aria-label="anchor" href="#arg-thresholdsource"></a></dt>
-<dd><p>Declared origin of any cut-off used to make the
-tests binary (e.g. prespecified, chosen in this sample); displayed only,
-not verified.</p></dd>
-
-
-<dt id="arg-modelversion">modelVersion<a class="anchor" aria-label="anchor" href="#arg-modelversion"></a></dt>
-<dd><p>Declared version of the test, assay or algorithm;
-displayed only, not verified.</p></dd>
+<dd><p>Declared origin of any cutoff used to make a test
+binary, shown in the Validation Context table; not verified. "unspecified"
+(default) prints "Not specified".</p></dd>
 
 
 <dt id="arg-analysisunit">analysisUnit<a class="anchor" aria-label="anchor" href="#arg-analysisunit"></a></dt>

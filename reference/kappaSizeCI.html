@@ -17,7 +17,7 @@ when the number of subjects is already fixed."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -158,8 +158,8 @@ alpha, 1); a one-sided lower bound uses qchisq(1 - 2*alpha, 1).</p></dd>
 
 
 <dt id="arg-showexplanations">showExplanations<a class="anchor" aria-label="anchor" href="#arg-showexplanations"></a></dt>
-<dd><p>If TRUE, adds the Methodology panel to the Notes
-and shows the Study Explanation.</p></dd>
+<dd><p>If TRUE, shows the Methodology and Study
+Explanation panels.</p></dd>
 
 
 <dt id="arg-showsummary">showSummary<a class="anchor" aria-label="anchor" href="#arg-showsummary"></a></dt>
@@ -169,7 +169,10 @@ output.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$methodology</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$text1</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text_summary</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text2</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr></table></div>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$resultTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$methodology</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$text1</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text_summary</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$text2</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+<p><code>results$resultTable$asDF</code></p>
+<p><code>as.data.frame(results$resultTable)</code></p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

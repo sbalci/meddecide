@@ -1,6 +1,6 @@
 # Expected kappa lower bound with a fixed sample size
 
-### What the calculation answers
+## What the calculation answers
 
 [`kappaSizeFixedN()`](https://www.serdarbalci.com/meddecide/reference/kappaSizeFixedN.md)
 reports the expected lower bound of a one-sided 100(1−alpha)%
@@ -19,7 +19,7 @@ to plan a hypothesis test and
 [`kappaSizeCI()`](https://www.serdarbalci.com/meddecide/reference/kappaSizeCI.md)
 to size a study for expected confidence limits.
 
-### Example
+## Example
 
 Suppose 100 independent subjects will each be rated by two raters. The
 anticipated kappa is 0.60 and the expected category proportions are 0.20
@@ -34,14 +34,13 @@ r <- kappaSizeFixedN(
   raters = "2", alpha = 0.05, n = 100,
   showExplanations = TRUE
 )
-r$text1
+r$resultTable
 ```
 
-## Analysis Result
-
-```
-A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.419.
-```
+| Lowest Expected Kappa |  |  |  |  |  |  |
+|---:|---:|:---|---:|---:|---:|---:|
+| Outcome levels | Raters | Category proportions | κ₀ | Alpha | N | Expected lower limit |
+| 2 | 2 | 0.2, 0.8 | 0.6000 | 0.0500 | 100 | 0.4190 |
 
 `kappa0` is the agreement anticipated in the study. In
 [`kappaSizePower()`](https://www.serdarbalci.com/meddecide/reference/kappaSizePower.md),
@@ -55,7 +54,7 @@ lower confidence limit can be higher or lower. The expected bound does
 not guarantee that any particular study will clear a clinical
 requirement.
 
-### Parameters
+## Parameters
 
 | Argument | Meaning | Supported values |
 |----|----|----|
@@ -79,16 +78,15 @@ multi <- kappaSizeFixedN(
   outcome = "3", kappa0 = 0.70, props = "0.50, 0.30, 0.20",
   raters = "3", alpha = 0.05, n = 200
 )
-multi$text1
+multi$resultTable
 ```
 
-## Analysis Result
+| Lowest Expected Kappa |  |  |  |  |  |  |
+|---:|---:|:---|---:|---:|---:|---:|
+| Outcome levels | Raters | Category proportions | κ₀ | Alpha | N | Expected lower limit |
+| 3 | 3 | 0.5, 0.3, 0.2 | 0.7000 | 0.0500 | 200 | 0.6390 |
 
-```
-A total of 200 subjects can produce an expected one-sided 95% lower limit for kappa of 0.639.
-```
-
-### Model and inference
+## Model and inference
 
 The calculation uses the common-correlation goodness-of-fit models
 underlying `kappaSize`. The kappa is an intraclass/Fleiss-type agreement
@@ -122,7 +120,7 @@ for the underlying model family. A Wald or bootstrap interval produced
 by an agreement analysis can have different expected limits from this
 goodness-of-fit interval.
 
-### Reporting
+## Reporting
 
 A suitable planning statement is:
 

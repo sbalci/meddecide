@@ -181,10 +181,10 @@ cmp$diffTable$asDF
 
 If the notice “Positive Level May Be Inverted” appears, a test did worse
 than chance beyond sampling variation (the whole 95% interval of its
-Youden’s J is below 0). Check the levels chosen as positive for the test
-and for the reference before you read any other result. In stratified
-tables, PPV and NPV stay blank for a stratum that holds only diseased or
-only disease-free patients.
+Youden’s index is below 0). Check the levels chosen as positive for the
+test and for the reference before you read any other result. In
+stratified tables, PPV and NPV stay blank for a stratum that holds only
+diseased or only disease-free patients.
 
 ### Comparator (imperfect reference) mode
 
@@ -206,7 +206,6 @@ illustrate the output:
 cmp_method <- decisioncompare(
   data = bc,
   referenceType = "method",
-  referenceDescription = "Existing reference assay",
   gold = "cancer_status",
   goldPositive = "Cancer",
   goldNegative = "No Cancer",

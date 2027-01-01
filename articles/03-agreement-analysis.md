@@ -83,8 +83,8 @@ res <- agreement(
 )
 
 res$irrtable$asDF                          # Fleiss' kappa
-#>        method subjects raters peragree     kappa ci_lower  ci_upper        z
-#> "1" Fleiss' κ      250      3 76.30522 0.6512801 0.572085 0.7304752 16.19697
+#>        method subjects raters  peragree     kappa ci_lower  ci_upper        z
+#> "1" Fleiss' κ      250      3 0.7630522 0.6512801 0.572085 0.7304752 16.19697
 #>                p
 #> "1" 8.688896e-41
 res$krippTableGroup$krippTable$asDF        # Krippendorff's alpha
@@ -127,7 +127,7 @@ res_w <- agreement(
 )
 res_w$irrtable$asDF
 #>                   method subjects raters peragree     kappa  ci_lower  ci_upper
-#> "1" Quadratic-weighted κ      250      2     58.8 0.4005073 0.2832064 0.5178081
+#> "1" Quadratic-weighted κ      250      2    0.588 0.4005073 0.2832064 0.5178081
 #>            z            p
 #> "1" 6.376624 1.810344e-10
 ```

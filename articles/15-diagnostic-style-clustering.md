@@ -57,7 +57,7 @@ res <- agreement(
 
 res$irrtable$asDF
 #>        method subjects raters peragree     kappa  ci_lower  ci_upper        z
-#> "1" Fleiss' κ       60     12       20 0.6776424 0.6199937 0.7352911 23.52108
+#> "1" Fleiss' κ       60     12      0.2 0.6776424 0.6199937 0.7352911 23.52108
 #>                p
 #> "1" 1.153025e-31
 clusters <- res$raterClusterGroup$raterClusterTable$asDF

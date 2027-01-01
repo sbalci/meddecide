@@ -76,8 +76,7 @@ kappaSizeCI(
 
 - showExplanations:
 
-  If TRUE, adds the Methodology panel to the Notes and shows the Study
-  Explanation.
+  If TRUE, shows the Methodology and Study Explanation panels.
 
 - showSummary:
 
@@ -89,10 +88,19 @@ A results object containing:
 
 |                        |     |     |     |     |                |
 |------------------------|-----|-----|-----|-----|----------------|
+| `results$resultTable`  |     |     |     |     | a table        |
 | `results$methodology`  |     |     |     |     | a html         |
 | `results$text1`        |     |     |     |     | a preformatted |
 | `results$text_summary` |     |     |     |     | a preformatted |
 | `results$text2`        |     |     |     |     | a preformatted |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$resultTable$asDF`
+
+`as.data.frame(results$resultTable)`
 
 ## Examples
 

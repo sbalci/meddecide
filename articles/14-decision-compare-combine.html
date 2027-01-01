@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -282,8 +282,8 @@ differences.</li>
 </ul>
 <p>If the notice “Positive Level May Be Inverted” appears, a test did
 worse than chance beyond sampling variation (the whole 95% interval of
-its Youden’s J is below 0). Check the levels chosen as positive for the
-test and for the reference before you read any other result. In
+its Youden’s index is below 0). Check the levels chosen as positive for
+the test and for the reference before you read any other result. In
 stratified tables, PPV and NPV stay blank for a stratum that holds only
 diseased or only disease-free patients.</p>
 <div class="section level3">
@@ -305,7 +305,6 @@ illustrate the output:</p>
 <code class="sourceCode R"><span><span class="va">cmp_method</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/decisioncompare.html">decisioncompare</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">bc</span>,</span>
 <span>  referenceType <span class="op">=</span> <span class="st">"method"</span>,</span>
-<span>  referenceDescription <span class="op">=</span> <span class="st">"Existing reference assay"</span>,</span>
 <span>  gold <span class="op">=</span> <span class="st">"cancer_status"</span>,</span>
 <span>  goldPositive <span class="op">=</span> <span class="st">"Cancer"</span>,</span>
 <span>  goldNegative <span class="op">=</span> <span class="st">"No Cancer"</span>,</span>

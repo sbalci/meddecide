@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,7 @@
 <p>The <strong>enhancedROC</strong> module provides comprehensive
 Receiver Operating Characteristic (ROC) curve analysis for clinical
 diagnostic performance evaluation. It includes ROC curve analysis,
-Youden Index optimization, sensitivity/specificity analysis, optimal
+Youden’s index optimization, sensitivity/specificity analysis, optimal
 cutoff determination, comparative ROC analysis, calibration assessment,
 multi-class ROC, clinical impact metrics, and class imbalance
 detection.</p>
@@ -238,7 +238,7 @@ checking results with <code>useObservedPrevalence = TRUE</code>.</p>
 <h3 id="single-biomarker-analysis-default">1. Single Biomarker Analysis (Default)<a class="anchor" aria-label="anchor" href="#single-biomarker-analysis-default"></a>
 </h3>
 <p>The default analysis computes a single ROC curve with AUC, optimal
-cutoff via Youden Index, and diagnostic performance metrics.</p>
+cutoff via Youden’s index, and diagnostic performance metrics.</p>
 <div class="section level4">
 <h4 id="basic-single-roc">Basic single ROC<a class="anchor" aria-label="anchor" href="#basic-single-roc"></a>
 </h4>
@@ -459,10 +459,10 @@ DeLong’s test.</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="youden-index-cutoff-analysis">5. Youden Index &amp; Cutoff Analysis<a class="anchor" aria-label="anchor" href="#youden-index-cutoff-analysis"></a>
+<h3 id="youdens-index-cutoff-analysis">5. Youden’s index &amp; Cutoff Analysis<a class="anchor" aria-label="anchor" href="#youdens-index-cutoff-analysis"></a>
 </h3>
 <div class="section level4">
-<h4 id="youden-index-plot">Youden Index plot<a class="anchor" aria-label="anchor" href="#youden-index-plot"></a>
+<h4 id="youdens-index-plot">Youden’s index plot<a class="anchor" aria-label="anchor" href="#youdens-index-plot"></a>
 </h4>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/enhancedROC.html">enhancedROC</a></span><span class="op">(</span></span>
@@ -879,8 +879,8 @@ without that notice.</p>
 measurement scale. <code>utilityThreshold</code> is a probability that
 specifies the harm-to-benefit trade-off for net benefit.
 <code>nntCalculation</code> adds the inverse net benefit and inverse
-Youden index columns. These reciprocals do not measure the number needed
-to treat or the number of tests required to detect a case.</p>
+Youden’s index columns. These reciprocals do not measure the number
+needed to treat or the number of tests required to detect a case.</p>
 <div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/enhancedROC.html">enhancedROC</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">biomarker_data</span>,</span>

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -100,7 +100,7 @@
 <p><strong>LASSO Logistic</strong> (<code><a href="../reference/lassologistic.html">lassologistic()</a></code>,
 <strong>meddecide &gt; Prediction Models &gt; LASSO Logistic</strong>)
 fits penalized binary logistic regression (LASSO, Ridge, or Elastic Net)
-via <code><a href="https://rdrr.io/pkg/glmnet/man/cv.glmnet.html" class="external-link">glmnet::cv.glmnet()</a></code>, with an automated data-suitability
+via <code><a href="https://glmnet.stanford.edu/reference/cv.glmnet.html" class="external-link">glmnet::cv.glmnet()</a></code>, with an automated data-suitability
 check, bootstrap optimism correction, and an optional integer clinical
 point-scoring system.</p>
 <div class="section level2">
@@ -187,27 +187,27 @@ correction.</p>
 <span><span class="co">#&gt; "p"              p = 9 predictors, n/p = 88.9 (good ratio)</span></span>
 <span><span class="co">#&gt; "collinearity"           Max |r| = 0.62 (&lt;0.7: acceptable)</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">modelSummary</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;                           statistic                   value</span></span>
-<span><span class="co">#&gt; 1           Complete cases analyzed                     800</span></span>
-<span><span class="co">#&gt; 2            Excluded from analysis                    None</span></span>
-<span><span class="co">#&gt; 3            Event class (positive)             Yes (n=109)</span></span>
-<span><span class="co">#&gt; 4                   Reference class              No (n=691)</span></span>
-<span><span class="co">#&gt; 5                Variables analyzed                       8</span></span>
-<span><span class="co">#&gt; 6  Model terms (after dummy coding)                       9</span></span>
-<span><span class="co">#&gt; 7                    Terms selected                       5</span></span>
-<span><span class="co">#&gt; 8                      Penalty type              LASSO (L1)</span></span>
-<span><span class="co">#&gt; 9                             Alpha                    1.00</span></span>
-<span><span class="co">#&gt; 10                 Lambda (optimal)                 0.01906</span></span>
-<span><span class="co">#&gt; 11                 Lambda selection 1SE Rule (parsimonious)</span></span>
-<span><span class="co">#&gt; 12                         CV folds                      10</span></span>
-<span><span class="co">#&gt; 13                      Random seed                      42</span></span>
+<span><span class="co">#&gt;                                      statistic                   value</span></span>
+<span><span class="co">#&gt; "n"                    Complete cases analyzed                     800</span></span>
+<span><span class="co">#&gt; "excluded"              Excluded from analysis                    None</span></span>
+<span><span class="co">#&gt; "event"                 Event class (positive)             Yes (n=109)</span></span>
+<span><span class="co">#&gt; "reference"                    Reference class              No (n=691)</span></span>
+<span><span class="co">#&gt; "variables"                 Variables analyzed                       8</span></span>
+<span><span class="co">#&gt; "terms"       Model terms (after dummy coding)                       9</span></span>
+<span><span class="co">#&gt; "selected"                      Terms selected                       5</span></span>
+<span><span class="co">#&gt; "penalty"                         Penalty type              LASSO (L1)</span></span>
+<span><span class="co">#&gt; "alpha"                                  Alpha                    1.00</span></span>
+<span><span class="co">#&gt; "lambda"                      Lambda (optimal)                 0.01906</span></span>
+<span><span class="co">#&gt; "lambda_rule"                 Lambda selection 1SE Rule (parsimonious)</span></span>
+<span><span class="co">#&gt; "folds"                               CV folds                      10</span></span>
+<span><span class="co">#&gt; "seed"                             Random seed                      42</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">coefficients</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="co">#&gt;                    variable  coefficient oddsRatio importance</span></span>
-<span><span class="co">#&gt; 1                       age  0.032753713  1.033296  1.0000000</span></span>
-<span><span class="co">#&gt; 2                   sexMale  0.356923774  1.428927  0.4484271</span></span>
-<span><span class="co">#&gt; 3               diabetesYes  0.394816341  1.484112  0.4802394</span></span>
-<span><span class="co">#&gt; 4           hypertensionYes  0.117876741  1.125105  0.1499823</span></span>
-<span><span class="co">#&gt; 5               cholesterol  0.002279244  1.002282  0.2255026</span></span>
+<span><span class="co">#&gt; "1"                     age  0.032753713  1.033296  1.0000000</span></span>
+<span><span class="co">#&gt; "2"                 sexMale  0.356923774  1.428927  0.4484271</span></span>
+<span><span class="co">#&gt; "3"             diabetesYes  0.394816341  1.484112  0.4802394</span></span>
+<span><span class="co">#&gt; "4"         hypertensionYes  0.117876741  1.125105  0.1499823</span></span>
+<span><span class="co">#&gt; "5"             cholesterol  0.002279244  1.002282  0.2255026</span></span>
 <span><span class="co">#&gt; "intercept"     (Intercept) -4.990473352        NA         NA</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">performance</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="co">#&gt;                                      metric               value</span></span>
@@ -221,7 +221,7 @@ correction.</p>
 <span><span class="co">#&gt; "brier"                         Brier Score              0.1100</span></span>
 <span><span class="co">#&gt;                                                            interpretation</span></span>
 <span><span class="co">#&gt; "auc"                                                          Acceptable</span></span>
-<span><span class="co">#&gt; "threshold"                                                  Youden index</span></span>
+<span><span class="co">#&gt; "threshold"                                                Youden's index</span></span>
 <span><span class="co">#&gt; "accuracy"                                                           &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; "sensitivity"                                                        &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; "specificity"                                                        &lt;NA&gt;</span></span>
@@ -291,7 +291,7 @@ coefficients into rounded integer points
 <code>"beta10"</code>, <code>"smallest"</code> [Schneeweiss
 smallest-contribution units], or <code>"compare"</code> are also
 available). Continuous predictors are binarized at their sample median
-(or manual cutpoints via <code>scoreCutMethod = "manual"</code>).</p>
+(or manual cutoffs via <code>scoreCutMethod = "manual"</code>).</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lassologistic.html">lassologistic</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">df</span>,</span>
@@ -320,11 +320,11 @@ available). Continuous predictors are binarized at their sample median
 <span><span class="co">#&gt; 4               1                2      2</span></span>
 <span><span class="co">#&gt; 5               1                2      2</span></span>
 <span><span class="va">res_score</span><span class="op">$</span><span class="va">methodComparison</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;                                         method       auc accuracy info_loss</span></span>
-<span><span class="co">#&gt; "beta10"                                Beta10 0.6831145  0.56375  4.130915</span></span>
-<span><span class="co">#&gt; "smallest"                       Smallest-unit 0.6831809  0.58625  4.121598</span></span>
-<span><span class="co">#&gt; "maxscaled"                         Max-scaled 0.6831809  0.58625  4.121598</span></span>
-<span><span class="co">#&gt; "full"      Full LASSO (L1) model (continuous) 0.7125493       NA  0.000000</span></span>
+<span><span class="co">#&gt;                                         method       auc accuracy  info_loss</span></span>
+<span><span class="co">#&gt; "beta10"                                Beta10 0.6831145  0.56375 0.04130915</span></span>
+<span><span class="co">#&gt; "smallest"                       Smallest-unit 0.6831809  0.58625 0.04121598</span></span>
+<span><span class="co">#&gt; "maxscaled"                         Max-scaled 0.6831809  0.58625 0.04121598</span></span>
+<span><span class="co">#&gt; "full"      Full LASSO (L1) model (continuous) 0.7125493       NA 0.00000000</span></span>
 <span><span class="co">#&gt;                                                                   reference</span></span>
 <span><span class="co">#&gt; "beta10"                                                  Mehta et al. 2016</span></span>
 <span><span class="co">#&gt; "smallest"  Sullivan-type (Sullivan et al. 2004), B = smallest contribution</span></span>

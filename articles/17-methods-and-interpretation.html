@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,14 +159,14 @@ required.</td>
 rules describe agreement rather than diagnostic accuracy.</td>
 </tr>
 <tr class="even">
-<td>Which marker discriminates and at which cutpoint?</td>
+<td>Which marker discriminates and at which cutoff?</td>
 <td><code>enhancedROC</code></td>
-<td>AUC does not measure calibration; selected cutpoints have apparent
+<td>AUC does not measure calibration; selected cutoffs have apparent
 performance. Frozen-model validation needs a locked model and
 appropriate validation data.</td>
 </tr>
 <tr class="odd">
-<td>How do ROC markers or cutpoint methods compare?</td>
+<td>How do ROC markers or cutoff methods compare?</td>
 <td><code>psychopdaROC</code></td>
 <td>Fix outcome coding and direction; patient summaries require a
 consistent outcome within patient. Cohort AUC pooling requires
@@ -291,8 +291,8 @@ marker has no possible clinical use, and broad adjectives such as
 direction, calibration and the consequences of errors. Youden’s index
 weights sensitivity and specificity equally and does not incorporate
 prevalence or clinical costs.</p>
-<p>Optimizing a cutpoint and reporting its sensitivity on the same data
-is development. Bootstrap intervals around apparent performance do not
+<p>Optimizing a cutoff and reporting its sensitivity on the same data is
+development. Bootstrap intervals around apparent performance do not
 automatically remove selection optimism. Lock the model, preprocessing,
 outcome definition, prediction horizon and threshold before independent
 validation.</p>

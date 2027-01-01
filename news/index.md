@@ -1,5 +1,126 @@
 # Changelog
 
+## meddecide 1.2.3 (2026-12-27)
+
+### Changes that can affect saved work or scripts
+
+- **Medical Decision** and **Medical Decision Comparison**: Cohort role,
+  Sampling design and Threshold source are now menus with the choices
+  Clinical ROC already used, plus “Not specified”. Text typed into these
+  boxes in an earlier version is read as “Not specified”. If the
+  validation context table is on, a notice shows the old text so that
+  you can choose the matching entry. In R, any value outside the new
+  choices is an error.
+- The same two analyses no longer have Model version, Comparator
+  description and Target definition. They were printed back unchanged
+  and used in no calculation. Use **Add Note** on a result for such
+  text. In R, remove the arguments `modelVersion`,
+  `referenceDescription` and `targetDefinition`. The `validationContext`
+  table now has 5 rows and `referenceDefinition` has 4.
+- **Advanced ROC Analysis**: the printed text “DeLong Test Details” is
+  gone, and with it the R result `delongTest`. Its contents are in three
+  tables: `delongAUCTable`, `delongOverallTable` and
+  `delongComparisonTable`, which now has the correlation of the two
+  AUCs.
+- **Kappa planners**: the answer is a table (`resultTable`). In the
+  power planner, the kappaSize package’s own English printout appears
+  only with the new option Show summary, as in the other two planners.
+- **Explanations are optional.** In the power planner for kappa, the
+  methodology and the study explanation appear only with the new
+  checkbox **Explanations**. The confidence-interval planner shows its
+  methodology with the checkbox it already had. In Co-Testing Analysis,
+  the reading of the results and its copy-ready summary are under
+  **Guidance and explanations**. All three are off by default. Sample
+  sizes and warnings are always shown.
+- Tables with one row per variable, rater, pair or cutoff now show every
+  row from the start. One that cannot be computed stays in the table,
+  blank, with a footnote giving the reason. Scripts that count rows will
+  see more of them.
+- **Percentages are proportions.** Four columns now hold 0.825 instead
+  of 82.5. jamovi shows them as percentages, with the number format
+  chosen in its settings. In R they are `irrtable$peragree` and
+  `pathologistTable$pct_exact` (Interrater Reliability),
+  `detailedComparison$percent_change` (Clinical ROC Analysis) and
+  `methodComparison$info_loss` (LASSO Logistic Regression). Re-run saved
+  analyses that show these tables.
+
+### Improvements
+
+- A setting that fails validation no longer empties the results first.
+  The previous results stay on screen, greyed, below the error message.
+  jamovi still removes tables and plots that depend on the setting you
+  changed.
+- Medical Decision Comparison says what is wrong and where to correct it
+  instead of “Validation failed”.
+- Clinical ROC greys out each control while nothing reads it. The
+  settings of Class imbalance detection act only while it is on.
+- Notes, warnings and the message that results come from a previous run
+  are native jamovi notices, each said once. The coloured boxes are
+  gone.
+- An option that does the same thing has the same name in every
+  analysis, for example “Fagan nomogram”, “Explanatory footnotes” and
+  “Disease prevalence (between 0 and 1)”. Names of arguments in R are
+  unchanged.
+- Every table has a title. Output says “cutoff” throughout, no longer
+  also “cutpoint”, “cut-off” and “cut-point”. The two confidence levels
+  in Agreement state that they are proportions, for example 0.95.
+- Sentences are translated whole. The Turkish translation covers all new
+  and reworded text.
+- Analysis Without Gold Standard clears old estimates when the selection
+  becomes incomplete.
+- **More tables show every row from the start**, in Interrater
+  Reliability, Medical Decision, Medical Decision Comparison, Combine
+  Medical Decision Tests, Clinical ROC Analysis, Advanced ROC Analysis
+  and LASSO Logistic Regression. Rows that follow from your selections
+  (categories, raters, tests, strata, subgroups, summary lines) are
+  there before the calculation ends. A category, subgroup or class
+  without cases, or a test without a usable cutoff, keeps a blank row
+  with a footnote that gives the reason. In the original-data tables,
+  levels and combinations of levels that no patient has are listed
+  with 0. In R, these tables can have more rows than before and other
+  row names, and Advanced ROC Analysis has a `resultsTable` item for a
+  subgroup level without data. Select rows by their label, not by
+  position or row name.
+- **Interrater Reliability** shows no tables or plots until two raters
+  are selected. After that it shows only the ones you tick. A ticked
+  table that cannot be calculated stays, and a note below it says why.
+- Cautions in Medical Decision Comparison, Combine Medical Decision
+  Tests and Medical Decision Calculator are jamovi notices instead of
+  coloured boxes, for example when ranking and overall accuracy disagree
+  or when a table has very few errors.
+- Medical Decision Comparison no longer stops with an R error when the
+  negative level of the reference standard is missing from the data.
+- The same checkbox has the same name everywhere: “Explanations” and
+  “Plain-language summary”. Labels that repeated the name of the control
+  below them are gone.
+- Exported R syntax from Decision Combination, the fixed-sample kappa
+  planner and Analysis Without Gold Standard leaves out settings that
+  the analysis does not know.
+
+#### Errors fixed
+
+- **Interrater Reliability**: in the mixed-effects table, an ordered
+  condition variable is compared with its reference condition, as the
+  row labels say. Before, the rows held linear and quadratic trends
+  under the names of the conditions. The estimates of such analyses
+  change.
+- **Advanced ROC Analysis** no longer stops when the subgroup variable
+  is text.
+- **Combine Medical Decision Tests** keeps the previous results on
+  screen, greyed, after an input error.
+
+No other calculation changed in this version.
+
+## meddecide 1.2.2 (2026-12-27)
+
+- No change to the analyses. Only version numbers and dates were
+  updated.
+
+## meddecide 1.2.1 (2026-12-27)
+
+- No change to the analyses. Only version numbers and dates were
+  updated.
+
 ## meddecide 1.2.0 (2026-12-23)
 
 ### Corrections to validation, comparisons and study planning

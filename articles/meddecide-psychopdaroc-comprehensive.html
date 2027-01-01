@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -104,9 +104,9 @@
 <h3 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h3>
 <p>The <strong>psychopdaROC</strong> module provides advanced Receiver
-Operating Characteristic (ROC) curve analysis with optimal cutpoint
+Operating Characteristic (ROC) curve analysis with optimal cutoff
 determination using the <code>cutpointr</code> framework. It supports
-alternative cutpoint methods and metrics, subgroup analysis, pooling AUC
+alternative cutoff methods and metrics, subgroup analysis, pooling AUC
 across independent cohorts (fixed-effect and DerSimonian–Laird
 random-effects models with heterogeneity statistics and forest plots),
 DeLong’s test for comparing ROC curves, IDI/NRI reclassification
@@ -174,10 +174,10 @@ design that handles clustering.</p>
 </h4>
 <p>Open <strong>Cardiac Biomarker ROC</strong> under <strong>File &gt;
 Open &gt; Data Library &gt; meddecide</strong> for a saved comparison.
-In the two Advanced ROC analyses, inspect <strong>Cutpoint Optimization
-&gt; Cutpoint method</strong>. Maximizing the empirical Youden index
-uses the observed sensitivity and specificity at candidate cuts. The
-LOESS method smooths the objective before choosing a cutoff. Compare the
+In the two Advanced ROC analyses, inspect <strong>Cutoff Optimization
+&gt; Cutoff method</strong>. Maximizing the empirical Youden index uses
+the observed sensitivity and specificity at candidate cuts. The LOESS
+method smooths the objective before choosing a cutoff. Compare the
 selected cutoffs and their operating characteristics. The empirical ROC
 AUC describes the marker’s ranking over all cutoffs and does not depend
 on this choice. The selected cutoffs and their apparent performance come
@@ -403,7 +403,7 @@ population.</p>
 <hr>
 </div>
 <div class="section level3">
-<h3 id="basic-roc-analysis-default-cutpoint">1. Basic ROC Analysis (Default Cutpoint)<a class="anchor" aria-label="anchor" href="#basic-roc-analysis-default-cutpoint"></a>
+<h3 id="basic-roc-analysis-default-cutoff">1. Basic ROC Analysis (Default Cutoff)<a class="anchor" aria-label="anchor" href="#basic-roc-analysis-default-cutoff"></a>
 </h3>
 <p>The default analysis maximizes Youden’s index
 (<code>maximize_metric</code> with <code>youden</code>). The default
@@ -470,7 +470,7 @@ unexpected.</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="cutpoint-optimization-methods">2. Cutpoint Optimization Methods<a class="anchor" aria-label="anchor" href="#cutpoint-optimization-methods"></a>
+<h3 id="cutoff-optimization-methods">2. Cutoff Optimization Methods<a class="anchor" aria-label="anchor" href="#cutoff-optimization-methods"></a>
 </h3>
 <div class="section level4">
 <h4 id="key-optimization-metrics">Key optimization metrics<a class="anchor" aria-label="anchor" href="#key-optimization-metrics"></a>
@@ -552,10 +552,10 @@ below to assign different costs.</p>
 <div class="section level4">
 <h4 id="loess-smoothed-youden">LOESS-smoothed Youden<a class="anchor" aria-label="anchor" href="#loess-smoothed-youden"></a>
 </h4>
-<p>The LOESS methods smooth the metric over the candidate cutpoints
-before taking its maximum. The fit uses <code>fANCOVA</code>. Compare
-the result with the empirical troponin cutoff in the saved jamovi
-example. Inspect the observed rates at the chosen threshold.</p>
+<p>The LOESS methods smooth the metric over the candidate cutoffs before
+taking its maximum. The fit uses <code>fANCOVA</code>. Compare the
+result with the empirical troponin cutoff in the saved jamovi example.
+Inspect the observed rates at the chosen threshold.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cardiac_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_cardiac.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -572,11 +572,11 @@ example. Inspect the observed rates at the chosen threshold.</p>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="bootstrap-optimized-cutpoint">Bootstrap-optimized cutpoint<a class="anchor" aria-label="anchor" href="#bootstrap-optimized-cutpoint"></a>
+<h4 id="bootstrap-optimized-cutoff">Bootstrap-optimized cutoff<a class="anchor" aria-label="anchor" href="#bootstrap-optimized-cutoff"></a>
 </h4>
 <p><code>boot_runs</code> is the number of bootstrap resamples the
-cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
-<code>seed</code> to make the cutpoint reproducible.</p>
+cutoff is averaged over (0 uses cutpointr’s default of 50). Fix
+<code>seed</code> to make the cutoff reproducible.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
 <span>  run <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -622,7 +622,7 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="manual-cutpoint">Manual cutpoint<a class="anchor" aria-label="anchor" href="#manual-cutpoint"></a>
+<h4 id="manual-cutoff">Manual cutoff<a class="anchor" aria-label="anchor" href="#manual-cutoff"></a>
 </h4>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -638,7 +638,7 @@ cutpoint is averaged over (0 uses cutpointr’s default of 50). Fix
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="cost-benefit-optimized-cutpoint">Cost-benefit optimized cutpoint<a class="anchor" aria-label="anchor" href="#cost-benefit-optimized-cutpoint"></a>
+<h4 id="cost-benefit-optimized-cutoff">Cost-benefit optimized cutoff<a class="anchor" aria-label="anchor" href="#cost-benefit-optimized-cutoff"></a>
 </h4>
 <p>Here a false positive costs one tenth as much as a false negative.
 The search weights errors by prevalence and the specified ratio. The
@@ -691,7 +691,7 @@ CSV’s extra cost columns have no effect on this argument.</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="cutpoint-fine-tuning">3. Cutpoint Fine-Tuning<a class="anchor" aria-label="anchor" href="#cutpoint-fine-tuning"></a>
+<h3 id="cutoff-fine-tuning">3. Cutoff Fine-Tuning<a class="anchor" aria-label="anchor" href="#cutoff-fine-tuning"></a>
 </h3>
 <div class="section level4">
 <h4 id="metric-tolerance">Metric tolerance<a class="anchor" aria-label="anchor" href="#metric-tolerance"></a>
@@ -738,7 +738,7 @@ see the alternatives.</p>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="all-observed-cutpoints">All observed cutpoints<a class="anchor" aria-label="anchor" href="#all-observed-cutpoints"></a>
+<h4 id="all-observed-cutoffs">All observed cutoffs<a class="anchor" aria-label="anchor" href="#all-observed-cutoffs"></a>
 </h4>
 <p><code>allObserved</code> expands the main results. The separate
 threshold table is limited by <code>maxThresholds</code>.</p>
@@ -1154,7 +1154,7 @@ falls below chance in that region.</p>
 <p>Stratified resampling estimates uncertainty for full AUC and for a
 separate Youden reference cutoff and its sensitivity and specificity.
 Tied Youden optima use seeded random selection. The reference cutoff is
-independent of the main cutpoint method. These intervals do not correct
+independent of the main cutoff method. These intervals do not correct
 for optimism.</p>
 <div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -1660,7 +1660,7 @@ about heterogeneity.</p>
 in the procedure notes panel. The estimates stay the same. Enable
 <code>showExplanations = TRUE</code> (<em>Interpretation and procedure
 notes</em>) for <code>clinicalMode</code> to display guidance. To tailor
-the cut-point to a clinical goal, choose the <code>method</code> and
+the cutoff to a clinical goal, choose the <code>method</code> and
 <code>metric</code> (sections above), or report performance at a fixed
 sensitivity or specificity (<code>fixedSensSpecAnalysis</code>).</p>
 <div class="section level4">
@@ -1806,7 +1806,7 @@ high.</p>
 <h4 id="constant-predictor-zero-variance">Constant predictor (zero variance)<a class="anchor" aria-label="anchor" href="#constant-predictor-zero-variance"></a>
 </h4>
 <p>The AUC is 0.5 because all pairs tie. There is no useful cutoff and
-the main cutpoint table has no rows.</p>
+the main cutoff table has no rows.</p>
 <div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">constant_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"psychopdaROC_constant.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>

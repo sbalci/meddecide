@@ -175,52 +175,6 @@ print(covid_independent)
 #>  dependence lies (see *Understanding Test Dependence*). Clear *Assume
 #>  the two tests are conditionally independent* and enter a dependence
 #>  parameter to see how far the conclusion moves.
-#> 
-#>  Reading the results (a rough guide):
-#> 
-#>  Disease prevalence (pre-test probability): 5.0%
-#> 
-#>  Either test positive (parallel rule): 72.2% probability (14.4x
-#>  increase) - combined likelihood ratio 49.4; by the usual rule of
-#>  thumb, a large shift towards disease
-#> 
-#>  Both tests positive: 99.71% probability (19.9x increase) - combined
-#>  likelihood ratio 6460; by the usual rule of thumb, a large shift
-#>  towards disease
-#> 
-#>  Both tests negative: 0.086% probability (0.0172x of prevalence, a
-#>  decrease) - combined likelihood ratio 0.0163; by the usual rule of
-#>  thumb, a large shift away from disease
-#> 
-#>  Single positive test:
-#> 
-#> 
-#>  Test 1 positive only: 15.3% - combined likelihood ratio 3.43; by the
-#>  usual rule of thumb, a small shift towards disease
-#>  Test 2 positive only: 61.8% - combined likelihood ratio 30.7; by the
-#>  usual rule of thumb, a large shift towards disease
-#> 
-#>  <p style='font-size: 90%;'>These descriptions apply a conventional
-#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help
-#>  read the table. They are a guide, not a clinical judgement; the
-#>  numbers are in the table above.
-#> 
-#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;
-#>  border-radius: 5px; margin-top: 15px; color: inherit;'>
-#> 
-#> 
-#>  Copy-ready summary:
-#> 
-#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with
-#>  Test 1 (sensitivity 68%, specificity 99%) and Test 2 (sensitivity 95%,
-#>  specificity 99%) at a pre-test probability of 5.0% gave calculated
-#>  post-test probabilities of disease of 72.2% after a positive result on
-#>  either test (the parallel rule; 14.4x increase), 99.71% when both
-#>  tests were positive (19.9x increase) and 0.086% when both were
-#>  negative (reduced to 0.0172x of prevalence). The calculation assumes
-#>  both tests are performed in parallel and are conditionally
-#>  independent. Sensitivity, specificity and prevalence were treated as
-#>  exact, so these probabilities carry no confidence interval.
 ```
 
 ![](34-cotest-analysis_files/figure-html/covid_independent-1.png)
@@ -356,53 +310,6 @@ print(covid_dependent)
 #>  P(Test 1-, Test 2+ | Disease-): 0.0094
 #> 
 #>  P(Test 1-, Test 2- | Disease-): 0.9806
-#> 
-#>  Reading the results (a rough guide):
-#> 
-#>  Disease prevalence (pre-test probability): 5.0%
-#> 
-#>  Either test positive (parallel rule): 72.4% probability (14.5x
-#>  increase) - combined likelihood ratio 49.9; by the usual rule of
-#>  thumb, a large shift towards disease
-#> 
-#>  Both tests positive: 98.3% probability (19.7x increase) - combined
-#>  likelihood ratio 1111; by the usual rule of thumb, a large shift
-#>  towards disease
-#> 
-#>  Both tests negative: 0.17% probability (0.0335x of prevalence, a
-#>  decrease) - combined likelihood ratio 0.0319; by the usual rule of
-#>  thumb, a large shift away from disease
-#> 
-#>  Single positive test:
-#> 
-#> 
-#>  Test 1 positive only: 9.5% - combined likelihood ratio 1.99; by the
-#>  usual rule of thumb, little shift either way
-#>  Test 2 positive only: 61.8% - combined likelihood ratio 30.7; by the
-#>  usual rule of thumb, a large shift towards disease
-#> 
-#>  <p style='font-size: 90%;'>These descriptions apply a conventional
-#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help
-#>  read the table. They are a guide, not a clinical judgement; the
-#>  numbers are in the table above.
-#> 
-#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;
-#>  border-radius: 5px; margin-top: 15px; color: inherit;'>
-#> 
-#> 
-#>  Copy-ready summary:
-#> 
-#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with
-#>  Test 1 (sensitivity 68%, specificity 99%) and Test 2 (sensitivity 95%,
-#>  specificity 99%) at a pre-test probability of 5.0% gave calculated
-#>  post-test probabilities of disease of 72.4% after a positive result on
-#>  either test (the parallel rule; 14.5x increase), 98.3% when both tests
-#>  were positive (19.7x increase) and 0.17% when both were negative
-#>  (reduced to 0.0335x of prevalence). The calculation assumes both tests
-#>  are performed in parallel and allows conditional dependence
-#>  (correlation 0.15 among diseased and 0.05 among non-diseased
-#>  subjects). Sensitivity, specificity and prevalence were treated as
-#>  exact, so these probabilities carry no confidence interval.
 ```
 
 ![](34-cotest-analysis_files/figure-html/covid_dependent-1.png)
@@ -535,53 +442,6 @@ print(cancer_screening)
 #>  P(Test 1-, Test 2+ | Disease-): 0.1235
 #> 
 #>  P(Test 1-, Test 2- | Disease-): 0.7965
-#> 
-#>  Reading the results (a rough guide):
-#> 
-#>  Disease prevalence (pre-test probability): 8.0%
-#> 
-#>  Either test positive (parallel rule): 29.4% probability (3.68x
-#>  increase) - combined likelihood ratio 4.8; by the usual rule of thumb,
-#>  a small shift towards disease
-#> 
-#>  Both tests positive: 73.7% probability (9.21x increase) - combined
-#>  likelihood ratio 32.2; by the usual rule of thumb, a large shift
-#>  towards disease
-#> 
-#>  Both tests negative: 0.26% probability (0.0323x of prevalence, a
-#>  decrease) - combined likelihood ratio 0.0298; by the usual rule of
-#>  thumb, a large shift away from disease
-#> 
-#>  Single positive test:
-#> 
-#> 
-#>  Test 1 positive only: 4.1% - combined likelihood ratio 0.492; by the
-#>  usual rule of thumb, a small shift away from disease
-#>  Test 2 positive only: 6.4% - combined likelihood ratio 0.78; by the
-#>  usual rule of thumb, little shift either way
-#> 
-#>  <p style='font-size: 90%;'>These descriptions apply a conventional
-#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help
-#>  read the table. They are a guide, not a clinical judgement; the
-#>  numbers are in the table above.
-#> 
-#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;
-#>  border-radius: 5px; margin-top: 15px; color: inherit;'>
-#> 
-#> 
-#>  Copy-ready summary:
-#> 
-#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with
-#>  Test 1 (sensitivity 88%, specificity 92%) and Test 2 (sensitivity 95%,
-#>  specificity 85%) at a pre-test probability of 8.0% gave calculated
-#>  post-test probabilities of disease of 29.4% after a positive result on
-#>  either test (the parallel rule; 3.68x increase), 73.7% when both tests
-#>  were positive (9.21x increase) and 0.26% when both were negative
-#>  (reduced to 0.0323x of prevalence). The calculation assumes both tests
-#>  are performed in parallel and allows conditional dependence
-#>  (correlation 0.25 among diseased and 0.15 among non-diseased
-#>  subjects). Sensitivity, specificity and prevalence were treated as
-#>  exact, so these probabilities carry no confidence interval.
 ```
 
 ![](34-cotest-analysis_files/figure-html/cancer_screening-1.png)
@@ -711,53 +571,6 @@ print(cardiac_biomarkers)
 #>  P(Test 1-, Test 2+ | Disease-): 0.0385
 #> 
 #>  P(Test 1-, Test 2- | Disease-): 0.8515
-#> 
-#>  Reading the results (a rough guide):
-#> 
-#>  Disease prevalence (pre-test probability): 25.0%
-#> 
-#>  Either test positive (parallel rule): 68.3% probability (2.73x
-#>  increase) - combined likelihood ratio 6.46; by the usual rule of
-#>  thumb, a moderate shift towards disease
-#> 
-#>  Both tests positive: 92.6% probability (3.71x increase) - combined
-#>  likelihood ratio 37.8; by the usual rule of thumb, a large shift
-#>  towards disease
-#> 
-#>  Both tests negative: 1.6% probability (0.0633x of prevalence, a
-#>  decrease) - combined likelihood ratio 0.0482; by the usual rule of
-#>  thumb, a large shift away from disease
-#> 
-#>  Single positive test:
-#> 
-#> 
-#>  Test 1 positive only: 29.1% - combined likelihood ratio 1.23; by the
-#>  usual rule of thumb, little shift either way
-#>  Test 2 positive only: 25.2% - combined likelihood ratio 1.01; by the
-#>  usual rule of thumb, little shift either way
-#> 
-#>  <p style='font-size: 90%;'>These descriptions apply a conventional
-#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help
-#>  read the table. They are a guide, not a clinical judgement; the
-#>  numbers are in the table above.
-#> 
-#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;
-#>  border-radius: 5px; margin-top: 15px; color: inherit;'>
-#> 
-#> 
-#>  Copy-ready summary:
-#> 
-#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with
-#>  Test 1 (sensitivity 92%, specificity 89%) and Test 2 (sensitivity 85%,
-#>  specificity 94%) at a pre-test probability of 25.0% gave calculated
-#>  post-test probabilities of disease of 68.3% after a positive result on
-#>  either test (the parallel rule; 2.73x increase), 92.6% when both tests
-#>  were positive (3.71x increase) and 1.6% when both were negative
-#>  (reduced to 0.0633x of prevalence). The calculation assumes both tests
-#>  are performed in parallel and allows conditional dependence
-#>  (correlation 0.30 among diseased and 0.20 among non-diseased
-#>  subjects). Sensitivity, specificity and prevalence were treated as
-#>  exact, so these probabilities carry no confidence interval.
 ```
 
 ![](34-cotest-analysis_files/figure-html/cardiac_biomarkers-1.png)
@@ -910,56 +723,6 @@ sensitivity_results <- lapply(names(scenarios), function(scenario_name) {
 #> 
 #>  P(Test 1-, Test 2- | Disease-): 0.8583
 #> 
-#>  Reading the results (a rough guide):
-#> 
-#>  Disease prevalence (pre-test probability): 10.0%
-#> 
-#>  Either test positive (parallel rule): 43.0% probability (4.3x
-#>  increase) - combined likelihood ratio 6.79; by the usual rule of
-#>  thumb, a moderate shift towards disease
-#> 
-#>  Both tests positive: 90.2% probability (9.02x increase) - combined
-#>  likelihood ratio 83.1; by the usual rule of thumb, a large shift
-#>  towards disease
-#> 
-#>  Both tests negative: 0.48% probability (0.0479x of prevalence, a
-#>  decrease) - combined likelihood ratio 0.0433; by the usual rule of
-#>  thumb, a large shift away from disease
-#> 
-#>  Single positive test:
-#> 
-#> 
-#>  Test 1 positive only: 16.5% - combined likelihood ratio 1.78; by the
-#>  usual rule of thumb, little shift either way
-#>  Test 2 positive only: 23.1% - combined likelihood ratio 2.7; by the
-#>  usual rule of thumb, a small shift towards disease
-#> 
-#>  <p style='font-size: 90%;'>These descriptions apply a conventional
-#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help
-#>  read the table. They are a guide, not a clinical judgement; the
-#>  numbers are in the table above.
-#> 
-#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;
-#>  border-radius: 5px; margin-top: 15px; color: inherit;'>
-#> 
-#> 
-#>  Copy-ready summary:
-#> 
-#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with
-#>  Test 1 (sensitivity 85%, specificity 90%) and Test 2 (sensitivity 80%,
-#>  specificity 95%) at a pre-test probability of 10.0% gave calculated
-#>  post-test probabilities of disease of 43.0% after a positive result on
-#>  either test (the parallel rule; 4.3x increase), 90.2% when both tests
-#>  were positive (9.02x increase) and 0.48% when both were negative
-#>  (reduced to 0.0479x of prevalence). The calculation assumes both tests
-#>  are performed in parallel and allows conditional dependence
-#>  (correlation 0.05 among diseased and 0.05 among non-diseased
-#>  subjects). These dependence values are the analysis defaults, not
-#>  estimates from data. Sensitivity, specificity and prevalence were
-#>  treated as exact, so these probabilities carry no confidence interval.
-#> 
-#> 
-#> 
 #>  Moderate Dependence (ρ = 0.15 ):
 #> 
 #>  CO-TESTING ANALYSIS
@@ -1044,55 +807,6 @@ sensitivity_results <- lapply(names(scenarios), function(scenario_name) {
 #> 
 #>  P(Test 1-, Test 2- | Disease-): 0.8648
 #> 
-#>  Reading the results (a rough guide):
-#> 
-#>  Disease prevalence (pre-test probability): 10.0%
-#> 
-#>  Either test positive (parallel rule): 43.8% probability (4.38x
-#>  increase) - combined likelihood ratio 7.02; by the usual rule of
-#>  thumb, a moderate shift towards disease
-#> 
-#>  Both tests positive: 84.0% probability (8.4x increase) - combined
-#>  likelihood ratio 47.4; by the usual rule of thumb, a large shift
-#>  towards disease
-#> 
-#>  Both tests negative: 0.66% probability (0.0656x of prevalence, a
-#>  decrease) - combined likelihood ratio 0.0595; by the usual rule of
-#>  thumb, a large shift away from disease
-#> 
-#>  Single positive test:
-#> 
-#> 
-#>  Test 1 positive only: 16.2% - combined likelihood ratio 1.74; by the
-#>  usual rule of thumb, little shift either way
-#>  Test 2 positive only: 23.7% - combined likelihood ratio 2.8; by the
-#>  usual rule of thumb, a small shift towards disease
-#> 
-#>  <p style='font-size: 90%;'>These descriptions apply a conventional
-#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help
-#>  read the table. They are a guide, not a clinical judgement; the
-#>  numbers are in the table above.
-#> 
-#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;
-#>  border-radius: 5px; margin-top: 15px; color: inherit;'>
-#> 
-#> 
-#>  Copy-ready summary:
-#> 
-#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with
-#>  Test 1 (sensitivity 85%, specificity 90%) and Test 2 (sensitivity 80%,
-#>  specificity 95%) at a pre-test probability of 10.0% gave calculated
-#>  post-test probabilities of disease of 43.8% after a positive result on
-#>  either test (the parallel rule; 4.38x increase), 84.0% when both tests
-#>  were positive (8.4x increase) and 0.66% when both were negative
-#>  (reduced to 0.0656x of prevalence). The calculation assumes both tests
-#>  are performed in parallel and allows conditional dependence
-#>  (correlation 0.15 among diseased and 0.15 among non-diseased
-#>  subjects). Sensitivity, specificity and prevalence were treated as
-#>  exact, so these probabilities carry no confidence interval.
-#> 
-#> 
-#> 
 #>  High Dependence (ρ = 0.3 ):
 #> 
 #>  CO-TESTING ANALYSIS
@@ -1176,53 +890,6 @@ sensitivity_results <- lapply(names(scenarios), function(scenario_name) {
 #>  P(Test 1-, Test 2+ | Disease-): 0.0254
 #> 
 #>  P(Test 1-, Test 2- | Disease-): 0.8746
-#> 
-#>  Reading the results (a rough guide):
-#> 
-#>  Disease prevalence (pre-test probability): 10.0%
-#> 
-#>  Either test positive (parallel rule): 45.1% probability (4.51x
-#>  increase) - combined likelihood ratio 7.39; by the usual rule of
-#>  thumb, a moderate shift towards disease
-#> 
-#>  Both tests positive: 76.5% probability (7.65x increase) - combined
-#>  likelihood ratio 29.4; by the usual rule of thumb, a large shift
-#>  towards disease
-#> 
-#>  Both tests negative: 0.92% probability (0.0917x of prevalence, a
-#>  decrease) - combined likelihood ratio 0.0833; by the usual rule of
-#>  thumb, a large shift away from disease
-#> 
-#>  Single positive test:
-#> 
-#> 
-#>  Test 1 positive only: 15.8% - combined likelihood ratio 1.69; by the
-#>  usual rule of thumb, little shift either way
-#>  Test 2 positive only: 25.2% - combined likelihood ratio 3.04; by the
-#>  usual rule of thumb, a small shift towards disease
-#> 
-#>  <p style='font-size: 90%;'>These descriptions apply a conventional
-#>  rule of thumb for likelihood ratios (Jaeschke et al. 1994) to help
-#>  read the table. They are a guide, not a clinical judgement; the
-#>  numbers are in the table above.
-#> 
-#>  <div style='background-color: rgba(33, 152, 255, 0.07); padding: 10px;
-#>  border-radius: 5px; margin-top: 15px; color: inherit;'>
-#> 
-#> 
-#>  Copy-ready summary:
-#> 
-#>  <p style='font-family: monospace; font-size: 12px;'>Co-testing with
-#>  Test 1 (sensitivity 85%, specificity 90%) and Test 2 (sensitivity 80%,
-#>  specificity 95%) at a pre-test probability of 10.0% gave calculated
-#>  post-test probabilities of disease of 45.1% after a positive result on
-#>  either test (the parallel rule; 4.51x increase), 76.5% when both tests
-#>  were positive (7.65x increase) and 0.92% when both were negative
-#>  (reduced to 0.0917x of prevalence). The calculation assumes both tests
-#>  are performed in parallel and allows conditional dependence
-#>  (correlation 0.30 among diseased and 0.30 among non-diseased
-#>  subjects). Sensitivity, specificity and prevalence were treated as
-#>  exact, so these probabilities carry no confidence interval.
 ```
 
 ### Impact of Ignoring Dependence

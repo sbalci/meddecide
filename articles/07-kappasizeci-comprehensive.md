@@ -253,7 +253,7 @@ result <- meddecide::kappaSizeCI(
   raters = binary_study$raters,
   alpha = binary_study$alpha
 )
-result$text1
+result$resultTable
 ```
 
 #### Understanding Binary Study Results

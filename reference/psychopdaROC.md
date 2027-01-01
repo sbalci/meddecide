@@ -1,12 +1,12 @@
 # Advanced ROC Analysis
 
 Exploratory Receiver Operating Characteristic (ROC) curve analysis with
-optimal cutpoint determination and optional pooling of AUC across
+optimal cutoff determination and optional pooling of AUC across
 independent cohorts supplied via the group variable. Analyze independent
 rows or a prespecified mean or median per patient. Patient summaries
 require an ID and a consistent outcome within each patient; all
 calculations and resampling then use one summary per patient. Nominal
-coverage is not guaranteed in small or imbalanced samples. Cutpoints
+coverage is not guaranteed in small or imbalanced samples. Cutoffs
 selected on these data report apparent performance and require
 validation in the intended setting.
 
@@ -122,10 +122,10 @@ psychopdaROC(
 - clinicalMode:
 
   Selects which guidance notes are shown in the Procedure Notes panel.
-  Basic explains the AUC bands and warns that a cutpoint searched on
-  these data is optimistic; Advanced and Comprehensive give a shorter
-  research framing. This option does not switch any analysis on or off -
-  every optional analysis has its own checkbox.
+  Basic explains the AUC bands and warns that a cutoff searched on these
+  data is optimistic; Advanced and Comprehensive give a shorter research
+  framing. This option does not switch any analysis on or off - every
+  optional analysis has its own checkbox.
 
 - data:
 
@@ -186,57 +186,56 @@ psychopdaROC(
 
 - method:
 
-  Method for determining the optimal cutpoint. Different methods
-  optimize different aspects of classifier performance.
+  Method for determining the optimal cutoff. Different methods optimize
+  different aspects of classifier performance.
 
 - metric:
 
-  Metric to optimize when determining the cutpoint. Only applies to
+  Metric to optimize when determining the cutoff. Only applies to
   maximize/minimize methods. The legacy p_chisquared option identifier
   denotes the Pearson chi-squared statistic (without continuity
-  correction), not its p-value. It is signed: negative when the
-  cut-point's association runs against the Classification Direction, so
-  a reversed cut-point is never selected as optimal.
+  correction), not its p-value. It is signed: negative when the cutoff's
+  association runs against the Classification Direction, so a reversed
+  cutoff is never selected as optimal.
 
 - direction:
 
-  Direction of classification relative to the cutpoint. Use '\>=' when
+  Direction of classification relative to the cutoff. Use '\>=' when
   higher test values indicate the positive class.
 
 - specifyCutScore:
 
-  Specific cutpoint value to use when method is set to 'Manual
-  cutpoint'.
+  Specific cutoff value to use when method is set to 'Manual cutoff'.
 
 - tol_metric:
 
-  Cutpoints whose metric is within this tolerance of the best value are
+  Cutoffs whose metric is within this tolerance of the best value are
   treated as equivalent and averaged together. BEHAVIOR CHANGE (1.0.4) -
   the default was 0.05, which is 50000 times wider than the 1e-06 used
   by the underlying cutpointr package and meant the reported "optimal"
-  cutpoint was usually not the one maximizing the metric. On the bundled
+  cutoff was usually not the one maximizing the metric. On the bundled
   example data 39 of 200 candidate thresholds, spanning 52.1 to 67.7,
   fell within 0.05 Youden of the optimum and were averaged, giving a
-  cutpoint with 84.5 percent sensitivity in place of the 94.4 percent
+  cutoff with 84.5 percent sensitivity in place of the 94.4 percent
   available at the true optimum. Raise it deliberately if you want that
   averaging as a guard against over-fitting one threshold.
 
 - break_ties:
 
-  Method for handling ties when multiple cutpoints achieve the same
-  metric value.
+  Method for handling ties when multiple cutoffs achieve the same metric
+  value.
 
 - allObserved:
 
   Display performance metrics for all observed test values as potential
-  cutpoints, not just the optimal cutpoint.
+  cutoffs, not just the optimal cutoff.
 
 - boot_runs:
 
-  Number of bootstrap resamples over which the bootstrapped cutpoint
+  Number of bootstrap resamples over which the bootstrapped cutoff
   methods (Maximize/Minimize metric, bootstrapped) average the optimal
-  cutpoint. 0 uses the cutpointr default of 50. Other cutpoint methods
-  do not use this option.
+  cutoff. 0 uses the cutpointr default of 50. Other cutoff methods do
+  not use this option.
 
 - seed:
 
@@ -259,7 +258,7 @@ psychopdaROC(
 
 - sensSpecTable:
 
-  Display detailed confusion matrices at optimal cutpoints.
+  Display detailed confusion matrices at optimal cutoffs.
 
 - showThresholdTable:
 
@@ -293,8 +292,8 @@ psychopdaROC(
 
 - showOptimalPoint:
 
-  Display the selected cutpoint on the ROC curve. When all tied
-  cutpoints are listed, mark the first selected cutpoint.
+  Display the selected cutoff on the ROC curve. When all tied cutoffs
+  are listed, mark the first selected cutoff.
 
 - displaySE:
 
@@ -363,7 +362,7 @@ psychopdaROC(
 
   Calculate bootstrap confidence intervals for full AUC and a separate
   Youden reference cutoff, sensitivity and specificity. This does not
-  follow the main Cutpoint Method. Tied Youden optima use seeded random
+  follow the main Cutoff Method. Tied Youden optima use seeded random
   selection in both the original sample and stratified bootstrap
   replicates.
 
@@ -587,8 +586,9 @@ A results object containing:
 | `results$fixedSensSpecTable` |  |  |  |  | a table |
 | `results$fixedSensSpecExplanation` |  |  |  |  | a html |
 | `results$aucSummaryTable` |  |  |  |  | a table |
+| `results$delongAUCTable` |  |  |  |  | a table |
 | `results$delongComparisonTable` |  |  |  |  | a table |
-| `results$delongTest` |  |  |  |  | a preformatted |
+| `results$delongOverallTable` |  |  |  |  | a table |
 | `results$plotROC` |  |  |  |  | an array of images |
 | `results$interactivePlot` |  |  |  |  | an image |
 | `results$fixedSensSpecROC` |  |  |  |  | an array of images |

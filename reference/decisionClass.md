@@ -29,6 +29,8 @@ and the false-positive and false-negative cases.
 
 ### Public methods
 
+- [`decisionClass$new()`](#method-decisionClass-initialize)
+
 - [`decisionClass$clone()`](#method-decisionClass-clone)
 
 Inherited methods
@@ -61,7 +63,22 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- `decisionBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `decisionClass$new()`
+
+Create a new `decisionClass` analysis instance.
+
+#### Usage
+
+    decisionClass$new(...)
+
+#### Arguments
+
+- `...`:
+
+  Arguments passed to `super$initialize()`.
 
 ------------------------------------------------------------------------
 

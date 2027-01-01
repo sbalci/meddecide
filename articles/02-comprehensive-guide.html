@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,7 +91,7 @@
       <h1>meddecide: Medical Decision Making in R</h1>
                         <h4 data-toc-skip class="author">meddecide</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/meddecide/blob/HEAD/vignettes/02-comprehensive-guide.Rmd" class="external-link"><code>vignettes/02-comprehensive-guide.Rmd</code></a></small>
       <div class="d-none name"><code>02-comprehensive-guide.Rmd</code></div>
@@ -116,7 +116,7 @@ code, see <a href="16-use-in-r.html">Using meddecide in R</a>.</p>
 <ul>
 <li>
 <strong>ROC Analysis</strong>: Receiver Operating Characteristic
-curve analysis with optimal cutpoint determination</li>
+curve analysis with optimal cutoff determination</li>
 <li>
 <strong>Diagnostic Test Evaluation</strong>: Sensitivity,
 specificity, predictive values, and likelihood ratios</li>
@@ -138,7 +138,7 @@ statistics</li>
 <p>ROC (Receiver Operating Characteristic) analysis is fundamental in
 evaluating diagnostic tests. The <code>psychopdaROC</code> function
 provides comprehensive ROC analysis with multiple methods for
-determining optimal cutpoints.</p>
+determining optimal cutoffs.</p>
 </div>
 <div class="section level3">
 <h3 id="basic-usage">Basic Usage<a class="anchor" aria-label="anchor" href="#basic-usage"></a>
@@ -168,7 +168,7 @@ runnable example.</p>
 <h3 id="understanding-roc-curves">Understanding ROC Curves<a class="anchor" aria-label="anchor" href="#understanding-roc-curves"></a>
 </h3>
 <p>An ROC curve plots sensitivity (true positive rate) against
-1-specificity (false positive rate) across all possible cutpoints. The
+1-specificity (false positive rate) across all possible cutoffs. The
 area under the curve (AUC) summarizes rank discrimination. The following
 labels are informal conventions, not clinical acceptance thresholds:</p>
 <ul>
@@ -180,10 +180,9 @@ labels are informal conventions, not clinical acceptance thresholds:</p>
 </ul>
 </div>
 <div class="section level3">
-<h3 id="optimal-cutpoint-methods">Optimal Cutpoint Methods<a class="anchor" aria-label="anchor" href="#optimal-cutpoint-methods"></a>
+<h3 id="optimal-cutoff-methods">Optimal Cutoff Methods<a class="anchor" aria-label="anchor" href="#optimal-cutoff-methods"></a>
 </h3>
-<p>The package offers several methods to determine optimal
-cutpoints:</p>
+<p>The package offers several methods to determine optimal cutoffs:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Method 1: Maximize Youden's Index (default)</span></span>
 <span><span class="va">roc_youden</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/psychopdaROC.html">psychopdaROC</a></span><span class="op">(</span></span>
@@ -295,7 +294,7 @@ cutpoints:</p>
 <span>  plotROC <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  combinePlots <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cleanPlot <span class="op">=</span> <span class="cn">TRUE</span>,           <span class="co"># Clean plot for publications</span></span>
-<span>  showOptimalPoint <span class="op">=</span> <span class="cn">TRUE</span>,    <span class="co"># Mark optimal cutpoint</span></span>
+<span>  showOptimalPoint <span class="op">=</span> <span class="cn">TRUE</span>,    <span class="co"># Mark optimal cutoff</span></span>
 <span>  legendPosition <span class="op">=</span> <span class="st">"bottom"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -696,9 +695,9 @@ study interval.</p>
 </h3>
 <ul>
 <li>Always verify positive class specification</li>
-<li>Consider clinical costs when choosing cutpoints</li>
+<li>Consider clinical costs when choosing cutoffs</li>
 <li>Use bootstrap CIs for small samples</li>
-<li>Report both sensitivity and specificity at chosen cutpoint</li>
+<li>Report both sensitivity and specificity at chosen cutoff</li>
 </ul>
 </div>
 <div class="section level3">

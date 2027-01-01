@@ -75,10 +75,19 @@ A results object containing:
 
 |                        |     |     |     |     |                |
 |------------------------|-----|-----|-----|-----|----------------|
+| `results$resultTable`  |     |     |     |     | a table        |
 | `results$text1`        |     |     |     |     | a preformatted |
 | `results$text_summary` |     |     |     |     | a preformatted |
 | `results$text2`        |     |     |     |     | a preformatted |
 | `results$methodology`  |     |     |     |     | a html         |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$resultTable$asDF`
+
+`as.data.frame(results$resultTable)`
 
 ## Examples
 

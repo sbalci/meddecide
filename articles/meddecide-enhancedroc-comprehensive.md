@@ -6,7 +6,7 @@
 
 The **enhancedROC** module provides comprehensive Receiver Operating
 Characteristic (ROC) curve analysis for clinical diagnostic performance
-evaluation. It includes ROC curve analysis, Youden Index optimization,
+evaluation. It includes ROC curve analysis, Youden’s index optimization,
 sensitivity/specificity analysis, optimal cutoff determination,
 comparative ROC analysis, calibration assessment, multi-class ROC,
 clinical impact metrics, and class imbalance detection.
@@ -54,7 +54,7 @@ exclusions. Use the observed event fraction when checking results with
 ### 1. Single Biomarker Analysis (Default)
 
 The default analysis computes a single ROC curve with AUC, optimal
-cutoff via Youden Index, and diagnostic performance metrics.
+cutoff via Youden’s index, and diagnostic performance metrics.
 
 #### Basic single ROC
 
@@ -285,9 +285,9 @@ enhancedROC(
 
 ------------------------------------------------------------------------
 
-### 5. Youden Index & Cutoff Analysis
+### 5. Youden’s index & Cutoff Analysis
 
-#### Youden Index plot
+#### Youden’s index plot
 
 ``` r
 
@@ -720,7 +720,7 @@ enhancedROC(
 `impactCutoffs` are fixed values on the marker’s measurement scale.
 `utilityThreshold` is a probability that specifies the harm-to-benefit
 trade-off for net benefit. `nntCalculation` adds the inverse net benefit
-and inverse Youden index columns. These reciprocals do not measure the
+and inverse Youden’s index columns. These reciprocals do not measure the
 number needed to treat or the number of tests required to detect a case.
 
 ``` r

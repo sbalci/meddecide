@@ -105,9 +105,10 @@ cotest(
 
 - showGuidance:
 
-  Show the introductory guidance panel and the explanation of
-  conditional dependence. Turn this off once you are familiar with the
-  analysis to leave only the results.
+  Show the introductory guidance, the reading of the results with a
+  copy-ready summary, and the explanation of conditional dependence.
+  Turn this off once you are familiar with the analysis to leave only
+  the results.
 
 - fnote:
 

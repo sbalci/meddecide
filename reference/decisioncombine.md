@@ -178,7 +178,7 @@ A results object containing:
 | `results$heatmapPlot` |  |  |  |  | Color-coded heatmap of prevalence, sensitivity, specificity, PPV, NPV, accuracy and balanced accuracy for each pattern by default, or of one selected metric |
 | `results$forestPlot` |  |  |  |  | Forest plot of 95 percent confidence intervals: proportions on a 0 to 100 percent axis, and LR+, LR- and the diagnostic odds ratio on a log axis with a dashed reference line at 1 |
 | `results$decisionTreePlot` |  |  |  |  | Decision-space scatter plot positioning each test pattern by its sensitivity and specificity, with point size scaled by Youden's J |
-| `results$recommendationTable` |  |  |  |  | Sample-dependent descriptive ranking of eligible exact-pattern rules, single tests and named testing strategies by observed Youden index; this is not a clinical guide or validated recommendation |
+| `results$recommendationTable` |  |  |  |  | Sample-dependent descriptive ranking of eligible exact-pattern rules, single tests and named testing strategies by observed Youden's index; this is not a clinical guide or validated recommendation |
 | `results$addedPattern` |  |  |  |  | an output |
 | `results$about` |  |  |  |  | a html |
 | `results$assumptions` |  |  |  |  | a html |

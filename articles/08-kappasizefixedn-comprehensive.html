@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -97,9 +97,9 @@
 
     
     
-<div class="section level3">
-<h3 id="what-the-calculation-answers">What the calculation answers<a class="anchor" aria-label="anchor" href="#what-the-calculation-answers"></a>
-</h3>
+<div class="section level2">
+<h2 id="what-the-calculation-answers">What the calculation answers<a class="anchor" aria-label="anchor" href="#what-the-calculation-answers"></a>
+</h2>
 <p><code><a href="../reference/kappaSizeFixedN.html">kappaSizeFixedN()</a></code> reports the expected lower bound of a
 one-sided 100(1−alpha)% goodness-of-fit confidence interval around an
 <strong>anticipated</strong> kappa, for a fixed number of subjects. In
@@ -113,9 +113,9 @@ does not change its estimand.</p>
 <code><a href="../reference/kappaSizeCI.html">kappaSizeCI()</a></code> to size a study for expected confidence
 limits.</p>
 </div>
-<div class="section level3">
-<h3 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
-</h3>
+<div class="section level2">
+<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+</h2>
 <p>Suppose 100 independent subjects will each be rated by two raters.
 The anticipated kappa is 0.60 and the expected category proportions are
 0.20 and 0.80. Open <strong>Kappa Study Planning</strong> from the
@@ -128,7 +128,7 @@ limit of 0.419.</p>
 <span>  raters <span class="op">=</span> <span class="st">"2"</span>, alpha <span class="op">=</span> <span class="fl">0.05</span>, n <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  showExplanations <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">r</span><span class="op">$</span><span class="va">text1</span></span></code></pre></div>
+<span><span class="va">r</span><span class="op">$</span><span class="va">resultTable</span></span></code></pre></div>
 <div class="jmv-results">
 <style>
 .jmv-results {
@@ -148,8 +148,30 @@ limit of 0.419.</p>
 .jmv-results img { max-width: 100%; height: auto; }
 .jmv-results a { color: #3E6DA9; }
 </style>
-<h2>Analysis Result</h2>
-<pre style="font-family: Consolas, Menlo, monospace;">A total of 100 subjects can produce an expected one-sided 95% lower limit for kappa of 0.419.</pre>
+<table data-quarto-disable-processing="true" style="border-collapse: collapse;" class="table">
+<thead>
+<tr><th colspan="7" style="padding: 4px 8px 4px 0px; position: relative; text-align: left; border-bottom: 1px solid #333333;">Lowest Expected Kappa</th></tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Outcome levels</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Raters</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Category proportions</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">κ₀</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Alpha</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">N</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Expected lower limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">2</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">2</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">0.2, 0.8</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">0.6000</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">0.0500</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">100</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">0.4190</td>
+</tr></tbody>
+</table>
+<p></p>
 </div>
 <p><code>kappa0</code> is the agreement anticipated in the study. In
 <code><a href="../reference/kappaSizePower.html">kappaSizePower()</a></code>, the same argument name instead denotes
@@ -162,9 +184,9 @@ lower confidence limit can be higher or lower. The expected bound does
 not guarantee that any particular study will clear a clinical
 requirement.</p>
 </div>
-<div class="section level3">
-<h3 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a>
-</h3>
+<div class="section level2">
+<h2 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a>
+</h2>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -238,7 +260,7 @@ study’s target population.</p>
 <span>  outcome <span class="op">=</span> <span class="st">"3"</span>, kappa0 <span class="op">=</span> <span class="fl">0.70</span>, props <span class="op">=</span> <span class="st">"0.50, 0.30, 0.20"</span>,</span>
 <span>  raters <span class="op">=</span> <span class="st">"3"</span>, alpha <span class="op">=</span> <span class="fl">0.05</span>, n <span class="op">=</span> <span class="fl">200</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">multi</span><span class="op">$</span><span class="va">text1</span></span></code></pre></div>
+<span><span class="va">multi</span><span class="op">$</span><span class="va">resultTable</span></span></code></pre></div>
 <div class="jmv-results">
 <style>
 .jmv-results {
@@ -258,13 +280,35 @@ study’s target population.</p>
 .jmv-results img { max-width: 100%; height: auto; }
 .jmv-results a { color: #3E6DA9; }
 </style>
-<h2>Analysis Result</h2>
-<pre style="font-family: Consolas, Menlo, monospace;">A total of 200 subjects can produce an expected one-sided 95% lower limit for kappa of 0.639.</pre>
+<table data-quarto-disable-processing="true" style="border-collapse: collapse;" class="table">
+<thead>
+<tr><th colspan="7" style="padding: 4px 8px 4px 0px; position: relative; text-align: left; border-bottom: 1px solid #333333;">Lowest Expected Kappa</th></tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Outcome levels</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Raters</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Category proportions</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">κ₀</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Alpha</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">N</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Expected lower limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">3</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">3</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">0.5, 0.3, 0.2</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">0.7000</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">0.0500</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">200</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">0.6390</td>
+</tr></tbody>
+</table>
+<p></p>
 </div>
 </div>
-<div class="section level3">
-<h3 id="model-and-inference">Model and inference<a class="anchor" aria-label="anchor" href="#model-and-inference"></a>
-</h3>
+<div class="section level2">
+<h2 id="model-and-inference">Model and inference<a class="anchor" aria-label="anchor" href="#model-and-inference"></a>
+</h2>
 <p>The calculation uses the common-correlation goodness-of-fit models
 underlying <code>kappaSize</code>. The kappa is an
 intraclass/Fleiss-type agreement parameter. With two raters and equal
@@ -293,9 +337,9 @@ manual</a> for the underlying model family. A Wald or bootstrap interval
 produced by an agreement analysis can have different expected limits
 from this goodness-of-fit interval.</p>
 </div>
-<div class="section level3">
-<h3 id="reporting">Reporting<a class="anchor" aria-label="anchor" href="#reporting"></a>
-</h3>
+<div class="section level2">
+<h2 id="reporting">Reporting<a class="anchor" aria-label="anchor" href="#reporting"></a>
+</h2>
 <p>A suitable planning statement is:</p>
 <blockquote>
 <p>With 100 independent subjects, two raters, anticipated kappa 0.60,
