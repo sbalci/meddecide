@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">meddecide</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -194,27 +194,20 @@ unless <code>excludeIndeterminate = TRUE</code> is enabled.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cmp</span><span class="op">$</span><span class="va">comparisonTable</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;                                                                                                                                                                      test</span></span>
-<span><span class="co">#&gt; "test_1"                                                                                                                                                      mammography</span></span>
-<span><span class="co">#&gt; "test_1_interp"   → High sensitivity and high specificity in this sample (both &gt;=95%); Strong positive evidence; Strong negative evidence (zero cell; LR may be unstable)</span></span>
-<span><span class="co">#&gt; "test_2"                                                                                                                                                       ultrasound</span></span>
-<span><span class="co">#&gt; "test_2_interp"                         → Moderately high sensitivity and specificity in this sample (both &gt;=85%); Moderate positive evidence; Moderate negative evidence</span></span>
-<span><span class="co">#&gt; "test_3"                                                                                                                                                    clinical_exam</span></span>
-<span><span class="co">#&gt; "test_3_interp"                                                                          → Moderately high specificity (&gt;=85%) in this sample; Moderate positive evidence</span></span>
-<span><span class="co">#&gt;                    n excluded excludedRate      Sens      Spec AccurT</span></span>
-<span><span class="co">#&gt; "test_1"        2000        0            0 1.0000000 0.9526448 0.9530</span></span>
-<span><span class="co">#&gt; "test_1_interp"   NA       NA           NA        NA        NA     NA</span></span>
-<span><span class="co">#&gt; "test_2"        2000        0            0 0.8666667 0.8957179 0.8955</span></span>
-<span><span class="co">#&gt; "test_2_interp"   NA       NA           NA        NA        NA     NA</span></span>
-<span><span class="co">#&gt; "test_3"        2000        0            0 0.3333333 0.9405542 0.9360</span></span>
-<span><span class="co">#&gt; "test_3_interp"   NA       NA           NA        NA        NA     NA</span></span>
-<span><span class="co">#&gt;                        PPV       NPV       LRP       LRN</span></span>
-<span><span class="co">#&gt; "test_1"        0.13761468 1.0000000 21.117021 0.0000000</span></span>
-<span><span class="co">#&gt; "test_1_interp"         NA        NA        NA        NA</span></span>
-<span><span class="co">#&gt; "test_2"        0.05909091 0.9988764  8.310789 0.1488564</span></span>
-<span><span class="co">#&gt; "test_2_interp"         NA        NA        NA        NA</span></span>
-<span><span class="co">#&gt; "test_3"        0.04065041 0.9946723  5.607345 0.7088020</span></span>
-<span><span class="co">#&gt; "test_3_interp"         NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt;                               test    n excluded excludedRate      Sens</span></span>
+<span><span class="co">#&gt; "test_1"               mammography 2000        0            0 1.0000000</span></span>
+<span><span class="co">#&gt; "test_1_interp"   → Interpretation   NA       NA           NA        NA</span></span>
+<span><span class="co">#&gt; "test_2"                ultrasound 2000        0            0 0.8666667</span></span>
+<span><span class="co">#&gt; "test_2_interp"   → Interpretation   NA       NA           NA        NA</span></span>
+<span><span class="co">#&gt; "test_3"             clinical_exam 2000        0            0 0.3333333</span></span>
+<span><span class="co">#&gt; "test_3_interp"   → Interpretation   NA       NA           NA        NA</span></span>
+<span><span class="co">#&gt;                      Spec AccurT        PPV       NPV       LRP       LRN</span></span>
+<span><span class="co">#&gt; "test_1"        0.9526448 0.9530 0.13761468 1.0000000 21.117021 0.0000000</span></span>
+<span><span class="co">#&gt; "test_1_interp"        NA     NA         NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; "test_2"        0.8957179 0.8955 0.05909091 0.9988764  8.310789 0.1488564</span></span>
+<span><span class="co">#&gt; "test_2_interp"        NA     NA         NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; "test_3"        0.9405542 0.9360 0.04065041 0.9946723  5.607345 0.7088020</span></span>
+<span><span class="co">#&gt; "test_3_interp"        NA     NA         NA        NA        NA        NA</span></span>
 <span><span class="va">cmp</span><span class="op">$</span><span class="va">mcnemarTable</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="co">#&gt;                                                  comparison    n        method</span></span>
 <span><span class="co">#&gt; "cochran_q_global"                        Overall (3 tests) 2000   Cochran's Q</span></span>

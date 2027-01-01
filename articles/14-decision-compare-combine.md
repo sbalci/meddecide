@@ -95,27 +95,20 @@ cmp <- decisioncompare(
 )
 
 cmp$comparisonTable$asDF
-#>                                                                                                                                                                      test
-#> "test_1"                                                                                                                                                      mammography
-#> "test_1_interp"   → High sensitivity and high specificity in this sample (both >=95%); Strong positive evidence; Strong negative evidence (zero cell; LR may be unstable)
-#> "test_2"                                                                                                                                                       ultrasound
-#> "test_2_interp"                         → Moderately high sensitivity and specificity in this sample (both >=85%); Moderate positive evidence; Moderate negative evidence
-#> "test_3"                                                                                                                                                    clinical_exam
-#> "test_3_interp"                                                                          → Moderately high specificity (>=85%) in this sample; Moderate positive evidence
-#>                    n excluded excludedRate      Sens      Spec AccurT
-#> "test_1"        2000        0            0 1.0000000 0.9526448 0.9530
-#> "test_1_interp"   NA       NA           NA        NA        NA     NA
-#> "test_2"        2000        0            0 0.8666667 0.8957179 0.8955
-#> "test_2_interp"   NA       NA           NA        NA        NA     NA
-#> "test_3"        2000        0            0 0.3333333 0.9405542 0.9360
-#> "test_3_interp"   NA       NA           NA        NA        NA     NA
-#>                        PPV       NPV       LRP       LRN
-#> "test_1"        0.13761468 1.0000000 21.117021 0.0000000
-#> "test_1_interp"         NA        NA        NA        NA
-#> "test_2"        0.05909091 0.9988764  8.310789 0.1488564
-#> "test_2_interp"         NA        NA        NA        NA
-#> "test_3"        0.04065041 0.9946723  5.607345 0.7088020
-#> "test_3_interp"         NA        NA        NA        NA
+#>                               test    n excluded excludedRate      Sens
+#> "test_1"               mammography 2000        0            0 1.0000000
+#> "test_1_interp"   → Interpretation   NA       NA           NA        NA
+#> "test_2"                ultrasound 2000        0            0 0.8666667
+#> "test_2_interp"   → Interpretation   NA       NA           NA        NA
+#> "test_3"             clinical_exam 2000        0            0 0.3333333
+#> "test_3_interp"   → Interpretation   NA       NA           NA        NA
+#>                      Spec AccurT        PPV       NPV       LRP       LRN
+#> "test_1"        0.9526448 0.9530 0.13761468 1.0000000 21.117021 0.0000000
+#> "test_1_interp"        NA     NA         NA        NA        NA        NA
+#> "test_2"        0.8957179 0.8955 0.05909091 0.9988764  8.310789 0.1488564
+#> "test_2_interp"        NA     NA         NA        NA        NA        NA
+#> "test_3"        0.9405542 0.9360 0.04065041 0.9946723  5.607345 0.7088020
+#> "test_3_interp"        NA     NA         NA        NA        NA        NA
 cmp$mcnemarTable$asDF
 #>                                                  comparison    n        method
 #> "cochran_q_global"                        Overall (3 tests) 2000   Cochran's Q

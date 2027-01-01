@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/sbalci/meddecide/blob/HEAD/DESCRIPTION)
 
 Balci S (2027). *meddecide: Medical Decision and Reliability Analysis
-for 'jamovi'*. R package version 1.2.3,
+for 'jamovi'*. R package version 1.2.4,
 <https://github.com/sbalci/ClinicoPathJamoviModule/>.
 
     @Manual{,
       title = {meddecide: Medical Decision and Reliability Analysis for 'jamovi'},
       author = {Serdar Balci},
       year = {2027},
-      note = {R package version 1.2.3},
+      note = {R package version 1.2.4},
       url = {https://github.com/sbalci/ClinicoPathJamoviModule/},
     }
