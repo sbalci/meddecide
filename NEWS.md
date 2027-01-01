@@ -1,3 +1,9 @@
+# meddecide 1.2.4 (2027-01-01)
+
+- Decision Test Comparison keeps each interpretation in a footnote on its own
+  interpretation row. Shorter headings have a key below the table.
+- Refreshed the Data Library examples, including the kappa and ROC results.
+
 # meddecide 1.2.3 (2026-12-27)
 
 ## Changes that can affect saved work or scripts

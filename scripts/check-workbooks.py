@@ -6,6 +6,8 @@ Example from the module root:
     python3 scripts/check-workbooks.py --baseline /path/to/originals --jmo module.jmo
 Use --data /path/to/candidates to check staged GUI saves. Set --proto-dir to
 the directory containing jamovi_pb2.py if it isn't on Python's import path.
+The baseline comparison allows only the jamovi writer version in the archive
+manifest to change. Worksheet data, labels and metadata must match byte for byte.
 These checks inspect saved content. They do not rerun analyses or validate
 the statistical methods, plot interpretation or desktop interaction.
 """
@@ -39,7 +41,7 @@ CO = dict(test1_sens=.8, test1_spec=.9, test2_sens=.75, test2_spec=.95,
 SEQ = dict(prevalence=.1, population_size=1000, test1_cost=10, test2_cost=50,
            test1_sens=.95, test1_spec=.7, test2_sens=.8, test2_spec=.98,
            show_cost_analysis=True)
-KAPPA = dict(raters="2", outcome="2", props="0.20, 0.80", alpha=.05)
+KAPPA = dict(raters="2", outcome="2", props="0.20, 0.80", alpha=.05, showExplanations=True)
 LASSO = dict(outcome="diagnosis", outcomeLevel="PanNEC", penalty="lasso",
              explanatory=["p53_aberrant", "rb1_loss", "sstr2a_3plus", "ki67_pct"],
              nfolds=10, random_seed=123456, standardize=True, cv_plot=True,
@@ -118,12 +120,13 @@ LESSONS = {
     ],
     "kappa_study_planning.omv": [
         ("kappaSizeCI", dict(KAPPA, citype="two_sided", kappa0=.6, kappaL=.4, kappaU=.8),
-         "", "", "118 subjects"),
+         "resultTable", "", "118 subjects"),
         ("kappaSizeCI", dict(KAPPA, citype="one_sided", kappa0=.6, kappaL=.4),
-         "", "", "83 subjects"),
-        ("kappaSizePower", dict(KAPPA, kappa0=.4, kappa1=.6, power=.8),
-         "", "", "241 subjects"),
-        ("kappaSizeFixedN", dict(KAPPA, kappa0=.6, n=100), "", "", "0.419"),
+         "resultTable", "", "83 subjects"),
+        ("kappaSizePower", dict(KAPPA, kappa0=.4, kappa1=.6, power=.8, showSummary=True),
+         "resultTable", "", "241 subjects"),
+        ("kappaSizeFixedN", dict(KAPPA, kappa0=.6, n=100, showSummary=True),
+         "resultTable", "", "0.419"),
     ],
     "lassologistic_pannen.omv": [
         ("lassologistic", {**LASSO, "lambda": penalty},
@@ -140,7 +143,8 @@ LESSONS = {
     ],
     "psychopdaROC_cardiac.omv": [
         ("psychopdaROC", dict(ROC, method="maximize_metric", delongTest=True),
-         "outcomeCoding thresholdTable aucSummaryTable delongComparisonTable", "1"),
+         "outcomeCoding thresholdTable aucSummaryTable delongAUCTable "
+         "delongComparisonTable delongOverallTable", "1"),
         ("psychopdaROC", dict(ROC, method="maximize_loess_metric", delongTest=False),
          "outcomeCoding thresholdTable aucSummaryTable", "1"),
         ("enhancedROC", dict(outcome="mi_status", positiveClass="MI", predictors=["troponin"],
@@ -204,16 +208,46 @@ def check_image(book, folder, node):
                 f"empty plot: {path}")
 
 
-def check_tables(name, settings, populated):
+def check_tables(name, settings, populated, pb):
     """Catch a saved table from a different example even when its options look right."""
     def column(table, key):
-        cells = {c.name: c.cells for c in populated[table].columns}[key]
-        return [getattr(v, v.WhichOneof("cellType") or "o") for v in cells]
+        cells = {c.name: c.cells for c in populated[table].columns
+                 if c.visible not in (pb.NO, pb.DEFAULT_NO)}[key]
+        # Missing protobuf values carry enum 0, which is not an observed zero.
+        return [getattr(v, kind) if (kind := v.WhichOneof("cellType")) in ("s", "d", "i")
+                else None for v in cells]
 
     if name in ("psychopdaROC", "enhancedROC"):
         roles = dict(zip(column("outcomeCoding", "level"), column("outcomeCoding", "role")))
         require(roles.get("MI", "").startswith("Positive") and
                 roles.get("No_MI", "").startswith("Negative"), "incorrect cached ROC coding")
+        if settings.get("delongTest"):
+            require(column("delongAUCTable", "variable") == settings["dependentVars"] and
+                    column("delongAUCTable", "positive") == [55] * 3 and
+                    column("delongAUCTable", "negative") == [125] * 3,
+                    "incorrect paired DeLong cohort")
+            pairs = column("delongComparisonTable", "comparison")
+            corr = column("delongComparisonTable", "correlation")
+            require(len(pairs) == len(set(pairs)) == len(corr) == 3 and
+                    all(isinstance(r, (int, float)) and -1 <= r <= 1 for r in corr),
+                    "expected three distinct DeLong comparisons with AUC correlations")
+            require(column("delongOverallTable", "df") == [2], "incorrect overall DeLong test")
+        elif name == "psychopdaROC":
+            require(not any(key.startswith("delong") for key in populated),
+                    "DeLong results visible with comparisons disabled")
+    elif name.startswith("kappaSize"):
+        if name == "kappaSizeCI":
+            two_sided = settings["citype"] == "two_sided"
+            upper = any(c.name == "kappaU" and c.visible not in (pb.NO, pb.DEFAULT_NO)
+                        for c in populated["resultTable"].columns)
+            require(upper == two_sided, "upper target visibility disagrees with interval type")
+            expected_n = 118 if two_sided else 83
+        elif name == "kappaSizePower":
+            expected_n = 241
+        else:
+            expected_n = settings["n"]
+            require(column("resultTable", "lower") == [.419], "wrong fixed-N lower limit")
+        require(column("resultTable", "n") == [expected_n], "wrong kappa study size")
     elif name == "decisioncurve":
         start = 5 if settings["thresholdRange"] == "clinical" else 10
         require(column("resultsTable", "threshold") == [n / 100 for n in range(start, 31, 5)],
@@ -238,7 +272,7 @@ def check_tables(name, settings, populated):
                 model["Lambda selection"].startswith(choice), "wrong cached event or penalty")
 
 
-def check_lesson(book, folder, response, opts, nodes, expected, columns, labels):
+def check_lesson(book, folder, response, opts, nodes, expected, columns, labels, pb):
     name, settings, tables, images, *summary = expected
     require(response.name == name and response.ns == "meddecide", f"expected meddecide::{name}")
     for key, value in settings.items():
@@ -267,7 +301,7 @@ def check_lesson(book, folder, response, opts, nodes, expected, columns, labels)
     missing = set(tables.split()) - populated.keys()
     require(not missing, f"missing or empty tables: {sorted(missing)}")
     if settings:
-        check_tables(name, settings, populated)
+        check_tables(name, settings, populated, pb)
     # An analysis may retain its old explanation even after a module update.
     cached = response.results.SerializeToString()
     if name == "kappaSizeCI":
@@ -285,6 +319,9 @@ def check_lesson(book, folder, response, opts, nodes, expected, columns, labels)
     if name == "psychopdaROC" and settings.get("delongTest"):
         require(b"Complete observations for paired comparisons" in cached,
                 "missing paired comparison denominator")
+    if name == "psychopdaROC":
+        require(not any(e.name == "instructions" and e.html.content for e in nodes),
+                "pending Run selected analyses")
     if name == "nogoldstandard" and settings["method"] == "all_positive":
         require(b"NPV is undefined" in cached and b"95% intervals are Wilson" in cached
                 and b"on every dataset" not in cached, "stale all-positive interpretation")
@@ -301,8 +338,14 @@ def check_lesson(book, folder, response, opts, nodes, expected, columns, labels)
 
 
 def data_hashes(book):
-    names = {"meta", "metadata.json", "xdata.json", "data.bin", "strings.bin"}
-    return {key: hashlib.sha256(book.read(key)).digest() for key in names & set(book.namelist())}
+    names = {"metadata.json", "xdata.json", "data.bin", "strings.bin"}
+    hashes = {key: hashlib.sha256(book.read(key)).digest() for key in names & set(book.namelist())}
+    # A GUI resave between jamovi versions changes only this line of the manifest.
+    manifest, n = re.subn(rb"(?m)^Created-By: jamovi [0-9]+(?:\.[0-9]+){3}$",
+                          b"Created-By: jamovi", book.read("meta"))
+    require(n == 1, "missing or duplicate jamovi writer version in manifest")
+    hashes["meta"] = hashlib.sha256(manifest).digest()
+    return hashes
 
 
 def check_book(pb, path, baseline):
@@ -359,6 +402,7 @@ def check_book(pb, path, baseline):
             headings.add(heading)
             if r.name == "empty":
                 continue
+            require(r.final, f"{member} was saved before analysis completion")
             analyses.append((member, r, opts))
         require(intro, "missing introductory teaching note")
         require("rules out zero agreement" not in page, "outdated kappa interpretation")
@@ -373,7 +417,7 @@ def check_book(pb, path, baseline):
                 nodes = list(results(pb, r.results))
                 expected = lessons[index]
                 plots += check_lesson(book, member.split("/")[0], r, opts, nodes,
-                                      expected, columns, labels)
+                                      expected, columns, labels, pb)
             except (ValueError, KeyError) as exc:
                 raise ValueError(f"{member}: {exc}") from exc
         return [r.name for _, r, _ in analyses], plots
@@ -438,7 +482,7 @@ def main():
     require(len(analyses) >= 25 and set(analyses) == names,
             f"analysis coverage differs from the manifest: {sorted(set(analyses) ^ names)}")
     if args.baseline:
-        print("PASS original data and metadata SHA-256 hashes")
+        print("PASS worksheet SHA-256 hashes and manifest excluding jamovi writer version")
     if args.jmo:
         check_bundle(args.jmo, args.data, names)
         print("PASS bundled workbook bytes and manifest coverage")
