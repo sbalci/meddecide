@@ -21498,6 +21498,7 @@ msgid ""
 msgstr ""
 
 #: R/agreement.b.R
+#: R/decisioncompare.b.R
 #: R/enhancedROC.b.R
 #: agreement/results/krippTableGroup/krippTable.columns.title
 #: agreement/results/lightKappaTableGroup/finnTable.columns.title
@@ -23326,6 +23327,7 @@ msgstr ""
 #: R/decisioncompare.b.R
 #: decisioncombine/options/filterStatistic/lrNeg.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
 msgid "LR-"
 msgstr ""
@@ -23391,6 +23393,7 @@ msgstr ""
 #: R/decisioncompare.b.R
 #: decisioncombine/options/filterStatistic/lrPos.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
 msgid "LR+"
 msgstr ""
@@ -25337,7 +25340,6 @@ msgstr ""
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 msgid "Negative Likelihood Ratio"
 msgstr ""
 
@@ -25404,7 +25406,6 @@ msgstr ""
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 #: nogoldstandard/results/test_metrics.columns.superTitle
 msgid "Negative Predictive Value"
 msgstr ""
@@ -27311,6 +27312,7 @@ msgstr ""
 #: decisioncalculator/results/screeningWorkload.columns.title
 #: decisioncombine/options/filterStatistic/npv.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: decisioncompare/results/stratifiedTable.columns.title
 #: decisioncurve/results/decisionConsequencesTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
@@ -30281,7 +30283,6 @@ msgstr ""
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 msgid "Positive Likelihood Ratio"
 msgstr ""
 
@@ -30364,7 +30365,6 @@ msgstr ""
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 #: nogoldstandard/results/test_metrics.columns.superTitle
 msgid "Positive Predictive Value"
 msgstr ""
@@ -30649,6 +30649,7 @@ msgstr ""
 #: decisioncalculator/results/screeningWorkload.columns.title
 #: decisioncombine/options/filterStatistic/ppv.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: decisioncompare/results/stratifiedTable.columns.title
 #: decisioncurve/results/decisionConsequencesTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
@@ -30680,6 +30681,12 @@ msgstr ""
 
 #: R/decisioncalculator.b.R
 msgid "PPV and NPV are post-test probabilities and depend on prevalence."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"PPV and NPV are the positive and negative predictive values. LR+ and LR- are "
+"the positive and negative likelihood ratios."
 msgstr ""
 
 #: R/psychopdaROC.b.R
@@ -30731,6 +30738,13 @@ msgid ""
 "first-test positives or negatives, whose disease probability can differ from "
 "the entered prevalence; the Combined Strategy row is the result of the whole "
 "strategy."
+msgstr ""
+
+#: R/decisioncompare.b.R
+msgid ""
+"PPV and NPV in every subgroup use the single supplied population prevalence "
+"({prior}), which may not match each subgroup's own prevalence. Overall "
+"accuracy and OPA are computed at each subgroup's observed sample prevalence."
 msgstr ""
 
 #: R/psychopdaROC.b.R

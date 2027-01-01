@@ -25618,6 +25618,7 @@ msgstr ""
 "karşılaştırma için yorumlayın."
 
 #: R/agreement.b.R
+#: R/decisioncompare.b.R
 #: R/enhancedROC.b.R
 #: agreement/results/krippTableGroup/krippTable.columns.title
 #: agreement/results/lightKappaTableGroup/finnTable.columns.title
@@ -27848,6 +27849,7 @@ msgstr "Sabit Örneklem Büyüklüğü için En Düşük Beklenen Kappa"
 #: R/decisioncompare.b.R
 #: decisioncombine/options/filterStatistic/lrNeg.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
 msgid "LR-"
 msgstr "LR-"
@@ -27915,6 +27917,7 @@ msgstr "LR- Kalitesi"
 #: R/decisioncompare.b.R
 #: decisioncombine/options/filterStatistic/lrPos.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
 msgid "LR+"
 msgstr "LR+"
@@ -30068,7 +30071,6 @@ msgstr "Negatif düzey"
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 msgid "Negative Likelihood Ratio"
 msgstr "Negatif Olabilirlik Oranı"
 
@@ -30145,7 +30147,6 @@ msgstr "Negatif uyum yüzdesi (NPA)"
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 #: nogoldstandard/results/test_metrics.columns.superTitle
 msgid "Negative Predictive Value"
 msgstr "Negatif Öngörü Değeri"
@@ -32508,6 +32509,7 @@ msgstr "Seçilene kadar hiçbir şey hesaplanmaz."
 #: decisioncalculator/results/screeningWorkload.columns.title
 #: decisioncombine/options/filterStatistic/npv.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: decisioncompare/results/stratifiedTable.columns.title
 #: decisioncurve/results/decisionConsequencesTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
@@ -36069,7 +36071,6 @@ msgstr "Pozitif Düzeyler Ters Çevrilmiş Olabilir"
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 msgid "Positive Likelihood Ratio"
 msgstr "Pozitif Olabilirlik Oranı"
 
@@ -36159,7 +36160,6 @@ msgstr "Pozitif uyum yüzdesi (PPA)"
 
 #: decision/results/ratioTable.columns.title
 #: decisioncalculator/results/ratioTable.columns.title
-#: decisioncompare/results/comparisonTable.columns.title
 #: nogoldstandard/results/test_metrics.columns.superTitle
 msgid "Positive Predictive Value"
 msgstr "Pozitif Öngörü Değeri"
@@ -36487,6 +36487,7 @@ msgstr ""
 #: decisioncalculator/results/screeningWorkload.columns.title
 #: decisioncombine/options/filterStatistic/ppv.title
 #: decisioncombine/results/combinationTable.columns.title
+#: decisioncompare/results/comparisonTable.columns.title
 #: decisioncompare/results/stratifiedTable.columns.title
 #: decisioncurve/results/decisionConsequencesTable.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
@@ -36521,6 +36522,12 @@ msgstr ""
 #: R/decisioncalculator.b.R
 msgid "PPV and NPV are post-test probabilities and depend on prevalence."
 msgstr "PÖD ve NÖD test sonrası olasılıklardır ve prevalansa bağlıdır."
+
+#: R/decisioncompare.b.R
+msgid ""
+"PPV and NPV are the positive and negative predictive values. LR+ and LR- are "
+"the positive and negative likelihood ratios."
+msgstr ""
 
 #: R/psychopdaROC.b.R
 msgid ""
@@ -36599,6 +36606,13 @@ msgstr ""
 "testte pozitif ya da negatif çıkanlara uygulanır ve bu kişilerin hastalık "
 "olasılığı girilen prevalanstan farklı olabilir; Birleşik Strateji satırı tüm "
 "stratejinin sonucudur."
+
+#: R/decisioncompare.b.R
+msgid ""
+"PPV and NPV in every subgroup use the single supplied population prevalence "
+"({prior}), which may not match each subgroup's own prevalence. Overall "
+"accuracy and OPA are computed at each subgroup's observed sample prevalence."
+msgstr ""
 
 #: R/psychopdaROC.b.R
 msgid ""

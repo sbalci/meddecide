@@ -16910,6 +16910,9 @@
             "PPV and NPV are post-test probabilities and depend on prevalence.": [
                 ""
             ],
+            "PPV and NPV are the positive and negative predictive values. LR+ and LR- are the positive and negative likelihood ratios.": [
+                ""
+            ],
             "PPV and NPV below are adjusted to the user-specified target prevalence (%s%%), not the prevalence observed in this sample. Transport to that population assumes comparable case mix and conditional score distributions.": [
                 ""
             ],
@@ -16926,6 +16929,9 @@
                 ""
             ],
             "PPV and NPV in each test's row are for that test used on its own at the entered prevalence. In a serial strategy the second test is given only to first-test positives or negatives, whose disease probability can differ from the entered prevalence; the Combined Strategy row is the result of the whole strategy.": [
+                ""
+            ],
+            "PPV and NPV in every subgroup use the single supplied population prevalence ({prior}), which may not match each subgroup's own prevalence. Overall accuracy and OPA are computed at each subgroup's observed sample prevalence.": [
                 ""
             ],
             "PPV and NPV use each marker's complete-case sample prevalence. They require recalculation for another prevalence; transport also requires comparable case mix and conditional score distributions.": [
