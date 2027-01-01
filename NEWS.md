@@ -47,6 +47,9 @@
   Class imbalance detection act only while it is on.
 - Notes, warnings and the message that results come from a previous run are
   native jamovi notices, each said once. The coloured boxes are gone.
+- An option that does the same thing has the same name in every analysis, for
+  example "Fagan nomogram", "Explanatory footnotes" and "Disease prevalence
+  (between 0 and 1)". Names of arguments in R are unchanged.
 - Every table has a title. Output says "cutoff" throughout, no longer also
   "cutpoint", "cut-off" and "cut-point". The two confidence levels in
   Agreement state that they are proportions, for example 0.95.

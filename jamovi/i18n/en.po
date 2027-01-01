@@ -6439,8 +6439,8 @@ msgid ""
 "invalid results (an unsatisfactory smear, an invalid PCR) are outside this "
 "calculation.</p>\n"
 "\n"
-"<p><strong>Tip:</strong> Enable \"Detailed footnotes\" for explanations of "
-"each metric. Enable \"Fagan nomogram\" for a visual of the probability "
+"<p><strong>Tip:</strong> Enable \"Explanatory footnotes\" for explanations "
+"of each metric. Enable \"Fagan nomogram\" for a visual of the probability "
 "update — note that the nomogram plots the <em>parallel rule</em> (positive "
 "if either test is positive, negative only if both are negative), so its "
 "positive arm corresponds to the \"Either Test Positive\" row of the results "
@@ -10176,11 +10176,8 @@ msgstr ""
 msgid "Analyzing %d cases"
 msgstr ""
 
-#: kappaSizeFixedN/ui[1]/kappa0.label
-msgid "Anticipated kappa"
-msgstr ""
-
 #: kappaSizeCI/ui[2][0]/kappa0.label
+#: kappaSizeFixedN/ui[1]/kappa0.label
 msgid "Anticipated kappa (κ₀)"
 msgstr ""
 
@@ -11414,15 +11411,6 @@ msgstr ""
 
 #: R/agreement.b.R
 msgid "Binary marginal homogeneity"
-msgstr ""
-
-#: R/lassologistic.b.R
-#: lassologistic/ui[0][0].label
-msgid "Binary Outcome"
-msgstr ""
-
-#: lassologistic/options/outcome.title
-msgid "Binary outcome"
 msgstr ""
 
 #: R/enhancedROC.b.R
@@ -16159,10 +16147,6 @@ msgstr ""
 msgid "Detailed examination of false positives and false negatives"
 msgstr ""
 
-#: cotest/ui[5][0]/fnote.label
-msgid "Detailed footnotes"
-msgstr ""
-
 #: psychopdaROC/results/clinicalInterpretationTable.columns.title
 msgid "Detailed Interpretation"
 msgstr ""
@@ -16649,18 +16633,21 @@ msgid "Disease Prevalence"
 msgstr ""
 
 #: R/cotest.b.R
-#: cotest/options/prevalence.title
-#: enhancedROC/options/prevalence.title
-#: sequentialtests/options/prevalence.title
 msgid "Disease prevalence"
 msgstr ""
 
+#: cotest/options/prevalence.title
 #: cotest/ui[4]/prevalence.label
-msgid "Disease prevalence (0.001–0.999)"
-msgstr ""
-
+#: decision/options/pprob.title
 #: decision/ui[3]/pprob.label
-msgid "Disease prevalence in target population (between 0 and 1)"
+#: decisioncalculator/options/pprob.title
+#: decisioncalculator/ui[3][0][0]/pprob.label
+#: decisioncompare/options/pprob.title
+#: decisioncompare/ui[4]/pprob.label
+#: enhancedROC/options/prevalence.title
+#: sequentialtests/options/prevalence.title
+#: sequentialtests/ui[4][0]/prevalence.label
+msgid "Disease prevalence (between 0 and 1)"
 msgstr ""
 
 #: enhancedROC/options/prevalence.description
@@ -18294,9 +18281,12 @@ msgstr ""
 msgid "Explanatory Footnotes"
 msgstr ""
 
+#: cotest/options/fnote.title
+#: cotest/ui[5][0]/fnote.label
 #: decision/options/fnote.title
 #: decision/ui[2][0]/fnote.label
 #: decisioncalculator/options/fnote.title
+#: decisioncompare/options/fnote.title
 msgid "Explanatory footnotes"
 msgstr ""
 
@@ -18565,7 +18555,9 @@ msgstr ""
 
 #: cotest/options/fagan.title
 #: cotest/ui[5][0]/fagan.label
+#: decision/options/fagan.title
 #: decision/ui[4]/fagan.label
+#: decisioncalculator/options/fagan.title
 msgid "Fagan nomogram"
 msgstr ""
 
@@ -18576,11 +18568,6 @@ msgstr ""
 #: R/decision.b.R
 #: R/decisioncalculator.b.R
 msgid "Fagan nomogram not drawn"
-msgstr ""
-
-#: decision/options/fagan.title
-#: decisioncalculator/options/fagan.title
-msgid "Fagan nomogram plot"
 msgstr ""
 
 #: R/decision.b.R
@@ -19251,11 +19238,6 @@ msgstr ""
 msgid "Follow-up checks on this analysis"
 msgstr ""
 
-#: cotest/options/fnote.title
-#: decisioncompare/options/fnote.title
-msgid "Footnotes"
-msgstr ""
-
 #: R/agreement.b.R
 msgid ""
 "For {raters} raters, the theoretical lower bound for ICC is -1 / (k - 1) = "
@@ -19860,15 +19842,6 @@ msgstr ""
 
 #: R/decisioncombine.b.R
 msgid "gold standard"
-msgstr ""
-
-#: R/decisioncombine.b.R
-#: decisioncombine/ui[0][0].label
-msgid "Gold Standard (Reference Test)"
-msgstr ""
-
-#: decisioncombine/options/gold.title
-msgid "Gold standard (reference test)"
 msgstr ""
 
 #: decisioncombine/results/goldFreqTable.title
@@ -28679,8 +28652,11 @@ msgid "Outcome Type"
 msgstr ""
 
 #: R/decisioncurve.b.R
+#: R/lassologistic.b.R
 #: decisioncurve/ui[0][0].label
 #: enhancedROC/ui[0][0].label
+#: lassologistic/options/outcome.title
+#: lassologistic/ui[0][0].label
 msgid "Outcome Variable"
 msgstr ""
 
@@ -29421,16 +29397,12 @@ msgstr ""
 msgid "Patient clustering is inactive"
 msgstr ""
 
+#: enhancedROC/options/patientID.title
+#: enhancedROC/ui[0][2].label
+#: lassologistic/options/patientID.title
+#: lassologistic/ui[0][2].label
 #: psychopdaROC/ui[0][3].label
 msgid "Patient ID"
-msgstr ""
-
-#: lassologistic/options/patientID.title
-msgid "Patient ID (optional duplicate check)"
-msgstr ""
-
-#: lassologistic/ui[0][2].label
-msgid "Patient ID (Optional Duplicate Check)"
 msgstr ""
 
 #: psychopdaROC/options/patientID.title
@@ -29447,14 +29419,6 @@ msgstr ""
 msgid ""
 "Patient ID must be different from the markers, outcome and subgroup "
 "variables."
-msgstr ""
-
-#: enhancedROC/ui[0][2].label
-msgid "Patient Identifier"
-msgstr ""
-
-#: enhancedROC/options/patientID.title
-msgid "Patient identifier"
 msgstr ""
 
 #: enhancedROC/options/patientID.description
@@ -30153,12 +30117,6 @@ msgstr ""
 
 #: R/kappaSizeCI.b.R
 msgid "Population Characteristics:"
-msgstr ""
-
-#: decision/options/pprob.title
-#: decisioncompare/options/pprob.title
-#: decisioncompare/ui[4]/pprob.label
-msgid "Population disease prevalence"
 msgstr ""
 
 #: sequentialtests/results/population_flow_table.title
@@ -31310,16 +31268,11 @@ msgstr ""
 #: enhancedROC/results/results/imbalanceMetrics.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
 #: enhancedROC/results/results/screeningWorkload.columns.title
-#: sequentialtests/ui[4][0]/prevalence.label
 msgid "Prevalence"
 msgstr ""
 
 #: R/decisioncompare.b.R
 msgid "prevalence"
-msgstr ""
-
-#: decisioncalculator/ui[3][0][0]/pprob.label
-msgid "Prevalence (proportion between 0 and 1)"
 msgstr ""
 
 #: R/agreement.b.R
@@ -31464,10 +31417,6 @@ msgstr ""
 msgid ""
 "Prior probability (disease prevalence in the community). Requires a value "
 "strictly between 0 and 1, default 0.300."
-msgstr ""
-
-#: decisioncalculator/options/pprob.title
-msgid "Prior probability (prevalence)"
 msgstr ""
 
 #: R/decisioncompare.b.R
@@ -32719,7 +32668,10 @@ msgstr ""
 msgid "Reference standard"
 msgstr ""
 
+#: R/decisioncombine.b.R
 #: decision/ui[0][0].label
+#: decisioncombine/options/gold.title
+#: decisioncombine/ui[0][0].label
 msgid "Reference Standard (Gold Standard)"
 msgstr ""
 
@@ -36843,6 +36795,8 @@ msgstr ""
 #: R/cotest.b.R
 #: R/decisioncombine.b.R
 #: R/sequentialtests.b.R
+#: decisioncombine/options/test1.title
+#: decisioncombine/ui[0][1].label
 #: decisioncompare/ui[0][1].label
 #: nogoldstandard/options/test1.title
 #: nogoldstandard/ui[0][0].label
@@ -36857,12 +36811,6 @@ msgstr ""
 msgid "Test 1 - Recoded Data"
 msgstr ""
 
-#: R/decisioncombine.b.R
-#: decisioncombine/ui[0][1].label
-msgid "Test 1 (Required)"
-msgstr ""
-
-#: decisioncombine/options/test1.title
 #: decisioncompare/options/test1.title
 msgid "Test 1 (required)"
 msgstr ""
@@ -37060,7 +37008,6 @@ msgid "Test 2: {name}"
 msgstr ""
 
 #: R/decisioncombine.b.R
-#: decisioncompare/ui[0][3].label
 #: nogoldstandard/options/test3.title
 #: nogoldstandard/ui[0][2].label
 msgid "Test 3"
@@ -37076,11 +37023,12 @@ msgstr ""
 
 #: R/decisioncombine.b.R
 #: decisioncombine/ui[0][3].label
+#: decisioncompare/options/test3.title
+#: decisioncompare/ui[0][3].label
 msgid "Test 3 (Optional)"
 msgstr ""
 
 #: decisioncombine/options/test3.title
-#: decisioncompare/options/test3.title
 msgid "Test 3 (optional)"
 msgstr ""
 

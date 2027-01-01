@@ -7403,168 +7403,14 @@ msgid ""
 "invalid results (an unsatisfactory smear, an invalid PCR) are outside this "
 "calculation.</p>\n"
 "\n"
-"<p><strong>Tip:</strong> Enable \"Detailed footnotes\" for explanations of "
-"each metric. Enable \"Fagan nomogram\" for a visual of the probability "
+"<p><strong>Tip:</strong> Enable \"Explanatory footnotes\" for explanations "
+"of each metric. Enable \"Fagan nomogram\" for a visual of the probability "
 "update — note that the nomogram plots the <em>parallel rule</em> (positive "
 "if either test is positive, negative only if both are negative), so its "
 "positive arm corresponds to the \"Either Test Positive\" row of the results "
 "table, not to \"Both Tests Positive\".</p>\n"
 "</div>"
-msgstr ""
-"<div style=\"max-width: 900px; font-family: sans-serif;\">\n"
-"<h3>Birlikte Test Analizine Hoş Geldiniz</h3>\n"
-"<p><strong>Amaç:</strong> Bu analiz, <strong>paralel</strong> uygulanan iki "
-"testin birleşik tanısal performansını, aralarındaki olası bağımlılığı hesaba "
-"katarak değerlendirir.</p>\n"
-"\n"
-"<p><strong>Burada \"paralel\" ne anlama gelir:</strong> her iki test de aynı "
-"deneğe aynı anda, sonuçlardan herhangi biri bilinmeden uygulanır ve iki "
-"sonuç daha sonra tek bir yargıda birleştirilir. Hiçbir test diğerinin "
-"yapılmasını koşullandırmaz: Test 1 pozitif çıksa da çıkmasa da Test 2 "
-"yapılır. Paralel birlikte testi <em>sıralı</em> (seri) testten ayıran budur; "
-"sıralı testte ikinci test yalnızca belirli bir ilk sonuçtan sonra istenir ve "
-"ikinci testin performans özellikleri herkese değil, seçilmiş alt gruba "
-"uygulanır. Testleriniz birbiri ardına yapılıyor ve ikincisi birincinin "
-"sonucuna bağlıysa bu yanlış analizdir — bunun yerine <em>Sıralı Test "
-"Analizi</em>'ni kullanın.</p>\n"
-"\n"
-"<p><strong>Paralel test için bu analiz ile Sıralı Test Analizi arasında "
-"seçim.</strong> Sıralı Test Analizi'nin de paralel bir stratejisi vardır ve "
-"<em>koşullu olarak bağımsız</em> testler için ikisi aynı sonucu verir. O "
-"analiz birleşik değerlerini bu bağımsızlık varsayımı altında hesaplar ve "
-"bağımlılığın önemli olacağı durumlarda metin içinde uyarır. Bağımlılığı "
-"gerçekten modelleyen analiz budur: iki test bir örneği, bir yöntemi, bir "
-"gözlemciyi ya da bir biyolojik yolağı paylaşıyorsa bu analizi kullanın ve "
-"bir bağımlılık parametresi girin.</p>\n"
-"\n"
-"<p>Her iki test de her zaman yapıldığı için her denek dört sonuç "
-"kombinasyonundan tam olarak birine düşer — her ikisi pozitif, yalnızca Test "
-"1, yalnızca Test 2, her ikisi negatif — ve aşağıdaki tablo her biri için "
-"hastalığın test sonrası olasılığını, ayrıca paralel karar kuralının "
-"kullandığı birleşik <em>herhangi biri pozitif</em> kolunu verir.</p>\n"
-"\n"
-"<h4>Hızlı Başlangıç Kılavuzu</h4>\n"
-"<ol>\n"
-"<li><strong>Bir işlenmiş örnek seçin</strong> (isteğe bağlı): HPV+Pap, "
-"PSA+rektal muayene, Troponin+EKG ve diğerleri, hesaplamayı baştan sona "
-"görebilmeniz için tüm parametreleri sizin yerinize doldurur. <strong>Bunlar "
-"klinik girdiler değil, örneklemelerdir</strong> — aşağıdaki uyarıya "
-"bakın.</li>\n"
-"<li><strong>Kendi test parametrelerinizi girin</strong>: <em>Özel "
-"değerler</em> seçiliyken her test için duyarlılık ve özgüllüğü girin. Bir "
-"işlenmiş örnek seçiliyken bu kutular kilitlidir, çünkü değerleri örnek "
-"sağlar.</li>\n"
-"<li><strong>Hastalık prevalansını ayarlayın</strong>: gerçekten test "
-"ettiğiniz popülasyondaki hastalığın test öncesi olasılığı — testin "
-"doğrulandığı makalede belirtilen rakam değil.</li>\n"
-"<li><strong>Test bağımsızlığını yapılandırın</strong>: iki testin koşullu "
-"olarak bağımsız mı yoksa bağımlı mı olduğunu belirtin (aşağıdaki \"Test "
-"Bağımlılığını Anlama\" bölümüne bakın). Bu seçim sonucu önemli ölçüde "
-"değiştirebilir, bu nedenle her iki ayarı karşılaştırın.</li>\n"
-"<li><strong>Sonuçları İnceleyin</strong>: Analiz, klinik birlikte test "
-"algoritmalarında kullanılan kritik <em>Herhangi Bir Test Pozitif (Paralel "
-"Kural)</em> dahil, tüm test kombinasyonu sonuçları için test sonrası "
-"olasılıkları verir.</li>\n"
-"</ol>\n"
-"\n"
-"<h4>Temel Klinik Senaryolar</h4>\n"
-"<ul>\n"
-"<li><strong>Herhangi Bir Test Pozitif (Paralel Kural)</strong>: En az bir "
-"test pozitiftir. Bu birleştirme kuralı, özgüllük pahasına, testlerin tek "
-"başına kullanımına göre duyarlılığı artırır; bu nedenle dışlama bilgisini "
-"tamamlayıcı kol taşır. <em>Herhangi Bir Test Pozitif</em> satırı, <em>en az "
-"bir</em> pozitif sonuç olduğunda hastalık olasılığıdır; dolayısıyla tek "
-"pozitif ve çift pozitif olguları bir araya getirir. Yalnızca bir test "
-"pozitif olduğunda bunun yerine o testin tek pozitif satırını okuyun "
-"(<em>Yalnızca Test 1 Pozitif</em> / <em>Yalnızca Test 2 Pozitif</em> olarak "
-"ya da testlere verdiğiniz adlarla etiketlenir). Bir sonucun olasılığı ne "
-"kadar değiştirdiğini olabilirlik oranı belirler: her testin tek başına "
-"pozitif ve negatif olabilirlik oranları <em>Test Parametreleri</em> "
-"tablosunda listelenir; bir senaryonun birleşik etkisi ise ayrı bir birleşik "
-"olabilirlik oranı olarak değil, <em>Birlikte Test Sonuçları</em> tablosunda "
-"<em>Test Sonrası Olasılık</em> ve <em>Test Sonrası Odds</em> olarak "
-"bildirilir.</li>\n"
-"<li><strong>Her İki Test Pozitif</strong>: Her iki test de pozitiftir. "
-"Ortaya çıkan test sonrası olasılık; test öncesi prevalansa, her iki testin "
-"pozitif olabilirlik oranlarına (<em>Test Parametreleri</em> tablosunda "
-"listelenir) ve belirttiğiniz koşullu bağımlılığa bağlıdır. Ortaya çıkan "
-"değeri <em>Her İki Test Pozitif</em> satırının <em>Test Sonrası "
-"Olasılık</em> sütununda okuyun.</li>\n"
-"<li><strong>Her İki Test Negatif</strong>: Hiçbir test pozitif değildir. "
-"Paralel kuralın üzerinde karar vermek için tasarlandığı kol budur. <em>Her "
-"İki Test Negatif</em> satırı ortaya çıkan <em>Test Sonrası Olasılığı</em> "
-"verir; <em>Yaygınlığa Göreceli</em> değeri bu olasılığın girdiğiniz "
-"prevalansa bölümüdür, dolayısıyla 0.20 değeri iki negatif sonucun hastalık "
-"olasılığını başlangıçtaki değerin beşte birine indirdiği anlamına gelir. Bu "
-"kaymanın arkasındaki birleşik negatif olabilirlik oranı ayrı bir sayı olarak "
-"yazdırılmaz.</li>\n"
-"<li><strong>Tek Pozitif</strong>: İki testten yalnızca biri pozitiftir. Bu "
-"sonucu bir testin pozitif olabilirlik oranı ile diğerinin negatif "
-"olabilirlik oranı birlikte belirler; her ikisi de <em>Test "
-"Parametreleri</em> tablosunda listelenir. Ortaya çıkan olasılık <em>Birlikte "
-"Test Sonuçları</em> tablosunun ilgili tek pozitif satırındadır ve negatif "
-"test olasılığı geri çektiği için <em>Her İki Test Pozitif</em> satırının "
-"oldukça altında kalabilir.</li>\n"
-"</ul>\n"
-"\n"
-"<h4>Dahil edilen işlenmiş örnekler</h4>\n"
-"<ul>\n"
-"<li><strong>HPV + Pap sitoloji</strong>: duyarlı test artı özgül test, aynı "
-"örnek (bağımlı)</li>\n"
-"<li><strong>PSA + parmakla rektal muayene</strong>: tek bağımsız örnek "
-"(biyokimyasal artı fizik muayene)</li>\n"
-"<li><strong>Troponin + EKG</strong>: her ikisi de hasarın yaygınlığından "
-"etkilenir (bağımlı)</li>\n"
-"<li><strong>Mamografi + ultrasonografi</strong>: aynı dokunun iki görüntüsü, "
-"bağımlılık her iki grupta da görece yüksek ayarlanmış (bağımlı)</li>\n"
-"<li><strong>Hızlı antijen + PCR</strong>: iki test, tek sürüntü, her ikisi "
-"de viral yükü izler (bağımlı)</li>\n"
-"<li><strong>Akciğer grafisi + balgam mikroskopisi</strong>: görüntüleme artı "
-"mikrobiyoloji (bağımlı)</li>\n"
-"</ul>\n"
-"\n"
-"<div style=\"background-color: rgba(138, 155, 172, 0.06); border-left: 3px "
-"solid rgba(138, 155, 172, 0.85); border-radius: 3px; padding: 10px 14px; "
-"margin: 12px 0; color: inherit;\">\n"
-"<p style=\"margin: 0;\"><strong>İşlenmiş örnekler yalnızca gösterim "
-"amaçlıdır.</strong> İçlerindeki her duyarlılık, özgüllük, prevalans ve "
-"bağımlılık değeri, hesaplamanın nasıl işlediğini — duyarlı bir testin özgül "
-"bir testle nasıl eşleştiğini, bağımlılığın sonucu nasıl geri çektiğini — "
-"göstermek için seçilmiş yuvarlak, temsili bir sayıdır. Bunlar literatürden "
-"birleştirilmiş tahminler <strong>değildir</strong>, herhangi bir kılavuzdan "
-"<strong>alınmamıştır</strong> ve klinik doğruluk açısından <strong>kontrol "
-"edilmemiştir</strong>. Bunları alıntılamayın ve bunlarla hesaplanan bir "
-"sonuca dayanarak herhangi bir klinik karar vermeyin. Gerçek çalışmalar için "
-"<em>Özel değerler</em>'i seçin ve sizinkine benzer bir popülasyondaki bir "
-"doğrulama çalışmasından alınan duyarlılık ve özgüllüğü, kendi yerel "
-"prevalansınızla birlikte girin.</p>\n"
-"</div>\n"
-"\n"
-"<p><strong>Belirsizlik yayılımı yapılmaz:</strong> duyarlılık, özgüllük ve "
-"prevalans kesin değerler olarak ele alınır. Burada bildirilen her olasılık "
-"bu sayıların doğru olmasına koşulludur ve güven aralığı içermez — "
-"yayımlanmış test performansı ve yerel prevalans önemli ölçüde değişkenlik "
-"gösterir.</p>\n"
-"\n"
-"<p><strong>Girdilerin nereden geldiği önemlidir:</strong> olgu-kontrol "
-"tasarımında (belirgin olgulara karşı sağlıklı kontroller), sonuçların "
-"yalnızca bir kısmının referans standartla karşılaştırıldığı bir çalışmada ya "
-"da farklı bir hastalık spektrumuna sahip bir popülasyonda ölçülen duyarlılık "
-"ve özgüllük çoğu zaman iyimserdir (spektrum ve doğrulama yanlılığı). Mümkün "
-"olduğunda her iki testin duyarlılık ve özgüllüğünü ve tüm bağımlılık "
-"değerlerini aynı popülasyondan ve aynı referans standarttan alın: iki ayrı "
-"çalışmadan gelen değerler birlikte test edilen çifti tanımlamaz. Belirsiz "
-"veya geçersiz sonuçlar (yetersiz bir yayma, geçersiz bir PCR) bu "
-"hesaplamanın dışındadır.</p>\n"
-"\n"
-"<p><strong>İpucu:</strong> Her ölçütün açıklamaları için \"Ayrıntılı "
-"dipnotlar\" seçeneğini etkinleştirin. Olasılık güncellemesinin görsel bir "
-"gösterimi için \"Fagan nomogramı\" seçeneğini etkinleştirin — nomogramın "
-"<em>paralel kuralı</em> (testlerden herhangi biri pozitifse pozitif, "
-"yalnızca her ikisi negatifse negatif) çizdiğini unutmayın; dolayısıyla "
-"pozitif kolu sonuç tablosunun \"Her İki Test Pozitif\" satırına değil, "
-"\"Herhangi Bir Test Pozitif\" satırına karşılık gelir.</p>\n"
-"</div>"
+msgstr "<div style=\"max-width: 900px; font-family: sans-serif;\">\n<h3>Birlikte Test Analizine Hoş Geldiniz</h3>\n<p><strong>Amaç:</strong> Bu analiz, <strong>paralel</strong> uygulanan iki testin birleşik tanısal performansını, aralarındaki olası bağımlılığı hesaba katarak değerlendirir.</p>\n\n<p><strong>Burada \"paralel\" ne anlama gelir:</strong> her iki test de aynı deneğe aynı anda, sonuçlardan herhangi biri bilinmeden uygulanır ve iki sonuç daha sonra tek bir yargıda birleştirilir. Hiçbir test diğerinin yapılmasını koşullandırmaz: Test 1 pozitif çıksa da çıkmasa da Test 2 yapılır. Paralel birlikte testi <em>sıralı</em> (seri) testten ayıran budur; sıralı testte ikinci test yalnızca belirli bir ilk sonuçtan sonra istenir ve ikinci testin performans özellikleri herkese değil, seçilmiş alt gruba uygulanır. Testleriniz birbiri ardına yapılıyor ve ikincisi birincinin sonucuna bağlıysa bu yanlış analizdir — bunun yerine <em>Sıralı Test Analizi</em>'ni kullanın.</p>\n\n<p><strong>Paralel test için bu analiz ile Sıralı Test Analizi arasında seçim.</strong> Sıralı Test Analizi'nin de paralel bir stratejisi vardır ve <em>koşullu olarak bağımsız</em> testler için ikisi aynı sonucu verir. O analiz birleşik değerlerini bu bağımsızlık varsayımı altında hesaplar ve bağımlılığın önemli olacağı durumlarda metin içinde uyarır. Bağımlılığı gerçekten modelleyen analiz budur: iki test bir örneği, bir yöntemi, bir gözlemciyi ya da bir biyolojik yolağı paylaşıyorsa bu analizi kullanın ve bir bağımlılık parametresi girin.</p>\n\n<p>Her iki test de her zaman yapıldığı için her denek dört sonuç kombinasyonundan tam olarak birine düşer — her ikisi pozitif, yalnızca Test 1, yalnızca Test 2, her ikisi negatif — ve aşağıdaki tablo her biri için hastalığın test sonrası olasılığını, ayrıca paralel karar kuralının kullandığı birleşik <em>herhangi biri pozitif</em> kolunu verir.</p>\n\n<h4>Hızlı Başlangıç Kılavuzu</h4>\n<ol>\n<li><strong>Bir işlenmiş örnek seçin</strong> (isteğe bağlı): HPV+Pap, PSA+rektal muayene, Troponin+EKG ve diğerleri, hesaplamayı baştan sona görebilmeniz için tüm parametreleri sizin yerinize doldurur. <strong>Bunlar klinik girdiler değil, örneklemelerdir</strong> — aşağıdaki uyarıya bakın.</li>\n<li><strong>Kendi test parametrelerinizi girin</strong>: <em>Özel değerler</em> seçiliyken her test için duyarlılık ve özgüllüğü girin. Bir işlenmiş örnek seçiliyken bu kutular kilitlidir, çünkü değerleri örnek sağlar.</li>\n<li><strong>Hastalık prevalansını ayarlayın</strong>: gerçekten test ettiğiniz popülasyondaki hastalığın test öncesi olasılığı — testin doğrulandığı makalede belirtilen rakam değil.</li>\n<li><strong>Test bağımsızlığını yapılandırın</strong>: iki testin koşullu olarak bağımsız mı yoksa bağımlı mı olduğunu belirtin (aşağıdaki \"Test Bağımlılığını Anlama\" bölümüne bakın). Bu seçim sonucu önemli ölçüde değiştirebilir, bu nedenle her iki ayarı karşılaştırın.</li>\n<li><strong>Sonuçları İnceleyin</strong>: Analiz, klinik birlikte test algoritmalarında kullanılan kritik <em>Herhangi Bir Test Pozitif (Paralel Kural)</em> dahil, tüm test kombinasyonu sonuçları için test sonrası olasılıkları verir.</li>\n</ol>\n\n<h4>Temel Klinik Senaryolar</h4>\n<ul>\n<li><strong>Herhangi Bir Test Pozitif (Paralel Kural)</strong>: En az bir test pozitiftir. Bu birleştirme kuralı, özgüllük pahasına, testlerin tek başına kullanımına göre duyarlılığı artırır; bu nedenle dışlama bilgisini tamamlayıcı kol taşır. <em>Herhangi Bir Test Pozitif</em> satırı, <em>en az bir</em> pozitif sonuç olduğunda hastalık olasılığıdır; dolayısıyla tek pozitif ve çift pozitif olguları bir araya getirir. Yalnızca bir test pozitif olduğunda bunun yerine o testin tek pozitif satırını okuyun (<em>Yalnızca Test 1 Pozitif</em> / <em>Yalnızca Test 2 Pozitif</em> olarak ya da testlere verdiğiniz adlarla etiketlenir). Bir sonucun olasılığı ne kadar değiştirdiğini olabilirlik oranı belirler: her testin tek başına pozitif ve negatif olabilirlik oranları <em>Test Parametreleri</em> tablosunda listelenir; bir senaryonun birleşik etkisi ise ayrı bir birleşik olabilirlik oranı olarak değil, <em>Birlikte Test Sonuçları</em> tablosunda <em>Test Sonrası Olasılık</em> ve <em>Test Sonrası Odds</em> olarak bildirilir.</li>\n<li><strong>Her İki Test Pozitif</strong>: Her iki test de pozitiftir. Ortaya çıkan test sonrası olasılık; test öncesi prevalansa, her iki testin pozitif olabilirlik oranlarına (<em>Test Parametreleri</em> tablosunda listelenir) ve belirttiğiniz koşullu bağımlılığa bağlıdır. Ortaya çıkan değeri <em>Her İki Test Pozitif</em> satırının <em>Test Sonrası Olasılık</em> sütununda okuyun.</li>\n<li><strong>Her İki Test Negatif</strong>: Hiçbir test pozitif değildir. Paralel kuralın üzerinde karar vermek için tasarlandığı kol budur. <em>Her İki Test Negatif</em> satırı ortaya çıkan <em>Test Sonrası Olasılığı</em> verir; <em>Yaygınlığa Göreceli</em> değeri bu olasılığın girdiğiniz prevalansa bölümüdür, dolayısıyla 0.20 değeri iki negatif sonucun hastalık olasılığını başlangıçtaki değerin beşte birine indirdiği anlamına gelir. Bu kaymanın arkasındaki birleşik negatif olabilirlik oranı ayrı bir sayı olarak yazdırılmaz.</li>\n<li><strong>Tek Pozitif</strong>: İki testten yalnızca biri pozitiftir. Bu sonucu bir testin pozitif olabilirlik oranı ile diğerinin negatif olabilirlik oranı birlikte belirler; her ikisi de <em>Test Parametreleri</em> tablosunda listelenir. Ortaya çıkan olasılık <em>Birlikte Test Sonuçları</em> tablosunun ilgili tek pozitif satırındadır ve negatif test olasılığı geri çektiği için <em>Her İki Test Pozitif</em> satırının oldukça altında kalabilir.</li>\n</ul>\n\n<h4>Dahil edilen işlenmiş örnekler</h4>\n<ul>\n<li><strong>HPV + Pap sitoloji</strong>: duyarlı test artı özgül test, aynı örnek (bağımlı)</li>\n<li><strong>PSA + parmakla rektal muayene</strong>: tek bağımsız örnek (biyokimyasal artı fizik muayene)</li>\n<li><strong>Troponin + EKG</strong>: her ikisi de hasarın yaygınlığından etkilenir (bağımlı)</li>\n<li><strong>Mamografi + ultrasonografi</strong>: aynı dokunun iki görüntüsü, bağımlılık her iki grupta da görece yüksek ayarlanmış (bağımlı)</li>\n<li><strong>Hızlı antijen + PCR</strong>: iki test, tek sürüntü, her ikisi de viral yükü izler (bağımlı)</li>\n<li><strong>Akciğer grafisi + balgam mikroskopisi</strong>: görüntüleme artı mikrobiyoloji (bağımlı)</li>\n</ul>\n\n<div style=\"background-color: rgba(138, 155, 172, 0.06); border-left: 3px solid rgba(138, 155, 172, 0.85); border-radius: 3px; padding: 10px 14px; margin: 12px 0; color: inherit;\">\n<p style=\"margin: 0;\"><strong>İşlenmiş örnekler yalnızca gösterim amaçlıdır.</strong> İçlerindeki her duyarlılık, özgüllük, prevalans ve bağımlılık değeri, hesaplamanın nasıl işlediğini — duyarlı bir testin özgül bir testle nasıl eşleştiğini, bağımlılığın sonucu nasıl geri çektiğini — göstermek için seçilmiş yuvarlak, temsili bir sayıdır. Bunlar literatürden birleştirilmiş tahminler <strong>değildir</strong>, herhangi bir kılavuzdan <strong>alınmamıştır</strong> ve klinik doğruluk açısından <strong>kontrol edilmemiştir</strong>. Bunları alıntılamayın ve bunlarla hesaplanan bir sonuca dayanarak herhangi bir klinik karar vermeyin. Gerçek çalışmalar için <em>Özel değerler</em>'i seçin ve sizinkine benzer bir popülasyondaki bir doğrulama çalışmasından alınan duyarlılık ve özgüllüğü, kendi yerel prevalansınızla birlikte girin.</p>\n</div>\n\n<p><strong>Belirsizlik yayılımı yapılmaz:</strong> duyarlılık, özgüllük ve prevalans kesin değerler olarak ele alınır. Burada bildirilen her olasılık bu sayıların doğru olmasına koşulludur ve güven aralığı içermez — yayımlanmış test performansı ve yerel prevalans önemli ölçüde değişkenlik gösterir.</p>\n\n<p><strong>Girdilerin nereden geldiği önemlidir:</strong> olgu-kontrol tasarımında (belirgin olgulara karşı sağlıklı kontroller), sonuçların yalnızca bir kısmının referans standartla karşılaştırıldığı bir çalışmada ya da farklı bir hastalık spektrumuna sahip bir popülasyonda ölçülen duyarlılık ve özgüllük çoğu zaman iyimserdir (spektrum ve doğrulama yanlılığı). Mümkün olduğunda her iki testin duyarlılık ve özgüllüğünü ve tüm bağımlılık değerlerini aynı popülasyondan ve aynı referans standarttan alın: iki ayrı çalışmadan gelen değerler birlikte test edilen çifti tanımlamaz. Belirsiz veya geçersiz sonuçlar (yetersiz bir yayma, geçersiz bir PCR) bu hesaplamanın dışındadır.</p>\n\n<p><strong>İpucu:</strong> Her ölçütün açıklamaları için \"Açıklayıcı dipnotlar\" seçeneğini etkinleştirin. Olasılık güncellemesinin görsel bir gösterimi için \"Fagan nomogramı\" seçeneğini etkinleştirin — nomogramın <em>paralel kuralı</em> (testlerden herhangi biri pozitifse pozitif, yalnızca her ikisi negatifse negatif) çizdiğini unutmayın; dolayısıyla pozitif kolu sonuç tablosunun \"Her İki Test Pozitif\" satırına değil, \"Herhangi Bir Test Pozitif\" satırına karşılık gelir.</p>\n</div>"
 
 #: R/decisioncompare.b.R
 msgid "<dt><b>Cochran's Q Test</b></dt>"
@@ -11003,7 +10849,10 @@ msgid ""
 "Adds the methodology (models, how the sample size is computed, analysis "
 "advice) and the step-by-step Study Explanation. The sample size and the "
 "warnings are always shown."
-msgstr "Yöntemi (modeller, örneklem büyüklüğünün nasıl hesaplandığı, analiz önerileri) ve adım adım Çalışma Açıklamasını ekler. Örneklem büyüklüğü ve uyarılar her zaman gösterilir."
+msgstr ""
+"Yöntemi (modeller, örneklem büyüklüğünün nasıl hesaplandığı, analiz "
+"önerileri) ve adım adım Çalışma Açıklamasını ekler. Örneklem büyüklüğü ve "
+"uyarılar her zaman gösterilir."
 
 #: kappaSizeCI/options/showExplanations.description.ui
 msgid ""
@@ -12244,11 +12093,8 @@ msgstr ""
 msgid "Analyzing %d cases"
 msgstr "%d olgu analiz ediliyor"
 
-#: kappaSizeFixedN/ui[1]/kappa0.label
-msgid "Anticipated kappa"
-msgstr "Beklenen kappa"
-
 #: kappaSizeCI/ui[2][0]/kappa0.label
+#: kappaSizeFixedN/ui[1]/kappa0.label
 msgid "Anticipated kappa (κ₀)"
 msgstr "Beklenen kappa (κ₀)"
 
@@ -13768,15 +13614,6 @@ msgstr "İkili karşılaştırıcı sayıları"
 #: R/agreement.b.R
 msgid "Binary marginal homogeneity"
 msgstr ""
-
-#: R/lassologistic.b.R
-#: lassologistic/ui[0][0].label
-msgid "Binary Outcome"
-msgstr "İkili Sonuç"
-
-#: lassologistic/options/outcome.title
-msgid "Binary outcome"
-msgstr "İkili sonuç"
 
 #: R/enhancedROC.b.R
 msgid "Binary ROC tables need a positive class"
@@ -19175,10 +19012,6 @@ msgstr "Ayrıntılı Kesme Noktası Analizi"
 msgid "Detailed examination of false positives and false negatives"
 msgstr "Yanlış pozitiflerin ve yanlış negatiflerin ayrıntılı incelemesi"
 
-#: cotest/ui[5][0]/fnote.label
-msgid "Detailed footnotes"
-msgstr "Ayrıntılı dipnotlar"
-
 #: psychopdaROC/results/clinicalInterpretationTable.columns.title
 msgid "Detailed Interpretation"
 msgstr "Ayrıntılı Yorum"
@@ -19745,19 +19578,22 @@ msgid "Disease Prevalence"
 msgstr "Hastalık Prevalansı"
 
 #: R/cotest.b.R
-#: cotest/options/prevalence.title
-#: enhancedROC/options/prevalence.title
-#: sequentialtests/options/prevalence.title
 msgid "Disease prevalence"
 msgstr "Hastalık yaygınlığı (prevalansı)"
 
+#: cotest/options/prevalence.title
 #: cotest/ui[4]/prevalence.label
-msgid "Disease prevalence (0.001–0.999)"
-msgstr "Hastalık prevalansı (0,001–0,999)"
-
+#: decision/options/pprob.title
 #: decision/ui[3]/pprob.label
-msgid "Disease prevalence in target population (between 0 and 1)"
-msgstr "Hedef popülasyonda hastalık prevalansı (0 ile 1 arasında)"
+#: decisioncalculator/options/pprob.title
+#: decisioncalculator/ui[3][0][0]/pprob.label
+#: decisioncompare/options/pprob.title
+#: decisioncompare/ui[4]/pprob.label
+#: enhancedROC/options/prevalence.title
+#: sequentialtests/options/prevalence.title
+#: sequentialtests/ui[4][0]/prevalence.label
+msgid "Disease prevalence (between 0 and 1)"
+msgstr "Hastalık prevalansı (0 ile 1 arasında)"
 
 #: enhancedROC/options/prevalence.description
 msgid ""
@@ -21792,9 +21628,12 @@ msgstr "Patolog derecelendirme analizi için açıklamalar"
 msgid "Explanatory Footnotes"
 msgstr "Açıklayıcı Dipnotlar"
 
+#: cotest/options/fnote.title
+#: cotest/ui[5][0]/fnote.label
 #: decision/options/fnote.title
 #: decision/ui[2][0]/fnote.label
 #: decisioncalculator/options/fnote.title
+#: decisioncompare/options/fnote.title
 msgid "Explanatory footnotes"
 msgstr "Açıklayıcı dipnotlar"
 
@@ -22122,7 +21961,9 @@ msgstr "Fagan Nomogramı"
 
 #: cotest/options/fagan.title
 #: cotest/ui[5][0]/fagan.label
+#: decision/options/fagan.title
 #: decision/ui[4]/fagan.label
+#: decisioncalculator/options/fagan.title
 msgid "Fagan nomogram"
 msgstr "Fagan nomogramı"
 
@@ -22134,11 +21975,6 @@ msgstr "Fagan nomogramı - paralel kural (herhangi bir test pozitifse pozitif)"
 #: R/decisioncalculator.b.R
 msgid "Fagan nomogram not drawn"
 msgstr "Fagan nomogramı çizilmedi"
-
-#: decision/options/fagan.title
-#: decisioncalculator/options/fagan.title
-msgid "Fagan nomogram plot"
-msgstr "Fagan nomogramı grafiği"
 
 #: R/decision.b.R
 msgid "Fagan nomogram uses the corrected likelihood ratio"
@@ -22895,11 +22731,6 @@ msgstr "Odaklanmış aralık (0.05 ila 0.50; klinik bir öneri değildir)"
 #: R/decision.b.R
 msgid "Follow-up checks on this analysis"
 msgstr "Bu analizle ilgili takip kontrolleri"
-
-#: cotest/options/fnote.title
-#: decisioncompare/options/fnote.title
-msgid "Footnotes"
-msgstr "Dipnotlar"
 
 #: R/agreement.b.R
 msgid ""
@@ -23671,15 +23502,6 @@ msgstr "Altın Standart"
 #: R/decisioncombine.b.R
 msgid "gold standard"
 msgstr "altın standart"
-
-#: R/decisioncombine.b.R
-#: decisioncombine/ui[0][0].label
-msgid "Gold Standard (Reference Test)"
-msgstr "Altın Standart (Referans Test)"
-
-#: decisioncombine/options/gold.title
-msgid "Gold standard (reference test)"
-msgstr "Altın Standart (Referans Test)"
 
 #: decisioncombine/results/goldFreqTable.title
 msgid "Gold Standard Frequency Distribution"
@@ -34166,8 +33988,11 @@ msgid "Outcome Type"
 msgstr "Sonuç Türü"
 
 #: R/decisioncurve.b.R
+#: R/lassologistic.b.R
 #: decisioncurve/ui[0][0].label
 #: enhancedROC/ui[0][0].label
+#: lassologistic/options/outcome.title
+#: lassologistic/ui[0][0].label
 msgid "Outcome Variable"
 msgstr "Sonuç Değişkeni"
 
@@ -35017,17 +34842,13 @@ msgstr "hasta"
 msgid "Patient clustering is inactive"
 msgstr "Hasta kümelemesi etkin değil"
 
+#: enhancedROC/options/patientID.title
+#: enhancedROC/ui[0][2].label
+#: lassologistic/options/patientID.title
+#: lassologistic/ui[0][2].label
 #: psychopdaROC/ui[0][3].label
 msgid "Patient ID"
 msgstr "Hasta Kimliği"
-
-#: lassologistic/options/patientID.title
-msgid "Patient ID (optional duplicate check)"
-msgstr "Hasta kimliği (isteğe bağlı yinelenen kayıt kontrolü)"
-
-#: lassologistic/ui[0][2].label
-msgid "Patient ID (Optional Duplicate Check)"
-msgstr "Hasta Kimliği (İsteğe Bağlı Yinelenen Kayıt Kontrolü)"
 
 #: psychopdaROC/options/patientID.title
 msgid "Patient ID (optional for independent rows)"
@@ -35046,14 +34867,6 @@ msgid ""
 "Patient ID must be different from the markers, outcome and subgroup "
 "variables."
 msgstr "Hasta kimliği; belirteç, sonuç ve alt grup değişkenlerinden farklı olmalıdır."
-
-#: enhancedROC/ui[0][2].label
-msgid "Patient Identifier"
-msgstr "Hasta tanımlayıcısı"
-
-#: enhancedROC/options/patientID.title
-msgid "Patient identifier"
-msgstr "Hasta tanımlayıcısı"
 
 #: enhancedROC/options/patientID.description
 msgid ""
@@ -35879,12 +35692,6 @@ msgstr "Nüfus"
 #: R/kappaSizeCI.b.R
 msgid "Population Characteristics:"
 msgstr "Popülasyon Özellikleri:"
-
-#: decision/options/pprob.title
-#: decisioncompare/options/pprob.title
-#: decisioncompare/ui[4]/pprob.label
-msgid "Population disease prevalence"
-msgstr "Popülasyon hastalık prevalansı"
 
 #: sequentialtests/results/population_flow_table.title
 msgid "Population Flow Analysis"
@@ -37238,17 +37045,12 @@ msgstr "Bağımsız olarak önceden belirlendi"
 #: enhancedROC/results/results/imbalanceMetrics.columns.title
 #: enhancedROC/results/results/clinicalApplicationMetrics.columns.title
 #: enhancedROC/results/results/screeningWorkload.columns.title
-#: sequentialtests/ui[4][0]/prevalence.label
 msgid "Prevalence"
 msgstr "Prevalans"
 
 #: R/decisioncompare.b.R
 msgid "prevalence"
 msgstr "prevalans"
-
-#: decisioncalculator/ui[3][0][0]/pprob.label
-msgid "Prevalence (proportion between 0 and 1)"
-msgstr "Prevalans (0 ile 1 arasında oran)"
 
 #: R/agreement.b.R
 msgid ""
@@ -37433,10 +37235,6 @@ msgid ""
 msgstr ""
 "Ön test olasılığı (toplumdaki hastalık prevalansı). 0 ile 1 arasında (uçlar "
 "hariç) bir değer gerektirir, varsayılan 0.300."
-
-#: decisioncalculator/options/pprob.title
-msgid "Prior probability (prevalence)"
-msgstr "Ön test olasılığı (prevalans)"
 
 #: R/decisioncompare.b.R
 msgid ""
@@ -38831,7 +38629,10 @@ msgstr "Referans kuralı örneklemi çok dengesiz bölüyor"
 msgid "Reference standard"
 msgstr "Referans standart"
 
+#: R/decisioncombine.b.R
 #: decision/ui[0][0].label
+#: decisioncombine/options/gold.title
+#: decisioncombine/ui[0][0].label
 msgid "Reference Standard (Gold Standard)"
 msgstr "Referans Standart (Altın Standart)"
 
@@ -43625,6 +43426,8 @@ msgstr "Test %d"
 #: R/cotest.b.R
 #: R/decisioncombine.b.R
 #: R/sequentialtests.b.R
+#: decisioncombine/options/test1.title
+#: decisioncombine/ui[0][1].label
 #: decisioncompare/ui[0][1].label
 #: nogoldstandard/options/test1.title
 #: nogoldstandard/ui[0][0].label
@@ -43639,12 +43442,6 @@ msgstr "Test 1 - Güven Aralıkları"
 msgid "Test 1 - Recoded Data"
 msgstr "Test 1 - Yeniden Kodlanmış Veriler"
 
-#: R/decisioncombine.b.R
-#: decisioncombine/ui[0][1].label
-msgid "Test 1 (Required)"
-msgstr "Test 1 (Zorunlu)"
-
-#: decisioncombine/options/test1.title
 #: decisioncompare/options/test1.title
 msgid "Test 1 (required)"
 msgstr "Test 1 (Zorunlu)"
@@ -43864,7 +43661,6 @@ msgid "Test 2: {name}"
 msgstr "Test 2: {name}"
 
 #: R/decisioncombine.b.R
-#: decisioncompare/ui[0][3].label
 #: nogoldstandard/options/test3.title
 #: nogoldstandard/ui[0][2].label
 msgid "Test 3"
@@ -43880,11 +43676,12 @@ msgstr "Test 3 - Yeniden Kodlanmış Veriler"
 
 #: R/decisioncombine.b.R
 #: decisioncombine/ui[0][3].label
+#: decisioncompare/options/test3.title
+#: decisioncompare/ui[0][3].label
 msgid "Test 3 (Optional)"
 msgstr "Test 3 (İsteğe Bağlı)"
 
 #: decisioncombine/options/test3.title
-#: decisioncompare/options/test3.title
 msgid "Test 3 (optional)"
 msgstr "Test 3 (İsteğe Bağlı)"
 
